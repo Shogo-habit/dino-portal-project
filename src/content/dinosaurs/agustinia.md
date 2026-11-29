@@ -23,10 +23,10 @@ bioTraits:
     value: "氾濫原での機動性と安定性"
     detail: "重厚な四肢骨により泥質地盤でも安定した歩行を維持し、低層から中層の植生を幅広く利用"
 cyberMetadata:
-  bottomGap: 321
+  bottomGap: 324
   realHeight: 3.5
   realLength: 15
-  contentHeightPx: 219
+  contentHeightPx: 228
   sourceRes: 1024
   dinoLeft: "0%"
   refRight: "8%"
