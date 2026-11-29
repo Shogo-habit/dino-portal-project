@@ -13,8 +13,10 @@ for (const file of dinoFiles) {
   if (nameMatch) {
     const name = nameMatch[1].trim();
     const id = idMatch[1].trim();
-    // 誤爆リスクのある極小文字数（3文字未満: イー、メイ等）は除外
-    if (name.length >= 3 && name !== 'メイ' && name !== 'イー') {
+    
+    // 公開済み（メイン画像が存在する）恐竜のみを対象とし、誤爆リスクのある極小文字数（3文字未満: イー、メイ等）は除外
+    const imagePath = path.join(__dirname, '..', 'public', 'images', `${id}.webp`);
+    if (fs.existsSync(imagePath) && name.length >= 3 && name !== 'メイ' && name !== 'イー') {
       dinos.push({ id, name });
     }
   }
