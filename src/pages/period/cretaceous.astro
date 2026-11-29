@@ -19,6 +19,25 @@ const breadcrumbs = [
   { "@type": "ListItem", "position": 3, "name": "白亜紀の恐竜完全ガイド", "item": "https://dino-portal.com/period/cretaceous/" }
 ];
 
+const faqList = [
+  {
+    q: "白亜紀はなぜ恐竜の多様性が最も爆発したのですか？",
+    a: "白亜紀は超大陸パンゲアがさらに細かく分裂して孤立した大陸（ローラシア、ゴンドワナ、ララミディア等）が生まれ、地理的隔離によって地域ごとに独自の固有進化が加速しました。さらに白亜紀前期に「被子植物（花を咲かせる植物）」が出現したことで生態系が激変し、角竜類（トリケラトプス等）やハドロサウルス類（デンタルバッテリーによる高効率咀嚼）が繁栄。それらを狙う肉食恐竜（ティラノサウルス科、アベリサウルス科等）も多様化し、恐竜進化の頂点（クライマックス）を迎えました。"
+  },
+  {
+    q: "白亜紀の二大スター「ティラノサウルス」と「スピノサウルス」は戦ったことがありますか？",
+    a: "いいえ、両者が戦ったことはありません。映画等のフィクションでは直接対決が描かれますが、生息年代と地域が完全に異なっています。スピノサウルスは「白亜紀前期〜中期の北アフリカ（約9900万年前〜9350万年前）」に生息した半水生の巨大魚食・肉食恐竜であり、ティラノサウルスは「白亜紀最末期の北アメリカ（約6800万年前〜6600万年前）」に生息した陸上頂点捕食者です。両者の間には約2500万年以上の年代差と大西洋の地理的隔たりが存在します。"
+  },
+  {
+    q: "白亜紀の恐竜には本当に羽毛が生えていたのですか？",
+    a: "はい。近年の中国・熱河生物群（遼寧省）等からの奇跡的な化石発見により、小型獣脚類（シノサウロプテリクス、ミクロラプトル、カウディプテリクス等）だけでなく、ティラノサウルス上科の大型種「ユティラヌス（全長約9m）」に至るまで、原始的な繊維状の原羽毛から現生鳥類同様の正羽（風切羽）まで幅広い羽毛が存在したことが実証されています。羽毛は飛行のためだけでなく、保温（恒温性維持）やディスプレイ（求愛・威嚇）の目的で進化しました。"
+  },
+  {
+    q: "約6600万年前のK-Pg境界大量絶滅の原因は何ですか？恐竜はなぜ絶滅したのですか？",
+    a: "メキシコのユカタン半島（チクシュルーブ・クレーター）に衝突した直径約10kmの巨大小惑星が主因です。衝突による巨大津波、地震、地球規模の火災に加え、大気中に巻き上げられた粉塵や硫酸エアロゾルによって太陽光が遮断され、数年〜十数年に及ぶ「衝突の冬（地球寒冷化）」と光合成停止が発生しました。これにより食物連鎖の基盤が崩壊し、体重25kgを超える大型の非鳥類型恐竜は100%絶滅しました。生き残った唯一の系統が、現生鳥類へと続く小型の鳥類恐竜です。"
+  }
+];
+
 const schema = [
   {
     "@context": "https://schema.org",
@@ -36,6 +55,18 @@ const schema = [
       "name": d.name,
       "url": `https://dino-portal.com/dictionary/${d.id}/`,
       "description": d.description
+    }))
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": faqList.map(item => ({
+      "@type": "Question",
+      "name": item.q,
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": item.a
+      }
     }))
   }
 ];
@@ -219,6 +250,30 @@ const schema = [
                 </div>
               </div>
             </a>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- Academic FAQ Section for Search Intent & AIO -->
+    <section class="cretaceous-faq hud-panel" style="padding: 35px 40px; margin-bottom: 50px; background: rgba(3, 6, 8, 0.7); border-color: rgba(0, 242, 255, 0.3);">
+      <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 25px; border-bottom: 2px solid var(--primary-neon); padding-bottom: 12px;">
+        <span style="font-size: 22px;">💡</span>
+        <h2 style="font-size: 20px; color: var(--primary-neon); font-weight: 700; margin: 0; letter-spacing: 0.5px;">
+          白亜紀の恐竜に関するよくある質問（FAQ）
+        </h2>
+      </div>
+
+      <div class="faq-list" style="display: flex; flex-direction: column; gap: 18px;">
+        {faqList.map(item => (
+          <div class="faq-item" style="padding: 16px 20px; background: rgba(0, 242, 255, 0.03); border: 1px solid rgba(0, 242, 255, 0.15); border-radius: 4px;">
+            <h3 style="font-size: 15px; color: #fff; margin: 0 0 8px 0; font-weight: 700; display: flex; align-items: baseline; gap: 8px;">
+              <span style="color: var(--primary-neon); font-family: var(--font-mono); font-weight: 800; font-size: 16px;">Q.</span>
+              <span>{item.q}</span>
+            </h3>
+            <p style="font-size: 13.5px; line-height: 1.8; color: #cfe6eb; margin: 0; padding-left: 24px;">
+              {item.a}
+            </p>
           </div>
         ))}
       </div>

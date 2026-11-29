@@ -27,6 +27,25 @@ const breadcrumbs = [
   { "@type": "ListItem", "position": 3, "name": "最強の肉食恐竜図鑑", "item": "https://dino-portal.com/carnivores/" }
 ];
 
+const faqList = [
+  {
+    q: "史上最強の肉食恐竜は誰ですか？噛む力（咬合力）が最も強い恐竜は？",
+    a: "咬合力（噛む力）と骨破砕能力において史上最強と目されるのは「ティラノサウルス・レックス」です。成体の咬合力は約35,000〜57,000ニュートン（約3.5〜5.8トン以上）に達し、現生のワニの約3倍、ライオンの数十倍という凄まじい力で獲物の骨を粉砕しました。体長・体重では南米のギガノトサウルスや魚食性のスピノサウルスも匹敵・凌駕しますが、顎の破壊力と頭骨の頑丈さではティラノサウルスが群を抜いています。"
+  },
+  {
+    q: "なぜティラノサウルスなどの大型肉食恐竜の前足はこれほど小さかったのですか？",
+    a: "主な要因は、(1)「頭部と顎の巨大化に伴う体重バランスの調整（前傾を防ぐための軽量化）」、(2)「攻撃手段が前肢から強大な頭部・顎へ完全にシフトしたこと」、(3)「獲物の死骸を群れで貪り食う際、仲間の強烈な咬撃による前肢の誤噛断・負傷リスクを低減させる進化的淘汰」などが挙げられます。ただし腕の骨自体は非常に頑丈で、百キログラム以上の重量を持ち上げられる筋肉が付着しており、交尾時の姿勢保持や起床時の補助に使われたと考えられています。"
+  },
+  {
+    q: "肉食恐竜（獣脚類）はどのようにして獲物を狩っていたのですか？",
+    a: "グループごとに驚くほど多様な狩猟スタイル（捕食ニッチ）を進化させました。ティラノサウルス科は「頑強な顎による骨ごと噛み砕くクラッシングバイト」、アロサウルス科やカルカロドントサウルス科は「薄いステーキナイフ状の鋸歯による皮膚・肉の切り裂き（出血多量死狙い）」、スピノサウルス科は「細長い円錐歯による水中の魚類や浅瀬の獲物の挟み捕獲」、ドロマエオサウルス科（ラプトル類）は「鋭利なシックルクロー（鎌状鉤爪）でのピン留め制圧」を得意としていました。"
+  },
+  {
+    q: "肉食恐竜は本当に現代の鳥類の先祖なのですか？",
+    a: "はい。現代の鳥類（スズメ、カラス、ダチョウ等）は、分類学上まさに「肉食恐竜（獣脚類コエルロサウリア類）」の直系の子孫であり、生物学的には現代に生き残った「鳥類型恐竜（Avian dinosaurs）」そのものです。中空の含気骨、三叉骨（フォークボーン）、足の3本指構造、気嚢呼吸システム、そして全身を覆う羽毛に至るまで、鳥類の特徴のほぼすべてが白亜紀以前の獣脚類恐竜によって獲得されていました。"
+  }
+];
+
 const schema = [
   {
     "@context": "https://schema.org",
@@ -44,6 +63,18 @@ const schema = [
       "name": d.name,
       "url": `https://dino-portal.com/dictionary/${d.id}/`,
       "description": d.description
+    }))
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": faqList.map(item => ({
+      "@type": "Question",
+      "name": item.q,
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": item.a
+      }
     }))
   }
 ];
@@ -228,6 +259,30 @@ const schema = [
                 </div>
               </div>
             </a>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- Academic FAQ Section for Search Intent & AIO -->
+    <section class="carnivores-faq hud-panel" style="padding: 35px 40px; margin-bottom: 50px; background: rgba(3, 6, 8, 0.7); border-color: rgba(255, 0, 85, 0.35);">
+      <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 25px; border-bottom: 2px solid #ff0055; padding-bottom: 12px;">
+        <span style="font-size: 22px;">💡</span>
+        <h2 style="font-size: 20px; color: #ff0055; font-weight: 700; margin: 0; letter-spacing: 0.5px;">
+          肉食恐竜に関するよくある質問（FAQ）
+        </h2>
+      </div>
+
+      <div class="faq-list" style="display: flex; flex-direction: column; gap: 18px;">
+        {faqList.map(item => (
+          <div class="faq-item" style="padding: 16px 20px; background: rgba(255, 0, 85, 0.03); border: 1px solid rgba(255, 0, 85, 0.15); border-radius: 4px;">
+            <h3 style="font-size: 15px; color: #fff; margin: 0 0 8px 0; font-weight: 700; display: flex; align-items: baseline; gap: 8px;">
+              <span style="color: #ff0055; font-family: var(--font-mono); font-weight: 800; font-size: 16px;">Q.</span>
+              <span>{item.q}</span>
+            </h3>
+            <p style="font-size: 13.5px; line-height: 1.8; color: #cfe6eb; margin: 0; padding-left: 24px;">
+              {item.a}
+            </p>
           </div>
         ))}
       </div>

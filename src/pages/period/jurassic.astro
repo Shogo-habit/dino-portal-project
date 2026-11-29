@@ -19,6 +19,25 @@ const breadcrumbs = [
   { "@type": "ListItem", "position": 3, "name": "ジュラ紀の恐竜完全ガイド", "item": "https://dino-portal.com/period/jurassic/" }
 ];
 
+const faqList = [
+  {
+    q: "なぜジュラ紀の恐竜はこれほど巨大化したのですか？",
+    a: "ジュラ紀の地球は超大陸パンゲアの分裂に伴い海洋性気候が広がり、温暖湿潤な環境下で巨大なシダ植物や裸子植物（針葉樹・ソテツ等）の大森林が繁茂しました。竜脚類は、(1)鳥類同様の「気嚢（きのう）システム」による骨格の超軽量化と極めて高効率な呼吸、(2)咀嚼せずに丸呑みして巨大な消化管で発酵させる消化戦略、(3)成長速度の速い恒温性・慣性恒温性により、史上最大の陸上動物へと巨大化適応を遂げました。"
+  },
+  {
+    q: "ジュラ紀の生態系の頂点捕食者は誰でしたか？",
+    a: "ジュラ紀後期の北米や欧州においては、全長8〜12mに達する「アロサウルス（Allosaurus）」が生態系の頂点捕食者として君臨しました。さらに大型の「トルヴォサウルス」や「サウロファガナクス」等も生息していました。アロサウルスは上顎を手斧のように獲物に打ち下ろすハチェット・ストライクや、発達した前肢の鋭い鉤爪を駆使し、巨大竜脚類をも標的としていました。"
+  },
+  {
+    q: "ステゴサウルスの背中の板（プレート）は何のためにあったのですか？",
+    a: "かつては肉食恐竜の攻撃を防ぐ防具（鎧）と考えられていましたが、プレート内部に無数の血管が通る溝（血管圧痕）が走っていることから、現在では主に「体温調節器官（ラジエーター）」および「同種間や外敵に対する視覚的ディスプレイ（性的アピール・威嚇）」として機能していたことが実証されています。本当の攻撃・防衛武器は、尾の先端にある4本の鋭利な骨スパイク「サゴマイザー（Thagomizer）」でした。"
+  },
+  {
+    q: "ジュラ紀の代表的な化石層「モリソン層（Morrison Formation）」とは何ですか？",
+    a: "アメリカ合衆国西部（コロラド、ワイオミング、ユタ州等）に広がる中生代ジュラ紀後期（約1億5600万年〜1億4700万年前）の堆積累層です。アロサウルス、ブラキオサウルス、アパトサウルス、ディプロドクス、ステゴサウルスなど、恐竜図鑑を代表するスター恐竜の完璧な骨格化石が同一の層から無数に発掘され、「恐竜の黄金時代」の生態系を世界で最も高解像度に伝える世界最高峰の化石宝庫です。"
+  }
+];
+
 const schema = [
   {
     "@context": "https://schema.org",
@@ -36,6 +55,18 @@ const schema = [
       "name": d.name,
       "url": `https://dino-portal.com/dictionary/${d.id}/`,
       "description": d.description
+    }))
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": faqList.map(item => ({
+      "@type": "Question",
+      "name": item.q,
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": item.a
+      }
     }))
   }
 ];
@@ -219,6 +250,30 @@ const schema = [
                 </div>
               </div>
             </a>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- Academic FAQ Section for Search Intent & AIO -->
+    <section class="jurassic-faq hud-panel" style="padding: 35px 40px; margin-bottom: 50px; background: rgba(3, 6, 8, 0.7); border-color: rgba(0, 242, 255, 0.3);">
+      <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 25px; border-bottom: 2px solid var(--primary-neon); padding-bottom: 12px;">
+        <span style="font-size: 22px;">💡</span>
+        <h2 style="font-size: 20px; color: var(--primary-neon); font-weight: 700; margin: 0; letter-spacing: 0.5px;">
+          ジュラ紀の恐竜に関するよくある質問（FAQ）
+        </h2>
+      </div>
+
+      <div class="faq-list" style="display: flex; flex-direction: column; gap: 18px;">
+        {faqList.map(item => (
+          <div class="faq-item" style="padding: 16px 20px; background: rgba(0, 242, 255, 0.03); border: 1px solid rgba(0, 242, 255, 0.15); border-radius: 4px;">
+            <h3 style="font-size: 15px; color: #fff; margin: 0 0 8px 0; font-weight: 700; display: flex; align-items: baseline; gap: 8px;">
+              <span style="color: var(--primary-neon); font-family: var(--font-mono); font-weight: 800; font-size: 16px;">Q.</span>
+              <span>{item.q}</span>
+            </h3>
+            <p style="font-size: 13.5px; line-height: 1.8; color: #cfe6eb; margin: 0; padding-left: 24px;">
+              {item.a}
+            </p>
           </div>
         ))}
       </div>
