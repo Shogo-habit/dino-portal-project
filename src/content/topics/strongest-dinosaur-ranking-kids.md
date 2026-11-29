@@ -7,6 +7,15 @@ summary: "「恐竜の中で一番強いのは誰？」「太古の地球最強�
 image: "images/topics/strongest-dinosaur-ranking-kids/strength_ranking.webp"
 securityLevel: "LEVEL 1 (KIDS FRIENDLY)"
 relatedSpecimens: ["tyrannosaurus","spinosaurus","triceratops","ankylosaurus"]
+faqs:
+  - question: "恐竜の中で一番強いのは誰？太古の地球最強王者は？"
+    answer: "最新の古生物学研究において、陸上での総合的な強さNo.1は「ティラノサウルス・レックス」です。成体の咬合力は約3.5〜5.8トン（35,000〜57,000N）に達し、太いバナナ型の歯で獲物の骨を粉砕する破壊力、両眼立体視、高い知能を備えた死角のない絶対王者でした。"
+  - question: "ティラノサウルスとスピノサウルス、戦ったらどちらが強い？"
+    answer: "戦う場所（環境）によって勝敗が分かれます。陸上では圧倒的な骨破砕咬合力と頑丈な体躯を持つティラノサウルスが圧倒的有利です。一方、深い川や水辺では、縦に平たい遊泳尾と高密度の骨を持ち水生適応を果たしたスピノサウルスが水中戦で有利に立ちます。なお、生息年代と地域が約2500万年以上離れているため、実際に対決したことはありません。"
+  - question: "肉食恐竜と草食恐竜、戦ったらどちらが勝つ？"
+    answer: "草食恐竜が一方的に負けるわけではありません。トリケラトプスは鋭い角と強靭なフリルでT-REXに致命傷を与える防衛力を誇り、アンキロサウルスの尾のハンマー（テールクラブ）は肉食恐竜の脚の骨を粉砕する破壊力がありました。またアルゼンチノサウルスのような超巨大竜脚類は、圧倒的な体重差（70t超）により大人の個体であれば肉食恐竜を寄せ付けませんでした。"
+  - question: "恐竜の噛む力（アゴの力）ランキング1位は誰？"
+    answer: "陸上恐竜の咬合力ランキング第1位は「ティラノサウルス」です。奥歯の力は約35,000〜57,000ニュートン（約3.5〜5.8トン以上）と算出されています。海を含めると、海生爬虫類モササウルスやプレシオサウルス類のクロノサウルス、新生代のメガロドンなどが同等以上の凄まじい咬合力を誇っていました。"
 ---
 
 <p class="article-paragraph">
@@ -14,30 +23,122 @@ relatedSpecimens: ["tyrannosaurus","spinosaurus","triceratops","ankylosaurus"]
   恐竜が大好きな子供たちだけでなく、大人のみなさんも一度は胸を躍らせて考えたことがありますよね。
 </p>
 
-<!-- 早見サマリー -->
-<div class="hud-panel" style="margin: 25px 0; padding: 20px; border: 1px solid var(--primary-neon); background: rgba(0, 242, 255, 0.04); border-radius: 6px;">
-  <div style="font-size: 16px; font-weight: bold; color: #fff; margin-bottom: 12px;">
-    🏆 最強恐竜ランキングTOP10 一覧
+<!-- 早見サマリー＆完全スペック比較テーブル（強調スニペット・AI Overview対策） -->
+<section class="hud-panel" style="margin: 25px 0 35px 0; padding: 25px; border: 2px solid var(--primary-neon); background: rgba(0, 242, 255, 0.04); border-radius: 6px; box-shadow: 0 0 20px rgba(0, 242, 255, 0.12);">
+  <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-bottom: 15px; border-bottom: 1px solid rgba(0, 242, 255, 0.3); padding-bottom: 10px;">
+    <div style="font-size: 18px; font-weight: bold; color: #fff; display: flex; align-items: center; gap: 8px;">
+      <span>🏆</span>
+      <span>恐竜最強ランキングTOP10 スペック早見比較表</span>
+    </div>
+    <span style="font-family: var(--font-mono); font-size: 11px; color: var(--primary-neon); letter-spacing: 1px;">2026 LATEST SCIENTIFIC DATA</span>
   </div>
-  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; font-size: 13px;">
-    <div style="background: rgba(255,255,255,0.03); padding: 8px 12px; border-left: 3px solid #ff4d4d; border-radius: 2px;"><strong>第1位：</strong>ティラノサウルス</div>
-    <div style="background: rgba(255,255,255,0.03); padding: 8px 12px; border-left: 3px solid #ff922b; border-radius: 2px;"><strong>第2位：</strong>ギガノトサウルス</div>
-    <div style="background: rgba(255,255,255,0.03); padding: 8px 12px; border-left: 3px solid #ff922b; border-radius: 2px;"><strong>第3位：</strong>カルカロドントサウルス</div>
-    <div style="background: rgba(255,255,255,0.03); padding: 8px 12px; border-left: 3px solid #4dadf7; border-radius: 2px;"><strong>第4位：</strong>スピノサウルス</div>
-    <div style="background: rgba(255,255,255,0.03); padding: 8px 12px; border-left: 3px solid #51cf66; border-radius: 2px;"><strong>第5位：</strong>トリケラトプス</div>
-    <div style="background: rgba(255,255,255,0.03); padding: 8px 12px; border-left: 3px solid #51cf66; border-radius: 2px;"><strong>第6位：</strong>アンキロサウルス</div>
-    <div style="background: rgba(255,255,255,0.03); padding: 8px 12px; border-left: 3px solid #fcc419; border-radius: 2px;"><strong>第7位：</strong>アルゼンチノサウルス</div>
-    <div style="background: rgba(255,255,255,0.03); padding: 8px 12px; border-left: 3px solid #845ef7; border-radius: 2px;"><strong>第8位：</strong>アロサウルス</div>
-    <div style="background: rgba(255,255,255,0.03); padding: 8px 12px; border-left: 3px solid #ff6b6b; border-radius: 2px;"><strong>第9位：</strong>テリジノサウルス</div>
-    <div style="background: rgba(255,255,255,0.03); padding: 8px 12px; border-left: 3px solid #20c997; border-radius: 2px;"><strong>第10位：</strong>ヴェロキラプトル</div>
+
+  <div style="overflow-x: auto; margin-bottom: 15px;">
+    <table style="width: 100%; border-collapse: collapse; font-size: 13px; text-align: left; min-width: 600px;">
+      <thead>
+        <tr style="background: rgba(0, 242, 255, 0.12); color: var(--primary-neon); border-bottom: 2px solid var(--primary-neon); font-family: var(--font-mono);">
+          <th style="padding: 10px 12px;">順位</th>
+          <th style="padding: 10px 12px;">恐竜名</th>
+          <th style="padding: 10px 12px;">分類・食性</th>
+          <th style="padding: 10px 12px;">推定サイズ</th>
+          <th style="padding: 10px 12px;">最強の武器・強さの秘密</th>
+          <th style="padding: 10px 12px;">破壊力・噛む力</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr style="border-bottom: 1px solid rgba(255, 255, 255, 0.08); background: rgba(255, 77, 77, 0.05);">
+          <td style="padding: 10px 12px; font-weight: bold; color: #ff4d4d; font-family: var(--font-mono);">第1位</td>
+          <td style="padding: 10px 12px; font-weight: bold;"><a href="/dictionary/tyrannosaurus/" style="color: #fff; text-decoration: underline;">ティラノサウルス</a></td>
+          <td style="padding: 10px 12px; color: #d8edf2;">獣脚類（肉食）</td>
+          <td style="padding: 10px 12px; font-family: var(--font-mono);">約12〜13m / 8〜9t</td>
+          <td style="padding: 10px 12px; color: #d8edf2;">骨ごと粉砕するバナナ型歯・立体視・高知能</td>
+          <td style="padding: 10px 12px; font-weight: bold; color: #ff4d4d;">約3.5〜5.8トン（史上最強咬合力）</td>
+        </tr>
+        <tr style="border-bottom: 1px solid rgba(255, 255, 255, 0.08); background: rgba(255, 146, 43, 0.03);">
+          <td style="padding: 10px 12px; font-weight: bold; color: #ff922b; font-family: var(--font-mono);">第2位</td>
+          <td style="padding: 10px 12px; font-weight: bold;"><a href="/dictionary/giganotosaurus/" style="color: #fff; text-decoration: underline;">ギガノトサウルス</a></td>
+          <td style="padding: 10px 12px; color: #d8edf2;">獣脚類（肉食）</td>
+          <td style="padding: 10px 12px; font-family: var(--font-mono);">約12〜13m / 7〜8t</td>
+          <td style="padding: 10px 12px; color: #d8edf2;">薄刃ステーキナイフ歯で肉を切り裂くスラッシャー</td>
+          <td style="padding: 10px 12px; color: #ff922b;">大量出血を強いる鋭利な咬撃</td>
+        </tr>
+        <tr style="border-bottom: 1px solid rgba(255, 255, 255, 0.08);">
+          <td style="padding: 10px 12px; font-weight: bold; color: #ff922b; font-family: var(--font-mono);">第3位</td>
+          <td style="padding: 10px 12px; font-weight: bold;"><a href="/dictionary/carcharodontosaurus/" style="color: #fff; text-decoration: underline;">カルカロドントサウルス</a></td>
+          <td style="padding: 10px 12px; color: #d8edf2;">獣脚類（肉食）</td>
+          <td style="padding: 10px 12px; font-family: var(--font-mono);">約12〜13m / 6〜8t</td>
+          <td style="padding: 10px 12px; color: #d8edf2;">サメのような鋸歯を持つ巨大頭骨・アフリカの王者</td>
+          <td style="padding: 10px 12px; color: #ff922b;">巨大獲物の筋肉を深々と切り落とす</td>
+        </tr>
+        <tr style="border-bottom: 1px solid rgba(255, 255, 255, 0.08);">
+          <td style="padding: 10px 12px; font-weight: bold; color: #4dadf7; font-family: var(--font-mono);">第4位</td>
+          <td style="padding: 10px 12px; font-weight: bold;"><a href="/dictionary/spinosaurus/" style="color: #fff; text-decoration: underline;">スピノサウルス</a></td>
+          <td style="padding: 10px 12px; color: #d8edf2;">獣脚類（魚食・半水生）</td>
+          <td style="padding: 10px 12px; font-family: var(--font-mono);">約14〜15m / 7〜8t</td>
+          <td style="padding: 10px 12px; color: #d8edf2;">史上最長獣脚類・縦型パドル尾・水辺の覇権</td>
+          <td style="padding: 10px 12px; color: #4dadf7;">円錐歯による水生獲物の強固な拘束</td>
+        </tr>
+        <tr style="border-bottom: 1px solid rgba(255, 255, 255, 0.08); background: rgba(81, 207, 102, 0.03);">
+          <td style="padding: 10px 12px; font-weight: bold; color: #51cf66; font-family: var(--font-mono);">第5位</td>
+          <td style="padding: 10px 12px; font-weight: bold;"><a href="/dictionary/triceratops/" style="color: #fff; text-decoration: underline;">トリケラトプス</a></td>
+          <td style="padding: 10px 12px; color: #d8edf2;">角竜類（植物食）</td>
+          <td style="padding: 10px 12px; font-family: var(--font-mono);">約8〜9m / 8〜10t</td>
+          <td style="padding: 10px 12px; color: #d8edf2;">1m超の硬質角×2本・骨質ソリッドフリル</td>
+          <td style="padding: 10px 12px; color: #51cf66;">肉食恐竜の胴体を貫通する突進力</td>
+        </tr>
+        <tr style="border-bottom: 1px solid rgba(255, 255, 255, 0.08); background: rgba(81, 207, 102, 0.03);">
+          <td style="padding: 10px 12px; font-weight: bold; color: #51cf66; font-family: var(--font-mono);">第6位</td>
+          <td style="padding: 10px 12px; font-weight: bold;"><a href="/dictionary/ankylosaurus/" style="color: #fff; text-decoration: underline;">アンキロサウルス</a></td>
+          <td style="padding: 10px 12px; color: #d8edf2;">曲竜類（植物食）</td>
+          <td style="padding: 10px 12px; font-family: var(--font-mono);">約7〜8m / 5〜8t</td>
+          <td style="padding: 10px 12px; color: #d8edf2;">全身の複合皮骨板アーマー・骨塊テールクラブ</td>
+          <td style="padding: 10px 12px; color: #51cf66;">骨折を強いる破壊的ハンマー打撃</td>
+        </tr>
+        <tr style="border-bottom: 1px solid rgba(255, 255, 255, 0.08);">
+          <td style="padding: 10px 12px; font-weight: bold; color: #fcc419; font-family: var(--font-mono);">第7位</td>
+          <td style="padding: 10px 12px; font-weight: bold;"><a href="/dictionary/argentinosaurus/" style="color: #fff; text-decoration: underline;">アルゼンチノサウルス</a></td>
+          <td style="padding: 10px 12px; color: #d8edf2;">竜脚類（植物食）</td>
+          <td style="padding: 10px 12px; font-family: var(--font-mono);">約35〜40m / 70〜90t</td>
+          <td style="padding: 10px 12px; color: #d8edf2;">地球史上最大級の超巨躯・鞭のような長大な尾</td>
+          <td style="padding: 10px 12px; color: #fcc419;">70トン超の圧倒的踏み潰し・質量攻撃</td>
+        </tr>
+        <tr style="border-bottom: 1px solid rgba(255, 255, 255, 0.08);">
+          <td style="padding: 10px 12px; font-weight: bold; color: #845ef7; font-family: var(--font-mono);">第8位</td>
+          <td style="padding: 10px 12px; font-weight: bold;"><a href="/dictionary/allosaurus/" style="color: #fff; text-decoration: underline;">アロサウルス</a></td>
+          <td style="padding: 10px 12px; color: #d8edf2;">獣脚類（肉食）</td>
+          <td style="padding: 10px 12px; font-family: var(--font-mono);">約8.5〜10m / 2〜3t</td>
+          <td style="padding: 10px 12px; color: #d8edf2;">ハチェットストライク（手斧打ち下ろし）・群れ連携</td>
+          <td style="padding: 10px 12px; color: #845ef7;">鋭利なカギ爪前肢と素早い連撃</td>
+        </tr>
+        <tr style="border-bottom: 1px solid rgba(255, 255, 255, 0.08);">
+          <td style="padding: 10px 12px; font-weight: bold; color: #ff6b6b; font-family: var(--font-mono);">第9位</td>
+          <td style="padding: 10px 12px; font-weight: bold;"><a href="/dictionary/therizinosaurus/" style="color: #fff; text-decoration: underline;">テリジノサウルス</a></td>
+          <td style="padding: 10px 12px; color: #d8edf2;">獣脚類（植物食・雑食）</td>
+          <td style="padding: 10px 12px; font-family: var(--font-mono);">約9〜10m / 5〜6t</td>
+          <td style="padding: 10px 12px; color: #d8edf2;">生物史上最長級の約70cm〜1mの大鎌爪</td>
+          <td style="padding: 10px 12px; color: #ff6b6b;">肉食恐竜を威嚇・斬撃する巨大爪</td>
+        </tr>
+        <tr>
+          <td style="padding: 10px 12px; font-weight: bold; color: #20c997; font-family: var(--font-mono);">第10位</td>
+          <td style="padding: 10px 12px; font-weight: bold;"><a href="/dictionary/velociraptor/" style="color: #fff; text-decoration: underline;">ヴェロキラプトル</a></td>
+          <td style="padding: 10px 12px; color: #d8edf2;">獣脚類（肉食）</td>
+          <td style="padding: 10px 12px; font-family: var(--font-mono);">約2.0m / 15〜20kg</td>
+          <td style="padding: 10px 12px; color: #d8edf2;">後肢第2趾のシックルクロー・俊敏性と高い知能</td>
+          <td style="padding: 10px 12px; color: #20c997;">急所へのピンポイント鎌爪刺突</td>
+        </tr>
+      </tbody>
+    </table>
   </div>
-  <div style="margin-top: 15px; border-top: 1px solid var(--panel-border); padding-top: 12px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;">
-    <span style="font-size: 12px; color: var(--text-dim);">肉食恐竜と草食恐竜、実際の大きさはどう違う？</span>
-    <a href="/size-comparison/" class="nav-link" style="display: inline-flex; align-items: center; gap: 6px; background: var(--primary-neon); color: #010408; font-weight: bold; padding: 6px 14px; border-radius: 4px; text-decoration: none; font-size: 12px; font-family: var(--font-mono);">
-      <span>📐 実寸サイズで比べる</span> &raquo;
+
+  <div style="border-top: 1px solid var(--panel-border); padding-top: 14px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;">
+    <div style="font-size: 12.5px; color: #cfe6eb;">
+      💡 <strong>ポイント</strong>: 陸上戦では骨破砕咬合力と知能を併せ持つティラノサウルスが総合1位ですが、水中ではスピノサウルス、防衛力ではトリケラトプスやアンキロサウルスが最強クラスを誇ります。
+    </div>
+    <a href="/size-comparison/" class="nav-link" style="display: inline-flex; align-items: center; gap: 6px; background: var(--primary-neon); color: #010408; font-weight: bold; padding: 7px 16px; border-radius: 4px; text-decoration: none; font-size: 12px; font-family: var(--font-mono); white-space: nowrap;">
+      <span>📐 実寸サイズ比較シミュレータで並べる</span> &raquo;
     </a>
   </div>
-</div>
+</section>
 
 <p class="article-paragraph">
   実は、大昔に暮らしていた恐竜たちの「最強」を決めるのは、専門家の間でも意見が分かれるとても難しいテーマです。

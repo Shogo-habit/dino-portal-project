@@ -7,14 +7,23 @@ summary: "「ティラノサウルスの前足の指は3本である？」その
 image: "images/topics/trex-small-arms/trex_small_arms.webp"
 securityLevel: "LEVEL 2 (SCIENTIFIC REVISION)"
 relatedSpecimens: ["tyrannosaurus","carnotaurus"]
+faqs:
+  - question: "ティラノサウルスの前足の指は3本である？本当は何本？"
+    answer: "答えは「×（誤り）」です。ティラノサウルスの外側に見える機能的な前足の指は「2本」です。祖先は3本の指を持っていましたが、進化の過程で第3指は縮小し、皮膚の下に痕跡的な小さな骨（第3中手骨）として埋没しました。"
+  - question: "ティラノサウルスの前足の長さと筋力はどれくらい？"
+    answer: "全長約12mの巨体に対し、前足の長さは約1m（大人の人間の腕とほぼ同等）しかありません。しかし骨密度が極めて高く、上腕二頭筋と胸筋が発達しており、片腕だけで約200kg超（成人男性2〜3人分）を持ち上げる驚異的な怪力を誇っていました。"
+  - question: "なぜティラノサウルスの腕はこれほど小さくなったの？"
+    answer: "最大の要因は「頭部の巨大化に伴う体重・重心バランスの最適化」です。重さ1t超の巨大な頭骨で骨ごと獲物を粉砕する狩猟スタイルへ進化したため、上半身の前傾・転倒を防ぐトレードオフとして、不要になった前足が軽量化されました。また、死骸を群れで食べる際に仲間の咬撃で腕を噛みちぎられるリスクを防ぐ進化的淘汰説も有力です。"
+  - question: "ティラノサウルスより前足が小さく退化した恐竜はいる？"
+    answer: "南米の白亜紀肉食恐竜「カルノタウルス」です。カルノタウルスの前肢はティラノサウルスよりもさらに極端に短く（肘の関節すら動かないほど退化）、指は4本あるものの手首も動かせず、完全に体毛やウロコの中に埋もれた飾り同然の小さな器官でした。"
 ---
 
 <!-- ファーストビュー結論クイックアンサー枠（強調スニペット・AI Overview・クイズ対策） -->
-<section class="hud-panel answer-summary-box" style="margin: 20px 0 30px 0; padding: 22px; border: 2px solid var(--primary-neon); background: rgba(0, 242, 255, 0.05); border-radius: 6px; box-shadow: 0 0 20px rgba(0, 242, 255, 0.15);">
+<section class="hud-panel answer-summary-box" style="margin: 20px 0 25px 0; padding: 22px; border: 2px solid var(--primary-neon); background: rgba(0, 242, 255, 0.05); border-radius: 6px; box-shadow: 0 0 20px rgba(0, 242, 255, 0.15);">
   <h2 style="font-size: 18px; font-weight: bold; color: #fff; margin: 0 0 14px 0; line-height: 1.4; border-bottom: 1px dashed rgba(0, 242, 255, 0.3); padding-bottom: 10px;">
     Q. ティラノサウルスの前足の指は3本である？本当は何本？
   </h2>
-  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-bottom: 12px;">
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-bottom: 15px;">
     <div style="background: rgba(1, 10, 18, 0.7); border: 1px solid rgba(0, 242, 255, 0.25); padding: 12px 14px; border-radius: 4px;">
       <div style="font-size: 11px; color: var(--primary-neon); font-family: var(--font-mono); font-weight: bold; margin-bottom: 4px;">❌ 判定（クイズ・検定の答え）</div>
       <div style="font-size: 16px; font-weight: bold; color: #ff6b6b; margin-bottom: 4px;">答えは「×（誤り）」！</div>
@@ -35,6 +44,56 @@ relatedSpecimens: ["tyrannosaurus","carnotaurus"]
       <div style="font-size: 16px; font-weight: bold; color: #fff; margin-bottom: 4px;">獲物の拘束・起き上がり補助など</div>
       <div style="font-size: 12px; color: var(--text-dim);">「無駄な退化」ではなく、地面から立ち上がる際の支えや、交尾時の固定、近接での獲物ホールドに活用されました。</div>
     </div>
+  </div>
+
+  <!-- 肉食恐竜の前足比較テーブル -->
+  <div style="overflow-x: auto; margin-top: 15px; border-top: 1px solid rgba(0, 242, 255, 0.2); padding-top: 15px;">
+    <div style="font-size: 14px; font-weight: bold; color: var(--primary-neon); margin-bottom: 10px; display: flex; align-items: center; gap: 6px;">
+      <span>📊</span>
+      <span>代表的な肉食恐竜の前足・指の数 比較早見表</span>
+    </div>
+    <table style="width: 100%; border-collapse: collapse; font-size: 12.5px; text-align: left; min-width: 550px;">
+      <thead>
+        <tr style="background: rgba(0, 242, 255, 0.1); color: var(--primary-neon); border-bottom: 1px solid var(--primary-neon); font-family: var(--font-mono);">
+          <th style="padding: 8px 10px;">恐竜名</th>
+          <th style="padding: 8px 10px;">指の数</th>
+          <th style="padding: 8px 10px;">前足の長さ</th>
+          <th style="padding: 8px 10px;">腕の特徴と主な用途</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr style="border-bottom: 1px solid rgba(255, 255, 255, 0.08); background: rgba(0, 242, 255, 0.04);">
+          <td style="padding: 8px 10px; font-weight: bold;"><a href="/dictionary/tyrannosaurus/" style="color: #fff; text-decoration: underline;">ティラノサウルス</a></td>
+          <td style="padding: 8px 10px; font-weight: bold; color: #ff6b6b; font-family: var(--font-mono);">2本（機能指）</td>
+          <td style="padding: 8px 10px; font-family: var(--font-mono);">約1.0m</td>
+          <td style="padding: 8px 10px; color: #cfe6eb;">片腕200kg超を持ち上げる怪力。起き上がり補助や獲物の密着拘束。</td>
+        </tr>
+        <tr style="border-bottom: 1px solid rgba(255, 255, 255, 0.08);">
+          <td style="padding: 8px 10px; font-weight: bold;"><a href="/dictionary/carnotaurus/" style="color: #fff; text-decoration: underline;">カルノタウルス</a></td>
+          <td style="padding: 8px 10px; font-family: var(--font-mono);">4本（極小）</td>
+          <td style="padding: 8px 10px; font-family: var(--font-mono);">約0.5m</td>
+          <td style="padding: 8px 10px; color: #cfe6eb;">T-REX以上に退化。肘も曲がらず、ほぼ完全な痕跡器官。</td>
+        </tr>
+        <tr style="border-bottom: 1px solid rgba(255, 255, 255, 0.08);">
+          <td style="padding: 8px 10px; font-weight: bold;"><a href="/dictionary/allosaurus/" style="color: #fff; text-decoration: underline;">アロサウルス</a></td>
+          <td style="padding: 8px 10px; font-family: var(--font-mono);">3本（大型）</td>
+          <td style="padding: 8px 10px; font-family: var(--font-mono);">約0.8m</td>
+          <td style="padding: 8px 10px; color: #cfe6eb;">鋭利に湾曲した3本の巨大カギ爪。獲物を直接引っ掻き捕獲。</td>
+        </tr>
+        <tr style="border-bottom: 1px solid rgba(255, 255, 255, 0.08);">
+          <td style="padding: 8px 10px; font-weight: bold;"><a href="/dictionary/spinosaurus/" style="color: #fff; text-decoration: underline;">スピノサウルス</a></td>
+          <td style="padding: 8px 10px; font-family: var(--font-mono);">3本（極めて強靭）</td>
+          <td style="padding: 8px 10px; font-family: var(--font-mono);">約1.5m以上</td>
+          <td style="padding: 8px 10px; color: #cfe6eb;">巨大な鎌状鉤爪。水中で大型魚類を引っ掛け捕えるフィッシュフック。</td>
+        </tr>
+        <tr>
+          <td style="padding: 8px 10px; font-weight: bold;"><a href="/dictionary/deinocheirus/" style="color: #fff; text-decoration: underline;">デイノケイルス</a></td>
+          <td style="padding: 8px 10px; font-family: var(--font-mono);">3本（巨大）</td>
+          <td style="padding: 8px 10px; font-family: var(--font-mono); font-weight: bold; color: var(--primary-neon);">約2.4m</td>
+          <td style="padding: 8px 10px; color: #cfe6eb;">陸上生物史上最長級の腕。「恐ろしい手」の名で水草採食や自衛に使用。</td>
+        </tr>
+      </tbody>
+    </table>
   </div>
 </section>
 

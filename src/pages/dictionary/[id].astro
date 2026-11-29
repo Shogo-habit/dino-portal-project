@@ -187,7 +187,10 @@ const isPterosaur = d.group.includes('翼竜');
 const isMarineReptile = ['首長竜', '魚竜', '海棲爬虫類', '魚竜・首長竜'].some(g => d.group.includes(g)) || d.id === 'mosasaurus';
 const isPaleozoicOrOther = !isDinosaur && !isPterosaur && !isMarineReptile;
 const isTriassic = d.era.includes('三畳');
+const isJurassic = d.era.includes('ジュラ');
+const isCretaceous = d.era.includes('白亜');
 const isHerbivore = (d.diet || '').includes('植物食') || (d.diet || '').includes('草食');
+const isCarnivore = d.group.includes('獣脚') && !isHerbivore && ((d.diet || '').includes('肉食') || (d.diet || '').includes('魚食') || (d.diet || '').includes('動物食'));
 const JURASSIC_WORLD_FEATURED_IDS = [
     'velociraptor',
     'tyrannosaurus',
@@ -990,7 +993,59 @@ if (hasComparison && h3List.length > 0) {
                                 </p>
                                 <div>
                                     <a href="/period/triassic/" style="font-family: var(--font-mono); font-size: 11px; color: #ffb700; text-decoration: underline; text-underline-offset: 3px; display: inline-flex; align-items: center; gap: 4px; font-weight: bold; transition: opacity 0.2s;">
-                                        <span>【特設ピラー】三畳紀の恐竜・古生物完全ガイドを見る（全36種） ➔</span>
+                                        <span>【特設ピラー】三畳紀の恐竜・古生物完全ガイドを見る ➔</span>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </aside>
+                )}
+
+                {isJurassic && (
+                    <aside class="jurassic-period-notice-banner hud-panel" aria-label="時代別アーカイブ情報" style="margin-bottom: 20px; padding: 14px 18px; border: 1px solid rgba(0, 242, 255, 0.4); background: rgba(0, 242, 255, 0.05); border-radius: 4px; position: relative;">
+                        <div class="hud-corner top-left" style="border-top-color: var(--primary-neon); border-left-color: var(--primary-neon);"></div>
+                        <div class="hud-corner bottom-right" style="border-bottom-color: var(--primary-neon); border-right-color: var(--primary-neon);"></div>
+                        <div style="display: flex; gap: 12px; align-items: flex-start;">
+                            <span style="font-size: 20px; line-height: 1.2; flex-shrink: 0;" aria-hidden="true">🦕</span>
+                            <div style="flex: 1; min-width: 0;">
+                                <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 5px; flex-wrap: wrap;">
+                                    <span style="font-family: var(--font-mono); font-size: 10px; color: var(--primary-neon); background: rgba(0, 242, 255, 0.15); border: 1px solid var(--primary-neon); padding: 1px 6px; border-radius: 2px; font-weight: bold;">
+                                        ジュラ紀アーカイブ
+                                    </span>
+                                    <strong style="font-size: 13px; color: #fff; letter-spacing: 0.5px;">巨大竜脚類と剣竜類の黄金時代（約2億100万〜1億4500万年前）</strong>
+                                </div>
+                                <p style="font-size: 12px; color: var(--text-dim); line-height: 1.6; margin: 0 0 8px 0;">
+                                    {d.name}が生息したジュラ紀は、温暖湿潤な大森林の下でスーパーサウルスやブラキオサウルス等の巨大竜脚類、そしてステゴサウルスやアロサウルスが繁栄を極めた恐竜の黄金時代です。
+                                </p>
+                                <div>
+                                    <a href="/period/jurassic/" style="font-family: var(--font-mono); font-size: 11px; color: var(--primary-neon); text-decoration: underline; text-underline-offset: 3px; display: inline-flex; align-items: center; gap: 4px; font-weight: bold; transition: opacity 0.2s;">
+                                        <span>【特設ピラー】ジュラ紀の恐竜完全ガイドを見る ➔</span>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </aside>
+                )}
+
+                {isCretaceous && (
+                    <aside class="cretaceous-period-notice-banner hud-panel" aria-label="時代別アーカイブ情報" style="margin-bottom: 20px; padding: 14px 18px; border: 1px solid rgba(0, 242, 255, 0.4); background: rgba(0, 242, 255, 0.05); border-radius: 4px; position: relative;">
+                        <div class="hud-corner top-left" style="border-top-color: var(--primary-neon); border-left-color: var(--primary-neon);"></div>
+                        <div class="hud-corner bottom-right" style="border-bottom-color: var(--primary-neon); border-right-color: var(--primary-neon);"></div>
+                        <div style="display: flex; gap: 12px; align-items: flex-start;">
+                            <span style="font-size: 20px; line-height: 1.2; flex-shrink: 0;" aria-hidden="true">🦖</span>
+                            <div style="flex: 1; min-width: 0;">
+                                <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 5px; flex-wrap: wrap;">
+                                    <span style="font-family: var(--font-mono); font-size: 10px; color: var(--primary-neon); background: rgba(0, 242, 255, 0.15); border: 1px solid var(--primary-neon); padding: 1px 6px; border-radius: 2px; font-weight: bold;">
+                                        白亜紀アーカイブ
+                                    </span>
+                                    <strong style="font-size: 13px; color: #fff; letter-spacing: 0.5px;">多様性の頂点とK-Pg大量絶滅（約1億4500万〜6600万年前）</strong>
+                                </div>
+                                <p style="font-size: 12px; color: var(--text-dim); line-height: 1.6; margin: 0 0 8px 0;">
+                                    {d.name}が生息した白亜紀は、大陸分断と被子植物の開花によって恐竜の多様性が頂点に達し、ティラノサウルスやトリケラトプス、羽毛恐竜たちが百花繚乱の進化を遂げた中生代最後の時代です。
+                                </p>
+                                <div>
+                                    <a href="/period/cretaceous/" style="font-family: var(--font-mono); font-size: 11px; color: var(--primary-neon); text-decoration: underline; text-underline-offset: 3px; display: inline-flex; align-items: center; gap: 4px; font-weight: bold; transition: opacity 0.2s;">
+                                        <span>【特設ピラー】白亜紀の恐竜完全ガイドを見る ➔</span>
                                     </a>
                                 </div>
                             </div>
@@ -1017,6 +1072,32 @@ if (hasComparison && h3List.length > 0) {
                                 <div>
                                     <a href="/herbivores/" style="font-family: var(--font-mono); font-size: 11px; color: #00ffaa; text-decoration: underline; text-underline-offset: 3px; display: inline-flex; align-items: center; gap: 4px; font-weight: bold; transition: opacity 0.2s;">
                                         <span>【特設ピラー】巨大草食恐竜図鑑を見る（全177種） ➔</span>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </aside>
+                )}
+
+                {isCarnivore && (
+                    <aside class="carnivore-notice-banner hud-panel" aria-label="食性・生態アーカイブ情報" style="margin-bottom: 20px; padding: 14px 18px; border: 1px solid rgba(255, 0, 85, 0.45); background: rgba(255, 0, 85, 0.05); border-radius: 4px; position: relative;">
+                        <div class="hud-corner top-left" style="border-top-color: #ff0055; border-left-color: #ff0055;"></div>
+                        <div class="hud-corner bottom-right" style="border-bottom-color: #ff0055; border-right-color: #ff0055;"></div>
+                        <div style="display: flex; gap: 12px; align-items: flex-start;">
+                            <span style="font-size: 20px; line-height: 1.2; flex-shrink: 0;" aria-hidden="true">🥩</span>
+                            <div style="flex: 1; min-width: 0;">
+                                <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 5px; flex-wrap: wrap;">
+                                    <span style="font-family: var(--font-mono); font-size: 10px; color: #ff0055; background: rgba(255, 0, 85, 0.15); border: 1px solid #ff0055; padding: 1px 6px; border-radius: 2px; font-weight: bold;">
+                                        肉食恐竜アーカイブ
+                                    </span>
+                                    <strong style="font-size: 13px; color: #fff; letter-spacing: 0.5px;">獣脚類の狩猟生態・噛む力・捕食適応</strong>
+                                </div>
+                                <p style="font-size: 12px; color: var(--text-dim); line-height: 1.6; margin: 0 0 8px 0;">
+                                    {d.name}は中生代の生態系上位に君臨した肉食恐竜（獣脚類）です。強靭な顎の咬合力や鋭利なカギ爪、卓越した機動力など、頂点捕食者たちの武器と狩猟適応を特設ピラーで詳しく解説しています。
+                                </p>
+                                <div>
+                                    <a href="/carnivores/" style="font-family: var(--font-mono); font-size: 11px; color: #ff0055; text-decoration: underline; text-underline-offset: 3px; display: inline-flex; align-items: center; gap: 4px; font-weight: bold; transition: opacity 0.2s;">
+                                        <span>【特設ピラー】最強の肉食恐竜図鑑を見る ➔</span>
                                     </a>
                                 </div>
                             </div>
