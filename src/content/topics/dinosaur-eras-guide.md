@@ -7,7 +7,64 @@ summary: "恐竜たちが主役として君臨し続けた約1億6000万年間�
 image: "images/topics/dinosaur-eras-guide/dinosaur_eras.webp"
 securityLevel: "LEVEL 2 (SCIENTIFIC REVISION)"
 relatedSpecimens: ["eoraptor","allosaurus","triceratops"]
+faqs:
+  - question: "恐竜が生きていた「中生代」はどれくらい続きましたか？"
+    answer: "中生代は約2億5190万年前から6600万年前までの約1億8600万年間続きました。恐竜が誕生したのは三畳紀中期（約2億3300万年前）のため、恐竜が地球上で繁栄した期間は約1億6000万年間に及びます。これは人類の歴史（約30万年）の500倍以上という途方もない長さです。"
+  - question: "三畳紀・ジュラ紀・白亜紀の違いを一言で言うと何ですか？"
+    answer: "三畳紀は『恐竜誕生と弱者からの逆転の時代』、ジュラ紀は温暖な森林でブラキオサウルスなど『超巨大竜脚類が闊歩した黄金時代』、白亜紀は大陸が分断されティラノサウルスやトリケラトプスなど『多種多様なスター恐竜が咲き乱れ隕石で終焉を迎えた激動の時代』と言えます。"
+  - question: "恐竜が最も多く多様化していた時代はいつですか？"
+    answer: "白亜紀、特に白亜紀後期（約1億年前〜6600万年前）です。超大陸パンゲアが完全に分裂して孤立した大陸ごとに独自の進化を遂げたこと、そして地球史上初めて「花を咲かせる植物（被子植物）」が登場して新たな植物食恐竜（角竜類やハドロサウルス類）とそれを狙う肉食恐竜が爆発的に多様化しました。"
+  - question: "恐竜が生きていた時代、地球の気候はどうなっていましたか？氷河期はありましたか？"
+    answer: "中生代の地球は全体として現代よりもはるかに温暖で、大気中の二酸化炭素濃度が高く、極地（北極や南極）にさえ氷床や氷河がほとんど存在しない時期が長く続きました。そのため南極や北極の近くにまで緑豊かな森林が広がり、極地に適応した恐竜たちが生息していました。"
 ---
+
+<!-- 中生代3大時代（三畳紀・ジュラ紀・白亜紀）早見比較テーブル -->
+<section class="hud-panel" style="margin: 25px 0 35px 0; padding: 22px; border: 2px solid var(--primary-neon); background: rgba(0, 242, 255, 0.04); border-radius: 6px; box-shadow: 0 0 20px rgba(0, 242, 255, 0.12);">
+  <div style="font-size: 16px; font-weight: bold; color: #fff; margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;">
+    <span>🌍 中生代3大時代（三畳紀・ジュラ紀・白亜紀）スペック早見比較表</span>
+    <span style="font-family: var(--font-mono); font-size: 11px; color: var(--primary-neon); letter-spacing: 1px;">251.9 MA – 66.0 MA</span>
+  </div>
+  <div style="overflow-x: auto;">
+    <table style="width: 100%; border-collapse: collapse; font-size: 12.5px; text-align: left; min-width: 650px;">
+      <thead>
+        <tr style="background: rgba(0, 242, 255, 0.12); color: var(--primary-neon); border-bottom: 2px solid var(--primary-neon); font-family: var(--font-mono);">
+          <th style="padding: 8px 10px;">時代名</th>
+          <th style="padding: 8px 10px;">年代・期間</th>
+          <th style="padding: 8px 10px;">大陸・地球環境</th>
+          <th style="padding: 8px 10px;">植物相</th>
+          <th style="padding: 8px 10px;">代表的な恐竜・古生物</th>
+          <th style="padding: 8px 10px;">時代の特徴・結末</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr style="border-bottom: 1px solid rgba(255, 255, 255, 0.08); background: rgba(255, 183, 0, 0.04);">
+          <td style="padding: 8px 10px; font-weight: bold; color: #ffb700;"><a href="/period/triassic/">三畳紀</a></td>
+          <td style="padding: 8px 10px; font-family: var(--font-mono); color: #d8edf2;">約2億5190万〜2億130万年前<br>（約5060万年間）</td>
+          <td style="padding: 8px 10px; color: #cfe6eb;">超大陸パンゲア。<br>極度の乾燥と広大な砂漠。</td>
+          <td style="padding: 8px 10px; color: #d8edf2;">シダ植物、ソテツ類、トクサ類</td>
+          <td style="padding: 8px 10px; color: #fff;"><a href="/dictionary/eoraptor/">エオラプトル</a>、<a href="/dictionary/coelophysis/">コエロフィシス</a>、<a href="/dictionary/postosuchus/">ポストスクス</a>、魚竜</td>
+          <td style="padding: 8px 10px; color: #cfe6eb;">恐竜誕生。巨大ワニ（偽鰐類）が支配するもT-J大量絶滅で恐竜が大逆転。</td>
+        </tr>
+        <tr style="border-bottom: 1px solid rgba(255, 255, 255, 0.08); background: rgba(0, 255, 102, 0.04);">
+          <td style="padding: 8px 10px; font-weight: bold; color: var(--secondary-neon);"><a href="/period/jurassic/">ジュラ紀</a></td>
+          <td style="padding: 8px 10px; font-family: var(--font-mono); color: #d8edf2;">約2億130万〜1億4500万年前<br>（約5630万年間）</td>
+          <td style="padding: 8px 10px; color: #cfe6eb;">パンゲア分裂開始。<br>温暖湿潤・内海が拡大。</td>
+          <td style="padding: 8px 10px; color: #d8edf2;">高木針葉樹林、ソテツ、イチョウ</td>
+          <td style="padding: 8px 10px; color: #fff;"><a href="/dictionary/brachiosaurus/">ブラキオサウルス</a>、<a href="/dictionary/diplodocus/">ディプロドクス</a>、<a href="/dictionary/allosaurus/">アロサウルス</a>、<a href="/dictionary/stegosaurus/">ステゴサウルス</a></td>
+          <td style="padding: 8px 10px; color: #cfe6eb;">超巨大竜脚類の黄金期。アロサウルスとステゴサウルスの宿敵対決、始祖鳥誕生。</td>
+        </tr>
+        <tr style="background: rgba(0, 242, 255, 0.04);">
+          <td style="padding: 8px 10px; font-weight: bold; color: var(--primary-neon);"><a href="/period/cretaceous/">白亜紀</a></td>
+          <td style="padding: 8px 10px; font-family: var(--font-mono); color: #d8edf2;">約1億4500万〜6600万年前<br>（約7900万年間）</td>
+          <td style="padding: 8px 10px; color: #cfe6eb;">現代に近い大陸配置へ分断。<br>海水準上昇・温暖気候。</td>
+          <td style="padding: 8px 10px; color: #00ffaa; font-weight: bold;">被子植物（花）の登場・大森林</td>
+          <td style="padding: 8px 10px; color: #fff;"><a href="/dictionary/tyrannosaurus/">ティラノサウルス</a>、<a href="/dictionary/triceratops/">トリケラトプス</a>、<a href="/dictionary/spinosaurus/">スピノサウルス</a>、角竜類</td>
+          <td style="padding: 8px 10px; color: #cfe6eb;">恐竜の多様性が頂点に。小惑星衝突（チクシュルーブ）により鳥類を除き絶滅。</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
 
 <h2 class="article-section-title">恐竜たちが生きた「中生代」とは？1億6000万年の旅の始まり</h2>
 <p class="article-paragraph">
@@ -65,9 +122,12 @@ relatedSpecimens: ["eoraptor","allosaurus","triceratops"]
   </a>
 </div>
 
-<div style="margin: -15px 0 35px 0; text-align: center;">
-  <a href="/period/triassic/" style="display: inline-flex; align-items: center; gap: 8px; padding: 12px 24px; background: rgba(255, 183, 0, 0.12); border: 1px solid #ffb700; border-radius: 4px; color: #ffb700; text-decoration: none; font-weight: bold; font-size: 14px; transition: all 0.3s ease;">
-    <span>🏜️ 【特設ピラー】三畳紀の古生物完全ガイドを見る（全36種の一覧・進化史） ➔</span>
+<div style="margin: -15px 0 35px 0; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
+  <a href="/topics/triassic-dinosaurs-evolution/" style="display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; background: rgba(255, 183, 0, 0.18); border: 1px solid #ffb700; border-radius: 4px; color: #ffb700; text-decoration: none; font-weight: bold; font-size: 13.5px; transition: all 0.3s ease;">
+    <span>📖 【深掘り特集】三畳紀の恐竜完全解説（恐竜誕生と大逆転） ➔</span>
+  </a>
+  <a href="/period/triassic/" style="display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 183, 0, 0.5); border-radius: 4px; color: #d8edf2; text-decoration: none; font-weight: bold; font-size: 13.5px; transition: all 0.3s ease;">
+    <span>🏜️ 三畳紀図鑑（全36種一覧） ➔</span>
   </a>
 </div>
 
@@ -107,6 +167,15 @@ relatedSpecimens: ["eoraptor","allosaurus","triceratops"]
   <a href="/dictionary/torvosaurus/" class="article-link" style="text-decoration: none; color: inherit; padding: 10px; border: 1px solid var(--panel-border); border-radius: 4px; background: rgba(255, 255, 255, 0.02); display: flex; flex-direction: column; align-items: center; text-align: center; transition: all 0.3s ease; box-shadow: 0 0 5px rgba(0, 242, 255, 0.05);" onmouseover="this.style.borderColor='var(--primary-neon)'; this.style.boxShadow='0 0 10px rgba(0, 242, 255, 0.2)';" onmouseout="this.style.borderColor='var(--panel-border)'; this.style.boxShadow='0 0 5px rgba(0, 242, 255, 0.05)';">
     <img src="/images/torvosaurus.webp" alt="トルヴォサウルス" style="width: 100%; height: 100px; object-fit: contain; border-radius: 2px; margin-bottom: 8px; display: block;" />
     <span style="color: var(--primary-neon); font-weight: bold; font-size: 13px;">トルヴォサウルス</span>
+  </a>
+</div>
+
+<div style="margin: -15px 0 35px 0; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
+  <a href="/topics/jurassic-dinosaurs-evolution/" style="display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; background: rgba(0, 255, 102, 0.18); border: 1px solid var(--secondary-neon); border-radius: 4px; color: var(--secondary-neon); text-decoration: none; font-weight: bold; font-size: 13.5px; transition: all 0.3s ease;">
+    <span>📖 【深掘り特集】ジュラ紀の恐竜完全解説（超巨大化の秘密） ➔</span>
+  </a>
+  <a href="/period/jurassic/" style="display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(0, 255, 102, 0.5); border-radius: 4px; color: #d8edf2; text-decoration: none; font-weight: bold; font-size: 13.5px; transition: all 0.3s ease;">
+    <span>🌲 ジュラ紀図鑑（登録標本一覧） ➔</span>
   </a>
 </div>
 
@@ -150,6 +219,15 @@ relatedSpecimens: ["eoraptor","allosaurus","triceratops"]
   <a href="/dictionary/leaellynasaura/" class="article-link" style="text-decoration: none; color: inherit; padding: 10px; border: 1px solid var(--panel-border); border-radius: 4px; background: rgba(255, 255, 255, 0.02); display: flex; flex-direction: column; align-items: center; text-align: center; transition: all 0.3s ease; box-shadow: 0 0 5px rgba(0, 242, 255, 0.05);" onmouseover="this.style.borderColor='var(--primary-neon)'; this.style.boxShadow='0 0 10px rgba(0, 242, 255, 0.2)';" onmouseout="this.style.borderColor='var(--panel-border)'; this.style.boxShadow='0 0 5px rgba(0, 242, 255, 0.05)';">
     <img src="/images/leaellynasaura.webp" alt="レアエリナサウラ" style="width: 100%; height: 100px; object-fit: contain; border-radius: 2px; margin-bottom: 8px; display: block;" />
     <span style="color: var(--primary-neon); font-weight: bold; font-size: 13px;">レアエリナサウラ</span>
+  </a>
+</div>
+
+<div style="margin: -15px 0 35px 0; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
+  <a href="/topics/cretaceous-dinosaurs-evolution/" style="display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; background: rgba(0, 242, 255, 0.18); border: 1px solid var(--primary-neon); border-radius: 4px; color: var(--primary-neon); text-decoration: none; font-weight: bold; font-size: 13.5px; transition: all 0.3s ease;">
+    <span>📖 【深掘り特集】白亜紀の恐竜完全解説（百花繚乱と大量絶滅） ➔</span>
+  </a>
+  <a href="/period/cretaceous/" style="display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(0, 242, 255, 0.5); border-radius: 4px; color: #d8edf2; text-decoration: none; font-weight: bold; font-size: 13.5px; transition: all 0.3s ease;">
+    <span>🌋 白亜紀図鑑（登録標本一覧） ➔</span>
   </a>
 </div>
 
