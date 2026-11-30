@@ -56,14 +56,14 @@ faqs:
           <td style="padding: 10px 12px; font-family: var(--font-mono);">約2億130万〜1億7400万年前</td>
           <td style="padding: 10px 12px; color: #d8edf2;">超大陸パンゲアの亀裂・温暖化の進行</td>
           <td style="padding: 10px 12px; color: #a3e635;">裸子植物・シダ植物の回復</td>
-          <td style="padding: 10px 12px; color: #fff;"><a href="/dictionary/dilophosaurus/">ディロフォサウルス</a>、初期鳥盤類（スクテロサウルス）、原始的竜脚形類</td>
+          <td style="padding: 10px 12px; color: #fff;"><a href="/dictionary/dilophosaurus/">ディロフォサウルス</a>、初期鳥盤類（<a href="/dictionary/scutellosaurus/">スクテロサウルス</a>）、原始的竜脚形類</td>
         </tr>
         <tr style="border-bottom: 1px solid rgba(255, 255, 255, 0.08); background: rgba(0, 255, 102, 0.04);">
           <td style="padding: 10px 12px; font-weight: bold; color: #00e5ff;">ジュラ紀中期</td>
           <td style="padding: 10px 12px; font-family: var(--font-mono);">約1億7400万〜1億6350万年前</td>
           <td style="padding: 10px 12px; color: #d8edf2;">内海の侵入・モンスーン気候の定着</td>
           <td style="padding: 10px 12px; color: #a3e635;">針葉樹林の爆発的拡大</td>
-          <td style="padding: 10px 12px; color: #fff;">大型竜脚類（<a href="/dictionary/shunosaurus/">シュノサウルス</a>）、メガロサウルス類</td>
+          <td style="padding: 10px 12px; color: #fff;">大型竜脚類（<a href="/dictionary/shunosaurus/">シュノサウルス</a>）、<a href="/dictionary/megalosaurus/">メガロサウルス</a>類</td>
         </tr>
         <tr style="background: rgba(255, 170, 0, 0.05);">
           <td style="padding: 10px 12px; font-weight: bold; color: #ffaa00;">ジュラ紀後期</td>
@@ -168,7 +168,7 @@ faqs:
 
 <p class="article-paragraph">
   またジュラ紀の海では、恐竜とは異なる系統の海生爬虫類たちが大繁栄を遂げました。
-  イルカのような流線型ボディで高速遊泳した魚竜（<a href="/dictionary/ichthyosaurus/">イクチオサウルス</a>）や、優雅な長頸を持つ首長竜（<a href="/dictionary/plesiosaurus/">プレシオサウルス</a>）、そして巨大な頭部と強大なアゴで頂点捕食者となった短頸首長竜（リオプレウロドン）など、陸上の恐竜に勝るとも劣らない巨大生態系が海中を支配していました。
+  イルカのような流線型ボディで高速遊泳した魚竜（<a href="/dictionary/ichthyosaurus/">イクチオサウルス</a>）や、優雅な長頸を持つ首長竜（<a href="/dictionary/plesiosaurus/">プレシオサウルス</a>）、そして巨大な頭部と強大なアゴで頂点捕食者となった短頸首長竜（<a href="/dictionary/liopleurodon/">リオプレウロドン</a>）など、陸上の恐竜に勝るとも劣らない巨大生態系が海中を支配していました。
 </p>
 
 <!-- まとめ＆ピラー誘導セクション -->

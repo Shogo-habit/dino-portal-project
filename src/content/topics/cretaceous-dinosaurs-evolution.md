@@ -55,14 +55,14 @@ faqs:
           <td style="padding: 10px 12px; font-family: var(--font-mono);">約1億4500万〜1億年前</td>
           <td style="padding: 10px 12px; color: #d8edf2;">超大陸の本格分裂・内海の拡大・温暖湿潤</td>
           <td style="padding: 10px 12px; color: #00ffaa; font-weight: bold;">被子植物（花）の出現</td>
-          <td style="padding: 10px 12px; color: #fff;"><a href="/dictionary/spinosaurus/">スピノサウルス</a>、<a href="/dictionary/carcharodontosaurus/">カルカロドントサウルス</a>、イグアノドン類、原始的角竜（<a href="/dictionary/psittacosaurus/">プシッタコサウルス</a>）</td>
+          <td style="padding: 10px 12px; color: #fff;"><a href="/dictionary/spinosaurus/">スピノサウルス</a>、<a href="/dictionary/carcharodontosaurus/">カルカロドントサウルス</a>、<a href="/dictionary/iguanodon/">イグアノドン</a>類、原始的角竜（<a href="/dictionary/psittacosaurus/">プシッタコサウルス</a>）</td>
         </tr>
         <tr style="background: rgba(255, 0, 85, 0.04);">
           <td style="padding: 10px 12px; font-weight: bold; color: #ff0055;">白亜紀後期</td>
           <td style="padding: 10px 12px; font-family: var(--font-mono);">約1億〜6600万年前</td>
           <td style="padding: 10px 12px; color: #d8edf2;">大陸の孤立化（ララミディア等）・海水準上昇</td>
           <td style="padding: 10px 12px; color: #00ffaa;">広葉樹林の爆発的拡大</td>
-          <td style="padding: 10px 12px; color: #fff;"><a href="/dictionary/tyrannosaurus/">ティラノサウルス</a>、<a href="/dictionary/triceratops/">トリケラトプス</a>、ハドロサウルス類、羽毛恐竜（ドロマエオサウルス科）</td>
+          <td style="padding: 10px 12px; color: #fff;"><a href="/dictionary/tyrannosaurus/">ティラノサウルス</a>、<a href="/dictionary/triceratops/">トリケラトプス</a>、<a href="/dictionary/hadrosaurus/">ハドロサウルス</a>類、羽毛恐竜（<a href="/dictionary/dromaeosaurus/">ドロマエオサウルス</a>科）</td>
         </tr>
       </tbody>
     </table>
@@ -83,7 +83,7 @@ faqs:
   白亜紀という時代を決定づけた最大の地質学的要因は、ジュラ紀から進行していた<strong>「超大陸パンゲアの完全な分裂と孤立化」</strong>です。
 </p>
 <p class="article-paragraph">
-  ジュラ紀の地球では、大陸同士がまだ広く繋がっていたため、ブラキオサウルス科やアロサウルス科といった恐竜たちが世界中にほぼ共通して分布していました。しかし白亜紀に入ると、大西洋が大きく開き、陸地は「北のローラシア大陸」と「南のゴンドワナ大陸」へと完全に引き裂かれ、さらに海進（海水面の上昇）によって大陸内部に巨大な浅海が入り込みました。
+  ジュラ紀の地球では、大陸同士がまだ広く繋がっていたため、<a href="/dictionary/brachiosaurus/">ブラキオサウルス</a>科や<a href="/dictionary/allosaurus/">アロサウルス</a>科といった恐竜たちが世界中にほぼ共通して分布していました。しかし白亜紀に入ると、大西洋が大きく開き、陸地は「北のローラシア大陸」と「南のゴンドワナ大陸」へと完全に引き裂かれ、さらに海進（海水面の上昇）によって大陸内部に巨大な浅海が入り込みました。
 </p>
 <p class="article-paragraph">
   たとえば北アメリカ大陸は、中央部を南北に貫く「西部内陸海路（ウェスタン・インエリア・シーウェイ）」によって東のアパラチア大陸と西の細長い<strong>「ララミディア大陸」</strong>に分断されました。この孤立したララミディア大陸という限られた細長い陸地の中で、ティラノサウルス科やケラトプス科（角竜類）、ハドロサウルス科（カモノハシ竜）が熾烈な生存競争を繰り広げ、凄まじいスピードで特殊化・多様化を遂げたのです。
@@ -92,7 +92,7 @@ faqs:
 <div style="margin: 25px 0; padding: 18px 22px; background: rgba(0, 242, 255, 0.03); border-left: 4px solid var(--primary-neon); border-radius: 0 4px 4px 0;">
   <strong style="color: #fff; font-size: 14.5px; display: block; margin-bottom: 6px;">🌍 南半球と北半球で全く異なる進化の道</strong>
   <p class="article-paragraph" style="margin: 0; font-size: 13.5px; line-height: 1.8;">
-    北半球（北米・アジア）ではティラノサウルス類や角竜類、鎧竜類が栄えたのに対し、南半球（南米・アフリカ・インド・マダガスカル）では、短い前足とブルドッグのような頑強な頭骨を持つ「アベリサウルス科（<a href="/dictionary/carnotaurus/">カルノタウルス</a>等）」や、背中にトゲや帆を持つ巨大竜脚類（<a href="/dictionary/amargasaurus/">アマルガサウルス</a>、<a href="/dictionary/argentinosaurus/">アルゼンチノサウルス</a>等）が繁栄しました。大陸の分断こそが、白亜紀に無数のユニークな怪獣たちを生み出した原動力でした。
+    北半球（北米・アジア）ではティラノサウルス類や角竜類、鎧竜類が栄えたのに対し、南半球（南米・アフリカ・インド・マダガスカル）では、短い前足とブルドッグのような頑強な頭骨を持つ「<a href="/dictionary/abelisaurus/">アベリサウルス</a>科（<a href="/dictionary/carnotaurus/">カルノタウルス</a>等）」や、背中にトゲや帆を持つ巨大竜脚類（<a href="/dictionary/amargasaurus/">アマルガサウルス</a>、<a href="/dictionary/argentinosaurus/">アルゼンチノサウルス</a>等）が繁栄しました。大陸の分断こそが、白亜紀に無数のユニークな怪獣たちを生み出した原動力でした。
   </p>
 </div>
 
@@ -148,9 +148,9 @@ faqs:
   1990年代半ば以降、中国・遼寧省の白亜紀前期層（熱河生物群）から、微細な羽毛の痕跡が奇跡的に保存された化石が次々と発掘され、世界の古生物学界の常識を根底から覆しました。
 </p>
 <ul class="article-paragraph" style="line-height: 1.9; padding-left: 20px;">
-  <li><strong>シノサウロプテリクス（中華竜鳥）:</strong> 全身が保温用の繊細な原羽毛（ダウン）で覆われ、メラノソーム解析により尾に縞模様があったことが判明。</li>
-  <li><strong>ミクロラプトル:</strong> 前肢と後肢の両方に風切羽を持つ「4枚の翼」を持ち、樹木間を滑空飛行していた小型ドロマエオサウルス類。</li>
-  <li><strong>ユティラヌス:</strong> 全長約9メートル・体重約1.4トンに達する大型ティラノサウルス上科でありながら、全身が豊かな羽毛に包まれていた動かぬ証拠を提供。</li>
+  <li><strong><a href="/dictionary/sinosauropteryx/">シノサウロプテリクス</a>（中華竜鳥）:</strong> 全身が保温用の繊細な原羽毛（ダウン）で覆われ、メラノソーム解析により尾に縞模様があったことが判明。</li>
+  <li><strong><a href="/dictionary/microraptor/">ミクロラプトル</a>:</strong> 前肢と後肢の両方に風切羽を持つ「4枚の翼」を持ち、樹木間を滑空飛行していた小型ドロマエオサウルス類。</li>
+  <li><strong><a href="/dictionary/yutyrannus/">ユティラヌス</a>:</strong> 全長約9メートル・体重約1.4トンに達する大型ティラノサウルス上科でありながら、全身が豊かな羽毛に包まれていた動かぬ証拠を提供。</li>
   <li><strong><a href="/dictionary/velociraptor/">ヴェロキラプトル</a>:</strong> 尺骨に羽柄突起（羽毛の根元が付着する骨の隆起）が確認され、映画のウロコ肌とは異なり本物の翼羽を持っていたことが証明。</li>
 </ul>
 <p class="article-paragraph">
