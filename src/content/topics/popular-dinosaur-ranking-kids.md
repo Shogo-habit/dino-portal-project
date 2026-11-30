@@ -7,6 +7,15 @@ summary: "子供に一番人気の恐竜はどれ？全国のファン投票や�
 image: "images/topics/popular-dinosaur-ranking-kids/popular_dinosaur_ranking.webp"
 securityLevel: "LEVEL 1 (KIDS FRIENDLY)"
 relatedSpecimens: ["tyrannosaurus","triceratops","spinosaurus","mosasaurus","brachiosaurus","stegosaurus","pteranodon","velociraptor","ankylosaurus","parasaurolophus"]
+faqs:
+  - question: "子供に一番人気の恐竜は何ですか？なぜ人気なのですか？"
+    answer: "全国のアンケートや博物館のファン投票で圧倒的第1位に輝くのは「ティラノサウルス（T-REX）」です。骨まで噛み砕く約3.5〜5.8トンの圧倒的な咬合力、鋭い巨体、そして映画『ジュラシック・パーク』などの主役としての迫力ある活躍が、子供たちを魅了し続ける最大の理由です。"
+  - question: "草食恐竜の中で一番人気があるのは誰ですか？"
+    answer: "総合第2位でもある「トリケラトプス」が草食恐竜の中でダントツの1位です。頭の3本の鋭い角と大きな首の盾（フリル）という重戦車のようなかっこいい武装を持ち、獰猛なティラノサウルスと互角に対決する勇敢な姿が絶大な支持を集めています。"
+  - question: "モササウルスやプテラノドンは恐竜ではないのですか？"
+    answer: "はい、科学的には恐竜ではありません。プテラノドンは空を飛ぶ「翼竜（よくりゅう）」、モササウルスは海で進化したトカゲの仲間「海生爬虫類」に分類されます。しかし恐竜と同じ中生代に生息した大スターとして、恐竜図鑑や映画でも恐竜たちと並び絶大な人気を誇っています。"
+  - question: "恐竜のおもちゃやフィギュアのプレゼントにはどれがおすすめですか？"
+    answer: "定番の「ティラノサウルス」と「トリケラトプス」の2体セットが最も喜ばれます。対決ごっこで遊べるためプレゼントとして大人気です。また水陸両用で迫力ある「スピノサウルス」や、映画で大活躍する「ヴェロキラプトル」も子供たちから大人気のアイテムです。"
 ---
 
 <p class="article-paragraph">
@@ -15,7 +24,7 @@ relatedSpecimens: ["tyrannosaurus","triceratops","spinosaurus","mosasaurus","bra
 </p>
 
 <!-- 早見一覧＆サイズ比較誘導 -->
-<div class="hud-panel" style="margin: 25px 0; padding: 20px; border: 1px solid var(--primary-neon); background: rgba(0, 242, 255, 0.05); border-radius: 6px;">
+<div class="hud-panel" style="margin: 25px 0 20px 0; padding: 20px; border: 1px solid var(--primary-neon); background: rgba(0, 242, 255, 0.05); border-radius: 6px;">
   <div style="font-size: 11px; font-family: var(--font-mono); color: var(--primary-neon); margin-bottom: 12px; letter-spacing: 1.5px; font-weight: bold;">
     🏆 【結論発表】子供に大人気の恐竜総合ランキング TOP10 早見表
   </div>
@@ -55,6 +64,99 @@ relatedSpecimens: ["tyrannosaurus","triceratops","spinosaurus","mosasaurus","bra
     </a>
   </div>
 </div>
+
+<!-- 恐竜人気ランキングTOP10 詳細スペック＆魅力早見比較表（強調スニペット枠） -->
+<section class="hud-panel" style="margin: 0 0 35px 0; padding: 20px; border: 1px solid rgba(0, 242, 255, 0.3); background: rgba(3, 6, 8, 0.6); border-radius: 6px;">
+  <div style="font-size: 15px; font-weight: bold; color: #fff; margin-bottom: 12px; display: flex; align-items: center; gap: 8px;">
+    <span>📊</span>
+    <span>恐竜人気ランキングTOP10 スペック＆人気の理由 一覧比較表</span>
+  </div>
+  <div style="overflow-x: auto;">
+    <table style="width: 100%; border-collapse: collapse; font-size: 12.5px; text-align: left; min-width: 650px;">
+      <thead>
+        <tr style="background: rgba(0, 242, 255, 0.12); color: var(--primary-neon); border-bottom: 2px solid var(--primary-neon); font-family: var(--font-mono);">
+          <th style="padding: 8px 10px;">順位</th>
+          <th style="padding: 8px 10px;">名前</th>
+          <th style="padding: 8px 10px;">分類・食性</th>
+          <th style="padding: 8px 10px;">体長・サイズ</th>
+          <th style="padding: 8px 10px;">かっこいい特徴・人気の理由</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr style="border-bottom: 1px solid rgba(255, 255, 255, 0.08); background: rgba(255, 215, 0, 0.05);">
+          <td style="padding: 8px 10px; font-weight: bold; color: #ffd700;">1位</td>
+          <td style="padding: 8px 10px; font-weight: bold; color: #fff;"><a href="/dictionary/tyrannosaurus/">ティラノサウルス</a></td>
+          <td style="padding: 8px 10px; color: #ff0055;">獣脚類・肉食</td>
+          <td style="padding: 8px 10px; color: #d8edf2;">約 12 〜 13 m</td>
+          <td style="padding: 8px 10px; color: #cfe6eb;">骨を砕く破壊的なアゴ。映画の主役として誰もが憧れる無敵の王者。</td>
+        </tr>
+        <tr style="border-bottom: 1px solid rgba(255, 255, 255, 0.08); background: rgba(192, 192, 192, 0.05);">
+          <td style="padding: 8px 10px; font-weight: bold; color: #c0c0c0;">2位</td>
+          <td style="padding: 8px 10px; font-weight: bold; color: #fff;"><a href="/dictionary/triceratops/">トリケラトプス</a></td>
+          <td style="padding: 8px 10px; color: #00ffaa;">角竜類・草食</td>
+          <td style="padding: 8px 10px; color: #d8edf2;">約 8 〜 9 m</td>
+          <td style="padding: 8px 10px; color: #cfe6eb;">3本の鋭い角と頑丈なフリル。T-REXと堂々と対決する草食界の勇者。</td>
+        </tr>
+        <tr style="border-bottom: 1px solid rgba(255, 255, 255, 0.08); background: rgba(205, 127, 50, 0.05);">
+          <td style="padding: 8px 10px; font-weight: bold; color: #cd7f32;">3位</td>
+          <td style="padding: 8px 10px; font-weight: bold; color: #fff;"><a href="/dictionary/spinosaurus/">スピノサウルス</a></td>
+          <td style="padding: 8px 10px; color: #ff0055;">獣脚類・肉食/魚食</td>
+          <td style="padding: 8px 10px; color: #d8edf2;">約 14 〜 15 m</td>
+          <td style="padding: 8px 10px; color: #cfe6eb;">背中の巨大な帆とワニのような長い口。肉食恐竜最長の巨体を誇る。</td>
+        </tr>
+        <tr style="border-bottom: 1px solid rgba(255, 255, 255, 0.08);">
+          <td style="padding: 8px 10px; font-weight: bold; color: var(--primary-neon);">4位</td>
+          <td style="padding: 8px 10px; font-weight: bold; color: #fff;"><a href="/dictionary/mosasaurus/">モササウルス</a></td>
+          <td style="padding: 8px 10px; color: #00e5ff;">海生爬虫類・肉食</td>
+          <td style="padding: 8px 10px; color: #d8edf2;">約 13 〜 17 m</td>
+          <td style="padding: 8px 10px; color: #cfe6eb;">映画で大活躍した海の最強プレデター。豪快に海面を跳ねる姿が大人気。</td>
+        </tr>
+        <tr style="border-bottom: 1px solid rgba(255, 255, 255, 0.08);">
+          <td style="padding: 8px 10px; font-weight: bold; color: var(--primary-neon);">5位</td>
+          <td style="padding: 8px 10px; font-weight: bold; color: #fff;"><a href="/dictionary/brachiosaurus/">ブラキオサウルス</a></td>
+          <td style="padding: 8px 10px; color: #00ffaa;">竜脚類・草食</td>
+          <td style="padding: 8px 10px; color: #d8edf2;">全長約25m・全高約12m</td>
+          <td style="padding: 8px 10px; color: #cfe6eb;">ビル4階建てに届く超高頸。温厚でダイナミックな巨躯が愛される。</td>
+        </tr>
+        <tr style="border-bottom: 1px solid rgba(255, 255, 255, 0.08);">
+          <td style="padding: 8px 10px; font-weight: bold; color: var(--text-dim);">6位</td>
+          <td style="padding: 8px 10px; font-weight: bold; color: #fff;"><a href="/dictionary/stegosaurus/">ステゴサウルス</a></td>
+          <td style="padding: 8px 10px; color: #00ffaa;">剣竜類・草食</td>
+          <td style="padding: 8px 10px; color: #d8edf2;">約 9 m</td>
+          <td style="padding: 8px 10px; color: #cfe6eb;">背中の五角形の骨板列と、尾の4本トゲ（サゴマイザー）の機能美。</td>
+        </tr>
+        <tr style="border-bottom: 1px solid rgba(255, 255, 255, 0.08);">
+          <td style="padding: 8px 10px; font-weight: bold; color: var(--text-dim);">7位</td>
+          <td style="padding: 8px 10px; font-weight: bold; color: #fff;"><a href="/dictionary/pteranodon/">プテラノドン</a></td>
+          <td style="padding: 8px 10px; color: #00e5ff;">翼竜・魚食</td>
+          <td style="padding: 8px 10px; color: #d8edf2;">翼開長 約 7 〜 9 m</td>
+          <td style="padding: 8px 10px; color: #cfe6eb;">空飛ぶ古代生物の代名詞。頭の後ろに伸びる尖ったトサカがかっこいい。</td>
+        </tr>
+        <tr style="border-bottom: 1px solid rgba(255, 255, 255, 0.08);">
+          <td style="padding: 8px 10px; font-weight: bold; color: var(--text-dim);">8位</td>
+          <td style="padding: 8px 10px; font-weight: bold; color: #fff;"><a href="/dictionary/velociraptor/">ヴェロキラプトル</a></td>
+          <td style="padding: 8px 10px; color: #ff0055;">獣脚類・肉食</td>
+          <td style="padding: 8px 10px; color: #d8edf2;">約 2 m</td>
+          <td style="padding: 8px 10px; color: #cfe6eb;">後肢の鋭いシックルクロー（鉤爪）。群れで狩りをする俊敏さと高い知能。</td>
+        </tr>
+        <tr style="border-bottom: 1px solid rgba(255, 255, 255, 0.08);">
+          <td style="padding: 8px 10px; font-weight: bold; color: var(--text-dim);">9位</td>
+          <td style="padding: 8px 10px; font-weight: bold; color: #fff;"><a href="/dictionary/ankylosaurus/">アンキロサウルス</a></td>
+          <td style="padding: 8px 10px; color: #00ffaa;">鎧竜類・草食</td>
+          <td style="padding: 8px 10px; color: #d8edf2;">約 6 〜 8 m</td>
+          <td style="padding: 8px 10px; color: #cfe6eb;">全身を覆う頑丈な装甲板と、尾の先の巨大な骨のハンマー。生きた戦車。</td>
+        </tr>
+        <tr>
+          <td style="padding: 8px 10px; font-weight: bold; color: var(--text-dim);">10位</td>
+          <td style="padding: 8px 10px; font-weight: bold; color: #fff;"><a href="/dictionary/parasaurolophus/">パラサウロロフス</a></td>
+          <td style="padding: 8px 10px; color: #00ffaa;">鳥脚類・草食</td>
+          <td style="padding: 8px 10px; color: #d8edf2;">約 9.5 m</td>
+          <td style="padding: 8px 10px; color: #cfe6eb;">後頭部に長くカーブした中空のトサカ。ホルンのような低音を響かせた。</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
 
 <p class="article-paragraph">
   それぞれの恐竜が持つすごい特徴や「なぜ人気なのか」という秘密を、子供たちにも分かりやすい言葉で丁寧に解説します。さらに、記事の後半では「恐竜じゃないのに大人気の生き物」の謎や、よくある疑問にも答えていきますので、ぜひ親子で一緒に楽しんでくださいね！

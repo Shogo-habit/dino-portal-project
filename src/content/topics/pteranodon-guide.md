@@ -7,10 +7,19 @@ summary: "空飛ぶ巨大な翼竜プテラノドン！翼を広げると小型�
 image: "images/topics/pteranodon-guide/pteranodon_detail.webp"
 securityLevel: "LEVEL 2 (SCIENTIFIC REVISION)"
 relatedSpecimens: ["pteranodon", "quetzalcoatlus", "alanqa", "tyrannosaurus"]
+faqs:
+  - question: "プテラノドンは恐竜ですか？なぜ違うのですか？"
+    answer: "プテラノドンは科学的には恐竜ではなく「翼竜（よくりゅう）」と呼ばれる別の爬虫類グループです。恐竜は『陸上で足を体の真下に伸ばして直立歩行する爬虫類』と定義されていますが、プテラノドンは空を飛ぶために前足の指（第4指）が極端に長く伸び、皮膜の翼を発達させました。恐竜の非常に近い親戚ですが、独自の進化を遂げた大空の支配者です。"
+  - question: "プテラノドンの翼を広げた大きさ（翼開長）や体重はどれくらいですか？"
+    answer: "成体の翼開長は約7〜9メートルに達し、小型飛行機やグライダー、乗用車2台分に匹敵する巨大さでした。しかし骨の中身がストローのように空洞（含気骨）で、骨の厚さがわずか1mm程度しかなかったため、体重はわずか15〜25キログラム程度（人間の小学低学年並み）と驚異的に軽量でした。"
+  - question: "映画のように人間を足で掴んで持ち上げて飛べますか？"
+    answer: "いいえ、絶対に不可能です。プテラノドンの後ろ足は非常に小さく華奢で、物を強く掴む筋肉や鉤爪はありませんでした。また、体重20kg程度のプテラノドンにとって、自分より何倍も重い人間を持ち上げて羽ばたくことは空気力学的・生体力学的に不可能です。"
+  - question: "プテラノドンより大きな翼竜はいましたか？"
+    answer: "はい。白亜紀最末期（約7000万〜6600万年前）の北米などに生息したアズダルコ科の『ケツァルコアトルス』は、翼開長が10〜12メートル、地上に立ったときの背の高さがキリンに匹敵する約5メートル、体重は推定約200〜250キログラムに達し、地球史上最大の飛翔動物とされています。"
 ---
 
 <!-- 結論早見クイックアンサー枠 -->
-<div class="hud-panel" style="margin: 20px 0 35px 0; padding: 20px; border: 1px solid var(--primary-neon); background: rgba(0, 242, 255, 0.05); border-radius: 6px;">
+<div class="hud-panel" style="margin: 20px 0 30px 0; padding: 20px; border: 1px solid var(--primary-neon); background: rgba(0, 242, 255, 0.05); border-radius: 6px;">
   <div style="font-size: 11px; font-family: var(--font-mono); color: var(--primary-neon); margin-bottom: 8px; letter-spacing: 1.5px; font-weight: bold;">
     ⚡ 30秒でわかる！プテラノドンの真実・結論早見表
   </div>
@@ -25,7 +34,7 @@ relatedSpecimens: ["pteranodon", "quetzalcoatlus", "alanqa", "tyrannosaurus"]
     </div>
     <div style="background: rgba(1, 10, 20, 0.7); padding: 10px; border-radius: 4px; border: 1px solid rgba(0, 242, 255, 0.2);">
       <span style="font-size: 11px; color: var(--text-dim); display: block;">推定体重</span>
-      <strong style="color: var(--text-main); font-size: 14px;">約 20 〜 25 kg（骨が空洞）</strong>
+      <strong style="color: var(--text-main); font-size: 14px;">約 15 〜 25 kg（骨が空洞）</strong>
     </div>
     <div style="background: rgba(1, 10, 20, 0.7); padding: 10px; border-radius: 4px; border: 1px solid rgba(0, 242, 255, 0.2);">
       <span style="font-size: 11px; color: var(--text-dim); display: block;">主なエサ</span>
@@ -36,6 +45,57 @@ relatedSpecimens: ["pteranodon", "quetzalcoatlus", "alanqa", "tyrannosaurus"]
     ※「プテラノドン」という名前の意味は「歯のない翼」。大きなクチバシには歯が一本もなく、骨の厚さはわずか1mmしかありませんでした。
   </div>
 </div>
+
+<!-- 代表的翼竜スペック早見比較テーブル（強調スニペット枠） -->
+<section class="hud-panel" style="margin: 0 0 35px 0; padding: 20px; border: 1px solid rgba(0, 242, 255, 0.3); background: rgba(3, 6, 8, 0.6); border-radius: 6px;">
+  <div style="font-size: 15px; font-weight: bold; color: #fff; margin-bottom: 12px; display: flex; align-items: center; gap: 8px;">
+    <span>🦅</span>
+    <span>代表的な空飛ぶ翼竜たち スペック徹底比較表</span>
+  </div>
+  <div style="overflow-x: auto;">
+    <table style="width: 100%; border-collapse: collapse; font-size: 12.5px; text-align: left; min-width: 550px;">
+      <thead>
+        <tr style="background: rgba(0, 242, 255, 0.12); color: var(--primary-neon); border-bottom: 2px solid var(--primary-neon); font-family: var(--font-mono);">
+          <th style="padding: 8px 10px;">翼竜名</th>
+          <th style="padding: 8px 10px;">生息時代</th>
+          <th style="padding: 8px 10px;">翼開長（翼の幅）</th>
+          <th style="padding: 8px 10px;">推定体重</th>
+          <th style="padding: 8px 10px;">特徴・エサ</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr style="border-bottom: 1px solid rgba(255, 255, 255, 0.08); background: rgba(0, 242, 255, 0.04);">
+          <td style="padding: 8px 10px; font-weight: bold; color: #fff;"><a href="/dictionary/pteranodon/">プテラノドン</a></td>
+          <td style="padding: 8px 10px; color: #cfe6eb;">白亜紀後期</td>
+          <td style="padding: 8px 10px; color: var(--primary-neon); font-weight: bold;">約 7 〜 9 m</td>
+          <td style="padding: 8px 10px; color: #d8edf2;">約 15 〜 25 kg</td>
+          <td style="padding: 8px 10px; color: #cfe6eb;">歯のないクチバシ、後頭部の大きなトサカ。海面を滑空し魚を捕食。</td>
+        </tr>
+        <tr style="border-bottom: 1px solid rgba(255, 255, 255, 0.08);">
+          <td style="padding: 8px 10px; font-weight: bold; color: #fff;"><a href="/dictionary/quetzalcoatlus/">ケツァルコアトルス</a></td>
+          <td style="padding: 8px 10px; color: #cfe6eb;">白亜紀最末期</td>
+          <td style="padding: 8px 10px; color: #ff0055; font-weight: bold;">約 10 〜 12 m</td>
+          <td style="padding: 8px 10px; color: #d8edf2;">約 200 〜 250 kg</td>
+          <td style="padding: 8px 10px; color: #cfe6eb;">史上最大の飛翔動物。キリン並みの体高。陸上を歩行し小動物を丸呑み。</td>
+        </tr>
+        <tr style="border-bottom: 1px solid rgba(255, 255, 255, 0.08);">
+          <td style="padding: 8px 10px; font-weight: bold; color: #fff;"><a href="/dictionary/rhamphorhynchus/">ランフォリンクス</a></td>
+          <td style="padding: 8px 10px; color: #cfe6eb;">ジュラ紀後期</td>
+          <td style="padding: 8px 10px; color: #a3e635; font-weight: bold;">約 1.8 m</td>
+          <td style="padding: 8px 10px; color: #d8edf2;">約 1 〜 2 kg</td>
+          <td style="padding: 8px 10px; color: #cfe6eb;">長い尾の先に菱形の舵を持つ原始的翼竜。前向きの鋭い歯で魚を捕獲。</td>
+        </tr>
+        <tr>
+          <td style="padding: 8px 10px; font-weight: bold; color: #fff;"><a href="/dictionary/anurognathus/">アヌログナトゥス</a></td>
+          <td style="padding: 8px 10px; color: #cfe6eb;">ジュラ紀後期</td>
+          <td style="padding: 8px 10px; color: #a3e635; font-weight: bold;">約 50 cm</td>
+          <td style="padding: 8px 10px; color: #d8edf2;">約 40 g</td>
+          <td style="padding: 8px 10px; color: #cfe6eb;">スズメ大の極小翼竜。カエルのような広い口で夜間に昆虫を空中捕獲。</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
 
 「空を飛ぶ恐竜のなかまで一番強いのはプテラノドン？」
 「どうやってあんなに大きな体で空を飛んでいたの？」
