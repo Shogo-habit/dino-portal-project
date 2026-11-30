@@ -684,7 +684,7 @@ faqs:
     </div>
   </a>
   
-  <a href="/topics/popular-dinosaur-ranking/" class="article-link" style="flex: 1; min-width: 250px; text-decoration: none; color: inherit; padding: 12px; border: 1px solid var(--panel-border); border-radius: 4px; background: rgba(255, 255, 255, 0.02); display: flex; flex-direction: column; justify-content: space-between;">
+  <a href="/topics/popular-dinosaur-ranking-kids/" class="article-link" style="flex: 1; min-width: 250px; text-decoration: none; color: inherit; padding: 12px; border: 1px solid var(--panel-border); border-radius: 4px; background: rgba(255, 255, 255, 0.02); display: flex; flex-direction: column; justify-content: space-between;">
     <div>
       <span style="color: var(--primary-neon); text-decoration: underline; font-weight: bold; font-size: 13px; display: block; margin-bottom: 5px;">
         【人気ランキング】みんなが大好きな恐竜はどれ？

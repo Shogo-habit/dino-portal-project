@@ -59,7 +59,7 @@ const remainingSpecies = data.speciesTarget - data.speciesCount;
         <!-- 恐竜標本数 -->
         <div class="kpi-card accent-cyan">
           <div class="kpi-header">
-            <span class="kpi-tag">TARGET 375</span>
+            <span class="kpi-tag">TARGET {data.speciesTarget}</span>
             <span class="kpi-icon">🦖</span>
           </div>
           <div class="kpi-value-row">
@@ -71,7 +71,7 @@ const remainingSpecies = data.speciesTarget - data.speciesCount;
           </div>
           <div class="kpi-footer">
             <span class="kpi-status">達成率: <strong>{data.speciesCompletionRate}%</strong></span>
-            <span class="kpi-note">{remainingSpecies > 0 ? `残り ${remainingSpecies} 頭（Tier 26 Part 2）` : '11月月間目標100%達成！'}</span>
+            <span class="kpi-note">{remainingSpecies > 0 ? `残り ${remainingSpecies} 頭（12月度目標 400種へ挑戦中）` : '12月度目標100%達成！'}</span>
           </div>
         </div>
 
@@ -126,19 +126,19 @@ const remainingSpecies = data.speciesTarget - data.speciesCount;
             <div class="panel-header alert-header">
               <div class="panel-title-wrap">
                 <span class="alert-badge">P0 PRIORITY</span>
-                <h2 class="panel-title">11月月間目標の達成：Tier 26 Part 2（No.371〜375）</h2>
+                <h2 class="panel-title">12月度目標の前倒し推進：累計400種達成</h2>
               </div>
-              <span class="due-badge">期日: 2026/11/30 (残り2日)</span>
+              <span class="due-badge">期日: 2026/12/31 (前倒し進行中)</span>
             </div>
             <div class="alert-body">
               <p class="alert-desc">
-                現在の登録標本数は <strong>{data.speciesCount} 種</strong> です。残り <strong>{remainingSpecies} 頭</strong> の追加により、1ヶ月40頭新規追加の目標（累計375頭）を100%完遂します。
+                11月度目標（375種）を100%完遂しました（現在 <strong>{data.speciesCount} 種</strong> 登録済み）。前倒しで12月度目標の累計400種達成に向けて、残り <strong>{remainingSpecies} 頭</strong> の追加・学術記事執筆・骨格側面図制作を進めます。
               </p>
               <div class="action-checklist">
                 <div class="checklist-item">
                   <span class="chk-icon">1</span>
                   <div class="chk-content">
-                    <strong>5頭の選定とデータ作成</strong>
+                    <strong>次期Tier恐竜の選定とデータ作成</strong>
                     <span>未登録の重要種・系統バランスを考慮した学術記事（各2,000字）の執筆</span>
                   </div>
                 </div>
@@ -152,8 +152,8 @@ const remainingSpecies = data.speciesTarget - data.speciesCount;
                 <div class="checklist-item">
                   <span class="chk-icon">3</span>
                   <div class="chk-content">
-                    <strong>全ページ375種同期 ＆ ビルド検証</strong>
-                    <span>全429ページ以上の静的HTML生成を確認し本番デプロイ</span>
+                    <strong>400種同期 ＆ ビルド検証</strong>
+                    <span>サイト内種数表記同期、全ページの静的HTML生成を確認し本番デプロイ</span>
                   </div>
                 </div>
               </div>
@@ -218,18 +218,25 @@ const remainingSpecies = data.speciesTarget - data.speciesCount;
               <span class="panel-sub">Googleカレンダー連動</span>
             </div>
             <div class="timeline-list">
+              <div class="timeline-card">
+                <div class="timeline-date">2026/11/28 (土)</div>
+                <div class="timeline-badge" style="background: rgba(16, 185, 129, 0.2); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.4); font-weight: 700;">完遂</div>
+                <h4 class="timeline-title">Tier 26 Part 2 公開・375種達成</h4>
+                <p class="timeline-desc">11月目標（新規40頭追加）100%達成（累計376頭到達）</p>
+              </div>
+
               <div class="timeline-card active">
-                <div class="timeline-date">2026/11/30 (月)</div>
-                <div class="timeline-badge p0">第4週リリース</div>
-                <h4 class="timeline-title">Tier 26 Part 2（No.371〜375）公開</h4>
-                <p class="timeline-desc">月間新規40頭追加完遂・累計375頭突破</p>
+                <div class="timeline-date">2026/12月中 (目標)</div>
+                <div class="timeline-badge p0">前倒し着手</div>
+                <h4 class="timeline-title">12月度目標：累計400種達成</h4>
+                <p class="timeline-desc">次期Tier恐竜の追加・累計400頭突破ロードマップ</p>
               </div>
 
               <div class="timeline-card">
                 <div class="timeline-date">2026/12/04 (金)</div>
                 <div class="timeline-badge">特集記事②</div>
                 <h4 class="timeline-title">高需要トピック記事の公開</h4>
-                <p class="timeline-desc">『ジュラシック・ワールド：リバース』または国内新種・ナノティラヌス特集</p>
+                <p class="timeline-desc">『ジュラシック・ワールド：リバース』『日本の新種』『ナノティラヌス』公開完遂</p>
               </div>
 
               <div class="timeline-card">

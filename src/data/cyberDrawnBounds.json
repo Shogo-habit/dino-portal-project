@@ -2476,5 +2476,11 @@
     "drawnWidth": 960,
     "bottomGap": 309,
     "topGap": 336
+  },
+  "aquilops": {
+    "drawnHeight": 547,
+    "drawnWidth": 926,
+    "bottomGap": 228,
+    "topGap": 249
   }
 }

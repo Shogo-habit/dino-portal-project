@@ -112,7 +112,7 @@ export function getProjectDashboardData(): ProjectStats {
   
   // 恐竜標本数
   const dinoDir = path.join(rootDir, 'src/content/dinosaurs');
-  let speciesCount = 370;
+  let speciesCount = 376;
   if (fs.existsSync(dinoDir)) {
     speciesCount = fs.readdirSync(dinoDir).filter(f => f.endsWith('.md')).length;
   }
@@ -158,7 +158,7 @@ export function getProjectDashboardData(): ProjectStats {
     recentCommits = [];
   }
 
-  const speciesTarget = 375;
+  const speciesTarget = 400; // 12月度目標（400種）へ前倒し切り替え
   const speciesCompletionRate = Math.min(100, Math.round((speciesCount / speciesTarget) * 1000) / 10);
 
   return {

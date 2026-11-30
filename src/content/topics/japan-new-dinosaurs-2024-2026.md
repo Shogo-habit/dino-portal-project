@@ -6,7 +6,7 @@ title: "【最新】日本で発見された新種恐竜まとめ（2024〜2026�
 summary: "2024年〜2026年にかけて日本で命名・発表された最新の新種恐竜たちを徹底解剖！丹波篠山の原始的角竜ササヤマグノームス、眠る姿で見つかったトロオドン科ヒプノベナトル、福井のティラノミムスなど、なぜ今日本で新種ラッシュが起きているのか？発掘地・サイズ・学術的意義をわかりやすく解説。"
 image: "images/topics/sasayamagnomus-discovery/sasayamagnomus_habitat.webp"
 securityLevel: "LEVEL 2 (SCIENTIFIC REVISION)"
-relatedSpecimens: ["sasayamagnomus","kamuysaurus","fukuiraptor","fukuisaurus","tambatitanis","yamatosaurus","tyrannosaurus","triceratops"]
+relatedSpecimens: ["sasayamagnomus","kamuysaurus","fukuiraptor","fukuisaurus","tambatitan","yamatosaurus","tyrannosaurus","triceratops"]
 faqs:
   - question: "日本で発見された恐竜で一番新しい新種は何ですか？"
     answer: "2024年9月に命名された兵庫県丹波篠山市の小型角竜「ササヤマグノームス・サエキ（Sasayamagnomus saeki）」や、同じく2024年7月に命名された兵庫県丹波市のトロオドン科「ヒプノベナトル・マツバラオラム（Hypnovenator matsubarae）」が代表的です。ともに白亜紀前期の篠山層群から発見されました。"
@@ -234,7 +234,7 @@ faqs:
     </li>
     <li style="margin-bottom: 10px;">
       <strong style="color: #00ffaa;">篠山層群（ささやまそうぐん / 兵庫県丹波市・丹波篠山市）</strong><br>
-      <span style="font-size: 13px; color: var(--text-dim);">白亜紀前期（約1億1000万年前）。超巨大竜脚類<a href="/dictionary/tambatitanis/">タンバティタニス（丹波竜）</a>をはじめ、ササヤマグノームス、ヒプノベナトルと、近年もっとも世界的な大発見が相次いでいる奇跡のボーンベッドです。</span>
+      <span style="font-size: 13px; color: var(--text-dim);">白亜紀前期（約1億1000万年前）。超巨大竜脚類<a href="/dictionary/tambatitan/">タンバティタニス（丹波竜）</a>をはじめ、ササヤマグノームス、ヒプノベナトルと、近年もっとも世界的な大発見が相次いでいる奇跡のボーンベッドです。</span>
     </li>
     <li>
       <strong style="color: #ffb700;">蝦夷層群（えぞそうぐん / 北海道むかわ町・中川町・小平町等）</strong><br>

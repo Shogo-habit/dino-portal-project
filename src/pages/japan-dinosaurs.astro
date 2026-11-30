@@ -8,13 +8,28 @@ const allDinosaurs = await getCollection('dinosaurs');
 const japanKeywords = [
   'フクイ', 'カムイ', 'ヤマト', 'タンバ', 'ササヤマ', 'ヒプノ', 'ティラノミムス',
   'エゾミカサ', 'コシサウルス', 'サンチュウ', 'アルバロフォ', 'ワカヤマ', 'ワキノ',
-  'モシリュウ', 'ミフネ', 'パラリテリジノ', 'ニッポノプテルス'
+  'モシリュウ', 'ミフネ', 'パラリテリジノ', 'ニッポノプテルス', 'フタバ', 'ウタツ', 'ニッポノ'
 ];
 
 const japanDinosaurs = allDinosaurs
   .filter(entry => {
     const d = entry.data;
-    const inRegion = d.region && (d.region.includes('日本') || d.region.includes('福井') || d.region.includes('兵庫') || d.region.includes('北海道') || d.region.includes('熊本') || d.region.includes('福島') || d.region.includes('岩手') || d.region.includes('石川'));
+    const inRegion = d.region && (
+      d.region.includes('日本') || 
+      d.region.includes('福井') || 
+      d.region.includes('兵庫') || 
+      d.region.includes('北海道') || 
+      d.region.includes('熊本') || 
+      d.region.includes('福島') || 
+      d.region.includes('岩手') || 
+      d.region.includes('石川') ||
+      d.region.includes('和歌山') ||
+      d.region.includes('宮城') ||
+      d.region.includes('群馬') ||
+      d.region.includes('福岡') ||
+      d.region.includes('サハリン') ||
+      d.region.includes('樺太')
+    );
     const inName = japanKeywords.some(k => d.name.includes(k));
     return inRegion || inName;
   })
@@ -72,9 +87,9 @@ const schema = [
     <!-- Hero Banner Header -->
     <header class="pillar-hero hud-panel" style="padding: 40px; margin-bottom: 40px; position: relative; overflow: hidden; border-color: rgba(0, 255, 102, 0.4); background: linear-gradient(135deg, rgba(0, 255, 102, 0.08) 0%, rgba(3, 6, 8, 0.8) 100%);">
       <div class="hero-tag" style="display: inline-flex; align-items: center; gap: 8px; padding: 4px 12px; background: rgba(0, 255, 102, 0.15); border: 1px solid var(--secondary-neon); border-radius: 2px; font-family: var(--font-mono); font-size: 11px; color: var(--secondary-neon); margin-bottom: 15px; letter-spacing: 1.5px;">
-        <span>REGIONAL PALEONTOLOGY ARCHIVE</span>
+        <span>日本列島産化石アーカイブ</span>
         <span>|</span>
-        <span>JAPANESE FOSSIL SPECIMENS</span>
+        <span>学術登録標本</span>
       </div>
       
       <h1 style="font-size: clamp(26px, 4vw, 42px); font-weight: 800; color: var(--text-main); line-height: 1.3; margin-bottom: 15px; letter-spacing: -0.5px;">
@@ -104,28 +119,54 @@ const schema = [
       </div>
     </header>
 
-    <!-- Interactive Map CTA Banner -->
-    <aside class="map-cta-banner hud-panel" style="margin-bottom: 40px; padding: 22px 30px; border-color: rgba(0, 255, 102, 0.4); background: linear-gradient(90deg, rgba(0, 255, 102, 0.1) 0%, rgba(3, 6, 8, 0.9) 100%); display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; border-radius: 4px;">
-      <div style="display: flex; align-items: center; gap: 15px;">
-        <span style="font-size: 34px;">🗺️</span>
-        <div>
-          <div style="font-family: var(--font-mono); font-size: 10px; color: var(--secondary-neon); letter-spacing: 1.5px; margin-bottom: 2px;">INTERACTIVE GEOLOGICAL MAP</div>
-          <h2 style="font-size: 18px; font-weight: 700; color: #fff; margin: 0 0 4px 0;">
-            インタラクティブ日本恐竜マップで探検する
-          </h2>
-          <p style="font-size: 13px; color: #d8edf2; margin: 0;">
-            北海道から九州まで、全国7大エリアの発掘地点・都道府県別化石分布を地図上で直感探索！
-          </p>
+    <!-- Navigation Banners (Map & Latest Topics) -->
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; margin-bottom: 40px;">
+      <!-- Interactive Map CTA Banner -->
+      <aside class="map-cta-banner hud-panel" style="padding: 22px 24px; border-color: rgba(0, 255, 102, 0.4); background: linear-gradient(135deg, rgba(0, 255, 102, 0.1) 0%, rgba(3, 6, 8, 0.9) 100%); display: flex; align-items: center; justify-content: space-between; gap: 15px; border-radius: 4px;">
+        <div style="display: flex; align-items: center; gap: 15px;">
+          <span style="font-size: 32px;">🗺️</span>
+          <div>
+            <div style="font-family: var(--font-mono); font-size: 10px; color: var(--secondary-neon); letter-spacing: 1.5px; margin-bottom: 2px;">INTERACTIVE MAP</div>
+            <h2 style="font-size: 17px; font-weight: 700; color: #fff; margin: 0 0 4px 0;">
+              日本恐竜マップで探検
+            </h2>
+            <p style="font-size: 12.5px; color: #d8edf2; margin: 0;">
+              全国7大エリアの化石発掘地点・分布を地図上で直感探索！
+            </p>
+          </div>
         </div>
-      </div>
-      <a 
-        href="/japan-map/" 
-        style="display: inline-flex; align-items: center; gap: 8px; padding: 10px 22px; background: rgba(0, 255, 102, 0.18); border: 1px solid var(--secondary-neon); color: var(--secondary-neon); font-family: var(--font-mono); font-size: 13px; font-weight: 700; text-decoration: none; border-radius: 4px; transition: all 0.2s ease; white-space: nowrap;"
-      >
-        <span>MAPを開く</span>
-        <span>→</span>
-      </a>
-    </aside>
+        <a 
+          href="/japan-map/" 
+          style="display: inline-flex; align-items: center; gap: 6px; padding: 10px 18px; background: rgba(0, 255, 102, 0.18); border: 1px solid var(--secondary-neon); color: var(--secondary-neon); font-family: var(--font-mono); font-size: 12px; font-weight: 700; text-decoration: none; border-radius: 4px; transition: all 0.2s ease; white-space: nowrap;"
+        >
+          <span>MAPを開く</span>
+          <span>→</span>
+        </a>
+      </aside>
+
+      <!-- 2024-2026 Latest Discoveries Banner -->
+      <aside class="latest-dino-banner hud-panel" style="padding: 22px 24px; border-color: rgba(0, 229, 255, 0.4); background: linear-gradient(135deg, rgba(0, 229, 255, 0.1) 0%, rgba(3, 6, 8, 0.9) 100%); display: flex; align-items: center; justify-content: space-between; gap: 15px; border-radius: 4px;">
+        <div style="display: flex; align-items: center; gap: 15px;">
+          <span style="font-size: 32px;">🔬</span>
+          <div>
+            <div style="font-family: var(--font-mono); font-size: 10px; color: var(--primary-neon); letter-spacing: 1.5px; margin-bottom: 2px;">FEATURED TOPIC</div>
+            <h2 style="font-size: 17px; font-weight: 700; color: #fff; margin: 0 0 4px 0;">
+              2024-2026年 日本の新種恐竜特集
+            </h2>
+            <p style="font-size: 12.5px; color: #d8edf2; margin: 0;">
+              ヒプノベナトル、ササヤマグノームス、ティラノミムスを徹底解説！
+            </p>
+          </div>
+        </div>
+        <a 
+          href="/topics/japan-new-dinosaurs-2024-2026/" 
+          style="display: inline-flex; align-items: center; gap: 6px; padding: 10px 18px; background: rgba(0, 229, 255, 0.18); border: 1px solid var(--primary-neon); color: var(--primary-neon); font-family: var(--font-mono); font-size: 12px; font-weight: 700; text-decoration: none; border-radius: 4px; transition: all 0.2s ease; white-space: nowrap;"
+        >
+          <span>特集を読む</span>
+          <span>→</span>
+        </a>
+      </aside>
+    </div>
 
     <!-- Academic Guide Article Section -->
     <article class="academic-guide hud-panel" style="padding: 40px; margin-bottom: 50px; background: rgba(3, 6, 8, 0.6); border-color: rgba(0, 255, 102, 0.25);">
@@ -163,11 +204,11 @@ const schema = [
             <ul style="margin: 0; padding-left: 20px; font-size: 14px; color: #d8edf2; line-height: 1.8;">
               <li style="margin-bottom: 12px;">
                 <strong>福井県勝山市（手取層群北谷層：白亜紀前期・約1億2000万年前）:</strong><br>
-                日本の恐竜王国。フクイラプトル、フクイサウルス、フクイティタン、フクイベナトル、コシサウルス、ヒプノベナトル、ティラノミムスなど新種が集中。河川氾濫原の保存状態の良いボーンベッド。
+                日本の恐竜王国。フクイラプトル、フクイサウルス、フクイティタン、フクイベナトル、コシサウルス、ティラノミムス、フクイプテリクスなど新種が集中。河川氾濫原の保存状態の良いボーンベッド。
               </li>
               <li style="margin-bottom: 12px;">
                 <strong>兵庫県丹波篠山市（篠山層群：白亜紀前期・約1億1000万年前）:</strong><br>
-                「丹波竜」こと超大型竜脚類タンバティタニス・アミキティエが産出。さらに世界最小クラスの恐竜卵化石（ヒメオーリサス・マストリクテンシス）や原始的角竜ササヤマグノームスが発見。
+                「丹波竜」こと超大型竜脚類タンバティタニス・アミキティエが産出。さらに新種トロオドン類ヒプノベナトルや原始的角竜ササヤマグノームス、世界最小クラスの恐竜卵化石が発見。
               </li>
               <li style="margin-bottom: 12px;">
                 <strong>北海道むかわ町・中川町（蝦夷層群：白亜紀後期・約7200万年前）:</strong><br>
@@ -219,7 +260,7 @@ const schema = [
             </li>
             <li style="margin-bottom: 8px;">
               <strong style="color: #fff;">ヒプノベナトル（*Hypnovenator*・2024年命名）:</strong><br>
-              福井県勝山市手取層群から記載。鳥のように体を丸めて眠る姿勢（睡眠ポーズ）で化石化したトロオドン科の新種。
+              兵庫県丹波篠山市篠山層群から記載。鳥のように体を丸めて眠る姿勢（睡眠ポーズ）で化石化したトロオドン科の新種。
             </li>
             <li style="margin-bottom: 8px;">
               <strong style="color: #fff;">ティラノミムス（*Tyrannomimus*・2023年命名）:</strong><br>
@@ -385,7 +426,7 @@ const schema = [
 
           let matchRegion = true;
           if (regionVal !== 'all') {
-            if (regionVal === '北海道') matchRegion = cardRegion.includes('北海道') || cardRegion.includes('むかわ') || cardRegion.includes('中川') || cardRegion.includes('三笠');
+            if (regionVal === '北海道') matchRegion = cardRegion.includes('北海道') || cardRegion.includes('むかわ') || cardRegion.includes('中川') || cardRegion.includes('三笠') || cardRegion.includes('サハリン') || cardRegion.includes('樺太');
             else if (regionVal === '東北') matchRegion = cardRegion.includes('岩手') || cardRegion.includes('宮城') || cardRegion.includes('福島');
             else if (regionVal === '中部・北陸') matchRegion = cardRegion.includes('福井') || cardRegion.includes('石川');
             else if (regionVal === '近畿') matchRegion = cardRegion.includes('兵庫') || cardRegion.includes('和歌山') || cardRegion.includes('淡路');
