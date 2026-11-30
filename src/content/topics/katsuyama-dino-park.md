@@ -7,7 +7,45 @@ summary: "福井県立恐竜博物館のすぐ隣にある「かつやまディ�
 image: "images/topics/katsuyama-dino-park/header.webp"
 securityLevel: "LEVEL 3 (PUBLIC)"
 relatedSpecimens: ["tyrannosaurus", "triceratops", "spinosaurus", "mamenchisaurus", "allosaurus", "ankylosaurus"]
+faqs:
+  - question: "見学の所要時間はどれくらいですか？"
+    answer: "歩いて森を巡る恐竜コース（全長約460m）は、小さな子ども連れで恐竜の写真を撮りながらゆっくり回って約20〜30分が目安です。巨大昆虫ツアーやガオガオトレイン（乗り物）も合わせて体験する場合は、全体で約1時間〜1時間半程度を想定しておくと安心です。"
+  - question: "ベビーカーで回ることはできますか？抱っこ紐は必要ですか？"
+    answer: "園内の通路は舗装されておりスロープもあるためベビーカーの持ち込みは可能ですが、自然の森の傾斜をそのまま生かした設計のため急な上り坂と下り坂が連続します。大人の腕や膝に大きな負担がかかるため、歩行が不安定な幼児連れの場合はベビーカーに加えて「抱っこ紐」の持参を強く推奨します。"
+  - question: "福井県立恐竜博物館と同じ日にセットで回れますか？"
+    answer: "はい、同じ「かつやま恐竜の森」公園敷地内に隣接しており、徒歩数分で移動できるため同日巡回に最適です。午前中に博物館で涼しく骨格標本を見学し、午後にディノパークの森で動く恐竜を体感する、または前泊して前日にディノパークを楽しむプランがおすすめです。"
+  - question: "雨の日でも楽しめますか？傘やレインコートは必要ですか？"
+    answer: "屋外の森林コースのため、雨天時は傘を差しながらの移動となります。足元が滑りやすくなるほか、ベビーカーの取り回しが難しくなるため、雨の日はレインコート（雨具）を着用し、スニーカー等の滑りにくい靴での来園をおすすめします。"
 ---
+
+<!-- 結論早見クイックアンサー枠 -->
+<div class="hud-panel" style="margin: 25px 0 35px 0; padding: 20px; border: 1px solid var(--primary-neon); background: rgba(0, 242, 255, 0.05); border-radius: 6px;">
+  <div style="font-size: 14px; font-weight: bold; color: var(--primary-neon); margin-bottom: 12px; display: flex; align-items: center; gap: 8px;">
+    <span>⚡</span>
+    <span>30秒でわかる！かつやまディノパーク子連れ訪問の結論早見表</span>
+  </div>
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-bottom: 15px;">
+    <div style="background: rgba(0,0,0,0.4); padding: 10px 12px; border-radius: 4px; border-left: 3px solid var(--primary-neon);">
+      <div style="font-size: 11px; color: var(--text-dim);">所要時間の目安</div>
+      <div style="font-size: 13px; font-weight: bold; color: #fff; margin-top: 2px;">約20〜30分（全体で1時間前後）</div>
+    </div>
+    <div style="background: rgba(0,0,0,0.4); padding: 10px 12px; border-radius: 4px; border-left: 3px solid #ffaa00;">
+      <div style="font-size: 11px; color: var(--text-dim);">ベビーカー難易度</div>
+      <div style="font-size: 13px; font-weight: bold; color: #fff; margin-top: 2px;">通行可だが急坂多し（抱っこ紐推奨）</div>
+    </div>
+    <div style="background: rgba(0,0,0,0.4); padding: 10px 12px; border-radius: 4px; border-left: 3px solid var(--secondary-neon);">
+      <div style="font-size: 11px; color: var(--text-dim);">ロケーション</div>
+      <div style="font-size: 13px; font-weight: bold; color: #fff; margin-top: 2px;">恐竜博物館のすぐ隣（徒歩数分）</div>
+    </div>
+    <div style="background: rgba(0,0,0,0.4); padding: 10px 12px; border-radius: 4px; border-left: 3px solid #00ffaa;">
+      <div style="font-size: 11px; color: var(--text-dim);">必須の持ち物</div>
+      <div style="font-size: 13px; font-weight: bold; color: #fff; margin-top: 2px;">スニーカー・リュック・虫対策</div>
+    </div>
+  </div>
+  <div style="font-size: 12px; color: var(--text-dim); line-height: 1.6; border-top: 1px solid rgba(0, 242, 255, 0.15); padding-top: 8px;">
+    ※森の中に実物大の動く恐竜が潜む大迫力スポット。急勾配の坂道があるため、大人もスニーカー着用が鉄則です。
+  </div>
+</div>
 
 <p class="article-paragraph" style="margin-bottom: 30px;">
   「福井県立恐竜博物館へ行くなら、すぐ隣にある『かつやまディノパーク』もセットで回るべき？」そう悩まれている親御さんも多いのではないでしょうか。せっかく遠出するならどちらも満喫したい反面、幼児連れだと移動の負担や体力が持つかどうか心配になりますよね。
@@ -168,6 +206,52 @@ relatedSpecimens: ["tyrannosaurus", "triceratops", "spinosaurus", "mamenchisauru
     </tbody>
   </table>
 </div>
+
+<!-- よくある質問（FAQ）セクション -->
+<section class="hud-panel" style="margin: 35px 0 35px 0; padding: 22px; border: 1px solid rgba(0, 242, 255, 0.3); background: rgba(3, 6, 8, 0.6); border-radius: 6px;">
+  <div style="font-size: 16px; font-weight: bold; color: #fff; margin-bottom: 15px; display: flex; align-items: center; gap: 8px; border-bottom: 1px solid rgba(0, 242, 255, 0.2); padding-bottom: 10px;">
+    <span>💡</span>
+    <span>かつやまディノパーク 子連れ訪問のよくある質問（FAQ）</span>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 14px;">
+    <div style="background: rgba(0, 242, 255, 0.03); padding: 14px; border-radius: 4px; border-left: 3px solid var(--primary-neon);">
+      <h3 style="font-size: 14px; color: #fff; margin: 0 0 6px 0; font-weight: bold;">
+        Q. 見学の所要時間はどれくらいですか？
+      </h3>
+      <p style="font-size: 13px; color: #cfe6eb; margin: 0; line-height: 1.7;">
+        歩いて森を巡る恐竜コース（全長約460m）は、小さな子ども連れで恐竜の写真を撮りながらゆっくり回って<strong>約20〜30分</strong>が目安です。巨大昆虫ツアーやガオガオトレイン（乗り物アトラクション）も合わせて体験する場合は、全体で<strong>約1時間〜1時間半程度</strong>を想定しておくと安心です。
+      </p>
+    </div>
+
+    <div style="background: rgba(0, 242, 255, 0.03); padding: 14px; border-radius: 4px; border-left: 3px solid #ffaa00;">
+      <h3 style="font-size: 14px; color: #fff; margin: 0 0 6px 0; font-weight: bold;">
+        Q. ベビーカーで回ることはできますか？抱っこ紐は必要ですか？
+      </h3>
+      <p style="font-size: 13px; color: #cfe6eb; margin: 0; line-height: 1.7;">
+        園内の通路は舗装されておりスロープもあるためベビーカーの持ち込みは可能ですが、自然の森の傾斜をそのまま生かした設計のため<strong>急な上り坂と下り坂が連続</strong>します。大人の腕や膝に大きな負担がかかるため、歩行が不安定な幼児連れの場合はベビーカーに加えて<strong>「抱っこ紐」の持参を強く推奨</strong>します。
+      </p>
+    </div>
+
+    <div style="background: rgba(0, 242, 255, 0.03); padding: 14px; border-radius: 4px; border-left: 3px solid var(--secondary-neon);">
+      <h3 style="font-size: 14px; color: #fff; margin: 0 0 6px 0; font-weight: bold;">
+        Q. 福井県立恐竜博物館と同じ日にセットで回れますか？
+      </h3>
+      <p style="font-size: 13px; color: #cfe6eb; margin: 0; line-height: 1.7;">
+        はい、同じ「かつやま恐竜の森」公園敷地内に隣接しており、<strong>徒歩数分で移動できるため同日巡回に最適</strong>です。午前中に博物館で涼しく骨格標本を見学し、午後にディノパークの森で動く恐竜を体感する、または前泊して前日にディノパークを楽しむプランがおすすめです。
+      </p>
+    </div>
+
+    <div style="background: rgba(0, 242, 255, 0.03); padding: 14px; border-radius: 4px; border-left: 3px solid #00ffaa;">
+      <h3 style="font-size: 14px; color: #fff; margin: 0 0 6px 0; font-weight: bold;">
+        Q. 雨の日でも楽しめますか？傘やレインコートは必要ですか？
+      </h3>
+      <p style="font-size: 13px; color: #cfe6eb; margin: 0; line-height: 1.7;">
+        屋外の森林コースのため、雨天時は傘を差しながらの移動となります。足元が滑りやすくなるほか、ベビーカーの取り回しが難しくなるため、雨の日は<strong>レインコート（雨具）を着用し、スニーカー等の滑りにくい靴</strong>での来園をおすすめします。
+      </p>
+    </div>
+  </div>
+</section>
 
 <h2 class="article-section-title">終わりに：恐竜の森の冒険は、想像を超える大満足の旅</h2>
 

@@ -17,14 +17,24 @@
     - 実装要件: 4ch完全背景透過（Alpha=0）、AIマーク消去、1:1正方形化、自動接地スキャンおよび実寸比率計算（`contentHeightPx`, `bottomGap`, `drawnHeightPx`）。
   - [ ] `size-comparison.astro` への登録（`BATTLE_ASSETS`）、実寸1:1同期、宿命の対決プリセット（例: アロサウルス vs ケラトサウルス）追加。
 
-- [ ] **骨格側面図 (Cyber Asset) の追加・品質チェック**
-  - [ ] 透過WebP化 (Alpha=0 / 黒背景とノイズ除去)
-  - [ ] 1:1 正方形余白追加 (左右を削らず上下透過余白追加)
-  - [ ] AIマーク消去
-  - [ ] 自動接地スキャン (`contentHeightPx`, `bottomGap` 算出)
-- [ ] **詳細ページ (`dictionary/[id].astro`) のUI/UX改善**
-  - [ ] 人間とのサイズ比較表示のクランプ・ズーム調整
-  - [ ] モバイル / レスポンシブ表示の検証
+---
+
+## 📋 新規追加・改修時の標準作業チェックリスト（恒久ルール）
+
+※恐竜や骨格アセットを新規追加・更新する際は、プロジェクトルール（[.agents/AGENTS.md](file:///Users/kosako/kaihatsu/dinosaurs%20website/.agents/AGENTS.md)）に基づき、以下の基準を毎回100%満たすこと。
+
+1. **骨格側面図 (Cyber Asset) の品質基準**
+   - 透過WebP化（Alpha=0 / 黒背景およびRGB<=70のノイズ完全除去）
+   - 1:1 正方形余白追加（左右の頭・尾を削らず、上下に透過余白を追加）
+   - AIマークの物理的完全消滅（対象領域のAlpha=0上書き）
+   - 自動接地スキャン（`contentHeightPx`, `bottomGap` の精密算出）
+   - `cyberDrawnBounds.json` への実体境界同期（`npm run test:drawn-heights` 実行）
+2. **詳細ページ (`dictionary/[id].astro`) のUI/UX検証**
+   - 人間とのサイズ比較表示のクランプ・ズーム調整（頭頂・足元見切れ防止）
+   - モバイル / レスポンシブ実機表示バランスの検証
+3. **サイズ比較シミュレータ (`size-comparison.astro`) の同期**
+   - 骨格実寸モード／リアル対決モードでの実寸1:1キャリブレーション
+   - 首上げ・直立体型の恐竜における `drawnHeightPx` 登録と見切れ防止検証
 
 ---
 

@@ -7,7 +7,45 @@ summary: "沖縄・名護で恐竜に出会える2大スポット「DINO恐竜PA
 image: "images/topics/okinawa-nago-dinosaur-spots/header.webp"
 securityLevel: "LEVEL 3 (PUBLIC)"
 relatedSpecimens: ["tyrannosaurus", "triceratops", "stegosaurus", "therizinosaurus", "elasmosaurus"]
+faqs:
+  - question: "DINO恐竜PARKとナゴパイナップルパークは同じ日に回れますか？"
+    answer: "はい、2つの施設は車でわずか約5分（約2km）の至近距離に位置しているため、半日で両方ハシゴするのに最適です。午前中にDINO恐竜PARKの森を探検し、お昼前にパイナップルパークへ移動してランチと乗り物を楽しむルートがおすすめです。"
+  - question: "DINO恐竜PARKはベビーカーで回れますか？"
+    answer: "いいえ、DINO恐竜PARKは原生林の斜面や谷筋を利用したコースのため、階段や急な段差が多くベビーカーでの通行はできません。まだ歩けない赤ちゃんや幼児がいる場合は「抱っこ紐」の持参が必須です。一方、隣のナゴパイナップルパークはスロープ完備で自動運転カートもあるためベビーカーのまま快適に楽しめます。"
+  - question: "どちらのスポットが小さな子ども・幼児連れにおすすめですか？"
+    answer: "恐竜そのものの迫力や探検感を重視するなら80体以上の恐竜が潜む「DINO恐竜PARK」がおすすめです。一方、ベビーカー利用の乳幼児連れや、乗り物（トレイン・自動カート）・スイーツも楽しみたいファミリーには「ナゴパイナップルパーク」が快適です。"
+  - question: "見学の所要時間はどれくらいかかりますか？"
+    answer: "DINO恐竜PARKは写真撮影や売店・すべり台を含めて約1時間〜1時間半。ナゴパイナップルパークは乗り物鑑賞と恐竜エリア見学で約1時間（食事・カフェ利用を含むと約2時間）が目安です。両方をハシゴする場合は約3時間〜4時間（半日）を見ておくと無理なく回れます。"
 ---
+
+<!-- 結論早見クイックアンサー枠 -->
+<div class="hud-panel" style="margin: 25px 0 35px 0; padding: 20px; border: 1px solid var(--primary-neon); background: rgba(0, 242, 255, 0.05); border-radius: 6px;">
+  <div style="font-size: 14px; font-weight: bold; color: var(--primary-neon); margin-bottom: 12px; display: flex; align-items: center; gap: 8px;">
+    <span>⚡</span>
+    <span>30秒でわかる！沖縄・名護 恐竜2大スポット比較早見表</span>
+  </div>
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-bottom: 15px;">
+    <div style="background: rgba(0,0,0,0.4); padding: 10px 12px; border-radius: 4px; border-left: 3px solid var(--primary-neon);">
+      <div style="font-size: 11px; color: var(--text-dim);">両スポットの距離</div>
+      <div style="font-size: 13px; font-weight: bold; color: #fff; margin-top: 2px;">車で約5分（半日でハシゴ可能）</div>
+    </div>
+    <div style="background: rgba(0,0,0,0.4); padding: 10px 12px; border-radius: 4px; border-left: 3px solid #ff4b4b;">
+      <div style="font-size: 11px; color: var(--text-dim);">ベビーカー可否</div>
+      <div style="font-size: 13px; font-weight: bold; color: #fff; margin-top: 2px;">DINO不可（階段）/ パイナップル可</div>
+    </div>
+    <div style="background: rgba(0,0,0,0.4); padding: 10px 12px; border-radius: 4px; border-left: 3px solid var(--secondary-neon);">
+      <div style="font-size: 11px; color: var(--text-dim);">恐竜の迫力・数</div>
+      <div style="font-size: 13px; font-weight: bold; color: #fff; margin-top: 2px;">DINO恐竜PARKが圧倒的（80体超）</div>
+    </div>
+    <div style="background: rgba(0,0,0,0.4); padding: 10px 12px; border-radius: 4px; border-left: 3px solid #00ffaa;">
+      <div style="font-size: 11px; color: var(--text-dim);">ハシゴ所要時間</div>
+      <div style="font-size: 13px; font-weight: bold; color: #fff; margin-top: 2px;">約3〜4時間（半日観光に最適）</div>
+    </div>
+  </div>
+  <div style="font-size: 12px; color: var(--text-dim); line-height: 1.6; border-top: 1px solid rgba(0, 242, 255, 0.15); padding-top: 8px;">
+    ※原生林の冒険（DINO恐竜PARK）と快適な乗り物＆トロピカル体験（パイナップルパーク）の贅沢なハシゴが一番のおすすめです。
+  </div>
+</div>
 
 <div style="display: flex; gap: 25px; align-items: center; flex-wrap: wrap; margin-bottom: 40px;">
 <div style="flex: 1; min-width: 280px;">
@@ -246,6 +284,52 @@ relatedSpecimens: ["tyrannosaurus", "triceratops", "stegosaurus", "therizinosaur
 </div>
 
 ---
+
+<!-- よくある質問（FAQ）セクション -->
+<section class="hud-panel" style="margin: 35px 0 35px 0; padding: 22px; border: 1px solid rgba(0, 242, 255, 0.3); background: rgba(3, 6, 8, 0.6); border-radius: 6px;">
+  <div style="font-size: 16px; font-weight: bold; color: #fff; margin-bottom: 15px; display: flex; align-items: center; gap: 8px; border-bottom: 1px solid rgba(0, 242, 255, 0.2); padding-bottom: 10px;">
+    <span>💡</span>
+    <span>沖縄・名護 恐竜スポット子連れ訪問のよくある質問（FAQ）</span>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 14px;">
+    <div style="background: rgba(0, 242, 255, 0.03); padding: 14px; border-radius: 4px; border-left: 3px solid var(--primary-neon);">
+      <h3 style="font-size: 14px; color: #fff; margin: 0 0 6px 0; font-weight: bold;">
+        Q. DINO恐竜PARKとナゴパイナップルパークは同じ日に回れますか？
+      </h3>
+      <p style="font-size: 13px; color: #cfe6eb; margin: 0; line-height: 1.7;">
+        はい、2つの施設は<strong>車でわずか約5分（約2km）の至近距離</strong>に位置しているため、半日で両方ハシゴするのに最適です。午前中にDINO恐竜PARKの森を探検し、お昼前にパイナップルパークへ移動してランチと乗り物を楽しむルートがおすすめです。
+      </p>
+    </div>
+
+    <div style="background: rgba(0, 242, 255, 0.03); padding: 14px; border-radius: 4px; border-left: 3px solid #ff4b4b;">
+      <h3 style="font-size: 14px; color: #fff; margin: 0 0 6px 0; font-weight: bold;">
+        Q. DINO恐竜PARKはベビーカーで回れますか？
+      </h3>
+      <p style="font-size: 13px; color: #cfe6eb; margin: 0; line-height: 1.7;">
+        いいえ、DINO恐竜PARKは原生林の斜面や谷筋を利用したコースのため、<strong>階段や急な段差が多くベビーカーでの通行はできません</strong>。まだ歩けない赤ちゃんや幼児がいる場合は「抱っこ紐」の持参が必須です。一方、隣のナゴパイナップルパークはスロープ完備で自動運転カートもあるためベビーカーのまま快適に楽しめます。
+      </p>
+    </div>
+
+    <div style="background: rgba(0, 242, 255, 0.03); padding: 14px; border-radius: 4px; border-left: 3px solid var(--secondary-neon);">
+      <h3 style="font-size: 14px; color: #fff; margin: 0 0 6px 0; font-weight: bold;">
+        Q. どちらのスポットが小さな子ども・幼児連れにおすすめですか？
+      </h3>
+      <p style="font-size: 13px; color: #cfe6eb; margin: 0; line-height: 1.7;">
+        恐竜そのものの迫力や探検感を重視するなら80体以上の恐竜が潜む<strong>「DINO恐竜PARK」</strong>がおすすめです。一方、ベビーカー利用の乳幼児連れや、乗り物（トレイン・自動カート）・スイーツも楽しみたいファミリーには<strong>「ナゴパイナップルパーク」</strong>が快適です。
+      </p>
+    </div>
+
+    <div style="background: rgba(0, 242, 255, 0.03); padding: 14px; border-radius: 4px; border-left: 3px solid #00ffaa;">
+      <h3 style="font-size: 14px; color: #fff; margin: 0 0 6px 0; font-weight: bold;">
+        Q. 見学の所要時間はどれくらいかかりますか？
+      </h3>
+      <p style="font-size: 13px; color: #cfe6eb; margin: 0; line-height: 1.7;">
+        DINO恐竜PARKは写真撮影や売店・すべり台を含めて<strong>約1時間〜1時間半</strong>。ナゴパイナップルパークは乗り物鑑賞と恐竜エリア見学で<strong>約1時間（食事・カフェ利用を含むと約2時間）</strong>が目安です。両方をハシゴする場合は<strong>約3時間〜4時間（半日）</strong>を見ておくと無理なく回れます。
+      </p>
+    </div>
+  </div>
+</section>
 
 <h2 class="article-section-title">終わりに：どちらも違った魅力があって大満足！</h2>
 
