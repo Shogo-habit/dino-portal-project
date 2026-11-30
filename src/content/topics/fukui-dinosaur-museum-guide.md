@@ -7,6 +7,15 @@ summary: "初めて子連れ（4歳・2歳）で福井県立恐竜博物館を�
 image: "images/topics/fukui-dinosaur-museum-guide/fukui_dinosaur_museum_panorama.webp"
 securityLevel: "LEVEL 3 (PUBLIC)"
 relatedSpecimens: ["fukuiraptor", "fukuisaurus", "fukuititan", "fukuivenator"]
+faqs:
+  - question: "見学の所要時間はどれくらいかかりますか？半日で回れますか？"
+    answer: "幼児や小さな子ども連れの場合、メインの常設展示室（恐竜の世界・地球の科学・生命の歴史）をゆっくり回って約2〜3時間が目安です。館内レストランでのランチやお土産選びを含めると約3〜4時間（半日）で十分に満喫できます。化石発掘体験（野外恐竜博物館）にも参加する場合は、バス移動を含めてプラス約2時間（計5〜6時間）を見ておくと安心です。"
+  - question: "当日券は買えますか？事前予約は必須ですか？"
+    answer: "原則として「日時指定の事前予約（WEBチケット購入）」が必須です。現地の窓口で当日券が販売されることもありますが、週末や連休、夏休み・春休みなどは予約枠が完売することが多いため、事前に公式サイト（アソビュー等）で入場日時を指定してチケットを確保しておくことを強くおすすめします。"
+  - question: "ベビーカーの貸出はありますか？館内はベビーカーで回れますか？"
+    answer: "はい。エントランス（3階総合案内）にて無料のベビーカー貸出が用意されています。館内は地下1階から最上階まで緩やかなスロープ（動線）と大型エレベーターが完備されており、段差を気にせずベビーカーのまま全展示エリアをスムーズに回ることができます。授乳室やおむつ交換台も完備されています。"
+  - question: "混雑を避けるためのおすすめの曜日や時間帯はいつですか？"
+    answer: "もっとも空いているおすすめのタイミングは「平日の月曜日または金曜日」の午前中（9時〜10時入場枠）です。土日祝日や連休は大混雑し周辺道路の渋滞も発生しますが、平日の朝一番であれば大迫力の恐竜骨格の最前列でじっくり記念撮影や観察が楽しめます。"
 ---
 
 <!-- 結論早見クイックアンサー枠 -->
@@ -33,7 +42,7 @@ relatedSpecimens: ["fukuiraptor", "fukuisaurus", "fukuititan", "fukuivenator"]
     </div>
   </div>
   <div style="font-size: 12px; color: var(--text-dim); line-height: 1.6; border-top: 1px solid rgba(0, 242, 255, 0.15); padding-top: 8px;">
-    ※館内はスロープとエレベーターが完備されており、ベビーカーのまま全展示エリアを快適に回れます。授乳室・オムツ交換台も各階に整備。
+    ※館内はスロープとエレベーターが完備されており、ベビーカーのまま全展示エリアを快適に回れます。授乳室・オムツ交換台も完備。
   </div>
 </div>
 
@@ -210,6 +219,52 @@ relatedSpecimens: ["fukuiraptor", "fukuisaurus", "fukuititan", "fukuivenator"]
     </tbody>
   </table>
 </div>
+
+<!-- よくある質問（FAQ）セクション -->
+<section class="hud-panel" style="margin: 35px 0 35px 0; padding: 22px; border: 1px solid rgba(0, 242, 255, 0.3); background: rgba(3, 6, 8, 0.6); border-radius: 6px;">
+  <div style="font-size: 16px; font-weight: bold; color: #fff; margin-bottom: 15px; display: flex; align-items: center; gap: 8px; border-bottom: 1px solid rgba(0, 242, 255, 0.2); padding-bottom: 10px;">
+    <span>💡</span>
+    <span>福井県立恐竜博物館 子連れ見学のよくある質問（FAQ）</span>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 14px;">
+    <div style="background: rgba(0, 242, 255, 0.03); padding: 14px; border-radius: 4px; border-left: 3px solid var(--primary-neon);">
+      <h3 style="font-size: 14px; color: #fff; margin: 0 0 6px 0; font-weight: bold;">
+        Q. 見学の所要時間はどれくらいかかりますか？半日で回れますか？
+      </h3>
+      <p style="font-size: 13px; color: #cfe6eb; margin: 0; line-height: 1.7;">
+        幼児や小さな子ども連れの場合、メインの常設展示室（恐竜の世界・地球の科学・生命の歴史）をゆっくり回って<strong>約2〜3時間</strong>が目安です。館内レストランでのランチやお土産選びを含めると<strong>約3〜4時間（半日）</strong>で十分に満喫できます。化石発掘体験（野外恐竜博物館）にも参加する場合は、バス移動を含めてプラス約2時間（計5〜6時間）を見ておくと安心です。
+      </p>
+    </div>
+
+    <div style="background: rgba(0, 242, 255, 0.03); padding: 14px; border-radius: 4px; border-left: 3px solid #ffb700;">
+      <h3 style="font-size: 14px; color: #fff; margin: 0 0 6px 0; font-weight: bold;">
+        Q. 当日券は買えますか？事前予約は必須ですか？
+      </h3>
+      <p style="font-size: 13px; color: #cfe6eb; margin: 0; line-height: 1.7;">
+        原則として<strong>「日時指定の事前予約（WEBチケット購入）」が必須</strong>です。現地の窓口で当日券が販売されることもありますが、週末や連休、夏休み・春休みなどは予約枠が完売することが多いため、事前に公式サイト（アソビュー等）で入場日時を指定してチケットを確保しておくことを強くおすすめします。
+      </p>
+    </div>
+
+    <div style="background: rgba(0, 242, 255, 0.03); padding: 14px; border-radius: 4px; border-left: 3px solid var(--secondary-neon);">
+      <h3 style="font-size: 14px; color: #fff; margin: 0 0 6px 0; font-weight: bold;">
+        Q. ベビーカーの貸出はありますか？館内はベビーカーで回れますか？
+      </h3>
+      <p style="font-size: 13px; color: #cfe6eb; margin: 0; line-height: 1.7;">
+        はい。エントランス（3階総合案内）にて<strong>無料のベビーカー貸出</strong>が用意されています。館内は地下1階から最上階まで緩やかなスロープ（動線）と大型エレベーターが完備されており、段差を気にせずベビーカーのまま全展示エリアをスムーズに回ることができます。授乳室やおむつ交換台も完備されています。
+      </p>
+    </div>
+
+    <div style="background: rgba(0, 242, 255, 0.03); padding: 14px; border-radius: 4px; border-left: 3px solid #00ffaa;">
+      <h3 style="font-size: 14px; color: #fff; margin: 0 0 6px 0; font-weight: bold;">
+        Q. 混雑を避けるためのおすすめの曜日や時間帯はいつですか？
+      </h3>
+      <p style="font-size: 13px; color: #cfe6eb; margin: 0; line-height: 1.7;">
+        もっとも空いているおすすめのタイミングは<strong>「平日の月曜日または金曜日」の午前中（9時〜10時入場枠）</strong>です。土日祝日や連休は大混雑し周辺道路の渋滞も発生しますが、平日の朝一番であれば大迫力の恐竜骨格の最前列でじっくり記念撮影や観察が楽しめます。
+      </p>
+    </div>
+  </div>
+</section>
 
 <h2 class="article-section-title">終わりに：太古のロマンを家族みんなの最高の思い出に</h2>
 
