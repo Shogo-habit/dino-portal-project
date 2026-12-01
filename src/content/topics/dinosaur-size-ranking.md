@@ -459,11 +459,16 @@ faqs:
         タカラトミー アニア AL-04 ブラキオサウルス
       </a>
       <img src="//i.moshimo.com/af/i/impression?a_id=5603988&amp;p_id=54&amp;pc_id=54&amp;pl_id=616" alt="" loading="lazy" width="1" height="1" style="border: 0px; display: none;">
+      <a class="amazon-btn" href="https://af.moshimo.com/af/c/click?a_id=5603972&amp;p_id=170&amp;pc_id=185&amp;pl_id=4062&amp;url=https%3A%2F%2Fwww.amazon.co.jp%2Fs%3Fk%3D%25E3%2582%25A2%25E3%2583%258B%25E3%2582%25A2%2520AL-04%2520%25E3%2583%2596%25E3%2583%25A9%25E3%2582%25AD%25E3%2582%25AA%25E3%2582%25B5%25E3%2582%25A6%25E3%2583%25AB%25E3%2582%25B9" rel="nofollow sponsored noopener noreferrer" referrerpolicy="no-referrer-when-downgrade" target="_blank" attributionsrc>
+        <span>Amazonで見る</span>
+        <span class="btn-arrow">&raquo;</span>
+      </a>
       <a class="rakuten-btn" href="//af.moshimo.com/af/c/click?a_id=5603988&amp;p_id=54&amp;pc_id=54&amp;pl_id=616&amp;url=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E3%2582%25A2%25E3%2583%258B%25E3%2582%25A2%2520AL-04%2520%25E3%2583%2596%25E3%2583%25A9%25E3%2582%25AD%25E3%2582%25AA%25E3%2582%25B5%25E3%2582%25A6%25E3%2583%25AB%25E3%2582%25B9%2F" rel="nofollow" referrerpolicy="no-referrer-when-downgrade" target="_blank">
         <span>楽天市場で見る</span>
         <span class="btn-arrow">&raquo;</span>
       </a>
-    </div>
+          <img src="https://i.moshimo.com/af/i/impression?a_id=5603972&amp;p_id=170&amp;pc_id=185&amp;pl_id=4062" alt="" loading="lazy" width="1" height="1" style="border: 0px; display: none;">
+</div>
   </div>
 </div>
 
@@ -486,11 +491,16 @@ faqs:
         フェバリット｜Favorite 恐竜 ブラキオサウルス ビニールモデル
       </a>
       <img src="//i.moshimo.com/af/i/impression?a_id=5603988&amp;p_id=54&amp;pc_id=54&amp;pl_id=616" alt="" loading="lazy" width="1" height="1" style="border: 0px; display: none;">
+      <a class="amazon-btn" href="https://af.moshimo.com/af/c/click?a_id=5603972&amp;p_id=170&amp;pc_id=185&amp;pl_id=4062&amp;url=https%3A%2F%2Fwww.amazon.co.jp%2Fs%3Fk%3D%25E3%2583%2595%25E3%2582%25A7%25E3%2583%2590%25E3%2583%25AA%25E3%2583%2583%25E3%2583%2588%2520%25E3%2583%2596%25E3%2583%25A9%25E3%2582%25AD%25E3%2582%25AA%25E3%2582%25B5%25E3%2582%25A6%25E3%2583%25AB%25E3%2582%25B9%2520%25E3%2583%2593%25E3%2583%258B%25E3%2583%25BC%25E3%2583%25AB%25E3%2583%25A2%25E3%2583%2587%25E3%2583%25AB" rel="nofollow sponsored noopener noreferrer" referrerpolicy="no-referrer-when-downgrade" target="_blank" attributionsrc>
+        <span>Amazonで見る</span>
+        <span class="btn-arrow">&raquo;</span>
+      </a>
       <a class="rakuten-btn" href="//af.moshimo.com/af/c/click?a_id=5603988&amp;p_id=54&amp;pc_id=54&amp;pl_id=616&amp;url=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E3%2583%2595%25E3%2582%25A7%25E3%2583%2590%25E3%2583%25AA%25E3%2583%2583%25E3%2583%2588%2520%25E3%2583%2596%25E3%2583%25A9%25E3%2582%25AD%25E3%2582%25AA%25E3%2582%25B5%25E3%2582%25A6%25E3%2583%25AB%25E3%2582%25B9%2F" rel="nofollow" referrerpolicy="no-referrer-when-downgrade" target="_blank">
         <span>楽天市場で見る</span>
         <span class="btn-arrow">&raquo;</span>
       </a>
-    </div>
+          <img src="https://i.moshimo.com/af/i/impression?a_id=5603972&amp;p_id=170&amp;pc_id=185&amp;pl_id=4062" alt="" loading="lazy" width="1" height="1" style="border: 0px; display: none;">
+</div>
   </div>
 </div>
 

@@ -226,12 +226,17 @@ relatedSpecimens: ["stegosaurus","kentrosaurus","wuerhosaurus","miragaia"]
         <img src="//thumbnail.image.rakuten.co.jp/@0_mall/edion/cabinet/goods/ll/img_131/4904810496281_ll.jpg?_ex=128x128" alt="タカラトミー アニア AL-03 ステゴサウルス" style="border: none; margin-bottom: 10px;" /><br>
         <span style="font-size: 13px; font-weight: bold; color: var(--text-color);">アニア AL-03 ステゴサウルス</span>
       </a>
+      <a class="amazon-btn" href="https://af.moshimo.com/af/c/click?a_id=5603972&amp;p_id=170&amp;pc_id=185&amp;pl_id=4062&amp;url=https%3A%2F%2Fwww.amazon.co.jp%2Fdp%2FB085MS8V7M" rel="nofollow sponsored noopener noreferrer" referrerpolicy="no-referrer-when-downgrade" target="_blank" attributionsrc style="display: flex; align-items: center; justify-content: center; gap: 8px; padding: 10px; background: rgba(255, 153, 0, 0.12); border: 1px solid #ff9900; border-radius: 4px; color: #ffaa2b; font-weight: bold; text-decoration: none; transition: background 0.2s; font-size: 13px; margin-bottom: 8px;">
+        <span>Amazonで見る</span>
+        <span class="btn-arrow">&raquo;</span>
+      </a>
       <a class="rakuten-btn" href="//af.moshimo.com/af/c/click?a_id=5603988&amp;p_id=54&amp;pc_id=54&amp;pl_id=616&amp;url=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E3%2582%25A2%25E3%2583%258B%25E3%2582%25A2%2520AL-03%2520%25E3%2582%25B9%25E3%2583%2586%25E3%2582%25B4%25E3%2582%25A6%25E3%2583%25AB%25E3%2582%25B9%2F" rel="nofollow" referrerpolicy="no-referrer-when-downgrade" target="_blank" style="display: flex; align-items: center; justify-content: center; gap: 8px; padding: 10px; background: rgba(0, 242, 255, 0.15); border: 1px solid var(--primary-neon); border-radius: 4px; color: var(--primary-neon); font-weight: bold; text-decoration: none; transition: background 0.2s; margin-bottom: 10px;">
         <span>楽天市場で見る</span>
         <span class="btn-arrow">&raquo;</span>
       </a>
       <img src="//i.moshimo.com/af/i/impression?a_id=5603988&amp;p_id=54&amp;pc_id=54&amp;pl_id=616" alt="" loading="lazy" width="1" height="1" style="border: 0px; display: block; margin: 0 auto;">
-    </div>
+          <img src="https://i.moshimo.com/af/i/impression?a_id=5603972&amp;p_id=170&amp;pc_id=185&amp;pl_id=4062" alt="" loading="lazy" width="1" height="1" style="border: 0px; display: none;">
+</div>
   </div>
 </div>
 

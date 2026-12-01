@@ -25,7 +25,17 @@
 
 ---
 
+- [ ] **【収益化拡張 Phase 3】お宝記事・高需要ジャンルへのAmazon／楽天個別商品マッピング拡充**
+  - アクセス上位トピック（最強恐竜ランキング、人気恐竜ランキング、T-REX羽毛、プテラノドン、映画『ジュラシック・ワールド：リバース』検証等）に対し、テーマ直結の図鑑・フィギュア・関連書籍を `DINO_AFFILIATE_MAP` へ個別登録。
+  - 12/8以降の定期点検にて、もしも管理画面の「Amazon vs 楽天」クリック数・発生件数を比較分析。
+
 ## ✅ 完了済みタスク (Done)
+
+- [x] **【収益化基盤 Phase 1 & 2】もしもアフィリエイト経由 Amazon.co.jp 全サイト一括展開（図鑑381種＋トピック41記事）** (2026/12/01 完了)
+  - **プロモーション設定**: Amazon固有広告ID（`a_id=5603972`, `p_id=170`, `pc_id=185`, `pl_id=4062`）を `src/data/affiliate.ts` の `MOSHIMO_AMAZON_ID` およびインプレッションURLに設定し、汎用検索URL生成関数 `buildAmazonSearchUrl` を新設。
+  - **Phase 1（全ページ共通コンポーネント）**: `src/components/AffiliateSection.astro` を2ボタン並列HUD（「Amazon」ネオンオレンジ / 「楽天市場」ネオングリーン）へ刷新し、全図鑑381ページおよび全トピック記事下部へ自動展開。`rel="nofollow sponsored noopener noreferrer"` ＆ `attributionsrc` を完全付与。
+  - **Phase 2（記事本文インラインカード）**: `src/styles/global.css` に `.amazon-btn` スタイルを追加し、主要15トピック記事内のインライン商品カード全27箇所へ「Amazonで見る」ボタンおよびAmazon計測用インプレッションタグを一括実装。
+  - **検証完了**: 全443ページの静的HTMLビルドおよび生成HTML内の全Amazonリンク（図鑑381ページ・トピック41記事・計123リンク）の正常出力を自動検証完了。
 
 - [x] **【図鑑詳細ページ・ピラー誘導網の完全整備】ジュラ紀・白亜紀・肉食恐竜への特設HUDピラー誘導バナー実装** (2026/11/29 完了)
   - **背景**: 三畳紀（全36種）および草食恐竜（全177種）で先行実装されていた特設HUDピラーバナーを、「ジュラ紀（`jurassic-period-notice-banner`）」「白亜紀（`cretaceous-period-notice-banner`）」「肉食恐竜（`carnivore-notice-banner`）」の個別図鑑詳細ページへ全面展開。

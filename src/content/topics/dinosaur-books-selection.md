@@ -51,12 +51,17 @@ relatedSpecimens: ["tyrannosaurus","triceratops"]
         <img src="//thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/3118/9784092173118_1_24.jpg?_ex=128x128" alt="小学館の図鑑NEO 恐竜" style="border: none;" /><br>
         小学館の図鑑NEO 恐竜 [新版] DVD付き
       </a>
+      <a class="amazon-btn" href="https://af.moshimo.com/af/c/click?a_id=5603972&amp;p_id=170&amp;pc_id=185&amp;pl_id=4062&amp;url=https%3A%2F%2Fwww.amazon.co.jp%2Fdp%2F4092173111" rel="nofollow sponsored noopener noreferrer" referrerpolicy="no-referrer-when-downgrade" target="_blank" attributionsrc>
+        <span>Amazonで見る</span>
+        <span class="btn-arrow">&raquo;</span>
+      </a>
       <a class="rakuten-btn" href="https://af.moshimo.com/af/c/click?a_id=5603988&amp;p_id=54&amp;pc_id=54&amp;pl_id=616&amp;url=https%3A%2F%2Fitem.rakuten.co.jp%2Fbook%2F12781560%2F&amp;m=http%3A%2F%2Fm.rakuten.co.jp%2Fbook%2Fi%2F16942437%2F" rel="nofollow" referrerpolicy="no-referrer-when-downgrade" target="_blank">
         <span>楽天市場で見る</span>
         <span class="btn-arrow">&raquo;</span>
       </a>
       <img src="https://i.moshimo.com/af/i/impression?a_id=5603988&amp;p_id=54&amp;pc_id=54&amp;pl_id=616" alt="" loading="lazy" width="1" height="1" style="border: 0px;">
-    </div>
+          <img src="https://i.moshimo.com/af/i/impression?a_id=5603972&amp;p_id=170&amp;pc_id=185&amp;pl_id=4062" alt="" loading="lazy" width="1" height="1" style="border: 0px; display: none;">
+</div>
   </div>
 </div>
 
@@ -80,12 +85,17 @@ relatedSpecimens: ["tyrannosaurus","triceratops"]
         <img src="//thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/9678/9784065369678.jpg?_ex=128x128" alt="講談社の動く図鑑MOVE 恐竜" style="border: none;" /><br>
         講談社の動く図鑑MOVE 恐竜 [新訂二版] DVD付き
       </a>
+      <a class="amazon-btn" href="https://af.moshimo.com/af/c/click?a_id=5603972&amp;p_id=170&amp;pc_id=185&amp;pl_id=4062&amp;url=https%3A%2F%2Fwww.amazon.co.jp%2Fdp%2F4065369676" rel="nofollow sponsored noopener noreferrer" referrerpolicy="no-referrer-when-downgrade" target="_blank" attributionsrc>
+        <span>Amazonで見る</span>
+        <span class="btn-arrow">&raquo;</span>
+      </a>
       <a class="rakuten-btn" href="https://af.moshimo.com/af/c/click?a_id=5603988&amp;p_id=54&amp;pc_id=54&amp;pl_id=616&amp;url=https%3A%2F%2Fitem.rakuten.co.jp%2Fbook%2F17998141%2F&amp;m=http%3A%2F%2Fm.rakuten.co.jp%2Fbook%2Fi%2F21381007%2F" rel="nofollow" referrerpolicy="no-referrer-when-downgrade" target="_blank">
         <span>楽天市場で見る</span>
         <span class="btn-arrow">&raquo;</span>
       </a>
       <img src="https://i.moshimo.com/af/i/impression?a_id=5603988&amp;p_id=54&amp;pc_id=54&amp;pl_id=616" alt="" loading="lazy" width="1" height="1" style="border: 0px;">
-    </div>
+          <img src="https://i.moshimo.com/af/i/impression?a_id=5603972&amp;p_id=170&amp;pc_id=185&amp;pl_id=4062" alt="" loading="lazy" width="1" height="1" style="border: 0px; display: none;">
+</div>
   </div>
 </div>
 
@@ -109,12 +119,17 @@ relatedSpecimens: ["tyrannosaurus","triceratops"]
         <img src="//thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/1845/9784052051845_1_2.jpg?_ex=128x128" alt="学研の図鑑LIVE 恐竜" style="border: none;" /><br>
         学研の図鑑LIVE 恐竜 新版 DVD付き
       </a>
+      <a class="amazon-btn" href="https://af.moshimo.com/af/c/click?a_id=5603972&amp;p_id=170&amp;pc_id=185&amp;pl_id=4062&amp;url=https%3A%2F%2Fwww.amazon.co.jp%2Fdp%2F4052051848" rel="nofollow sponsored noopener noreferrer" referrerpolicy="no-referrer-when-downgrade" target="_blank" attributionsrc>
+        <span>Amazonで見る</span>
+        <span class="btn-arrow">&raquo;</span>
+      </a>
       <a class="rakuten-btn" href="https://af.moshimo.com/af/c/click?a_id=5603988&amp;p_id=54&amp;pc_id=54&amp;pl_id=616&amp;url=https%3A%2F%2Fitem.rakuten.co.jp%2Fbook%2F17125134%2F&amp;m=http%3A%2F%2Fm.rakuten.co.jp%2Fbook%2Fi%2F20648276%2F" rel="nofollow" referrerpolicy="no-referrer-when-downgrade" target="_blank">
         <span>楽天市場で見る</span>
         <span class="btn-arrow">&raquo;</span>
       </a>
       <img src="https://i.moshimo.com/af/i/impression?a_id=5603988&amp;p_id=54&amp;pc_id=54&amp;pl_id=616" alt="" loading="lazy" width="1" height="1" style="border: 0px;">
-    </div>
+          <img src="https://i.moshimo.com/af/i/impression?a_id=5603972&amp;p_id=170&amp;pc_id=185&amp;pl_id=4062" alt="" loading="lazy" width="1" height="1" style="border: 0px; display: none;">
+</div>
   </div>
 </div>
 
@@ -138,12 +153,17 @@ relatedSpecimens: ["tyrannosaurus","triceratops"]
         <img src="//thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/4863/9784591134863.jpg?_ex=128x128" alt="" style="border: none;" /><br>
         恐竜 （ポプラディア大図鑑WONDA） [ 真鍋真 ]
       </a>
+      <a class="amazon-btn" href="https://af.moshimo.com/af/c/click?a_id=5603972&amp;p_id=170&amp;pc_id=185&amp;pl_id=4062&amp;url=https%3A%2F%2Fwww.amazon.co.jp%2Fs%3Fk%3D%25E3%2583%259D%25E3%2583%2597%25E3%2583%25A9%25E3%2583%2587%25E3%2582%25A3%25E3%2582%25A2%25E5%25A4%25A7%25E5%259B%25B3%25E9%2591%2591WONDA%2520%25E6%2581%2590%25E7%25AB%259C" rel="nofollow sponsored noopener noreferrer" referrerpolicy="no-referrer-when-downgrade" target="_blank" attributionsrc>
+        <span>Amazonで見る</span>
+        <span class="btn-arrow">&raquo;</span>
+      </a>
       <a class="rakuten-btn" href="//af.moshimo.com/af/c/click?a_id=5603988&amp;p_id=54&amp;pc_id=54&amp;pl_id=616&amp;url=https%3A%2F%2Fitem.rakuten.co.jp%2Fbook%2F12270591%2F&amp;m=http%3A%2F%2Fm.rakuten.co.jp%2Fbook%2Fi%2F16386317%2F" rel="nofollow" referrerpolicy="no-referrer-when-downgrade" target="_blank">
         <span>楽天市場で見る</span>
         <span class="btn-arrow">&raquo;</span>
       </a>
       <img src="//i.moshimo.com/af/i/impression?a_id=5603988&amp;p_id=54&amp;pc_id=54&amp;pl_id=616" alt="" loading="lazy" width="1" height="1" style="border: 0px;">
-    </div>
+          <img src="https://i.moshimo.com/af/i/impression?a_id=5603972&amp;p_id=170&amp;pc_id=185&amp;pl_id=4062" alt="" loading="lazy" width="1" height="1" style="border: 0px; display: none;">
+</div>
   </div>
 </div>
 
@@ -167,12 +187,17 @@ relatedSpecimens: ["tyrannosaurus","triceratops"]
         <img src="//thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/5714/9784052045714.jpg?_ex=128x128" alt="恐竜最強王図鑑" style="border: none;" /><br>
         恐竜最強王図鑑 （最強王図鑑シリーズ）
       </a>
+      <a class="amazon-btn" href="https://af.moshimo.com/af/c/click?a_id=5603972&amp;p_id=170&amp;pc_id=185&amp;pl_id=4062&amp;url=https%3A%2F%2Fwww.amazon.co.jp%2Fdp%2F4052045716" rel="nofollow sponsored noopener noreferrer" referrerpolicy="no-referrer-when-downgrade" target="_blank" attributionsrc>
+        <span>Amazonで見る</span>
+        <span class="btn-arrow">&raquo;</span>
+      </a>
       <a class="rakuten-btn" href="https://af.moshimo.com/af/c/click?a_id=5603988&amp;p_id=54&amp;pc_id=54&amp;pl_id=616&amp;url=https%3A%2F%2Fitem.rakuten.co.jp%2Fbook%2F14546615%2F&amp;m=http%3A%2F%2Fm.rakuten.co.jp%2Fbook%2Fi%2F18265139%2F" rel="nofollow" referrerpolicy="no-referrer-when-downgrade" target="_blank">
         <span>楽天市場で見る</span>
         <span class="btn-arrow">&raquo;</span>
       </a>
       <img src="https://i.moshimo.com/af/i/impression?a_id=5603988&amp;p_id=54&amp;pc_id=54&amp;pl_id=616" alt="" loading="lazy" width="1" height="1" style="border: 0px;">
-    </div>
+          <img src="https://i.moshimo.com/af/i/impression?a_id=5603972&amp;p_id=170&amp;pc_id=185&amp;pl_id=4062" alt="" loading="lazy" width="1" height="1" style="border: 0px; display: none;">
+</div>
   </div>
 </div>
 

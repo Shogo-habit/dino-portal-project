@@ -12,18 +12,28 @@ export interface AffiliateProduct {
     impressionUrl?: string;       // インプレッション計測用URL (任意)
 }
 
-// もしもアフィリエイトの広告ID。Amazonおよび楽天の提携承認後に、取得したID（7桁前後の数値。例: "1234567"）を設定します。
-// ※同じ「もしもアフィリエイト」のアカウントであれば、Amazonも楽天も基本的に共通のアカウントIDになります。
-export const MOSHIMO_AMAZON_ID = "";
+// もしもアフィリエイトの広告ID（プロモーションごとに固有のa_idが発行されます）
+export const MOSHIMO_AMAZON_ID = "5603972";
 export const MOSHIMO_RAKUTEN_ID = "5603988";
 
-// Amazon用アフィリエイトリンク生成（旧互換名）
+// もしもアフィリエイト Amazonプロモーション用インプレッション計測URL
+export const MOSHIMO_AMAZON_IMPRESSION_URL = `https://i.moshimo.com/af/i/impression?a_id=${MOSHIMO_AMAZON_ID}&p_id=170&pc_id=185&pl_id=4062`;
+
+// Amazon用アフィリエイトリンク生成（商品個別URL・検索URL共通）
 export function buildAffiliateUrl(amazonUrl: string): string {
     if (!MOSHIMO_AMAZON_ID) {
         return amazonUrl; // IDが未設定の場合は通常のAmazonURLを返す
     }
     const encodedUrl = encodeURIComponent(amazonUrl);
+    // もしもアフィリエイトAmazonプロモーションID (p_id=170, pc_id=185, pl_id=4062)
     return `https://af.moshimo.com/af/c/click?a_id=${MOSHIMO_AMAZON_ID}&p_id=170&pc_id=185&pl_id=4062&url=${encodedUrl}`;
+}
+
+// Amazon用アフィリエイトリンク生成（検索キーワードから自動生成）
+export function buildAmazonSearchUrl(searchQuery: string): string {
+    const cleanedQuery = searchQuery.replace(/[\(\)\[\]【】｜\|]/g, ' ').replace(/\s+/g, ' ').trim();
+    const defaultAmazonUrl = `https://www.amazon.co.jp/s?k=${encodeURIComponent(cleanedQuery)}`;
+    return buildAffiliateUrl(defaultAmazonUrl);
 }
 
 // 楽天市場用アフィリエイトリンク生成（検索キーワードから自動生成）
@@ -287,7 +297,7 @@ export const DINO_AFFILIATE_MAP: Record<string, AffiliateProduct[]> = {
             type: "figure",
             badgeText: "PRECISION MODEL",
             imageUrl: "https://thumbnail.image.rakuten.co.jp/@0_mall/yamada-denki/cabinet/a07000135/7597417013.jpg?_ex=300x300",
-            affiliateUrl: buildRakutenAffiliateUrl("アニア AL-04 ブラキオサウルス"),
+            affiliateUrl: buildAmazonSearchUrl("アニア AL-04 ブラキオサウルス"),
             priceText: "PRICE: ¥1,100 (税込)",
             details: ["タカラトミー公式", "首・尻尾が連動可動", "ラージサイズ定番モデル"],
             rakutenAffiliateUrl: buildRakutenAffiliateUrl("アニア AL-04 ブラキオサウルス"),
@@ -300,7 +310,7 @@ export const DINO_AFFILIATE_MAP: Record<string, AffiliateProduct[]> = {
             type: "figure",
             badgeText: "SOFT VINYL MODEL",
             imageUrl: "https://thumbnail.image.rakuten.co.jp/@0_mall/biccamera/cabinet/product/2975/00000002388316_a01.jpg?_ex=300x300",
-            affiliateUrl: buildRakutenAffiliateUrl("フェバリット ブラキオサウルス"),
+            affiliateUrl: buildAmazonSearchUrl("フェバリット ブラキオサウルス ビニールモデル"),
             priceText: "PRICE: ¥1,760 (税込)",
             details: ["古生物造形家・荒木一成氏監修", "全長約49cmのビッグサイズ", "柔らかいソフビ素材で安全・頑丈"],
             rakutenAffiliateUrl: buildRakutenAffiliateUrl("フェバリット ブラキオサウルス"),
@@ -315,7 +325,7 @@ export const DINO_AFFILIATE_MAP: Record<string, AffiliateProduct[]> = {
             type: "figure",
             badgeText: "SUPER BIG FIGURE",
             imageUrl: "https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/0620/0194735270620.jpg?_ex=300x300",
-            affiliateUrl: buildRakutenAffiliateUrl("マテル ジュラシックワールド モササウルス"),
+            affiliateUrl: buildAmazonSearchUrl("マテル ジュラシックワールド スーパービッグ モササウルス"),
             priceText: "PRICE: オープン価格",
             details: ["全長約99cmの大迫力サイズ", "ミニフィギュアを飲み込むギミック搭載", "お腹を開けると飲み込んだフィギュアが出てくる構造"],
             rakutenAffiliateUrl: buildRakutenAffiliateUrl("マテル ジュラシックワールド モササウルス"),
@@ -328,7 +338,7 @@ export const DINO_AFFILIATE_MAP: Record<string, AffiliateProduct[]> = {
             type: "goods",
             badgeText: "LEGO TOY",
             imageUrl: "https://thumbnail.image.rakuten.co.jp/@0_mall/benelic-lcs/cabinet/jurassicworld/76974_01.jpg?_ex=300x300",
-            affiliateUrl: buildRakutenAffiliateUrl("レゴ モササウルス"),
+            affiliateUrl: buildAmazonSearchUrl("レゴ ジュラシックワールド モササウルス 76974"),
             priceText: "PRICE: オープン価格",
             details: ["組み立て式のリアルなモササウルスフィギュア", "関節可動で様々な遊泳ポーズを再現可能", "レゴ公式ジュラシック・ワールドセット"],
             rakutenAffiliateUrl: buildRakutenAffiliateUrl("レゴ モササウルス"),

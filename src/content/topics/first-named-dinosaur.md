@@ -223,12 +223,17 @@ relatedSpecimens: ["megalosaurus","iguanodon","hylaeosaurus","wakinosaurus"]
         <img src="//thumbnail.image.rakuten.co.jp/@0_mall/soprano/cabinet/00473136/fdw-018-1.jpg?_ex=128x128" alt="フェバリット 恐竜フィギュアダイナソー ソフトモデルイグアノドン" style="border: none; margin-bottom: 10px;" /><br>
         <span style="font-size: 13px; font-weight: bold; color: var(--text-color);">フェバリット 恐竜フィギュアダイナソー ソフトモデルイグアノドン</span>
       </a>
+      <a class="amazon-btn" href="https://af.moshimo.com/af/c/click?a_id=5603972&amp;p_id=170&amp;pc_id=185&amp;pl_id=4062&amp;url=https%3A%2F%2Fwww.amazon.co.jp%2Fs%3Fk%3D%25E3%2583%2595%25E3%2582%25A7%25E3%2583%2590%25E3%2583%25AA%25E3%2583%2583%25E3%2583%2588%2520%25E3%2582%25A4%25E3%2582%25B0%25E3%2582%25A2%25E3%2583%258E%25E3%2583%2589%25E3%2583%25B3%2520%25E3%2582%25BD%25E3%2583%2595%25E3%2583%2588%25E3%2583%25A2%25E3%2583%2587%25E3%2583%25AB" rel="nofollow sponsored noopener noreferrer" referrerpolicy="no-referrer-when-downgrade" target="_blank" attributionsrc style="display: flex; align-items: center; justify-content: center; gap: 8px; padding: 10px; background: rgba(255, 153, 0, 0.12); border: 1px solid #ff9900; border-radius: 4px; color: #ffaa2b; font-weight: bold; text-decoration: none; transition: background 0.2s; font-size: 13px; margin-bottom: 8px;">
+        <span>Amazonで見る</span>
+        <span class="btn-arrow">&raquo;</span>
+      </a>
       <a class="rakuten-btn" href="//af.moshimo.com/af/c/click?a_id=5603988&amp;p_id=54&amp;pc_id=54&amp;pl_id=616&amp;url=https%3A%2F%2Fitem.rakuten.co.jp%2Fsoprano%2Ffdw-018%2F&amp;m=http%3A%2F%2Fm.rakuten.co.jp%2Fsoprano%2Fi%2F10021767%2F" rel="nofollow" referrerpolicy="no-referrer-when-downgrade" target="_blank" style="display: flex; align-items: center; justify-content: center; gap: 8px; padding: 10px; background: rgba(0, 242, 255, 0.15); border: 1px solid var(--primary-neon); border-radius: 4px; color: var(--primary-neon); font-weight: bold; text-decoration: none; transition: background 0.2s; margin-bottom: 10px;">
         <span>楽天市場で見る</span>
         <span class="btn-arrow">&raquo;</span>
       </a>
       <img src="//i.moshimo.com/af/i/impression?a_id=5603988&amp;p_id=54&amp;pc_id=54&amp;pl_id=616" alt="" loading="lazy" width="1" height="1" style="border: 0px; display: block; margin: 0 auto;">
-    </div>
+          <img src="https://i.moshimo.com/af/i/impression?a_id=5603972&amp;p_id=170&amp;pc_id=185&amp;pl_id=4062" alt="" loading="lazy" width="1" height="1" style="border: 0px; display: none;">
+</div>
   </div>
 
 </div>
