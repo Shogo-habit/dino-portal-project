@@ -10,9 +10,10 @@ import {
 
 interface Props {
     dinoId: string;
+    isTopic?: boolean;
 }
 
-const { dinoId } = Astro.props;
+const { dinoId, isTopic = false } = Astro.props;
 
 // アフィリエイト製品の抽出ロジック（常に3つ表示）
 let products: AffiliateProduct[] = [];
@@ -44,7 +45,11 @@ for (const defaultProduct of DEFAULT_AFFILIATE_PRODUCTS) {
 <section class="affiliate-container">
     <div class="affiliate-header">
         <h3 class="header-title">おすすめ商品紹介</h3>
-        <p class="header-subtitle">RECOMMENDED MODELS & LITERATURE FOR FOSSIL SPECIES: {dinoId.toUpperCase()}</p>
+        <p class="header-subtitle">
+            {isTopic
+                ? 'この記事のテーマに関連する厳選図鑑・フィギュア（Amazon・楽天市場）'
+                : 'この古生物に関連する厳選図鑑・フィギュア（Amazon・楽天市場）'}
+        </p>
     </div>
 
     <div class="affiliate-grid">

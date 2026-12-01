@@ -25,8 +25,12 @@ const relatedDinos = (topic.relatedSpecimens || []).map(specimenId => {
     return dEntry ? dEntry.data : null;
 }).filter(Boolean);
 
-// Determine affiliate target ID (use topic ID if custom map exists, otherwise fallback to related specimen)
-const affiliateId = DINO_AFFILIATE_MAP[topic.id] ? topic.id : (topic.relatedSpecimens && topic.relatedSpecimens.length > 0 ? topic.relatedSpecimens[0] : null);
+// Determine affiliate target ID (use topic/entry ID if custom map exists, otherwise fallback to related specimen)
+const affiliateId = DINO_AFFILIATE_MAP[topic.id]
+    ? topic.id
+    : DINO_AFFILIATE_MAP[entry.id]
+        ? entry.id
+        : (topic.relatedSpecimens && topic.relatedSpecimens.length > 0 ? topic.relatedSpecimens[0] : 'default');
 
 // ISO 8601 formatted date
 const isoDate = topic.date.replace(/\./g, '-');
@@ -133,7 +137,7 @@ const pageSchemas = faqSchema ? [articleSchema, faqSchema] : articleSchema;
         <AuthorBox lastUpdated={topic.date} />
 
         {affiliateId && (
-            <AffiliateSection dinoId={affiliateId} />
+            <AffiliateSection dinoId={affiliateId} isTopic={true} />
         )}
         
         {relatedDinos.length > 0 && (
