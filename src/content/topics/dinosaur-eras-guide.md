@@ -310,7 +310,7 @@ faqs:
     <div class="toy-affiliate-card">
       <div class="hud-corner top-left" style="position: absolute; top: -1px; left: -1px; width: 6px; height: 6px; border-top: 1px solid var(--primary-neon); border-left: 1px solid var(--primary-neon);"></div>
       <div class="hud-corner bottom-right" style="position: absolute; bottom: -1px; right: -1px; width: 6px; height: 6px; border-bottom: 1px solid var(--primary-neon); border-right: 1px solid var(--primary-neon);"></div>
-      <a class="toy-link" href="//af.moshimo.com/af/c/click?a_id=5603988&amp;p_id=54&amp;pc_id=54&amp;pl_id=616&amp;url=https%3A%2F%2Fitem.rakuten.co.jp%2Fbook%2F17821338%2F&amp;m=http%3A%2F%2Fm.rakuten.co.jp%2Fbook%2Fi%2F21227927%2F" rel="nofollow" referrerpolicy="no-referrer-when-downgrade" target="_blank">
+      <a class="toy-link" href="https://af.moshimo.com/af/c/click?a_id=5603988&amp;p_id=54&amp;pc_id=54&amp;pl_id=616&amp;url=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E3%2583%2597%25E3%2583%25A9%25E3%2583%258E%25E3%2582%25B5%25E3%2582%25A6%25E3%2583%25AB%25E3%2582%25B9%2520%25E3%2583%2586%25E3%2582%25A3%25E3%2583%25A9%25E3%2583%258E%25E3%2582%25B5%25E3%2582%25A6%25E3%2583%25AB%25E3%2582%25B9%2F" rel="nofollow" referrerpolicy="no-referrer-when-downgrade" target="_blank">
         <img src="//thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/2622/4573102642622.jpg?_ex=128x128" alt="" style="border: none;" /><br>
         プラノサウルス ティラノサウルス (プラモデル)
       </a>
@@ -318,7 +318,7 @@ faqs:
         <span>Amazonで見る</span>
         <span class="btn-arrow">&raquo;</span>
       </a>
-      <a class="rakuten-btn" href="//af.moshimo.com/af/c/click?a_id=5603988&amp;p_id=54&amp;pc_id=54&amp;pl_id=616&amp;url=https%3A%2F%2Fitem.rakuten.co.jp%2Fbook%2F17821338%2F&amp;m=http%3A%2F%2Fm.rakuten.co.jp%2Fbook%2Fi%2F21227927%2F" rel="nofollow" referrerpolicy="no-referrer-when-downgrade" target="_blank">
+      <a class="rakuten-btn" href="https://af.moshimo.com/af/c/click?a_id=5603988&amp;p_id=54&amp;pc_id=54&amp;pl_id=616&amp;url=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E3%2583%2597%25E3%2583%25A9%25E3%2583%258E%25E3%2582%25B5%25E3%2582%25A6%25E3%2583%25AB%25E3%2582%25B9%2520%25E3%2583%2586%25E3%2582%25A3%25E3%2583%25A9%25E3%2583%258E%25E3%2582%25B5%25E3%2582%25A6%25E3%2583%25AB%25E3%2582%25B9%2F" rel="nofollow" referrerpolicy="no-referrer-when-downgrade" target="_blank">
         <span>楽天市場で見る</span>
         <span class="btn-arrow">&raquo;</span>
       </a>

@@ -39,7 +39,7 @@ export function buildAmazonSearchUrl(searchQuery: string): string {
 
 // 楽天市場用アフィリエイトリンク生成（検索キーワードから自動生成）
 export function buildRakutenAffiliateUrl(searchQuery: string): string {
-    const cleanedQuery = searchQuery.replace(/[\(\)\[\]]/g, ' ').trim(); // 記号を除去して検索精度を高める
+    const cleanedQuery = searchQuery.replace(/[\(\)\[\]【】｜\|]/g, ' ').replace(/\s+/g, ' ').trim(); // 記号を除去して検索精度を高める
     const defaultRakutenUrl = `https://search.rakuten.co.jp/search/mall/${encodeURIComponent(cleanedQuery)}/`;
     if (!MOSHIMO_RAKUTEN_ID) {
         return defaultRakutenUrl; // IDが未設定の場合は通常の楽天市場の検索結果URLを返す
@@ -59,10 +59,10 @@ const PRODUCT_CATALOG = {
         type: "book" as const,
         badgeText: "ARCHIVAL BOOK",
         imageUrl: "https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/5714/9784052045714.jpg?_ex=300x300",
-        affiliateUrl: buildAffiliateUrl("https://www.amazon.co.jp/dp/4052045718"),
+        affiliateUrl: buildAmazonSearchUrl("恐竜最強王図鑑"),
         priceText: "PRICE: ¥968 (税込)",
         details: ["バトルシミュレーション形式", "トーナメント対決構成", "小学生に大人気の読書入門書"],
-        rakutenAffiliateUrl: "https://af.moshimo.com/af/c/click?a_id=5603988&p_id=54&pc_id=54&pl_id=616&url=https%3A%2F%2Fitem.rakuten.co.jp%2Fbook%2F14546615%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fbook%2Fi%2F18265139%2F",
+        rakutenAffiliateUrl: buildRakutenAffiliateUrl("恐竜最強王図鑑"),
         impressionUrl: MOSHIMO_RAKUTEN_IMPRESSION_URL
     },
     bookNeo: {
@@ -72,10 +72,10 @@ const PRODUCT_CATALOG = {
         type: "book" as const,
         badgeText: "ARCHIVAL BOOK",
         imageUrl: "https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/3118/9784092173118_1_24.jpg?_ex=300x300",
-        affiliateUrl: buildAffiliateUrl("https://www.amazon.co.jp/dp/4092173113"),
+        affiliateUrl: buildAmazonSearchUrl("小学館の図鑑NEO 新版 恐竜 DVD付き"),
         priceText: "PRICE: ¥2,200 (税込)",
         details: ["最新恐竜データ400種以上", "ドラえもんDVD付き（約70分）", "実物化石写真が豊富で学習に最適"],
-        rakutenAffiliateUrl: "https://af.moshimo.com/af/c/click?a_id=5603988&p_id=54&pc_id=54&pl_id=616&url=https%3A%2F%2Fitem.rakuten.co.jp%2Fbook%2F12781560%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fbook%2Fi%2F16942437%2F",
+        rakutenAffiliateUrl: buildRakutenAffiliateUrl("小学館の図鑑NEO 新版 恐竜 DVD付き"),
         impressionUrl: MOSHIMO_RAKUTEN_IMPRESSION_URL
     },
     bookMove: {
@@ -85,10 +85,10 @@ const PRODUCT_CATALOG = {
         type: "book" as const,
         badgeText: "ARCHIVAL BOOK",
         imageUrl: "https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/9678/9784065369678.jpg?_ex=300x300",
-        affiliateUrl: buildAffiliateUrl("https://www.amazon.co.jp/dp/4065369673"),
+        affiliateUrl: buildAmazonSearchUrl("講談社の動く図鑑MOVE 恐竜 新訂二版"),
         priceText: "PRICE: ¥2,200 (税込)",
         details: ["掲載種数：約320種", "NHKスペシャルDVD付き（約60分）", "大迫力の生態・戦闘イラスト"],
-        rakutenAffiliateUrl: "https://af.moshimo.com/af/c/click?a_id=5603988&p_id=54&pc_id=54&pl_id=616&url=https%3A%2F%2Fitem.rakuten.co.jp%2Fbook%2F17998141%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fbook%2Fi%2F21381007%2F",
+        rakutenAffiliateUrl: buildRakutenAffiliateUrl("講談社の動く図鑑MOVE 恐竜 新訂二版"),
         impressionUrl: MOSHIMO_RAKUTEN_IMPRESSION_URL
     },
     bookLive: {
@@ -98,10 +98,10 @@ const PRODUCT_CATALOG = {
         type: "book" as const,
         badgeText: "ARCHIVAL BOOK",
         imageUrl: "https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/1845/9784052051845_1_2.jpg?_ex=300x300",
-        affiliateUrl: buildAffiliateUrl("https://www.amazon.co.jp/dp/405205184X"),
+        affiliateUrl: buildAmazonSearchUrl("学研の図鑑LIVE 恐竜 新版"),
         priceText: "PRICE: ¥2,420 (税込)",
         details: ["掲載種数：約350種", "BBCドキュメンタリーDVD付き", "スマホ連動の3DCG・AR機能搭載"],
-        rakutenAffiliateUrl: "https://af.moshimo.com/af/c/click?a_id=5603988&p_id=54&pc_id=54&pl_id=616&url=https%3A%2F%2Fitem.rakuten.co.jp%2Fbook%2F17125134%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fbook%2Fi%2F20648276%2F",
+        rakutenAffiliateUrl: buildRakutenAffiliateUrl("学研の図鑑LIVE 恐竜 新版"),
         impressionUrl: MOSHIMO_RAKUTEN_IMPRESSION_URL
     },
     bookLiveTrex: {
@@ -111,10 +111,10 @@ const PRODUCT_CATALOG = {
         type: "book" as const,
         badgeText: "ARCHIVAL BOOK",
         imageUrl: "https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/1073/9784052061073_1_2.jpg?_ex=300x300",
-        affiliateUrl: buildAffiliateUrl("https://www.amazon.co.jp/dp/4052061071"),
+        affiliateUrl: buildAmazonSearchUrl("学研の図鑑LIVE エクストリーム ティラノサウルス"),
         priceText: "PRICE: ¥2,420 (税込)",
         details: ["1冊丸ごとティラノサウルス特化", "羽毛・咬合力・前足の最新知見を網羅", "ティラノサウルス上科約30種を完全収録"],
-        rakutenAffiliateUrl: "https://af.moshimo.com/af/c/click?a_id=5603988&p_id=54&pc_id=54&pl_id=616&url=https%3A%2F%2Fitem.rakuten.co.jp%2Fbook%2F18330036%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fbook%2Fi%2F21693053%2F",
+        rakutenAffiliateUrl: buildRakutenAffiliateUrl("学研の図鑑LIVE エクストリーム ティラノサウルス"),
         impressionUrl: MOSHIMO_RAKUTEN_IMPRESSION_URL
     },
     bookWonda: {
@@ -127,7 +127,7 @@ const PRODUCT_CATALOG = {
         affiliateUrl: buildAmazonSearchUrl("ポプラディア大図鑑WONDA 恐竜"),
         priceText: "PRICE: ¥2,200 (税込)",
         details: ["国立科学博物館・真鍋真氏監修", "日本の恐竜・発掘史コラムが充実", "親しみやすいビジュアル構成"],
-        rakutenAffiliateUrl: "https://af.moshimo.com/af/c/click?a_id=5603988&p_id=54&pc_id=54&pl_id=616&url=https%3A%2F%2Fitem.rakuten.co.jp%2Fbook%2F12270591%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fbook%2Fi%2F16386317%2F",
+        rakutenAffiliateUrl: buildRakutenAffiliateUrl("ポプラディア大図鑑WONDA 恐竜"),
         impressionUrl: MOSHIMO_RAKUTEN_IMPRESSION_URL
     },
     bookGet: {
@@ -137,10 +137,10 @@ const PRODUCT_CATALOG = {
         type: "book" as const,
         badgeText: "AGE & REGION GUIDE",
         imageUrl: "https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/0572/9784041090572.jpg?_ex=300x300",
-        affiliateUrl: buildAffiliateUrl("https://www.amazon.co.jp/dp/4041090571"),
+        affiliateUrl: buildAmazonSearchUrl("角川の集める図鑑GET 恐竜"),
         priceText: "PRICE: ¥2,200 (税込)",
         details: ["小林快次先生監修", "生息年代と地域ごとに紹介", "考える力を育むナゾトキ図鑑"],
-        rakutenAffiliateUrl: buildRakutenAffiliateUrl("角川の集める図鑑GET！ 恐竜"),
+        rakutenAffiliateUrl: buildRakutenAffiliateUrl("角川の集める図鑑GET 恐竜"),
         impressionUrl: MOSHIMO_RAKUTEN_IMPRESSION_URL
     },
     bookHakken: {
@@ -153,7 +153,7 @@ const PRODUCT_CATALOG = {
         affiliateUrl: buildAmazonSearchUrl("はっけんずかん きょうりゅう 新版"),
         priceText: "PRICE: ¥2,178 (税込)",
         details: ["真鍋真先生監修のしかけ図鑑", "丈夫なボードブック仕様", "めくる遊びで恐竜の特徴を自然に吸収"],
-        rakutenAffiliateUrl: "https://af.moshimo.com/af/c/click?a_id=5603988&p_id=54&pc_id=54&pl_id=616&url=https%3A%2F%2Fitem.rakuten.co.jp%2Fbook%2F13833729%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fbook%2Fi%2F17856844%2F",
+        rakutenAffiliateUrl: buildRakutenAffiliateUrl("はっけんずかん きょうりゅう 新版"),
         impressionUrl: MOSHIMO_RAKUTEN_IMPRESSION_URL
     },
     bookNeoMadoake: {
@@ -166,7 +166,7 @@ const PRODUCT_CATALOG = {
         affiliateUrl: buildAmazonSearchUrl("小学館の図鑑NEO まどあけずかん きょうりゅう"),
         priceText: "PRICE: ¥2,090 (税込)",
         details: ["恐竜博士・小林快次氏監修", "幼児向けでも妥協のない本格復元画", "読み聞かせから一人読みまで長く活躍"],
-        rakutenAffiliateUrl: "https://af.moshimo.com/af/c/click?a_id=5603988&p_id=54&pc_id=54&pl_id=616&url=https%3A%2F%2Fitem.rakuten.co.jp%2Fbook%2F16130192%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fbook%2Fi%2F19845706%2F",
+        rakutenAffiliateUrl: buildRakutenAffiliateUrl("小学館の図鑑NEO まどあけずかん きょうりゅう"),
         impressionUrl: MOSHIMO_RAKUTEN_IMPRESSION_URL
     },
     bookYomikikase: {
@@ -179,7 +179,7 @@ const PRODUCT_CATALOG = {
         affiliateUrl: buildAmazonSearchUrl("よみきかせずかん きょうりゅう 真鍋真"),
         priceText: "PRICE: ¥1,760 (税込)",
         details: ["親子で声に出して読めるリズム設計", "真鍋真先生監修の最新情報", "幼児の語彙力・好奇心を育む構成"],
-        rakutenAffiliateUrl: "https://af.moshimo.com/af/c/click?a_id=5603988&p_id=54&pc_id=54&pl_id=616&url=https%3A%2F%2Fitem.rakuten.co.jp%2Fbook%2F18394512%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fbook%2Fi%2F21758589%2F",
+        rakutenAffiliateUrl: buildRakutenAffiliateUrl("よみきかせずかん きょうりゅう 真鍋真"),
         impressionUrl: MOSHIMO_RAKUTEN_IMPRESSION_URL
     },
     bookAtoZ: {
@@ -202,10 +202,10 @@ const PRODUCT_CATALOG = {
         type: "book" as const,
         badgeText: "ARCHIVAL BOOK",
         imageUrl: "https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/3131/9784338173131.jpg?_ex=300x300",
-        affiliateUrl: buildAffiliateUrl("https://www.amazon.co.jp/s?k=9784338173131"),
+        affiliateUrl: buildAmazonSearchUrl("恐竜トリケラトプスとスピノサウルス 黒川光広"),
         priceText: "PRICE: ¥1,430 (税込)",
         details: ["黒川光広・作絵", "たたかう恐竜たちシリーズ人気作", "子どもたちに大人気の定番恐竜絵本"],
-        rakutenAffiliateUrl: "https://af.moshimo.com/af/c/click?a_id=5603988&p_id=54&pc_id=54&pl_id=616&url=https%3A%2F%2Fitem.rakuten.co.jp%2Fbook%2F6519963%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fbook%2Fi%2F13700451%2F",
+        rakutenAffiliateUrl: buildRakutenAffiliateUrl("恐竜トリケラトプスとスピノサウルス 黒川光広"),
         impressionUrl: MOSHIMO_RAKUTEN_IMPRESSION_URL
     },
 
@@ -220,7 +220,7 @@ const PRODUCT_CATALOG = {
         affiliateUrl: buildAmazonSearchUrl("アニア AL-01 ティラノサウルス"),
         priceText: "PRICE: ¥1,100 (税込)",
         details: ["タカラトミー公式", "口・脚・尾がリアル可動", "ラージサイズ定番モデル"],
-        rakutenAffiliateUrl: "https://af.moshimo.com/af/c/click?a_id=5603988&p_id=54&pc_id=54&pl_id=616&url=https%3A%2F%2Fitem.rakuten.co.jp%2Fmorushop%2F20250102085551_88%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fmorushop%2Fi%2F10049452%2F",
+        rakutenAffiliateUrl: buildRakutenAffiliateUrl("アニア AL-01 ティラノサウルス"),
         impressionUrl: MOSHIMO_RAKUTEN_IMPRESSION_URL
     },
     aniaTriceratops: {
@@ -233,7 +233,7 @@ const PRODUCT_CATALOG = {
         affiliateUrl: buildAmazonSearchUrl("アニア AL-02 トリケラトプス"),
         priceText: "PRICE: ¥1,100 (税込)",
         details: ["タカラトミー公式", "角と首・後脚が可動", "ラージサイズ定番モデル"],
-        rakutenAffiliateUrl: "https://af.moshimo.com/af/c/click?a_id=5603988&p_id=54&pc_id=54&pl_id=616&url=https%3A%2F%2Fitem.rakuten.co.jp%2Fmorushop%2F20250102085147_88%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fmorushop%2Fi%2F10049421%2F",
+        rakutenAffiliateUrl: buildRakutenAffiliateUrl("アニア AL-02 トリケラトプス"),
         impressionUrl: MOSHIMO_RAKUTEN_IMPRESSION_URL
     },
     aniaStegosaurus: {
@@ -272,7 +272,7 @@ const PRODUCT_CATALOG = {
         affiliateUrl: buildAmazonSearchUrl("アニア AL-07 モササウルス"),
         priceText: "PRICE: ¥1,100 (税込)",
         details: ["タカラトミー公式", "水に浮くギミック仕様", "大きなアゴと尾ビレがリアルに可動"],
-        rakutenAffiliateUrl: "https://af.moshimo.com/af/c/click?a_id=5603988&p_id=54&pc_id=54&pl_id=616&url=https%3A%2F%2Fitem.rakuten.co.jp%2Fedion%2F4904810168980%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fedion%2Fi%2F10674576%2F",
+        rakutenAffiliateUrl: buildRakutenAffiliateUrl("アニア AL-07 モササウルス"),
         impressionUrl: MOSHIMO_RAKUTEN_IMPRESSION_URL
     },
     aniaVelociraptor: {
@@ -285,7 +285,7 @@ const PRODUCT_CATALOG = {
         affiliateUrl: buildAmazonSearchUrl("アニア AL-12 ヴェロキラプトル"),
         priceText: "PRICE: ¥1,100 (税込)",
         details: ["タカラトミー公式", "最新の羽毛表現を取り入れた造形", "口・後脚・尻尾が可動"],
-        rakutenAffiliateUrl: "https://af.moshimo.com/af/c/click?a_id=5603988&p_id=54&pc_id=54&pl_id=616&url=https%3A%2F%2Fitem.rakuten.co.jp%2Fsanyodo-shop%2F4904810870029%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fsanyodo-shop%2Fi%2F10034124%2F",
+        rakutenAffiliateUrl: buildRakutenAffiliateUrl("アニア AL-12 ヴェロキラプトル"),
         impressionUrl: MOSHIMO_RAKUTEN_IMPRESSION_URL
     },
     aniaAnkylosaurus: {
@@ -308,10 +308,10 @@ const PRODUCT_CATALOG = {
         type: "figure" as const,
         badgeText: "MOVIE EDITION",
         imageUrl: "https://thumbnail.image.rakuten.co.jp/@0_mall/yousay-do/cabinet/20250523y/4904810954842.jpg?_ex=300x300",
-        affiliateUrl: buildAffiliateUrl("https://www.amazon.co.jp/s?k=4904810954842"),
+        affiliateUrl: buildAmazonSearchUrl("アニア ジュラシック・ワールド 海のモササウルス DXセット"),
         priceText: "PRICE: ¥2,970 (税込)",
         details: ["タカラトミー公式・映画コラボDXセット", "モササウルス・スピノサウルス・アクイロプス同梱", "口・脚・尾などの可動ギミック搭載"],
-        rakutenAffiliateUrl: "https://af.moshimo.com/af/c/click?a_id=5603988&p_id=54&pc_id=54&pl_id=616&url=https%3A%2F%2Fitem.rakuten.co.jp%2Fyousay-do%2F4904810954842%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fyousay-do%2Fi%2F10099193%2F",
+        rakutenAffiliateUrl: buildRakutenAffiliateUrl("アニア ジュラシック・ワールド 海のモササウルス DXセット"),
         impressionUrl: MOSHIMO_RAKUTEN_IMPRESSION_URL
     },
     aniaJp30thSet: {
@@ -334,7 +334,7 @@ const PRODUCT_CATALOG = {
         type: "goods" as const,
         badgeText: "INTERACTIVE TOY",
         imageUrl: "https://thumbnail.image.rakuten.co.jp/@0_mall/edion/cabinet/goods/ll/img_299/4904810921134_ll.jpg?_ex=300x300",
-        affiliateUrl: buildAffiliateUrl("https://www.amazon.co.jp/s?k=%E3%82%A2%E3%83%8B%E3%82%A2+%E3%83%91%E3%83%83%E3%81%A8%E3%81%8A%E3%81%8B%E3%81%9F%E3%81%A5%E3%81%91%EF%BC%81%E6%81%90%E7%AB%9C%E5%A4%A7%E4%B9%B1%E9%97%98%E3%83%AF%E3%83%BC%E3%83%AB%E3%83%89"),
+        affiliateUrl: buildAmazonSearchUrl("アニア パッとおかたづけ！恐竜大乱闘ワールド"),
         priceText: "PRICE: ¥5,280 (税込)",
         details: ["タカラトミー公式", "操作ボタンでトントン恐竜バトル", "限定ゴールドティラノサウルス付き"],
         rakutenAffiliateUrl: buildRakutenAffiliateUrl("アニア パッとおかたづけ！恐竜大乱闘ワールド"),
@@ -350,7 +350,7 @@ const PRODUCT_CATALOG = {
         affiliateUrl: buildAmazonSearchUrl("アニア 合体 恐竜探検島"),
         priceText: "PRICE: ¥7,480 (税込)",
         details: ["幅1m超の巨大探検マップ", "巨大ティラノサウルス合体機構", "アニア恐竜シリーズ最大級"],
-        rakutenAffiliateUrl: buildRakutenAffiliateUrl("アニア 合体！恐竜探検島"),
+        rakutenAffiliateUrl: buildRakutenAffiliateUrl("アニア 合体 恐竜探検島"),
         impressionUrl: MOSHIMO_RAKUTEN_IMPRESSION_URL
     },
     mattelLabTrex: {
@@ -363,7 +363,7 @@ const PRODUCT_CATALOG = {
         affiliateUrl: buildAmazonSearchUrl("マテル ジュラシック・ワールド ラボ襲撃 T-レックス"),
         priceText: "PRICE: オープン価格",
         details: ["マテル公式・映画連動モデル", "ライト＆サウンド・噛みつきアクション", "無料アプリ連動でARスキャン遊びが可能"],
-        rakutenAffiliateUrl: "https://af.moshimo.com/af/c/click?a_id=5603988&p_id=54&pc_id=54&pl_id=616&url=https%3A%2F%2Fitem.rakuten.co.jp%2Firohadohonten%2F0194735317233%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Firohadohonten%2Fi%2F10012068%2F",
+        rakutenAffiliateUrl: buildRakutenAffiliateUrl("マテル ジュラシック・ワールド ラボ襲撃 T-レックス"),
         impressionUrl: MOSHIMO_RAKUTEN_IMPRESSION_URL
     },
     mattelMosasaurus: {
@@ -376,7 +376,7 @@ const PRODUCT_CATALOG = {
         affiliateUrl: buildAmazonSearchUrl("マテル ジュラシックワールド スーパービッグ モササウルス"),
         priceText: "PRICE: オープン価格",
         details: ["全長約99cmの大迫力サイズ", "ミニフィギュアを飲み込むギミック搭載", "お腹を開けると飲み込んだフィギュアが出てくる構造"],
-        rakutenAffiliateUrl: buildRakutenAffiliateUrl("マテル ジュラシックワールド モササウルス"),
+        rakutenAffiliateUrl: buildRakutenAffiliateUrl("マテル ジュラシックワールド スーパービッグ モササウルス"),
         impressionUrl: MOSHIMO_RAKUTEN_IMPRESSION_URL
     },
     legoMosasaurus: {
@@ -389,7 +389,7 @@ const PRODUCT_CATALOG = {
         affiliateUrl: buildAmazonSearchUrl("レゴ ジュラシックワールド モササウルス 76974"),
         priceText: "PRICE: オープン価格",
         details: ["組み立て式のリアルなモササウルスフィギュア", "関節可動で様々な遊泳ポーズを再現可能", "レゴ公式ジュラシック・ワールドセット"],
-        rakutenAffiliateUrl: buildRakutenAffiliateUrl("レゴ モササウルス"),
+        rakutenAffiliateUrl: buildRakutenAffiliateUrl("レゴ ジュラシックワールド モササウルス 76974"),
         impressionUrl: MOSHIMO_RAKUTEN_IMPRESSION_URL
     },
     plannosaurusTrex: {
@@ -402,7 +402,7 @@ const PRODUCT_CATALOG = {
         affiliateUrl: buildAmazonSearchUrl("プラノサウルス ティラノサウルス"),
         priceText: "PRICE: ¥1,430 (税込)",
         details: ["骨格ビルド→恐竜ビルドの2段階体験", "最新研究に基づく羽毛選択パーツ付属", "ニッパー・接着剤不要で子どもも安心"],
-        rakutenAffiliateUrl: "https://af.moshimo.com/af/c/click?a_id=5603988&p_id=54&pc_id=54&pl_id=616&url=https%3A%2F%2Fitem.rakuten.co.jp%2Fbook%2F17821338%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fbook%2Fi%2F21227927%2F",
+        rakutenAffiliateUrl: buildRakutenAffiliateUrl("プラノサウルス ティラノサウルス"),
         impressionUrl: MOSHIMO_RAKUTEN_IMPRESSION_URL
     },
     plannosaurusTriceratops: {
@@ -415,7 +415,7 @@ const PRODUCT_CATALOG = {
         affiliateUrl: buildAmazonSearchUrl("プラノサウルス トリケラトプス"),
         priceText: "PRICE: ¥1,430 (税込)",
         details: ["骨格から角竜の体の構造を学習", "デンタルバッテリー歯列構造まで再現", "ニッパー・接着剤不要で組み立て簡単"],
-        rakutenAffiliateUrl: "https://af.moshimo.com/af/c/click?a_id=5603988&p_id=54&pc_id=54&pl_id=616&url=https%3A%2F%2Fitem.rakuten.co.jp%2Fbook%2F17821339%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fbook%2Fi%2F21227933%2F",
+        rakutenAffiliateUrl: buildRakutenAffiliateUrl("プラノサウルス トリケラトプス"),
         impressionUrl: MOSHIMO_RAKUTEN_IMPRESSION_URL
     },
     plannosaurusMosasaurus: {
@@ -428,7 +428,7 @@ const PRODUCT_CATALOG = {
         affiliateUrl: buildAmazonSearchUrl("プラノサウルス モササウルス"),
         priceText: "PRICE: ¥1,650 (税込)",
         details: ["海生爬虫類特有のヒレ骨格を忠実再現", "上アゴの翼状骨歯まで再現した精密設計", "工具不要で骨格→生体を体験"],
-        rakutenAffiliateUrl: "https://af.moshimo.com/af/c/click?a_id=5603988&p_id=54&pc_id=54&pl_id=616&url=https%3A%2F%2Fitem.rakuten.co.jp%2Fbiccamera%2F4573102653215%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fbiccamera%2Fi%2F14226126%2F",
+        rakutenAffiliateUrl: buildRakutenAffiliateUrl("プラノサウルス モササウルス"),
         impressionUrl: MOSHIMO_RAKUTEN_IMPRESSION_URL
     },
     favoriteBrachiosaurus: {
@@ -441,7 +441,7 @@ const PRODUCT_CATALOG = {
         affiliateUrl: buildAmazonSearchUrl("フェバリット ブラキオサウルス ビニールモデル"),
         priceText: "PRICE: ¥1,760 (税込)",
         details: ["古生物造形家・荒木一成氏監修", "全長約49cmのビッグサイズ", "柔らかいソフビ素材で安全・頑丈"],
-        rakutenAffiliateUrl: buildRakutenAffiliateUrl("フェバリット ブラキオサウルス"),
+        rakutenAffiliateUrl: buildRakutenAffiliateUrl("フェバリット ブラキオサウルス ビニールモデル"),
         impressionUrl: MOSHIMO_RAKUTEN_IMPRESSION_URL
     },
     favoriteIguanodon: {
@@ -454,7 +454,7 @@ const PRODUCT_CATALOG = {
         affiliateUrl: buildAmazonSearchUrl("フェバリット イグアノドン ソフトモデル"),
         priceText: "PRICE: ¥1,100 (税込)",
         details: ["荒木一成氏による学術的リアル造形", "トレードマークの親指スパイクを忠実再現", "軽くて落としても壊れにくいソフト素材"],
-        rakutenAffiliateUrl: "https://af.moshimo.com/af/c/click?a_id=5603988&p_id=54&pc_id=54&pl_id=616&url=https%3A%2F%2Fitem.rakuten.co.jp%2Fsoprano%2Ffdw-018%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fsoprano%2Fi%2F10021767%2F",
+        rakutenAffiliateUrl: buildRakutenAffiliateUrl("フェバリット イグアノドン ソフトモデル"),
         impressionUrl: MOSHIMO_RAKUTEN_IMPRESSION_URL
     }
 } satisfies Record<string, AffiliateProduct>;
