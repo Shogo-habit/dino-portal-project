@@ -51,7 +51,7 @@ relatedSpecimens: ["tyrannosaurus","triceratops"]
         <img src="//thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/3118/9784092173118_1_24.jpg?_ex=128x128" alt="小学館の図鑑NEO 恐竜" style="border: none;" /><br>
         小学館の図鑑NEO 恐竜 [新版] DVD付き
       </a>
-      <a class="amazon-btn" href="https://af.moshimo.com/af/c/click?a_id=5603972&amp;p_id=170&amp;pc_id=185&amp;pl_id=4062&amp;url=https%3A%2F%2Fwww.amazon.co.jp%2Fdp%2F4092173111" rel="nofollow sponsored noopener noreferrer" referrerpolicy="no-referrer-when-downgrade" target="_blank" attributionsrc>
+      <a class="amazon-btn" href="https://af.moshimo.com/af/c/click?a_id=5603972&amp;p_id=170&amp;pc_id=185&amp;pl_id=4062&amp;url=https%3A%2F%2Fwww.amazon.co.jp%2Fdp%2F4092173113" rel="nofollow sponsored noopener noreferrer" referrerpolicy="no-referrer-when-downgrade" target="_blank" attributionsrc>
         <span>Amazonで見る</span>
         <span class="btn-arrow">&raquo;</span>
       </a>
@@ -85,7 +85,7 @@ relatedSpecimens: ["tyrannosaurus","triceratops"]
         <img src="//thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/9678/9784065369678.jpg?_ex=128x128" alt="講談社の動く図鑑MOVE 恐竜" style="border: none;" /><br>
         講談社の動く図鑑MOVE 恐竜 [新訂二版] DVD付き
       </a>
-      <a class="amazon-btn" href="https://af.moshimo.com/af/c/click?a_id=5603972&amp;p_id=170&amp;pc_id=185&amp;pl_id=4062&amp;url=https%3A%2F%2Fwww.amazon.co.jp%2Fdp%2F4065369676" rel="nofollow sponsored noopener noreferrer" referrerpolicy="no-referrer-when-downgrade" target="_blank" attributionsrc>
+      <a class="amazon-btn" href="https://af.moshimo.com/af/c/click?a_id=5603972&amp;p_id=170&amp;pc_id=185&amp;pl_id=4062&amp;url=https%3A%2F%2Fwww.amazon.co.jp%2Fdp%2F4065369673" rel="nofollow sponsored noopener noreferrer" referrerpolicy="no-referrer-when-downgrade" target="_blank" attributionsrc>
         <span>Amazonで見る</span>
         <span class="btn-arrow">&raquo;</span>
       </a>
@@ -119,7 +119,7 @@ relatedSpecimens: ["tyrannosaurus","triceratops"]
         <img src="//thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/1845/9784052051845_1_2.jpg?_ex=128x128" alt="学研の図鑑LIVE 恐竜" style="border: none;" /><br>
         学研の図鑑LIVE 恐竜 新版 DVD付き
       </a>
-      <a class="amazon-btn" href="https://af.moshimo.com/af/c/click?a_id=5603972&amp;p_id=170&amp;pc_id=185&amp;pl_id=4062&amp;url=https%3A%2F%2Fwww.amazon.co.jp%2Fdp%2F4052051848" rel="nofollow sponsored noopener noreferrer" referrerpolicy="no-referrer-when-downgrade" target="_blank" attributionsrc>
+      <a class="amazon-btn" href="https://af.moshimo.com/af/c/click?a_id=5603972&amp;p_id=170&amp;pc_id=185&amp;pl_id=4062&amp;url=https%3A%2F%2Fwww.amazon.co.jp%2Fdp%2F405205184X" rel="nofollow sponsored noopener noreferrer" referrerpolicy="no-referrer-when-downgrade" target="_blank" attributionsrc>
         <span>Amazonで見る</span>
         <span class="btn-arrow">&raquo;</span>
       </a>
@@ -187,7 +187,7 @@ relatedSpecimens: ["tyrannosaurus","triceratops"]
         <img src="//thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/5714/9784052045714.jpg?_ex=128x128" alt="恐竜最強王図鑑" style="border: none;" /><br>
         恐竜最強王図鑑 （最強王図鑑シリーズ）
       </a>
-      <a class="amazon-btn" href="https://af.moshimo.com/af/c/click?a_id=5603972&amp;p_id=170&amp;pc_id=185&amp;pl_id=4062&amp;url=https%3A%2F%2Fwww.amazon.co.jp%2Fdp%2F4052045716" rel="nofollow sponsored noopener noreferrer" referrerpolicy="no-referrer-when-downgrade" target="_blank" attributionsrc>
+      <a class="amazon-btn" href="https://af.moshimo.com/af/c/click?a_id=5603972&amp;p_id=170&amp;pc_id=185&amp;pl_id=4062&amp;url=https%3A%2F%2Fwww.amazon.co.jp%2Fdp%2F4052045718" rel="nofollow sponsored noopener noreferrer" referrerpolicy="no-referrer-when-downgrade" target="_blank" attributionsrc>
         <span>Amazonで見る</span>
         <span class="btn-arrow">&raquo;</span>
       </a>

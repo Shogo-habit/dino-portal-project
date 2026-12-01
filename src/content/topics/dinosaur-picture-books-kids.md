@@ -298,7 +298,7 @@ relatedSpecimens: ["triceratops", "tyrannosaurus", "brachiosaurus"]
         <img src="//thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/9678/9784065369678.jpg?_ex=128x128" alt="" style="border: none;" /><br>
         恐竜　新訂二版 （講談社の動く図鑑MOVE） [ 講談社 ]
       </a>
-      <a class="amazon-btn" href="https://af.moshimo.com/af/c/click?a_id=5603972&amp;p_id=170&amp;pc_id=185&amp;pl_id=4062&amp;url=https%3A%2F%2Fwww.amazon.co.jp%2Fdp%2F4065369676" rel="nofollow sponsored noopener noreferrer" referrerpolicy="no-referrer-when-downgrade" target="_blank" attributionsrc>
+      <a class="amazon-btn" href="https://af.moshimo.com/af/c/click?a_id=5603972&amp;p_id=170&amp;pc_id=185&amp;pl_id=4062&amp;url=https%3A%2F%2Fwww.amazon.co.jp%2Fdp%2F4065369673" rel="nofollow sponsored noopener noreferrer" referrerpolicy="no-referrer-when-downgrade" target="_blank" attributionsrc>
         <span>Amazonで見る</span>
         <span class="btn-arrow">&raquo;</span>
       </a>
