@@ -797,6 +797,11 @@ export const DINO_AFFILIATE_MAP: Record<string, AffiliateProduct[]> = {
     ],
 
     // === GSCお宝記事・高需要トピック特集 ===
+    "dinosaur-gift-guide-kids": [
+        PRODUCT_CATALOG.laqDinosaurWorld,
+        PRODUCT_CATALOG.aniaStrongestTrex,
+        PRODUCT_CATALOG.legoDinoFossils
+    ],
     "dinosaur-books-selection": [
         PRODUCT_CATALOG.bookNeo,
         PRODUCT_CATALOG.bookMove,

@@ -31,11 +31,11 @@ if (featuredTopics.length < 5) {
 
 // 最新トレンド・新発見トピックス（案Bのタブ表示用）
 const trendTopicIds = [
+  'dinosaur-gift-guide-kids',
   'japan-new-dinosaurs-2024-2026',
   'sasayamagnomus-discovery',
   'jurassic-world-dinosaurs-vs-reality',
-  'dinosaur-size-ranking',
-  'trex-small-arms'
+  'dinosaur-size-ranking'
 ];
 const trendTopics = trendTopicIds
   .map(id => topics.find(t => t.id === id)?.data)
@@ -124,6 +124,24 @@ const recentlyAddedDinos = dinosaurs
             ))}
         </div>
     </div>
+
+    <!-- 季節おすすめ特集バナー（クリスマス・誕生日ギフトガイド） -->
+    <a href="/topics/dinosaur-gift-guide-kids/" class="hud-panel" style="display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 28px; padding: 14px 22px; text-decoration: none; color: inherit; border: 1px solid rgba(255, 209, 102, 0.55); background: linear-gradient(135deg, rgba(255, 209, 102, 0.1) 0%, rgba(0, 242, 255, 0.05) 60%, rgba(1, 10, 20, 0.9) 100%); border-radius: 6px; transition: all 0.25s ease;">
+        <div style="display: flex; align-items: center; gap: 14px; flex: 1; min-width: 240px;">
+            <span style="font-size: 26px; line-height: 1;" aria-hidden="true">🎁</span>
+            <div>
+                <div style="font-size: 11px; color: #ffd166; font-weight: bold; letter-spacing: 0.5px; margin-bottom: 3px;">
+                    2026年最新・クリスマス＆誕生日特集
+                </div>
+                <div style="font-size: 15px; font-weight: 800; color: #ffffff; line-height: 1.4;">
+                    恐竜好きの子どもが絶対喜ぶプレゼントおすすめ完全ガイド（年齢別・予算別ランキング）
+                </div>
+            </div>
+        </div>
+        <span style="font-size: 12px; font-weight: bold; color: #01060f; background: #ffd166; padding: 8px 16px; border-radius: 4px; white-space: nowrap; flex-shrink: 0;">
+            ガイドを見る &raquo;
+        </span>
+    </a>
 
     <div class="home-layout">
         <div class="home-main-column">

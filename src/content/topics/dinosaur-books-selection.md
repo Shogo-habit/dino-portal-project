@@ -292,4 +292,13 @@ relatedSpecimens: ["tyrannosaurus","triceratops"]
   子どもたちの知的な発達段階や個性に合わせた最適な図鑑を一つ手渡すことで、彼らは恐竜という太古のロマンを入り口に、地球の歴史や生物学、分類学といった科学的思考の広大な海へと旅立ちます。ぜひ、お子さんと一緒にぴったりの一冊を選んで、知的なワクワクを親子で共有してみてください。
 </p>
 
+<a href="/topics/dinosaur-gift-guide-kids/" class="hud-panel" style="display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; margin: 25px 0 10px 0; padding: 16px 20px; text-decoration: none; color: inherit; border: 1px solid rgba(255, 209, 102, 0.5); background: linear-gradient(135deg, rgba(255, 209, 102, 0.09) 0%, rgba(1, 10, 20, 0.85) 100%); border-radius: 6px;">
+  <div style="flex: 1; min-width: 220px;">
+    <span style="font-size: 11px; color: #ffd166; font-weight: bold; display: block; margin-bottom: 4px;">🎁 図鑑と一緒に贈りたいクリスマス・誕生日ギフト</span>
+    <strong style="font-size: 14.5px; color: #fff; display: block; margin-bottom: 3px;">【2026年最新】恐竜好きの子どもが絶対喜ぶプレゼントおすすめ完全ガイド</strong>
+    <span style="font-size: 12px; color: var(--text-dim); display: block;">年齢別・予算別ランキング！LaQ・LEGO恐竜の化石・プラノサウルス2026年新作・化石発掘キットを厳選紹介。</span>
+  </div>
+  <span style="font-size: 12px; font-weight: bold; color: #01060f; background: #ffd166; padding: 8px 14px; border-radius: 4px; white-space: nowrap;">特集を見る &raquo;</span>
+</a>
+
     

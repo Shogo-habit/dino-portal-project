@@ -503,3 +503,12 @@ faqs:
 <p class="article-paragraph">
   子供たちの好きな恐竜を知ることは、子供の興味を広げ、親子で知的な会話を交わす最高のきっかけになります。お子様が気になる恐竜が見つかったら、ぜひ図鑑でさらに詳しく調べたり、本物の化石がある博物館を訪れてみてください。目の前に広がる恐竜の世界が、何倍も大きく楽しく見えてくるはずです！
 </p>
+
+<a href="/topics/dinosaur-gift-guide-kids/" class="hud-panel" style="display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; margin: 25px 0 10px 0; padding: 16px 20px; text-decoration: none; color: inherit; border: 1px solid rgba(255, 209, 102, 0.5); background: linear-gradient(135deg, rgba(255, 209, 102, 0.09) 0%, rgba(1, 10, 20, 0.85) 100%); border-radius: 6px;">
+  <div style="flex: 1; min-width: 220px;">
+    <span style="font-size: 11px; color: #ffd166; font-weight: bold; display: block; margin-bottom: 4px;">🎁 好きな恐竜が分かったらプレゼント選びへ！</span>
+    <strong style="font-size: 14.5px; color: #fff; display: block; margin-bottom: 3px;">【2026年最新】恐竜好きの子どもが絶対喜ぶプレゼントおすすめ完全ガイド</strong>
+    <span style="font-size: 12px; color: var(--text-dim); display: block;">2〜3歳・4〜5歳・小学生の年齢別＆予算別ランキングで、アニア・LaQ・LEGO・最新図鑑を徹底比較！</span>
+  </div>
+  <span style="font-size: 12px; font-weight: bold; color: #01060f; background: #ffd166; padding: 8px 14px; border-radius: 4px; white-space: nowrap;">特集を見る &raquo;</span>
+</a>
