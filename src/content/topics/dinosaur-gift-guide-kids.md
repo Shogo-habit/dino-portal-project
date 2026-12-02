@@ -307,11 +307,7 @@ faqs:
       <div class="hud-corner top-left" style="position: absolute; top: -1px; left: -1px; width: 6px; height: 6px; border-top: 1px solid var(--primary-neon); border-left: 1px solid var(--primary-neon);"></div>
       <div class="hud-corner bottom-right" style="position: absolute; bottom: -1px; right: -1px; width: 6px; height: 6px; border-bottom: 1px solid var(--primary-neon); border-right: 1px solid var(--primary-neon);"></div>
       <a class="toy-link" href="https://af.moshimo.com/af/c/click?a_id=5603972&amp;p_id=170&amp;pc_id=185&amp;pl_id=4062&amp;url=https%3A%2F%2Fwww.amazon.co.jp%2Fs%3Fk%3D%25E3%2582%25A2%25E3%2583%258B%25E3%2582%25A2%2520%25E7%25A6%258F%25E4%25BA%2595%25E7%259C%258C%25E7%25AB%258B%25E6%2581%2590%25E7%25AB%259C%25E5%258D%259A%25E7%2589%25A9%25E9%25A4%25A8%2520%25E9%25AA%25A8%25E6%25A0%25BC%25E6%25A8%2599%25E6%259C%25AC" rel="nofollow sponsored noopener noreferrer" referrerpolicy="no-referrer-when-downgrade" target="_blank" attributionsrc>
-        <div class="toy-visual-hud" data-type="figure">
-          <span class="toy-visual-brand">TAKARA TOMY × FPDM</span>
-          <span class="toy-visual-icon" aria-hidden="true">🦴</span>
-          <span class="toy-visual-badge">博物館監修モデル</span>
-        </div>
+        <img src="https://thumbnail.image.rakuten.co.jp/@0_mall/edion/cabinet/goods/ll/img_629/4904810083665_1.jpg?_ex=300x300" alt="アニア 福井県立恐竜博物館監修 骨格標本Ver." style="border: none;" /><br>
         アニア 福井県立恐竜博物館監修 骨格標本Ver.
       </a>
       <a class="amazon-btn" href="https://af.moshimo.com/af/c/click?a_id=5603972&amp;p_id=170&amp;pc_id=185&amp;pl_id=4062&amp;url=https%3A%2F%2Fwww.amazon.co.jp%2Fs%3Fk%3D%25E3%2582%25A2%25E3%2583%258B%25E3%2582%25A2%2520%25E7%25A6%258F%25E4%25BA%2595%25E7%259C%258C%25E7%25AB%258B%25E6%2581%2590%25E7%25AB%259C%25E5%258D%259A%25E7%2589%25A9%25E9%25A4%25A8%2520%25E9%25AA%25A8%25E6%25A0%25BC%25E6%25A8%2599%25E6%259C%25AC" rel="nofollow sponsored noopener noreferrer" referrerpolicy="no-referrer-when-downgrade" target="_blank" attributionsrc>
@@ -456,11 +452,7 @@ faqs:
       <div class="hud-corner top-left" style="position: absolute; top: -1px; left: -1px; width: 6px; height: 6px; border-top: 1px solid var(--primary-neon); border-left: 1px solid var(--primary-neon);"></div>
       <div class="hud-corner bottom-right" style="position: absolute; bottom: -1px; right: -1px; width: 6px; height: 6px; border-bottom: 1px solid var(--primary-neon); border-right: 1px solid var(--primary-neon);"></div>
       <a class="toy-link" href="https://af.moshimo.com/af/c/click?a_id=5603972&amp;p_id=170&amp;pc_id=185&amp;pl_id=4062&amp;url=https%3A%2F%2Fwww.amazon.co.jp%2Fs%3Fk%3D%25E3%2583%25AC%25E3%2582%25B4%2520%25E3%2582%25B8%25E3%2583%25A5%25E3%2583%25A9%25E3%2582%25B7%25E3%2583%2583%25E3%2582%25AF%25E3%2583%25BB%25E3%2583%25AF%25E3%2583%25BC%25E3%2583%25AB%25E3%2583%2589%2520%25E6%2581%2590%25E7%25AB%259C%25E3%2581%25AE%25E5%258C%2596%25E7%259F%25B3" rel="nofollow sponsored noopener noreferrer" referrerpolicy="no-referrer-when-downgrade" target="_blank" attributionsrc>
-        <div class="toy-visual-hud" data-type="goods">
-          <span class="toy-visual-brand">LEGO JURASSIC WORLD</span>
-          <span class="toy-visual-icon" aria-hidden="true">🧱</span>
-          <span class="toy-visual-badge">骨格コレクション</span>
-        </div>
+        <img src="https://thumbnail.image.rakuten.co.jp/@0_mall/rakuten24/cabinet/708/5702018062708.jpg?_ex=300x300" alt="レゴ(LEGO) ジュラシック・ワールド 恐竜の化石シリーズ" style="border: none;" /><br>
         レゴ(LEGO) ジュラシック・ワールド 恐竜の化石シリーズ
       </a>
       <a class="amazon-btn" href="https://af.moshimo.com/af/c/click?a_id=5603972&amp;p_id=170&amp;pc_id=185&amp;pl_id=4062&amp;url=https%3A%2F%2Fwww.amazon.co.jp%2Fs%3Fk%3D%25E3%2583%25AC%25E3%2582%25B4%2520%25E3%2582%25B8%25E3%2583%25A5%25E3%2583%25A9%25E3%2582%25B7%25E3%2583%2583%25E3%2582%25AF%25E3%2583%25BB%25E3%2583%25AF%25E3%2583%25BC%25E3%2583%25AB%25E3%2583%2589%2520%25E6%2581%2590%25E7%25AB%259C%25E3%2581%25AE%25E5%258C%2596%25E7%259F%25B3" rel="nofollow sponsored noopener noreferrer" referrerpolicy="no-referrer-when-downgrade" target="_blank" attributionsrc>
@@ -633,11 +625,7 @@ faqs:
       <div class="hud-corner top-left" style="position: absolute; top: -1px; left: -1px; width: 6px; height: 6px; border-top: 1px solid var(--primary-neon); border-left: 1px solid var(--primary-neon);"></div>
       <div class="hud-corner bottom-right" style="position: absolute; bottom: -1px; right: -1px; width: 6px; height: 6px; border-bottom: 1px solid var(--primary-neon); border-right: 1px solid var(--primary-neon);"></div>
       <a class="toy-link" href="https://af.moshimo.com/af/c/click?a_id=5603972&amp;p_id=170&amp;pc_id=185&amp;pl_id=4062&amp;url=https%3A%2F%2Fwww.amazon.co.jp%2Fs%3Fk%3D%25E6%2581%2590%25E7%25AB%259C%2520%25E5%258C%2596%25E7%259F%25B3%25E7%2599%25BA%25E6%258E%2598%25E3%2582%25AD%25E3%2583%2583%25E3%2583%2588%2520%25E9%25AA%25A8%25E6%25A0%25BC" rel="nofollow sponsored noopener noreferrer" referrerpolicy="no-referrer-when-downgrade" target="_blank" attributionsrc>
-        <div class="toy-visual-hud" data-type="goods">
-          <span class="toy-visual-brand">SCIENCE KIT</span>
-          <span class="toy-visual-icon" aria-hidden="true">⛏️</span>
-          <span class="toy-visual-badge">発掘体験キット</span>
-        </div>
+        <img src="https://thumbnail.image.rakuten.co.jp/@0_mall/augur-store/cabinet/img2/xw541.jpg?_ex=300x300" alt="恐竜 化石発掘キット" style="border: none;" /><br>
         恐竜 化石発掘キット（発掘体験＆骨格組み立てセット）
       </a>
       <a class="amazon-btn" href="https://af.moshimo.com/af/c/click?a_id=5603972&amp;p_id=170&amp;pc_id=185&amp;pl_id=4062&amp;url=https%3A%2F%2Fwww.amazon.co.jp%2Fs%3Fk%3D%25E6%2581%2590%25E7%25AB%259C%2520%25E5%258C%2596%25E7%259F%25B3%25E7%2599%25BA%25E6%258E%2598%25E3%2582%25AD%25E3%2583%2583%25E3%2583%2588%2520%25E9%25AA%25A8%25E6%25A0%25BC" rel="nofollow sponsored noopener noreferrer" referrerpolicy="no-referrer-when-downgrade" target="_blank" attributionsrc>
