@@ -5,6 +5,8 @@ import {
     buildRakutenAffiliateUrl,
     buildAmazonSearchUrl,
     MOSHIMO_AMAZON_IMPRESSION_URL,
+    getSmartAffiliatePool,
+    pickInitialBalancedThree,
     type AffiliateProduct
 } from '../data/affiliate';
 
@@ -12,47 +14,82 @@ interface Props {
     dinoId: string;
     isTopic?: boolean;
     subtitle?: string;
+    diet?: string;
+    era?: string;
+    region?: string;
+    group?: string;
 }
 
-const { dinoId, isTopic = false, subtitle } = Astro.props;
-
-// アフィリエイト製品の抽出ロジック（常に3つ表示）
-let products: AffiliateProduct[] = [];
+const { dinoId, isTopic = false, subtitle, diet, era, region, group } = Astro.props;
 
 const mapped = DINO_AFFILIATE_MAP[dinoId] || [];
+const hasCustomMap = mapped.length > 0;
+const smartPool = getSmartAffiliatePool({ diet, era, region, group });
 
-// まずは個別登録されているものを追加
-products = [...mapped];
+// 個別マッピングがないページでは「方式C：属性スマート × ランダム」を有効化
+const enableShuffle = !hasCustomMap && smartPool.length > 3;
 
-// 3つに満たない場合、デフォルトから重複しないタイプを優先して補填
-for (const defaultProduct of DEFAULT_AFFILIATE_PRODUCTS) {
-    if (products.length >= 3) break;
-    const isTypeDup = products.some(p => p.type === defaultProduct.type);
-    if (!isTypeDup) {
-        products.push(defaultProduct);
+let products: AffiliateProduct[] = [];
+
+if (hasCustomMap) {
+    // 個別マッピング優先（3件未満の枠は属性スマートプール→デフォルトの順に補填）
+    products = [...mapped];
+    const fallbackPool = [...smartPool, ...DEFAULT_AFFILIATE_PRODUCTS];
+    for (const candidate of fallbackPool) {
+        if (products.length >= 3) break;
+        const isTypeDup = products.some(p => p.type === candidate.type);
+        const isIdDup = products.some(p => p.id === candidate.id);
+        if (!isTypeDup && !isIdDup) {
+            products.push(candidate);
+        }
     }
+    for (const candidate of fallbackPool) {
+        if (products.length >= 3) break;
+        if (!products.some(p => p.id === candidate.id)) {
+            products.push(candidate);
+        }
+    }
+} else {
+    // 属性スマートプールから恐竜IDシードで初期3商品（本1＋フィギュア1＋トイ1）を決定論的に選出
+    products = pickInitialBalancedThree(smartPool, dinoId);
 }
 
-// それでも3つに満たない場合、IDの重複を避けて補填
-for (const defaultProduct of DEFAULT_AFFILIATE_PRODUCTS) {
-    if (products.length >= 3) break;
-    const isIdDup = products.some(p => p.id === defaultProduct.id);
-    if (!isIdDup) {
-        products.push(defaultProduct);
-    }
-}
+// クライアント側ランダム抽選用の軽量ペイロード
+const shufflePoolPayload = enableShuffle
+    ? smartPool.map((p) => ({
+          id: p.id,
+          title: p.title,
+          subtitle: p.subtitle,
+          type: p.type,
+          badgeText: p.badgeText,
+          imageUrl: p.imageUrl,
+          visualBrand: p.visualBrand || 'DINO ARCHIVE PICK',
+          visualIcon: p.visualIcon || '🦖',
+          details: p.details,
+          amazonUrl: p.affiliateUrl || buildAmazonSearchUrl(p.title),
+          rakutenUrl: p.rakutenAffiliateUrl || buildRakutenAffiliateUrl(p.title),
+      }))
+    : null;
 ---
 
-<section class="affiliate-container">
+<section class="affiliate-container" data-affiliate-shuffle={enableShuffle ? "true" : "false"}>
     <div class="affiliate-header">
-        <h3 class="header-title">おすすめ商品紹介</h3>
-        <p class="header-subtitle">
-            {subtitle
-                ? subtitle
-                : isTopic
-                    ? 'この記事のテーマに関連する厳選図鑑・フィギュア（Amazon・楽天市場）'
-                    : 'この古生物に関連する厳選図鑑・フィギュア（Amazon・楽天市場）'}
-        </p>
+        <div class="affiliate-header-text">
+            <h3 class="header-title">おすすめ商品紹介</h3>
+            <p class="header-subtitle">
+                {subtitle
+                    ? subtitle
+                    : isTopic
+                        ? 'この記事のテーマに関連する厳選図鑑・フィギュア（Amazon・楽天市場）'
+                        : 'この古生物に関連する厳選図鑑・フィギュア（Amazon・楽天市場）'}
+            </p>
+        </div>
+        {enableShuffle && (
+            <button type="button" class="affiliate-shuffle-btn" aria-label="別の関連商品を見る">
+                <span class="shuffle-icon" aria-hidden="true">↻</span>
+                <span>別の商品を見る</span>
+            </button>
+        )}
     </div>
 
     <div class="affiliate-grid">
@@ -60,7 +97,7 @@ for (const defaultProduct of DEFAULT_AFFILIATE_PRODUCTS) {
             const amazonUrl = product.affiliateUrl || buildAmazonSearchUrl(product.title);
             const rakutenUrl = product.rakutenAffiliateUrl || buildRakutenAffiliateUrl(product.title);
             return (
-                <div class="product-card hud-panel">
+                <div class="product-card hud-panel" data-product-id={product.id}>
                     <!-- 装飾コーナー -->
                     <div class="hud-corner top-left"></div>
                     <div class="hud-corner bottom-right"></div>
@@ -145,7 +182,167 @@ for (const defaultProduct of DEFAULT_AFFILIATE_PRODUCTS) {
         })}
     </div>
     <img src={MOSHIMO_AMAZON_IMPRESSION_URL} alt="" loading="lazy" width="1" height="1" style="border: 0px; display: none;" />
+    {shufflePoolPayload && (
+        <script type="application/json" class="affiliate-pool-data" set:html={JSON.stringify(shufflePoolPayload)} />
+    )}
 </section>
+
+<script>
+    interface PoolItem {
+        id: string;
+        title: string;
+        subtitle: string;
+        type: 'book' | 'figure' | 'goods';
+        badgeText: string;
+        imageUrl: string;
+        visualBrand: string;
+        visualIcon: string;
+        details: string[];
+        amazonUrl: string;
+        rakutenUrl: string;
+    }
+
+    function pickRandomItem(list: PoolItem[], excludeIds: Set<string>): PoolItem | null {
+        const fresh = list.filter((p) => !excludeIds.has(p.id));
+        const source = fresh.length > 0 ? fresh : list;
+        if (source.length === 0) return null;
+        return source[Math.floor(Math.random() * source.length)];
+    }
+
+    function pickBalancedRandomThree(pool: PoolItem[], prevIds: Set<string>): PoolItem[] {
+        const chosen: PoolItem[] = [];
+        const usedIds = new Set<string>();
+
+        for (const type of ['book', 'figure', 'goods'] as const) {
+            const candidates = pool.filter((p) => p.type === type && !usedIds.has(p.id));
+            const picked = pickRandomItem(candidates, prevIds);
+            if (picked) {
+                chosen.push(picked);
+                usedIds.add(picked.id);
+            }
+        }
+
+        // 万一3件未満ならプール全体から重複なしで補填
+        const remaining = pool.filter((p) => !usedIds.has(p.id));
+        while (chosen.length < 3 && remaining.length > 0) {
+            const idx = Math.floor(Math.random() * remaining.length);
+            const [item] = remaining.splice(idx, 1);
+            chosen.push(item);
+            usedIds.add(item.id);
+        }
+
+        return chosen;
+    }
+
+    function renderCard(card: HTMLElement, item: PoolItem) {
+        card.setAttribute('data-product-id', item.id);
+
+        const badge = card.querySelector('.product-badge');
+        if (badge) {
+            badge.className = `product-badge ${item.type}`;
+            badge.textContent = `[ ${item.badgeText} ]`;
+        }
+
+        const img = card.querySelector<HTMLImageElement>('.product-image');
+        const visualCard = card.querySelector<HTMLElement>('.product-visual-card');
+        if (img) {
+            if (item.imageUrl) {
+                img.style.display = '';
+                img.src = item.imageUrl;
+                img.alt = item.title;
+                if (visualCard) visualCard.style.display = 'none';
+            } else {
+                img.style.display = 'none';
+                if (visualCard) {
+                    visualCard.style.display = 'flex';
+                    visualCard.setAttribute('data-type', item.type);
+                }
+            }
+        }
+        if (visualCard) {
+            visualCard.setAttribute('data-type', item.type);
+            const brandEl = visualCard.querySelector('.visual-brand');
+            const iconEl = visualCard.querySelector('.visual-icon');
+            const labelEl = visualCard.querySelector('.visual-label');
+            if (brandEl) brandEl.textContent = item.visualBrand;
+            if (iconEl) iconEl.textContent = item.visualIcon;
+            if (labelEl) labelEl.textContent = item.badgeText;
+        }
+
+        const titleEl = card.querySelector('.product-title');
+        if (titleEl) titleEl.textContent = item.title;
+
+        const descEl = card.querySelector('.product-desc');
+        if (descEl) descEl.textContent = item.subtitle;
+
+        const specsEl = card.querySelector('.product-specs');
+        if (specsEl) {
+            specsEl.textContent = '';
+            for (const detail of item.details) {
+                const li = document.createElement('li');
+                li.textContent = `• ${detail}`;
+                specsEl.appendChild(li);
+            }
+        }
+
+        const amzBtn = card.querySelector<HTMLAnchorElement>('.amazon-btn');
+        if (amzBtn) amzBtn.href = item.amazonUrl;
+
+        const rakBtn = card.querySelector<HTMLAnchorElement>('.rakuten-btn');
+        if (rakBtn) rakBtn.href = item.rakutenUrl;
+    }
+
+    function initAffiliateShuffle() {
+        const sections = document.querySelectorAll<HTMLElement>('.affiliate-container[data-affiliate-shuffle="true"]');
+        sections.forEach((section) => {
+            if (section.dataset.shuffleReady === 'true') return;
+            section.dataset.shuffleReady = 'true';
+
+            const dataScript = section.querySelector<HTMLScriptElement>('.affiliate-pool-data');
+            if (!dataScript || !dataScript.textContent) return;
+
+            let pool: PoolItem[] = [];
+            try {
+                pool = JSON.parse(dataScript.textContent);
+            } catch {
+                return;
+            }
+            if (pool.length <= 3) return;
+
+            const cards = Array.from(section.querySelectorAll<HTMLElement>('.product-card'));
+            const grid = section.querySelector<HTMLElement>('.affiliate-grid');
+
+            const applyShuffle = (animate: boolean) => {
+                const currentIds = new Set(cards.map((c) => c.getAttribute('data-product-id') || ''));
+                const picked = pickBalancedRandomThree(pool, currentIds);
+                if (animate && grid) {
+                    grid.classList.add('is-shuffling');
+                    window.setTimeout(() => {
+                        picked.forEach((item, idx) => {
+                            if (cards[idx]) renderCard(cards[idx], item);
+                        });
+                        grid.classList.remove('is-shuffling');
+                    }, 120);
+                } else {
+                    picked.forEach((item, idx) => {
+                        if (cards[idx]) renderCard(cards[idx], item);
+                    });
+                }
+            };
+
+            // ページアクセス時に属性マッチプールから毎回ランダム表示
+            applyShuffle(false);
+
+            const btn = section.querySelector<HTMLButtonElement>('.affiliate-shuffle-btn');
+            if (btn) {
+                btn.addEventListener('click', () => applyShuffle(true));
+            }
+        });
+    }
+
+    document.addEventListener('astro:page-load', initAffiliateShuffle);
+    initAffiliateShuffle();
+</script>
 
 <style>
     .affiliate-container {
@@ -158,6 +355,55 @@ for (const defaultProduct of DEFAULT_AFFILIATE_PRODUCTS) {
     .affiliate-header {
         margin-bottom: 25px;
         font-family: var(--font-mono);
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 15px;
+        flex-wrap: wrap;
+    }
+
+    .affiliate-header-text {
+        flex: 1;
+        min-width: 240px;
+    }
+
+    .affiliate-shuffle-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 7px 14px;
+        font-family: var(--font-mono);
+        font-size: 11px;
+        font-weight: 700;
+        color: var(--primary-neon);
+        background: rgba(0, 242, 255, 0.06);
+        border: 1px solid rgba(0, 242, 255, 0.35);
+        border-radius: 4px;
+        cursor: pointer;
+        transition: all 0.25s ease;
+        letter-spacing: 0.5px;
+        white-space: nowrap;
+    }
+
+    .affiliate-shuffle-btn:hover {
+        background: rgba(0, 242, 255, 0.16);
+        border-color: var(--primary-neon);
+        box-shadow: 0 0 12px rgba(0, 242, 255, 0.25);
+    }
+
+    .affiliate-shuffle-btn .shuffle-icon {
+        display: inline-block;
+        font-size: 13px;
+        transition: transform 0.35s ease;
+    }
+
+    .affiliate-shuffle-btn:hover .shuffle-icon {
+        transform: rotate(180deg);
+    }
+
+    .affiliate-grid.is-shuffling {
+        opacity: 0.45;
+        transition: opacity 0.12s ease;
     }
     
     .header-label {

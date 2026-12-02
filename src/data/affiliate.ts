@@ -1,3 +1,22 @@
+export type AffiliateTag =
+    | 'all'
+    | 'carnivore'
+    | 'herbivore'
+    | 'marine'
+    | 'pterosaur'
+    | 'paleozoic'
+    | 'japan'
+    | 'triassic'
+    | 'jurassic'
+    | 'cretaceous';
+
+export interface SpecimenAffiliateContext {
+    diet?: string;
+    era?: string;
+    region?: string;
+    group?: string;
+}
+
 export interface AffiliateProduct {
     id: string;             // 商品識別ID
     title: string;          // 表示商品名
@@ -670,8 +689,312 @@ const PRODUCT_CATALOG = {
         details: ["削って探すリアルな発掘体験に子どもが大熱中", "発掘したパーツを組み立てて骨格標本が完成", "冬休み・夏休みの自由研究やプチギフトに人気"],
         rakutenAffiliateUrl: buildRakutenAffiliateUrl("恐竜 化石発掘キット 骨格"),
         impressionUrl: MOSHIMO_RAKUTEN_IMPRESSION_URL
+    },
+
+    // --- 未開拓売れ筋ジャンル厳選8アイテム（全53商品プール拡充） ---
+    bookRealSize: {
+        id: "book_real_size",
+        title: "リアルサイズ古生物図鑑（土屋健 / 技術評論社）",
+        subtitle: "「もし現代の街に古生物がいたら？」実寸比率で大きさを体感できる大人気ビジュアル図鑑",
+        type: "book" as const,
+        badgeText: "REAL SCALE BOOK",
+        imageUrl: "https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/6560/9784297106560.jpg?_ex=300x300",
+        visualBrand: "技術評論社",
+        visualIcon: "📐",
+        affiliateUrl: buildAmazonSearchUrl("リアルサイズ古生物図鑑 土屋健"),
+        priceText: "PRICE: オープン価格",
+        details: ["現代の風景×実寸大古生物の圧倒的ビジュアル", "高学年〜大人の恐竜ファンにも大ベストセラー", "サイズ比較シミュレータ好き必携の1冊"],
+        rakutenAffiliateUrl: buildRakutenAffiliateUrl("リアルサイズ古生物図鑑 土屋健"),
+        impressionUrl: MOSHIMO_RAKUTEN_IMPRESSION_URL
+    },
+    bookOmaeUmasoudana: {
+        id: "book_omae_umasoudana",
+        title: "おまえ うまそうだな（宮西達也 / ポプラ社）",
+        subtitle: "累計数百万部の恐竜絵本No.1金字塔！ティラノサウルスとアンキロサウルスの赤ちゃんの感動作",
+        type: "book" as const,
+        badgeText: "CLASSIC PICTURE BOOK",
+        imageUrl: "https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/6439/9784591076439_1_6.jpg?_ex=300x300",
+        visualBrand: "ポプラ社",
+        visualIcon: "📖",
+        affiliateUrl: buildAmazonSearchUrl("おまえ うまそうだな 宮西達也"),
+        priceText: "PRICE: オープン価格",
+        details: ["親子で笑って泣ける名作ティラノサウルスシリーズ", "読み聞かせ・入園祝いやプレゼントの超定番", "幼児〜小学校低学年まで幅広く愛される1冊"],
+        rakutenAffiliateUrl: buildRakutenAffiliateUrl("おまえ うまそうだな 宮西達也"),
+        impressionUrl: MOSHIMO_RAKUTEN_IMPRESSION_URL
+    },
+    fossilSpinoTooth: {
+        id: "fossil_spino_tooth",
+        title: "本物の「スピノサウルス 歯の化石」（標本ケース付き）",
+        subtitle: "約1億年前の白亜紀から蘇る本物の恐竜化石！標本ケース付きですぐに飾れる憧れのコレクター品",
+        type: "figure" as const,
+        badgeText: "GENUINE FOSSIL",
+        imageUrl: "https://thumbnail.image.rakuten.co.jp/@0_mall/upstone/cabinet/re8/b7165.jpg?_ex=300x300",
+        visualBrand: "REAL SPECIMEN",
+        visualIcon: "🦷",
+        affiliateUrl: buildAmazonSearchUrl("スピノサウルス 歯 化石 本物"),
+        priceText: "PRICE: オープン価格",
+        details: ["モロッコ産・本物の白亜紀スピノサウルスの歯", "観察・展示に便利な標本ケース付きモデル多数", "小学生の自由研究や特別なギフトに大人気"],
+        rakutenAffiliateUrl: buildRakutenAffiliateUrl("スピノサウルス 歯 化石 本物"),
+        impressionUrl: MOSHIMO_RAKUTEN_IMPRESSION_URL
+    },
+    fossilMosaTooth: {
+        id: "fossil_mosa_tooth",
+        title: "本物の「モササウルス 歯の化石」（標本ケース付き）",
+        subtitle: "白亜紀の海の王者モササウルスの本物の歯！鋭い円錐形のフォルムを間近で観察できるリアル標本",
+        type: "figure" as const,
+        badgeText: "GENUINE FOSSIL",
+        imageUrl: "https://thumbnail.image.rakuten.co.jp/@0_mall/chanet/cabinet/8097/809279-1.jpg?_ex=300x300",
+        visualBrand: "REAL SPECIMEN",
+        visualIcon: "🦷",
+        affiliateUrl: buildAmazonSearchUrl("モササウルス 歯 化石 本物"),
+        priceText: "PRICE: オープン価格",
+        details: ["太古の海を支配したモササウルスの本物の歯", "手頃な価格帯で手に入る本格古生物標本", "海生爬虫類ファンへのサプライズギフトに最適"],
+        rakutenAffiliateUrl: buildRakutenAffiliateUrl("モササウルス 歯 化石 本物"),
+        impressionUrl: MOSHIMO_RAKUTEN_IMPRESSION_URL
+    },
+    fossilCollectionSet: {
+        id: "fossil_collection_set",
+        title: "本物の「化石標本コレクションセット」（アンモナイト・三葉虫等）",
+        subtitle: "アンモナイト・三葉虫・サメの歯など太古の本物化石をまとめて観察できる学習標本ボックス",
+        type: "goods" as const,
+        badgeText: "FOSSIL COLLECTION",
+        imageUrl: "https://thumbnail.image.rakuten.co.jp/@0_mall/kids-m/cabinet/genesis/sele-kase1.jpg?_ex=300x300",
+        visualBrand: "FOSSIL MUSEUM SET",
+        visualIcon: "🐚",
+        affiliateUrl: buildAmazonSearchUrl("化石 標本 セット 本物 アンモナイト"),
+        priceText: "PRICE: オープン価格",
+        details: ["古生代〜中生代の本物化石を複数種収録", "標本ボックス＆解説付きで自由研究に大活躍", "知的好奇心を刺激する本格サイエンスギフト"],
+        rakutenAffiliateUrl: buildRakutenAffiliateUrl("化石 標本 セット 本物 アンモナイト"),
+        impressionUrl: MOSHIMO_RAKUTEN_IMPRESSION_URL
+    },
+    rcDinoTrex: {
+        id: "rc_dino_trex",
+        title: "恐竜ラジコン（歩く・吠える・水蒸気ミスト噴射T-REX）",
+        subtitle: "リモコン操作で歩く・吠える・目が光る！口から水蒸気ミストを噴射する大迫力の電動T-レックス",
+        type: "goods" as const,
+        badgeText: "RC ACTION TOY",
+        imageUrl: "https://thumbnail.image.rakuten.co.jp/@0_mall/robotplaza/cabinet/rcdino/rcdino0001.jpg?_ex=300x300",
+        visualBrand: "RC DINOSAUR",
+        visualIcon: "🎮",
+        affiliateUrl: buildAmazonSearchUrl("恐竜 ラジコン ミスト ティラノサウルス"),
+        priceText: "PRICE: オープン価格",
+        details: ["歩行・咆哮・LED発光＆水蒸気ミストの豪華ギミック", "誕生日・クリスマスランキング常連のサプライズ玩具", "迫力満点のアクションに子どもが大興奮"],
+        rakutenAffiliateUrl: buildRakutenAffiliateUrl("恐竜 ラジコン ミスト ティラノサウルス"),
+        impressionUrl: MOSHIMO_RAKUTEN_IMPRESSION_URL
+    },
+    colorataPlushDino: {
+        id: "colorata_plush_dino",
+        title: "カロラータ（COLORATA）恐竜ぬいぐるみ",
+        subtitle: "博物館ショップでも定番！リアルな造形とふわふわの肌触りを両立した大人気の恐竜ぬいぐるみ",
+        type: "figure" as const,
+        badgeText: "MUSEUM PLUSH",
+        imageUrl: "https://thumbnail.image.rakuten.co.jp/@0_mall/yoroyorozuya/cabinet/11161606/30891023_0.jpg?_ex=300x300",
+        visualBrand: "COLORATA",
+        visualIcon: "🧸",
+        affiliateUrl: buildAmazonSearchUrl("カロラータ 恐竜 ぬいぐるみ"),
+        priceText: "PRICE: オープン価格",
+        details: ["生物の特徴を忠実に再現したカロラータ公式品質", "柔らかくて安全なので幼児の添い寝・抱っこに最適", "ティラノ・トリケラ・ステゴ等ラインナップ豊富"],
+        rakutenAffiliateUrl: buildRakutenAffiliateUrl("カロラータ 恐竜 ぬいぐるみ"),
+        impressionUrl: MOSHIMO_RAKUTEN_IMPRESSION_URL
+    },
+    dinoLunchSet: {
+        id: "dino_lunch_set",
+        title: "恐竜 弁当箱・ランチグッズ セット",
+        subtitle: "幼稚園・保育園・遠足や博物館のお出かけに！恐竜好きの子どもが毎日喜ぶお弁当箱＆ランチセット",
+        type: "goods" as const,
+        badgeText: "DAILY GOODS",
+        imageUrl: "https://thumbnail.image.rakuten.co.jp/@0_mall/w0123/cabinet/05550587/09530317/imgrc0106794297.jpg?_ex=300x300",
+        visualBrand: "KIDS LUNCH GOODS",
+        visualIcon: "🍱",
+        affiliateUrl: buildAmazonSearchUrl("恐竜 弁当箱 セット"),
+        priceText: "PRICE: オープン価格",
+        details: ["入園・入学準備や遠足に大活躍の実用恐竜グッズ", "お弁当箱・トリオセット・巾着など一式揃う人気商品", "毎日の食事やお出かけがもっと楽しくなる定番ギフト"],
+        rakutenAffiliateUrl: buildRakutenAffiliateUrl("恐竜 弁当箱 セット"),
+        impressionUrl: MOSHIMO_RAKUTEN_IMPRESSION_URL
     }
 } satisfies Record<string, AffiliateProduct>;
+
+// 全商品の属性タグマップ（方式C：恐竜の属性に応じたスマート選出に使用）
+const PRODUCT_TAGS: Record<keyof typeof PRODUCT_CATALOG, AffiliateTag[]> = {
+    bookBattleKing: ['all', 'carnivore', 'cretaceous', 'jurassic'],
+    bookNeo: ['all', 'carnivore', 'herbivore', 'triassic', 'jurassic', 'cretaceous', 'japan'],
+    bookMove: ['all', 'carnivore', 'herbivore', 'marine', 'pterosaur', 'jurassic', 'cretaceous'],
+    bookLive: ['all', 'carnivore', 'herbivore', 'jurassic', 'cretaceous'],
+    bookLiveTrex: ['carnivore', 'cretaceous'],
+    bookWonda: ['all', 'japan', 'herbivore', 'triassic', 'cretaceous'],
+    bookGet: ['all', 'triassic', 'jurassic', 'cretaceous', 'paleozoic'],
+    bookHakken: ['all', 'herbivore', 'carnivore', 'jurassic', 'cretaceous'],
+    bookNeoMadoake: ['all', 'herbivore', 'carnivore', 'cretaceous'],
+    bookYomikikase: ['all', 'herbivore', 'carnivore', 'triassic', 'jurassic'],
+    bookAtoZ: ['all', 'japan', 'herbivore', 'carnivore'],
+    bookSpinoStory: ['carnivore', 'herbivore', 'cretaceous'],
+    bookSurvivalDino: ['all', 'carnivore', 'herbivore', 'triassic', 'jurassic', 'cretaceous'],
+    bookMapDino: ['all', 'triassic', 'jurassic', 'cretaceous', 'japan'],
+    bookRealSize: ['all', 'paleozoic', 'marine', 'pterosaur', 'triassic', 'jurassic', 'cretaceous'],
+    bookOmaeUmasoudana: ['all', 'carnivore', 'herbivore', 'cretaceous'],
+
+    aniaTrex: ['carnivore', 'cretaceous', 'all'],
+    aniaTriceratops: ['herbivore', 'cretaceous', 'all'],
+    aniaStegosaurus: ['herbivore', 'jurassic'],
+    aniaBrachiosaurus: ['herbivore', 'jurassic'],
+    aniaMosasaurusFloat: ['marine', 'cretaceous'],
+    aniaVelociraptor: ['carnivore', 'cretaceous'],
+    aniaAnkylosaurus: ['herbivore', 'cretaceous'],
+    aniaJwMosasaurusDx: ['marine', 'carnivore', 'herbivore', 'cretaceous'],
+    aniaFukuiSkeleton: ['all', 'japan', 'carnivore', 'herbivore', 'jurassic', 'cretaceous'],
+    mattelLabTrex: ['carnivore', 'cretaceous'],
+    mattelMosasaurus: ['marine', 'cretaceous'],
+    mattelHammond: ['carnivore', 'herbivore', 'jurassic', 'cretaceous'],
+    plannosaurusTrex: ['carnivore', 'cretaceous', 'all'],
+    plannosaurusTriceratops: ['herbivore', 'cretaceous', 'all'],
+    plannosaurusMosasaurus: ['marine', 'cretaceous'],
+    plannosaurusTrex1915: ['carnivore', 'cretaceous'],
+    plannosaurusSpino1915: ['carnivore', 'cretaceous'],
+    plannosaurusRebirthSpino: ['carnivore', 'cretaceous'],
+    plannosaurusRebirthTitano: ['herbivore', 'cretaceous', 'jurassic'],
+    plannosaurusRebirthQuetzal: ['pterosaur', 'cretaceous'],
+    favoriteBrachiosaurus: ['herbivore', 'jurassic', 'cretaceous'],
+    favoriteIguanodon: ['herbivore', 'cretaceous'],
+    schleichDino: ['all', 'carnivore', 'herbivore', 'jurassic', 'cretaceous'],
+    fossilSpinoTooth: ['carnivore', 'cretaceous', 'all'],
+    fossilMosaTooth: ['marine', 'cretaceous', 'paleozoic'],
+    colorataPlushDino: ['all', 'herbivore', 'carnivore', 'jurassic', 'cretaceous'],
+
+    aniaJp30thSet: ['all', 'carnivore', 'jurassic', 'cretaceous'],
+    aniaBattleWorld: ['all', 'carnivore', 'herbivore', 'cretaceous'],
+    aniaExplorationIsland: ['all', 'carnivore', 'herbivore', 'jurassic', 'cretaceous'],
+    aniaStrongestTrex: ['all', 'carnivore', 'cretaceous'],
+    legoMosasaurus: ['marine', 'cretaceous'],
+    legoDinoFossils: ['all', 'carnivore', 'herbivore', 'jurassic', 'cretaceous'],
+    laqDinosaurWorld: ['all', 'japan', 'carnivore', 'herbivore', 'jurassic', 'cretaceous'],
+    fossilDigKit: ['all', 'japan', 'paleozoic', 'triassic', 'jurassic', 'cretaceous'],
+    fossilCollectionSet: ['all', 'paleozoic', 'marine', 'triassic', 'jurassic'],
+    rcDinoTrex: ['all', 'carnivore', 'cretaceous'],
+    dinoLunchSet: ['all', 'carnivore', 'herbivore', 'triassic', 'jurassic', 'cretaceous'],
+};
+
+// 恐竜の属性データからマッチング用タグ配列を生成
+export function resolveSpecimenTags(ctx?: SpecimenAffiliateContext): AffiliateTag[] {
+    const tags = new Set<AffiliateTag>();
+    if (!ctx) return ['all'];
+
+    const group = ctx.group || '';
+    const diet = ctx.diet || '';
+    const era = ctx.era || '';
+    const region = ctx.region || '';
+
+    if (/海生|首長竜|魚竜|モササウルス|板歯|鰭竜|海洋|ウミガメ|アンモナイト|三葉虫|アノマロカリス|ダンクル/.test(group + region)) {
+        tags.add('marine');
+    }
+    if (/翼竜/.test(group)) {
+        tags.add('pterosaur');
+    }
+    if (/古生代|カンブリア|オルドビス|シルル|デボン|石炭|ペルム/.test(era + group)) {
+        tags.add('paleozoic');
+    }
+    if (/日本|福井|兵庫|北海道|熊本|福島|和歌山|石川|岩手|長崎|群馬/.test(region)) {
+        tags.add('japan');
+    }
+    if (/三畳紀/.test(era)) tags.add('triassic');
+    if (/ジュラ紀/.test(era)) tags.add('jurassic');
+    if (/白亜紀/.test(era)) tags.add('cretaceous');
+
+    if (/植物食|草食/.test(diet)) {
+        tags.add('herbivore');
+    } else if (/肉食|魚食|昆虫食/.test(diet)) {
+        tags.add('carnivore');
+    }
+
+    if (tags.size === 0) tags.add('all');
+    return [...tags];
+}
+
+// 属性タグに応じてバランスの良い候補商品プール（最大24件・book/figure/goods網羅）を返す
+export function getSmartAffiliatePool(ctx?: SpecimenAffiliateContext): AffiliateProduct[] {
+    const targetTags = resolveSpecimenTags(ctx);
+    const isSpecificHabitat = targetTags.includes('marine') || targetTags.includes('pterosaur') || targetTags.includes('paleozoic');
+
+    const scored = (Object.keys(PRODUCT_CATALOG) as Array<keyof typeof PRODUCT_CATALOG>).map((key) => {
+        const product = PRODUCT_CATALOG[key];
+        const pTags = PRODUCT_TAGS[key];
+        let score = 0;
+
+        for (const t of targetTags) {
+            if (pTags.includes(t)) {
+                // 海洋・翼竜・古生代・日本は強く優先重み付け
+                if (t === 'marine' || t === 'pterosaur' || t === 'paleozoic' || t === 'japan') {
+                    score += 5;
+                } else {
+                    score += 2;
+                }
+            }
+        }
+        if (pTags.includes('all')) score += 1;
+
+        // 海洋・翼竜ページに純粋な陸上肉食T-REX特化グッズが混ざりすぎないよう微調整
+        if (isSpecificHabitat && !pTags.some((t) => targetTags.includes(t)) && !pTags.includes('all')) {
+            score -= 2;
+        }
+
+        return { product, score };
+    });
+
+    const pool: AffiliateProduct[] = [];
+    const seen = new Set<string>();
+
+    // 各カテゴリ（book / figure / goods）からスコア上位をバランスよく最大8件ずつ確保
+    for (const type of ['book', 'figure', 'goods'] as const) {
+        const byType = scored
+            .filter((item) => item.product.type === type && item.score > 0)
+            .sort((a, b) => b.score - a.score);
+        for (const item of byType.slice(0, 8)) {
+            if (!seen.has(item.product.id)) {
+                seen.add(item.product.id);
+                pool.push(item.product);
+            }
+        }
+    }
+
+    return pool;
+}
+
+// 文字列シードから決定論的ハッシュ値を算出（SSG初期表示でページごとに異なる3商品を出すため）
+function hashString(str: string): number {
+    let h = 2166136261;
+    for (let i = 0; i < str.length; i++) {
+        h ^= str.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+    }
+    return Math.abs(h);
+}
+
+// 候補プールから「book 1 + figure 1 + goods 1」の黄金バランスで決定論的に3商品を初期選出
+export function pickInitialBalancedThree(pool: AffiliateProduct[], seedStr: string): AffiliateProduct[] {
+    const hash = hashString(seedStr);
+    const result: AffiliateProduct[] = [];
+    const usedIds = new Set<string>();
+
+    const types: Array<'book' | 'figure' | 'goods'> = ['book', 'figure', 'goods'];
+    types.forEach((type, idx) => {
+        const candidates = pool.filter((p) => p.type === type && !usedIds.has(p.id));
+        if (candidates.length > 0) {
+            // 上位候補からシード分散で選出
+            const chosen = candidates[(hash + idx * 7) % candidates.length];
+            result.push(chosen);
+            usedIds.add(chosen.id);
+        }
+    });
+
+    for (const p of pool) {
+        if (result.length >= 3) break;
+        if (!usedIds.has(p.id)) {
+            result.push(p);
+            usedIds.add(p.id);
+        }
+    }
+
+    return result;
+}
 
 // 共通フォールバック用の商品データ (個別設定がない恐竜・記事で表示)
 export const DEFAULT_AFFILIATE_PRODUCTS: AffiliateProduct[] = [
@@ -694,9 +1017,9 @@ export const DINO_AFFILIATE_MAP: Record<string, AffiliateProduct[]> = {
         PRODUCT_CATALOG.bookNeo
     ],
     "spinosaurus": [
+        PRODUCT_CATALOG.fossilSpinoTooth,
         PRODUCT_CATALOG.plannosaurusSpino1915,
-        PRODUCT_CATALOG.plannosaurusRebirthSpino,
-        PRODUCT_CATALOG.aniaJwMosasaurusDx
+        PRODUCT_CATALOG.plannosaurusRebirthSpino
     ],
     "stegosaurus": [
         PRODUCT_CATALOG.aniaStegosaurus,
@@ -741,8 +1064,8 @@ export const DINO_AFFILIATE_MAP: Record<string, AffiliateProduct[]> = {
 
     // === 主力機能・ピラー・マップページ専用マッピング ===
     "page-size-comparison": [
+        PRODUCT_CATALOG.bookRealSize,
         PRODUCT_CATALOG.aniaFukuiSkeleton,
-        PRODUCT_CATALOG.plannosaurusTrex,
         PRODUCT_CATALOG.legoDinoFossils
     ],
     "page-quiz": [
@@ -776,14 +1099,14 @@ export const DINO_AFFILIATE_MAP: Record<string, AffiliateProduct[]> = {
         PRODUCT_CATALOG.schleichDino
     ],
     "page-marine-reptiles": [
+        PRODUCT_CATALOG.fossilMosaTooth,
         PRODUCT_CATALOG.plannosaurusMosasaurus,
-        PRODUCT_CATALOG.legoMosasaurus,
-        PRODUCT_CATALOG.aniaMosasaurusFloat
+        PRODUCT_CATALOG.legoMosasaurus
     ],
     "page-period-triassic": [
+        PRODUCT_CATALOG.fossilCollectionSet,
         PRODUCT_CATALOG.bookGet,
-        PRODUCT_CATALOG.bookSurvivalDino,
-        PRODUCT_CATALOG.fossilDigKit
+        PRODUCT_CATALOG.bookSurvivalDino
     ],
     "page-period-jurassic": [
         PRODUCT_CATALOG.aniaBrachiosaurus,
