@@ -7,6 +7,16 @@ summary: "「恐竜」という言葉が存在しなかった19世紀初頭、�
 image: "images/topics/first-named-dinosaur/first_named_dinosaur.webp"
 securityLevel: "LEVEL 3 (PUBLIC)"
 relatedSpecimens: ["megalosaurus","iguanodon","hylaeosaurus","wakinosaurus"]
+updatedDate: "2026.12.02"
+faqs:
+  - question: "世界で最初に正式な名前（学名）がついた恐竜はどれですか？"
+    answer: "1824年にイギリスのウィリアム・バックランドによって命名された肉食恐竜「メガロサウルス（Megalosaurus）」です。翌1825年に「イグアノドン」、1833年に「ヒラエオサウルス」が続いて命名されました。"
+  - question: "「恐竜（Dinosauria）」という言葉を作ったのは誰ですか？"
+    answer: "イギリスの解剖学者リチャード・オーウェンです。1842年に、メガロサウルス・イグアノドン・ヒラエオサウルスの3種が共通の骨格特徴を持つ独立した爬虫類グループであることを見抜き、ギリシャ語で「恐ろしいトカゲ」を意味する『Dinosauria（恐竜）』と命名しました。"
+  - question: "なぜメガロサウルスよりイグアノドンの方が有名なのですか？"
+    answer: "イグアノドンは発見者ギデオン・マンテルの劇的なエピソードに加え、1878年にベルギーの炭鉱から30体以上もの完全な全身骨格が発見されたことで、恐竜の正しい姿（二足歩行・親指のスパイク）を世界に知らしめた象徴的な恐竜になったためです。"
+  - question: "日本に「恐竜」という言葉が入ってきたのはいつ頃ですか？"
+    answer: "明治時代の1890年代に地質学者・横山又次郎らが『Dinosaur』を日本語へ翻訳した際に「恐竜」という訳語が使われ始め、以降広く定着しました。"
 ---
 
 <h2 class="article-section-title">世界で最初に名前がついた恐竜をめぐる探求</h2>

@@ -7,6 +7,16 @@ summary: "映画『ジュラシック・パーク』で一躍有名になった�
 image: "images/topics/dilophosaurus-frill/dilophosaurus_comparison.webp"
 securityLevel: "LEVEL 2 (SCIENTIFIC REVISION)"
 relatedSpecimens: ["dilophosaurus","monolophosaurus","velociraptor","spinosaurus","mosasaurus"]
+updatedDate: "2026.12.02"
+faqs:
+  - question: "本物のディロフォサウルスに襟飾り（フリル）はありましたか？"
+    answer: "いいえ、化石証拠は一切見つかっていません。首の骨（頸椎）にもエリマキトカゲのようなフリルを支える構造は存在せず、映画『ジュラシック・パーク』による完全な創作設定です。"
+  - question: "ディロフォサウルスは本当に毒を吐いたのですか？"
+    answer: "いいえ、毒腺や毒を飛ばすための歯の溝などの解剖学的証拠は確認されていません。こちらも映画でスリルを演出するために加えられたフィクションです。"
+  - question: "本物のディロフォサウルスの本当の大きさはどれくらいですか？"
+    answer: "映画では犬ほどの小型恐竜として描かれましたが、実物のディロフォサウルスは全長約6〜7m・体重約400kgに達する、ジュラ紀前期最大級の大型肉食恐竜でした。"
+  - question: "ディロフォサウルスの頭にある2枚のトサカは何のためにあったのですか？"
+    answer: "骨が非常に薄く壊れやすいため、頭突きなどの武器ではなく、仲間同士の識別や異性への求愛アピール（ディスプレイ）に使われていたと考えられています。"
 ---
 
 <h2 class="article-section-title">映画が作り上げた強烈なイメージ</h2>

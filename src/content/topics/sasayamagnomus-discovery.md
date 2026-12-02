@@ -7,6 +7,16 @@ summary: "2024年に命名された兵庫県丹波市産の最小級角竜「サ
 image: "images/topics/sasayamagnomus-discovery/sasayamagnomus_habitat.webp"
 securityLevel: "LEVEL 4 (UNCLASSIFIED)"
 relatedSpecimens: ["sasayamagnomus","triceratops","kamuysaurus","fukuiraptor"]
+updatedDate: "2026.12.02"
+faqs:
+  - question: "ササヤマグノームスとはどんな恐竜ですか？"
+    answer: "2024年に兵庫県丹波篠山市の前期白亜紀（約1億1,000万年前）の地層から新属新種として命名された、全長約80cm・体重約10kgの小型で原始的な角竜類です。トリケラトプスなどの祖先にあたる重要な系統に位置づけられます。"
+  - question: "なぜササヤマグノームスの発見は世界的に注目されたのですか？"
+    answer: "東アジア最東端（当時のユーラシア大陸東縁）から最古級の新角竜類が見つかったことで、角竜類がアジアからベーリング陸橋を渡って北米へ拡散し巨大化する進化ルートを解き明かす決定的なピースとなったためです。"
+  - question: "ササヤマグノームスという名前の意味は何ですか？"
+    answer: "発見地である兵庫県の「篠山（ササヤマ）」と、地下の財宝を守る小人の精霊「グノーム（ノーム）」を組み合わせた学名です。種小名「サエグサイ」は丹波の恐竜研究を牽引した故・三枝春生博士への献名です。"
+  - question: "ササヤマグノームスの化石はどこで見学できますか？"
+    answer: "兵庫県立人と自然の博物館（兵庫県三田市）や、丹波篠山市立太古の生きもの館などの企画展示・常設展示で紹介されています（展示状況は各館の最新案内をご確認ください）。"
 ---
 
 <p class="article-paragraph">

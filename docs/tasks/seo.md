@@ -25,10 +25,25 @@
 
 ---
 
+- [ ] **【12月中検討】被リンク獲得用「リンクベイト」資産の企画・設計**（目標: 2026/12月中）
+  - 教育・子育てブログや自由研究サイトから自然に引用される独自資産（例：無料ダウンロード可能な恐竜1:1サイズ比較ポスターPDF、日本の新種恐竜・発掘年表インフォグラフィック等）の具体案を策定。
+
+- [ ] **【保留・今後検討】「恐竜 vs 恐竜」人気カード実寸対決ページの静的生成（`/vs/.../`）**
+  - 専用画像生成を伴うため一旦保留。今後の高検索ボリューム獲得施策としてストック。
+
+- [ ] **【保留・今後検討】集客拡張：シミュレータ「自分の身長入力＆SNSシェア画像」＆ ショート動画連動**
+  - 将来的なバイラル拡散・指名検索強化施策としてストック。
+
 - [ ] **【収益化計測】Amazon vs 楽天 クリック・発生件数の比較分析**（2026/12/08 月間総括点検と連動）
   - もしもアフィリエイト管理画面にて、Amazon導入後のクリック率・成約カテゴリ（図鑑・書籍 vs フィギュア・トイ）を分析し、さらなるCVR改善施策を立案。
 
 ## ✅ 完了済みタスク (Done)
+
+- [x] **【SEO Phase 3】分類群別ピラー6ページ新設・パンくず内部リンク集約・全42トピック記事 `FAQPage` 100%完遂** (2026/12/02 完了)
+  - **分類群別ピラー6ページ新設（`src/data/cladePillars.ts` / `src/pages/group/[slug].astro`）**: 獣脚類（`/group/theropods/`・125種）、竜脚類（`/group/sauropods/`・76種）、鳥脚類（`/group/ornithopods/`・29種）、角竜類（`/group/ceratopsians/`・26種）、鎧竜類（`/group/ankylosaurs/`・25種）、剣竜類（`/group/stegosaurs/`・11種）の6大ピラーを静的生成（全ページ `BreadcrumbList`・`CollectionPage`・`FAQPage`・検索＆ソート・アフィリエイト完備）。
+  - **パンくず第3階層の静的ピラー直結化**: `src/pages/dictionary/[id].astro` のHTMLパンくず＆JSON-LD `BreadcrumbList` 第3階層をクエリURLから静的ピラーURL（`/group/*/`・`/pterosaurs/`・`/marine-reptiles/`）へ切り替え、337ページ超からの内部リンクを強力に集約。`/dictionary/` クイックバーおよび `/llms.txt` にも全6ピラーを登録。
+  - **残り18本の主力トピック記事へ `FAQPage` 完全展開（42/42記事・100%網羅達成）**: `tyrannosaurus-guide`、`triceratops-guide`、`spinosaurus-ecology`、`mosasaurus-guide`、`velociraptor-guide`、`brachiosaurus-guide`、`ankylosaurus-guide`、`plesiosaurus-guide`、`stegosaurus-plates-science`、`triceratops-frill-mystery`、`dilophosaurus-frill`、`not-dinosaurs-truth`、`what-is-dinosaur`、`first-named-dinosaur`、`sasayamagnomus-discovery`、`strongest-dinosaur-debate`、`dinosaur-books-selection`、`dinosaur-picture-books-kids` の全18本へ各4問の `FAQPage` と `updatedDate: "2026.12.02"` を実装。
+  - **Google Discover対応（`max-image-preview:large`）実装**: `src/layouts/Layout.astro` にて全インデックス対象ページへ `<meta name="robots" content="max-image-preview:large" />` を出力（デザイン変更ゼロ）。全451ページビルド＆自動検証パス。
 
 - [x] **【SEO Phase 2】翼竜ピラー新設・全ピラーFAQPage完備・薄め記事4本抜本強化・RSS＆llms.txt自動生成** (2026/12/02 完了)
   - **既存ピラー2種の `FAQPage` 完備**: `src/pages/marine-reptiles.astro`（海生爬虫類）および `src/pages/japan-dinosaurs.astro`（日本の恐竜）へ `FAQPage` 構造化データ＋Q&Aセクション（各4問）を実装し、既存全7ピラーの `FAQPage` 網羅率100%を達成。

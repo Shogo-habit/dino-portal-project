@@ -1,0 +1,289 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { getCollection } from 'astro:content';
+import AffiliateSection from '../../components/AffiliateSection.astro';
+import { CLADE_PILLARS, type CladePillarConfig } from '../../data/cladePillars';
+
+export async function getStaticPaths() {
+  return CLADE_PILLARS.map(clade => ({
+    params: { slug: clade.slug },
+    props: { clade },
+  }));
+}
+
+interface Props {
+  clade: CladePillarConfig;
+}
+
+const { clade } = Astro.props;
+const allDinos = await getCollection('dinosaurs');
+
+const specimens = allDinos
+  .filter(entry => clade.matchGroup(entry.data.group || ''))
+  .map(entry => entry.data)
+  .sort((a, b) => a.kana.localeCompare(b.kana, 'ja'));
+
+const canonicalPath = `/group/${clade.slug}/`;
+const canonicalFull = `https://dino-portal.com${canonicalPath}`;
+
+const breadcrumbs = [
+  { "@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://dino-portal.com/" },
+  { "@type": "ListItem", "position": 2, "name": "恐竜図鑑", "item": "https://dino-portal.com/dictionary/" },
+  { "@type": "ListItem", "position": 3, "name": clade.name, "item": canonicalFull }
+];
+
+const schema = [
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": breadcrumbs
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "name": `${clade.name} - ${clade.subtitle}`,
+    "description": clade.metaDescription,
+    "url": canonicalFull,
+    "hasPart": specimens.map(d => ({
+      "@type": "Thing",
+      "name": d.name,
+      "url": `https://dino-portal.com/dictionary/${d.id}/`,
+      "description": d.description
+    }))
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": clade.faqs.map(faq => ({
+      "@type": "Question",
+      "name": faq.q,
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": faq.a
+      }
+    }))
+  }
+];
+---
+
+<Layout
+  title={clade.metaTitle}
+  description={clade.metaDescription}
+  activeTab="dictionary"
+  schema={schema}
+>
+  <div class="pillar-container" style="max-width: 1400px; margin: 0 auto; padding: 20px 20px 80px;">
+
+    <!-- Breadcrumb bar -->
+    <nav class="breadcrumb-nav" aria-label="パンくずリスト" style="margin-bottom: 25px;">
+      <ol class="breadcrumb-list">
+        <li class="breadcrumb-item">
+          <a href="/" class="breadcrumb-link"><span>ホーム</span></a>
+          <span class="breadcrumb-separator" aria-hidden="true">&rsaquo;</span>
+        </li>
+        <li class="breadcrumb-item">
+          <a href="/dictionary/" class="breadcrumb-link"><span>恐竜図鑑</span></a>
+          <span class="breadcrumb-separator" aria-hidden="true">&rsaquo;</span>
+        </li>
+        <li class="breadcrumb-item current" aria-current="page">
+          <span>{clade.name}</span>
+        </li>
+      </ol>
+    </nav>
+
+    <!-- Hero Banner Header -->
+    <header class="pillar-hero hud-panel" style={`padding: 40px; margin-bottom: 40px; position: relative; overflow: hidden; border-color: ${clade.accentColor}; background: linear-gradient(135deg, ${clade.accentBg} 0%, rgba(3, 6, 8, 0.9) 100%);`}>
+      <div class="hero-tag" style={`display: inline-flex; align-items: center; gap: 8px; padding: 4px 12px; background: ${clade.accentBg}; border: 1px solid ${clade.accentColor}; border-radius: 2px; font-family: var(--font-mono); font-size: 11px; color: ${clade.accentColor}; margin-bottom: 15px; letter-spacing: 1.5px;`}>
+        <span>{clade.badgeText}</span>
+      </div>
+
+      <h1 style="font-size: clamp(28px, 4vw, 42px); font-weight: 800; color: #fff; margin: 0 0 15px 0; line-height: 1.25; letter-spacing: -0.5px;">
+        <span style={`color: ${clade.accentColor};`}>{clade.name}</span><br>
+        <span style="font-size: clamp(16px, 2vw, 22px); color: #e2e8f0; font-weight: 400;">{clade.subtitle}（全 {specimens.length} 種網羅）</span>
+      </h1>
+
+      <p style="font-size: 15px; line-height: 1.85; color: #d1e8ec; max-width: 940px; margin-bottom: 24px;">
+        {clade.heroLead}
+      </p>
+
+      <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+        {clade.relatedTopics.map(rt => (
+          <a href={rt.url} class="scan-tag-btn" style={`text-decoration: none; font-size: 12px; padding: 7px 14px; border-color: ${clade.accentColor}; color: #eaf7fa;`}>
+            {rt.title} ➔
+          </a>
+        ))}
+      </div>
+    </header>
+
+    <!-- Academic Overview Grid -->
+    <section class="academic-guide hud-panel" style="padding: 32px; margin-bottom: 40px;">
+      <h2 style={`font-size: 20px; color: ${clade.accentColor}; margin: 0 0 20px 0; border-bottom: 1px solid var(--panel-border); padding-bottom: 10px;`}>
+        {clade.shortName}の進化・解剖学的特徴
+      </h2>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px;">
+        {clade.academicPoints.map(pt => (
+          <div>
+            <h3 style="font-size: 16px; color: var(--primary-neon); margin: 0 0 8px 0;">{pt.title}</h3>
+            <p style="margin: 0; font-size: 14.5px; line-height: 1.85; color: #d8edf2;">{pt.body}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- Other Clade Quick Navigation -->
+    <nav aria-label="他の分類群ピラー" style="margin-bottom: 22px; display: flex; gap: 8px; flex-wrap: wrap; align-items: center;">
+      <span style="font-size: 11px; font-family: var(--font-mono); color: var(--text-dim);">分類群切替:</span>
+      {CLADE_PILLARS.map(other => (
+        <a
+          href={`/group/${other.slug}/`}
+          class="scan-tag-btn"
+          style={`text-decoration: none; font-size: 11.5px; padding: 5px 11px; ${other.slug === clade.slug ? `background: ${other.accentColor}; color: #01060f; border-color: ${other.accentColor}; font-weight: bold;` : ''}`}
+        >
+          {other.shortName}
+        </a>
+      ))}
+    </nav>
+
+    <!-- Search & Sort Controls -->
+    <section style="margin-bottom: 24px;">
+      <div class="hud-panel" style="padding: 16px 20px; display: flex; gap: 14px; flex-wrap: wrap; align-items: center; justify-content: space-between;">
+        <input
+          type="text"
+          id="clade-search"
+          placeholder={`${clade.shortName}を名前・学名で検索...`}
+          aria-label={`${clade.shortName}を検索`}
+          style="flex: 1; min-width: 240px; padding: 10px 14px; background: rgba(0, 10, 18, 0.85); border: 1px solid var(--panel-border); color: #fff; border-radius: 4px; font-size: 14px;"
+        />
+        <select
+          id="clade-sort"
+          aria-label="並び替え"
+          style="padding: 10px 14px; background: rgba(0, 10, 18, 0.85); border: 1px solid var(--panel-border); color: #fff; border-radius: 4px; font-size: 13px;"
+        >
+          <option value="kana">五十音順</option>
+          <option value="size-desc">大きい順</option>
+          <option value="size-asc">小さい順</option>
+        </select>
+      </div>
+    </section>
+
+    <!-- Specimen Cards Grid -->
+    <section>
+      <div id="clade-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 18px;">
+        {specimens.map(d => (
+          <a
+            href={`/dictionary/${d.id}/`}
+            class="clade-specimen-card hud-panel"
+            data-id={d.id}
+            data-name={d.name}
+            data-kana={d.kana}
+            data-aliases={(d.aliases || []).join(',')}
+            data-scientific={d.scientificName}
+            data-length={d.length}
+            style="text-decoration: none; color: inherit; display: block; padding: 14px; border: 1px solid var(--panel-border); background: rgba(6, 10, 18, 0.8); border-radius: 6px; transition: border-color 0.2s ease;"
+          >
+            <div style="width: 100%; aspect-ratio: 1 / 1; background: #000; border-radius: 4px; overflow: hidden; margin-bottom: 12px;">
+              <img
+                src={`/${d.image}`}
+                alt={`${d.name}（${d.scientificName}）生体復元イラスト`}
+                width="260"
+                height="260"
+                loading="lazy"
+                decoding="async"
+                style="width: 100%; height: 100%; object-fit: contain; display: block;"
+              />
+            </div>
+            <div style="font-size: 15.5px; font-weight: bold; color: #fff; margin-bottom: 4px;">{d.name}</div>
+            <div style={`font-family: var(--font-mono); font-size: 11px; color: ${clade.accentColor}; margin-bottom: 8px; font-style: italic;`}>{d.scientificName}</div>
+            <div style="display: flex; justify-content: space-between; font-size: 11px; color: var(--text-dim); border-top: 1px solid rgba(255,255,255,0.08); padding-top: 8px;">
+              <span>{d.era}</span>
+              <span style="color: var(--primary-neon); font-weight: bold;">{d.length}</span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="pillar-faq-section hud-panel" style={`margin-top: 50px; margin-bottom: 40px; padding: 28px; border: 1px solid ${clade.accentColor}; background: rgba(6, 14, 22, 0.7); border-radius: 6px;`}>
+      <h2 style="font-size: 18px; font-weight: bold; color: #fff; margin: 0 0 20px 0; border-bottom: 1px solid var(--panel-border); padding-bottom: 10px;">
+        {clade.shortName}に関するよくある質問
+      </h2>
+      <div style="display: flex; flex-direction: column; gap: 14px;">
+        {clade.faqs.map((faq, idx) => (
+          <div style="border: 1px solid var(--panel-border); background: rgba(255, 255, 255, 0.02); border-radius: 4px; padding: 16px 20px;">
+            <div style={`font-size: 15px; font-weight: bold; color: ${clade.accentColor}; margin-bottom: 8px; display: flex; align-items: baseline; gap: 10px;`}>
+              <span style="font-family: var(--font-mono); color: var(--primary-neon); font-size: 14px;">Q{idx + 1}.</span>
+              <span>{faq.q}</span>
+            </div>
+            <div style="font-size: 13.5px; color: #d8edf2; line-height: 1.75; padding-left: 28px;">
+              {faq.a}
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <AffiliateSection dinoId={clade.affiliateId} subtitle={clade.affiliateSubtitle} />
+  </div>
+
+  <script>
+    function initCladePillar() {
+      const search = document.getElementById('clade-search') as HTMLInputElement | null;
+      const sort = document.getElementById('clade-sort') as HTMLSelectElement | null;
+      const grid = document.getElementById('clade-grid');
+      if (!search || !sort || !grid) return;
+
+      const cards = Array.from(grid.querySelectorAll('.clade-specimen-card')) as HTMLElement[];
+
+      function toKatakana(s: string) {
+        return s.replace(/[\u3041-\u3096]/g, ch => String.fromCharCode(ch.charCodeAt(0) + 0x60));
+      }
+      function toHiragana(s: string) {
+        return s.replace(/[\u30A1-\u30F6]/g, ch => String.fromCharCode(ch.charCodeAt(0) - 0x60));
+      }
+      function parseLen(raw: string): number {
+        const nums = (raw || '').match(/\d+(\.\d+)?/g);
+        if (!nums) return 0;
+        const val = Math.max(...nums.map(Number));
+        return raw.includes('cm') ? val / 100 : val;
+      }
+
+      function updateGrid() {
+        if (!search || !sort || !grid) return;
+        const q = search.value.trim().toLowerCase();
+        const qKata = toKatakana(q);
+        const qHira = toHiragana(q);
+        const sortVal = sort.value;
+
+        cards.forEach(card => {
+          const name = card.dataset.name || '';
+          const kana = card.dataset.kana || '';
+          const aliases = (card.dataset.aliases || '').split(',').filter(Boolean);
+          const id = (card.dataset.id || '').toLowerCase();
+          const sci = (card.dataset.scientific || '').toLowerCase();
+          const match = !q ||
+            name.includes(qKata) ||
+            kana.includes(qHira) ||
+            aliases.some(a => a.includes(qKata) || a.includes(qHira)) ||
+            id.includes(q) ||
+            sci.includes(q);
+          card.style.display = match ? 'block' : 'none';
+        });
+
+        const sorted = cards.slice().sort((a, b) => {
+          if (sortVal === 'kana') return (a.dataset.kana || '').localeCompare(b.dataset.kana || '', 'ja');
+          if (sortVal === 'size-desc') return parseLen(b.dataset.length || '0') - parseLen(a.dataset.length || '0');
+          if (sortVal === 'size-asc') return parseLen(a.dataset.length || '0') - parseLen(b.dataset.length || '0');
+          return 0;
+        });
+        sorted.forEach(c => grid.appendChild(c));
+      }
+
+      search.addEventListener('input', updateGrid);
+      sort.addEventListener('change', updateGrid);
+    }
+
+    initCladePillar();
+    document.addEventListener('astro:page-load', initCladePillar);
+  </script>
+</Layout>

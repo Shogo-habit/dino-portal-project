@@ -7,6 +7,16 @@ summary: "子どもが恐竜に興味を持ったら、どの図鑑を選ぶべ�
 image: "images/topics/dinosaur-books-selection/recommended_books.webp"
 securityLevel: "LEVEL 1 (GENERAL)"
 relatedSpecimens: ["tyrannosaurus","triceratops"]
+updatedDate: "2026.12.02"
+faqs:
+  - question: "小学生に一番おすすめの恐竜図鑑はどれですか？"
+    answer: "迷ったら王道の『小学館の図鑑NEO 新版 恐竜』が最もバランスが良くおすすめです。掲載種数400種超・最新学説対応・ドラえもんDVD付きで、低学年から高学年・自由研究まで長く使えます。"
+  - question: "『NEO』『MOVE』『LIVE』の3大図鑑はどう使い分ければいいですか？"
+    answer: "網羅性と調べ学習のしやすさ重視なら『小学館の図鑑NEO』、迫力ある大画面イラストとNHKの映像特典で興味を引き出したいなら『講談社の動く図鑑MOVE』、骨格や最新研究のリアルさ・BBC映像重視なら『学研の図鑑LIVE』が最適です。"
+  - question: "古い恐竜図鑑（中古）を買っても大丈夫ですか？"
+    answer: "恐竜学はここ数年でスピノサウルスの尾やティラノサウルスの羽毛・唇、日本の新種など定説が大きく更新されているため、できるだけ「新版」や最新の改訂版を選ぶことを強くおすすめします。"
+  - question: "本を読むのが苦手な小学生でも楽しめる恐竜図鑑はありますか？"
+    answer: "文字を読むのが苦手なお子さまには、迫力あるCGとDVD映像で引き込める『MOVE 恐竜』や、ストーリー形式で楽しく学べる『科学漫画サバイバル 恐竜世界のサバイバル』から入るとスムーズに図鑑好きになりやすいです。"
 ---
 
 <h2 class="article-section-title">子どもの「恐竜ブーム」を本物の学びに変える図鑑の力</h2>

@@ -41,7 +41,11 @@ const fullOgImageUrl = new URL(ogImage, 'https://dino-portal.com/');
 
     <title>{title}</title>
     <meta name="description" content={description}>
-    {noindex && <meta name="robots" content="noindex" />}
+    {noindex ? (
+      <meta name="robots" content="noindex" />
+    ) : (
+      <meta name="robots" content="max-image-preview:large" />
+    )}
     <link rel="canonical" href={canonicalURL.href}>
     <link rel="alternate" type="application/rss+xml" title="恐竜図鑑 DINO-PORTAL 特集RSS" href="/rss.xml" />
     

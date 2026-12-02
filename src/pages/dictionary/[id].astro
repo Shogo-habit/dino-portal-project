@@ -4,6 +4,7 @@ import AffiliateSection from '../../components/AffiliateSection.astro';
 import { REFERENCE_ASSETS } from '../../data/cyberAssets';
 import { RIGHT_FACING_SKELETONS } from '../../data/skeletonFacing';
 import { AUTHOR_DATA } from '../../data/author';
+import { getGroupPillarInfo } from '../../data/cladePillars';
 import { getCollection, render } from 'astro:content';
 import { createMarkdownProcessor } from '@astrojs/markdown-remark';
 import fs from 'node:fs';
@@ -280,6 +281,8 @@ const taxonSchema = {
     "image": `https://dino-portal.com/${d.image}`
 };
 
+const groupPillar = getGroupPillarInfo(d.group);
+
 const breadcrumbSchema = {
     "@type": "BreadcrumbList",
     "itemListElement": [
@@ -298,8 +301,8 @@ const breadcrumbSchema = {
         {
             "@type": "ListItem",
             "position": 3,
-            "name": d.group,
-            "item": `https://dino-portal.com/dictionary/?group=${encodeURIComponent(d.group)}`
+            "name": groupPillar.label,
+            "item": `https://dino-portal.com${groupPillar.url}`
         },
         {
             "@type": "ListItem",
@@ -828,8 +831,8 @@ if (hasComparison && h3List.length > 0) {
                 <span class="breadcrumb-separator" aria-hidden="true">&rsaquo;</span>
             </li>
             <li class="breadcrumb-item">
-                <a href={`/dictionary/?group=${encodeURIComponent(d.group)}`} class="breadcrumb-link">
-                    <span>{d.group}</span>
+                <a href={groupPillar.url} class="breadcrumb-link">
+                    <span>{groupPillar.label}</span>
                 </a>
                 <span class="breadcrumb-separator" aria-hidden="true">&rsaquo;</span>
             </li>
