@@ -46,6 +46,25 @@ const breadcrumbs = [
   { "@type": "ListItem", "position": 3, "name": "日本の恐竜完全名鑑", "item": "https://dino-portal.com/japan-dinosaurs/" }
 ];
 
+const japanFaqs = [
+  {
+    q: "日本で発見・命名された代表的な恐竜にはどのような種類がいますか？",
+    a: "福井県勝山市の「フクイラプトル」「フクイサウルス」「フクイベナートル」「フクイティタン」、北海道むかわ町の「カムイサウルス（むかわ竜）」、兵庫県丹波篠山市の「タンバティタニス（丹波竜）」「ササヤマグノームス」、淡路島の「ヤマトサウルス」、熊本県の「ミフネリュウ」など、国内外で高く評価される重要種が多数命名されています。"
+  },
+  {
+    q: "日本で最も多くの恐竜化石が見つかっている都道府県はどこですか？",
+    a: "福井県勝山市の北谷発掘現場（手取層群北谷層・前期白亜紀）が日本最多の発見数を誇り、日本国内で命名された恐竜の半数近くが福井県産です。このほか北海道（後期白亜紀の海成層）、兵庫県（篠山層群・和泉層群）、熊本県（御船層群）などが主要産地として知られています。"
+  },
+  {
+    q: "なぜ日本列島は恐竜化石が少ないと言われていたのに、近年次々と新種が見つかっているのですか？",
+    a: "中生代の日本列島はユーラシア大陸東岸の縁辺部にあり、陸上の地層は限られると考えられていました。しかし1978年のモシリュウ発見を契機に福井・兵庫・北海道・熊本などで組織的な発掘調査と微化石・CT解析が進んだ結果、2024年命名の「ササヤマグノームス」「ヒプノベナトル」など世界初の新属新種が相次いで報告されています。"
+  },
+  {
+    q: "日本で発見された中で最大級の恐竜はどれですか？",
+    a: "兵庫県丹波市の篠山層群から発見された大型竜脚類「タンバティタニス・アミキティアエ（通称：丹波竜）」が推定全長約12〜15mと国内最大級です。また、福井県産の竜脚類「フクイティタン（推定全長約10m）」や、全身骨格の約8割が揃った北海道むかわ町産の「カムイサウルス（全長約8m）」も日本を代表する大型標本です。"
+  }
+];
+
 const schema = [
   {
     "@context": "https://schema.org",
@@ -63,6 +82,18 @@ const schema = [
       "name": d.name,
       "url": `https://dino-portal.com/dictionary/${d.id}/`,
       "description": d.description
+    }))
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": japanFaqs.map(faq => ({
+      "@type": "Question",
+      "name": faq.q,
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": faq.a
+      }
     }))
   }
 ];
@@ -343,6 +374,25 @@ const schema = [
                 </div>
               </div>
             </a>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class="pillar-faq-section hud-panel" style="margin-top: 50px; margin-bottom: 40px; padding: 28px; border: 1px solid rgba(0, 255, 102, 0.3); background: rgba(0, 20, 24, 0.6); border-radius: 6px;">
+      <h2 style="font-size: 18px; font-weight: bold; color: #fff; margin: 0 0 20px 0; border-bottom: 1px solid var(--panel-border); padding-bottom: 10px;">
+        日本の恐竜・発掘史に関するよくある質問
+      </h2>
+      <div style="display: flex; flex-direction: column; gap: 14px;">
+        {japanFaqs.map((faq, idx) => (
+          <div style="border: 1px solid rgba(0, 255, 102, 0.18); background: rgba(0, 255, 102, 0.02); border-radius: 4px; padding: 16px 20px;">
+            <div style="font-size: 15px; font-weight: bold; color: var(--secondary-neon); margin-bottom: 8px; display: flex; align-items: baseline; gap: 10px;">
+              <span style="font-family: var(--font-mono); color: var(--primary-neon); font-size: 14px;">Q{idx + 1}.</span>
+              <span>{faq.q}</span>
+            </div>
+            <div style="font-size: 13.5px; color: #d8edf2; line-height: 1.75; padding-left: 28px;">
+              {faq.a}
+            </div>
           </div>
         ))}
       </div>

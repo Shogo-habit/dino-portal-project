@@ -51,6 +51,25 @@ const breadcrumbs = [
   { "@type": "ListItem", "position": 3, "name": "中生代の海生爬虫類図鑑", "item": "https://dino-portal.com/marine-reptiles/" }
 ];
 
+const marineFaqs = [
+  {
+    q: "モササウルスやプレシオサウルス（首長竜）は恐竜ではないのですか？",
+    a: "はい、古生物学上は恐竜ではありません。恐竜は「陸上で直立二足・四足歩行する特定の爬虫類グループ」に限定されます。モササウルスはオオトカゲやヘビに近い有鱗目、プレシオサウルスやエラスモサウルスは鰭竜類、イクチオサウルスは魚竜類という、それぞれ別の海生爬虫類グループです。"
+  },
+  {
+    q: "中生代の海で史上最強・最大級の海生爬虫類はどれですか？",
+    a: "白亜紀末期の頂点捕食者としては全長13〜15m級のモササウルスやティロサウルス、ジュラ紀〜白亜紀前期の巨頭捕食者としてはクロノサウルスやリオプレウロドンが代表格です。全長そのものでは三畳紀の巨大魚竜ショニサウルス（20m超）が最大級とされています。"
+  },
+  {
+    q: "魚竜や首長竜は卵を産んでいたのですか？それとも赤ちゃんを直接産んだのですか？",
+    a: "完全な水中生活へ適応した魚竜類・首長竜類・モササウルス類は、陸上に上がって産卵することができなかったため、体内で卵を孵化させて海中で直接子どもを産む「胎生（卵胎生）」へと進化しました。出産中の親と胎児がそのまま保存された化石も複数発見されています。"
+  },
+  {
+    q: "なぜ中生代の海生爬虫類は恐竜と同じタイミングで絶滅したのですか？",
+    a: "約6,600万年前の白亜紀末（K-Pg境界）に起きた巨大隕石衝突により、太陽光が遮断されて海洋の植物プランクトンとアンモナイトなどの一次・二次消費者が崩壊しました。食物連鎖の頂点にいた大型モササウルス類や首長竜類は大量の食料を維持できず、非鳥類型恐竜と同時期に絶滅しました。"
+  }
+];
+
 const schema = [
   {
     "@context": "https://schema.org",
@@ -68,6 +87,18 @@ const schema = [
       "name": d.name,
       "url": `https://dino-portal.com/dictionary/${d.id}/`,
       "description": d.description
+    }))
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": marineFaqs.map(faq => ({
+      "@type": "Question",
+      "name": faq.q,
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": faq.a
+      }
     }))
   }
 ];
@@ -251,6 +282,25 @@ const schema = [
                 </div>
               </div>
             </a>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class="pillar-faq-section hud-panel" style="margin-top: 50px; margin-bottom: 40px; padding: 28px; border: 1px solid rgba(0, 242, 255, 0.3); background: rgba(0, 20, 32, 0.6); border-radius: 6px;">
+      <h2 style="font-size: 18px; font-weight: bold; color: #fff; margin: 0 0 20px 0; border-bottom: 1px solid var(--panel-border); padding-bottom: 10px;">
+        中生代の海生爬虫類に関するよくある質問
+      </h2>
+      <div style="display: flex; flex-direction: column; gap: 14px;">
+        {marineFaqs.map((faq, idx) => (
+          <div style="border: 1px solid rgba(0, 242, 255, 0.15); background: rgba(0, 242, 255, 0.02); border-radius: 4px; padding: 16px 20px;">
+            <div style="font-size: 15px; font-weight: bold; color: var(--primary-neon); margin-bottom: 8px; display: flex; align-items: baseline; gap: 10px;">
+              <span style="font-family: var(--font-mono); color: var(--secondary-neon); font-size: 14px;">Q{idx + 1}.</span>
+              <span>{faq.q}</span>
+            </div>
+            <div style="font-size: 13.5px; color: #d8edf2; line-height: 1.75; padding-left: 28px;">
+              {faq.a}
+            </div>
           </div>
         ))}
       </div>

@@ -1,0 +1,295 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { getCollection } from 'astro:content';
+import AffiliateSection from '../components/AffiliateSection.astro';
+
+const allDinos = await getCollection('dinosaurs');
+
+const pterosaurs = allDinos
+  .filter(entry => {
+    const g = (entry.data.group || '').toLowerCase();
+    return g.includes('翼竜') || g.includes('pterosaur');
+  })
+  .map(entry => entry.data);
+
+pterosaurs.sort((a, b) => a.kana.localeCompare(b.kana, 'ja'));
+
+const breadcrumbs = [
+  { "@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://dino-portal.com/" },
+  { "@type": "ListItem", "position": 2, "name": "恐竜図鑑", "item": "https://dino-portal.com/dictionary/" },
+  { "@type": "ListItem", "position": 3, "name": "中生代の翼竜図鑑", "item": "https://dino-portal.com/pterosaurs/" }
+];
+
+const pterosaurFaqs = [
+  {
+    q: "プテラノドンやケツァルコアトルス（翼竜）は恐竜ではないのですか？",
+    a: "はい、古生物学上は恐竜ではありません。翼竜（Pterosauria）は恐竜と同じ「主竜類（鳥頸類）」に属する極めて近縁な姉妹グループですが、直立した脚で陸上を歩く恐竜とは異なり、第4指（薬指）を極端に伸ばして皮膜の翼を張り、脊椎動物として初めて動力飛行を獲得した独立した飛行爬虫類です。"
+  },
+  {
+    q: "史上最大の翼竜はどれくらい大きかったのですか？",
+    a: "白亜紀末期の北米に生息したアズダルコ科の「ケツァルコアトルス」やルーマニアの「ハツェゴプテリクス」が史上最大級で、翼開長は10〜11m（小型セスナ機に匹敵）に達しました。地面に降り立った時の背の高さはキリン並みの約5mもあったと推定されています。"
+  },
+  {
+    q: "翼開長10mもの巨大な翼竜はどうやって空へ飛び立ったのですか？",
+    a: "鳥類のように後ろ足だけで跳躍するのではなく、強力な前肢（翼の付け根の筋肉）と後肢の4本すべてを使って地面を蹴り上げる「四肢跳躍離陸（クアドルペダル・ランチ）」を行っていたとする説が現在の主流です。さらに骨の内部は空洞（含気骨）でハニカム構造になっており、極限まで軽量化されていました。"
+  },
+  {
+    q: "プテラノドンの頭の大きなトサカにはどんな役割がありましたか？",
+    a: "かつては飛行時の方向舵という説もありましたが、現在の研究では主にオスが大きく発達していたことから、性選択（メスへの求愛アピールやオス同士の誇示）のためのディスプレイ器官だったと考えられています。あわせて飛行時のバランス調整を補助していた可能性も議論されています。"
+  }
+];
+
+const schema = [
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": breadcrumbs
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "name": "中生代の翼竜図鑑 - プテラノドン・ケツァルコアトルス等23種完全解説",
+    "description": "「空飛ぶ恐竜はいなかった」古生物学の真実から、プテラノドン、ケツァルコアトルス、ランフォリンクス、ニッポノプテルスなど中生代の大空を支配した翼竜全種を徹底解説。",
+    "url": "https://dino-portal.com/pterosaurs/",
+    "hasPart": pterosaurs.map(d => ({
+      "@type": "Thing",
+      "name": d.name,
+      "url": `https://dino-portal.com/dictionary/${d.id}/`,
+      "description": d.description
+    }))
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": pterosaurFaqs.map(faq => ({
+      "@type": "Question",
+      "name": faq.q,
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": faq.a
+      }
+    }))
+  }
+];
+---
+
+<Layout
+  title="中生代の翼竜図鑑 - プテラノドン・ケツァルコアトルス等23種の飛行進化と実寸比較 | Dino-Portal"
+  description="「翼竜は恐竜じゃない」古生物学の最新常識から、プテラノドン、ケツァルコアトルス、ランフォリンクス、日本産ニッポノプテルスまで中生代の空を支配した翼竜23種を徹底解説。四肢跳躍離陸や中空骨の秘密も完全網羅。"
+  activeTab="dictionary"
+  schema={schema}
+>
+  <div class="pillar-container" style="max-width: 1400px; margin: 0 auto; padding: 20px 20px 80px;">
+
+    <!-- Breadcrumb bar -->
+    <nav class="breadcrumb-nav" aria-label="パンくずリスト" style="margin-bottom: 25px;">
+      <ol class="breadcrumb-list">
+        <li class="breadcrumb-item">
+          <a href="/" class="breadcrumb-link"><span>ホーム</span></a>
+          <span class="breadcrumb-separator" aria-hidden="true">&rsaquo;</span>
+        </li>
+        <li class="breadcrumb-item">
+          <a href="/dictionary/" class="breadcrumb-link"><span>恐竜図鑑</span></a>
+          <span class="breadcrumb-separator" aria-hidden="true">&rsaquo;</span>
+        </li>
+        <li class="breadcrumb-item current" aria-current="page">
+          <span>中生代の翼竜図鑑</span>
+        </li>
+      </ol>
+    </nav>
+
+    <!-- Hero Banner Header -->
+    <header class="pillar-hero hud-panel" style="padding: 40px; margin-bottom: 40px; position: relative; overflow: hidden; border-color: rgba(168, 85, 247, 0.45); background: linear-gradient(135deg, rgba(168, 85, 247, 0.12) 0%, rgba(3, 6, 8, 0.88) 100%);">
+      <div class="hero-tag" style="display: inline-flex; align-items: center; gap: 8px; padding: 4px 12px; background: rgba(168, 85, 247, 0.16); border: 1px solid #c084fc; border-radius: 2px; font-family: var(--font-mono); font-size: 11px; color: #d8b4fe; margin-bottom: 15px; letter-spacing: 1.5px;">
+        <span>中生代の天空支配者アーカイブ</span>
+      </div>
+
+      <h1 style="font-size: clamp(28px, 4vw, 42px); font-weight: 800; color: #fff; margin: 0 0 15px 0; line-height: 1.25; letter-spacing: -0.5px;">
+        中生代の<span style="color: #c084fc;">翼竜図鑑</span><br>
+        <span style="font-size: clamp(16px, 2vw, 22px); color: #e2e8f0; font-weight: 400;">脊椎動物初の動力飛行と巨大化（全 {pterosaurs.length} 種網羅）</span>
+      </h1>
+
+      <p style="font-size: 15px; line-height: 1.85; color: #d1e8ec; max-width: 920px; margin-bottom: 24px;">
+        三畳紀後期に地球史上初めて脊椎動物として自力飛行（動力飛行）を獲得した<strong>翼竜（Pterosauria）</strong>。恐竜の最も近縁な姉妹グループでありながら、極端に伸長した第4指で皮膜の翼を広げ、スズメ大の小型種から翼開長10m超の<a href="/dictionary/quetzalcoatlus/" style="color: var(--primary-neon);">ケツァルコアトルス</a>まで、約1億6,000万年にわたり中生代の大空を支配し続けました。
+      </p>
+
+      <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+        <a href="/topics/pteranodon-guide/" class="scan-tag-btn" style="text-decoration: none; font-size: 12px; padding: 8px 14px; border-color: #c084fc; color: #e9d5ff;">
+          🦇 【特集】プテラノドン完全解説を読む ➔
+        </a>
+        <a href="/topics/not-dinosaurs-truth/" class="scan-tag-btn" style="text-decoration: none; font-size: 12px; padding: 8px 14px;">
+          🔍 翼竜が恐竜ではない理由を詳しく知る ➔
+        </a>
+      </div>
+    </header>
+
+    <!-- Academic Overview Grid -->
+    <section class="academic-guide hud-panel" style="padding: 32px; margin-bottom: 40px; border-color: rgba(168, 85, 247, 0.25);">
+      <h2 style="font-size: 20px; color: #d8b4fe; margin: 0 0 20px 0; border-bottom: 1px solid var(--panel-border); padding-bottom: 10px;">
+        翼竜の進化と驚異の飛行メカニズム
+      </h2>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px;">
+        <div>
+          <h3 style="font-size: 16px; color: var(--primary-neon); margin: 0 0 8px 0;">1. 第4指だけで支える精密な皮膜翼</h3>
+          <p style="margin: 0; font-size: 14.5px; line-height: 1.85; color: #d8edf2;">
+            鳥類は羽毛で翼を作り、コウモリは4本の指で膜を張りますが、翼竜は<strong>極端に伸びた薬指（第4指）1本</strong>を主軸に、筋肉やコラーゲン繊維（アクチノフィブリル）が張り巡らされた強靭な翼膜を操っていました。
+          </p>
+        </div>
+        <div>
+          <h3 style="font-size: 16px; color: var(--primary-neon); margin: 0 0 8px 0;">2. 長尾型から巨大短尾型（アズダルコ類）へ</h3>
+          <p style="margin: 0; font-size: 14.5px; line-height: 1.85; color: #d8edf2;">
+            三畳紀〜ジュラ紀は<a href="/dictionary/rhamphorhynchus/" style="color: var(--primary-neon);">ランフォリンクス</a>や<a href="/dictionary/dimorphodon/" style="color: var(--primary-neon);">ディモルフォドン</a>など長い尾と歯を持つ「非翼手竜類」が主流でした。白亜紀に入ると尾が短く頭骨が大型化した「翼手竜類」へ交代し、歯を失った<a href="/dictionary/pteranodon/" style="color: var(--primary-neon);">プテラノドン</a>や超大型アズダルコ類が繁栄しました。
+          </p>
+        </div>
+        <div>
+          <h3 style="font-size: 16px; color: var(--primary-neon); margin: 0 0 8px 0;">3. 羽毛の起源に迫る「ピクノファイバー」</h3>
+          <p style="margin: 0; font-size: 14.5px; line-height: 1.85; color: #d8edf2;">
+            <a href="/dictionary/sordes/" style="color: var(--primary-neon);">ソルデス</a>や<a href="/dictionary/jeholopterus/" style="color: var(--primary-neon);">ジェホロプテルス</a>等の化石から、翼竜の体が体毛状の繊維（ピクノファイバー）で覆われていたことが判明しています。近年の研究ではこれが恐竜の原始羽毛と共通起源を持つ可能性が高く、温血（内温性）だった証拠とされています。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Search & Sort Controls -->
+    <section style="margin-bottom: 24px;">
+      <div class="hud-panel" style="padding: 16px 20px; display: flex; gap: 14px; flex-wrap: wrap; align-items: center; justify-content: space-between;">
+        <input
+          type="text"
+          id="pillar-search"
+          placeholder="翼竜名・学名で検索（例：プテラノドン、ケツァル...）"
+          aria-label="翼竜を検索"
+          style="flex: 1; min-width: 240px; padding: 10px 14px; background: rgba(0, 10, 18, 0.85); border: 1px solid var(--panel-border); color: #fff; border-radius: 4px; font-size: 14px;"
+        />
+        <select
+          id="pillar-sort"
+          aria-label="並び替え"
+          style="padding: 10px 14px; background: rgba(0, 10, 18, 0.85); border: 1px solid var(--panel-border); color: #fff; border-radius: 4px; font-size: 13px;"
+        >
+          <option value="kana">五十音順</option>
+          <option value="size-desc">大きい順</option>
+          <option value="size-asc">小さい順</option>
+        </select>
+      </div>
+    </section>
+
+    <!-- Specimen Cards Grid -->
+    <section>
+      <div id="pillar-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 20px;">
+        {pterosaurs.map(d => (
+          <a
+            href={`/dictionary/${d.id}/`}
+            class="pillar-specimen-card hud-panel"
+            data-id={d.id}
+            data-name={d.name}
+            data-kana={d.kana}
+            data-aliases={(d.aliases || []).join(',')}
+            data-scientific={d.scientificName}
+            data-length={d.length}
+            style="text-decoration: none; color: inherit; display: block; padding: 14px; border: 1px solid rgba(168, 85, 247, 0.25); background: rgba(6, 10, 18, 0.8); border-radius: 6px; transition: transform 0.2s ease, border-color 0.2s ease;"
+          >
+            <div style="width: 100%; aspect-ratio: 1 / 1; background: #000; border-radius: 4px; overflow: hidden; margin-bottom: 12px;">
+              <img
+                src={`/${d.image}`}
+                alt={`${d.name}（${d.scientificName}）生体復元イラスト`}
+                width="260"
+                height="260"
+                loading="lazy"
+                decoding="async"
+                style="width: 100%; height: 100%; object-fit: contain; display: block;"
+              />
+            </div>
+            <div style="font-size: 16px; font-weight: bold; color: #fff; margin-bottom: 4px;">{d.name}</div>
+            <div style="font-family: var(--font-mono); font-size: 11px; color: #d8b4fe; margin-bottom: 8px; font-style: italic;">{d.scientificName}</div>
+            <div style="display: flex; justify-content: space-between; font-size: 11px; color: var(--text-dim); border-top: 1px solid rgba(255,255,255,0.08); padding-top: 8px;">
+              <span>{d.era}</span>
+              <span style="color: var(--primary-neon); font-weight: bold;">{d.length}</span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="pillar-faq-section hud-panel" style="margin-top: 50px; margin-bottom: 40px; padding: 28px; border: 1px solid rgba(168, 85, 247, 0.35); background: rgba(14, 10, 26, 0.65); border-radius: 6px;">
+      <h2 style="font-size: 18px; font-weight: bold; color: #fff; margin: 0 0 20px 0; border-bottom: 1px solid var(--panel-border); padding-bottom: 10px;">
+        中生代の翼竜に関するよくある質問
+      </h2>
+      <div style="display: flex; flex-direction: column; gap: 14px;">
+        {pterosaurFaqs.map((faq, idx) => (
+          <div style="border: 1px solid rgba(168, 85, 247, 0.2); background: rgba(168, 85, 247, 0.04); border-radius: 4px; padding: 16px 20px;">
+            <div style="font-size: 15px; font-weight: bold; color: #d8b4fe; margin-bottom: 8px; display: flex; align-items: baseline; gap: 10px;">
+              <span style="font-family: var(--font-mono); color: var(--primary-neon); font-size: 14px;">Q{idx + 1}.</span>
+              <span>{faq.q}</span>
+            </div>
+            <div style="font-size: 13.5px; color: #d8edf2; line-height: 1.75; padding-left: 28px;">
+              {faq.a}
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <AffiliateSection dinoId="pteranodon" subtitle="プテラノドン・ケツァルコアトルスなど翼竜関連のおすすめ図鑑・フィギュア（Amazon・楽天市場）" />
+  </div>
+
+  <script>
+    function initPterosaurPillar() {
+      const search = document.getElementById('pillar-search') as HTMLInputElement | null;
+      const sort = document.getElementById('pillar-sort') as HTMLSelectElement | null;
+      const grid = document.getElementById('pillar-grid');
+      if (!search || !sort || !grid) return;
+
+      const cards = Array.from(grid.querySelectorAll('.pillar-specimen-card')) as HTMLElement[];
+
+      function toKatakana(s: string) {
+        return s.replace(/[\u3041-\u3096]/g, ch => String.fromCharCode(ch.charCodeAt(0) + 0x60));
+      }
+      function toHiragana(s: string) {
+        return s.replace(/[\u30A1-\u30F6]/g, ch => String.fromCharCode(ch.charCodeAt(0) - 0x60));
+      }
+      function parseLen(raw: string): number {
+        const nums = (raw || '').match(/\d+(\.\d+)?/g);
+        if (!nums) return 0;
+        const val = Math.max(...nums.map(Number));
+        return raw.includes('cm') ? val / 100 : val;
+      }
+
+      function updateGrid() {
+        if (!search || !sort || !grid) return;
+        const q = search.value.trim().toLowerCase();
+        const qKata = toKatakana(q);
+        const qHira = toHiragana(q);
+        const sortVal = sort.value;
+
+        cards.forEach(card => {
+          const name = card.dataset.name || '';
+          const kana = card.dataset.kana || '';
+          const aliases = (card.dataset.aliases || '').split(',').filter(Boolean);
+          const id = (card.dataset.id || '').toLowerCase();
+          const sci = (card.dataset.scientific || '').toLowerCase();
+          const match = !q ||
+            name.includes(qKata) ||
+            kana.includes(qHira) ||
+            aliases.some(a => a.includes(qKata) || a.includes(qHira)) ||
+            id.includes(q) ||
+            sci.includes(q);
+          card.style.display = match ? 'block' : 'none';
+        });
+
+        const sorted = cards.slice().sort((a, b) => {
+          if (sortVal === 'kana') return (a.dataset.kana || '').localeCompare(b.dataset.kana || '', 'ja');
+          if (sortVal === 'size-desc') return parseLen(b.dataset.length || '0') - parseLen(a.dataset.length || '0');
+          if (sortVal === 'size-asc') return parseLen(a.dataset.length || '0') - parseLen(b.dataset.length || '0');
+          return 0;
+        });
+        sorted.forEach(c => grid.appendChild(c));
+      }
+
+      search.addEventListener('input', updateGrid);
+      sort.addEventListener('change', updateGrid);
+    }
+
+    initPterosaurPillar();
+    document.addEventListener('astro:page-load', initPterosaurPillar);
+  </script>
+</Layout>

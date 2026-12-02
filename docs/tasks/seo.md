@@ -30,6 +30,12 @@
 
 ## ✅ 完了済みタスク (Done)
 
+- [x] **【SEO Phase 2】翼竜ピラー新設・全ピラーFAQPage完備・薄め記事4本抜本強化・RSS＆llms.txt自動生成** (2026/12/02 完了)
+  - **既存ピラー2種の `FAQPage` 完備**: `src/pages/marine-reptiles.astro`（海生爬虫類）および `src/pages/japan-dinosaurs.astro`（日本の恐竜）へ `FAQPage` 構造化データ＋Q&Aセクション（各4問）を実装し、既存全7ピラーの `FAQPage` 網羅率100%を達成。
+  - **第8ピラー「中生代の翼竜図鑑（`/pterosaurs/`）」新設＆内部リンク集約**: 全23種の翼竜（プテラノドン、ケツァルコアトルス、ニッポノプテルス等）を体系化したピラーページを新設（`BreadcrumbList`・`CollectionPage`・`FAQPage`・検索＆ソートUI完備）。グローバルフッター、`/dictionary/` ピラーバー、および全23種の個別翼竜詳細ページから `/pterosaurs/` へリンクを集約。
+  - **薄め科学・スポット記事4本の抜本リライト＆`FAQPage`実装**: `extinction-scenario.md`（恐竜絶滅最新シナリオ）、`fossil-reconstruction-science.md`（化石復元の科学）、`dinosaur-color-science.md`（恐竜の色とメラノソーム）、`japan-dinosaur-spots.md`（国内発掘体験5選）の4本へ結論早見枠・比較表・一次文献引用・`FAQPage`（各4問）・`updatedDate: "2026.12.02"` を実装。
+  - **RSSフィード（`/rss.xml`）＆ AI検索向け `/llms.txt` の静的自動生成**: `src/pages/rss.xml.ts`（全42記事のRSS 2.0フィード＋`Layout.astro` 自動検出リンク）および `src/pages/llms.txt.ts`（全8ピラー・全42記事・全375+種ガイド）を実装。全445ページビルド＆22項目の自動検証をパス。
+
 - [x] **【テクニカルSEO重大減点解消 ＆ トピック構造強化 ＆ 1位記事リライト一括実装】** (2026/12/02 完了)
   - **図鑑375種の構造化データ重複解消＆LCP高速化**: `src/pages/dictionary/[id].astro` で重複出力されていたHTML側Microdata（`FAQPage` / `BreadcrumbList`）を削除しJSON-LDへ一本化。あわせてメイン復元画像の `preloadImage` を全図鑑ページへ適用。
   - **全444ページの `logo.png` 404エラー解消**: `public/logo.png`（180x180 PNG）を正式配置し、`Organization.logo` / `Article.publisher.logo` の参照切れを全ページ一括解消。
