@@ -1,6 +1,7 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import PillarNav from '../../components/PillarNav.astro';
+import AffiliateSection from '../../components/AffiliateSection.astro';
 import { getCollection } from 'astro:content';
 
 const allDinosaurs = await getCollection('dinosaurs');
@@ -301,6 +302,8 @@ const schema = [
         </a>
       </div>
     </aside>
+
+    <AffiliateSection dinoId="page-period-triassic" subtitle="三畳紀と恐竜誕生の歴史を深く楽しめる厳選図鑑・体験キット（Amazon・楽天市場）" />
 
     <!-- Topic Cluster Navigation component -->
     <PillarNav currentPillar="triassic" />

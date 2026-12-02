@@ -1,5 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import AffiliateSection from '../../components/AffiliateSection.astro';
 import { getCollection } from 'astro:content';
 
 const dinosaurEntries = await getCollection('dinosaurs');
@@ -165,6 +166,8 @@ const engLabels: Record<string, string> = {
                 </div>
             </div>
         </div>
+
+        <AffiliateSection dinoId="page-world-map" subtitle="世界の恐竜分布や発掘エリアを深く学べる厳選図鑑・キット（Amazon・楽天市場）" />
     </div>
 
     <!-- Client-side scan scripts -->

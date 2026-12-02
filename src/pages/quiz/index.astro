@@ -1,5 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import AffiliateSection from '../../components/AffiliateSection.astro';
 import { getCollection } from 'astro:content';
 import { 
     getBeginnerQuestions, 
@@ -305,6 +306,8 @@ const BEGINNER_QUESTIONS = getBeginnerQuestions();
                 </a>
             </div>
         </div>
+
+        <AffiliateSection dinoId="page-quiz" subtitle="恐竜クイズの知識アップ・学び直しにおすすめの厳選書籍（Amazon・楽天市場）" />
     </div>
 
     <!-- Client-side Interactive Logic -->

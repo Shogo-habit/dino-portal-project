@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import AffiliateSection from '../components/AffiliateSection.astro';
 import { REFERENCE_ASSETS } from '../data/cyberAssets';
 import { getCollection } from 'astro:content';
 import fs from 'node:fs';
@@ -328,6 +329,8 @@ const schema = {
                 </div>
             </div>
         </div>
+
+        <AffiliateSection dinoId="page-size-comparison" subtitle="骨格や実寸サイズ比較が好きな方におすすめの厳選モデル（Amazon・楽天市場）" />
     </div>
  
     <!-- CLIENT SCRIPT FOR INTERACTIVE LOGIC -->

@@ -1,5 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import AffiliateSection from '../../components/AffiliateSection.astro';
 import { getCollection } from 'astro:content';
 
 const dinosaurEntries = await getCollection('dinosaurs');
@@ -218,6 +219,8 @@ const DINO_FORMATIONS: Record<string, string> = {
                 </div>
             </div>
         </div>
+
+        <AffiliateSection dinoId="page-japan-map" subtitle="日本の恐竜発掘・博物館めぐりがもっと楽しくなる厳選アイテム（Amazon・楽天市場）" />
     </div>
 
     <script>

@@ -1,6 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import PillarNav from '../components/PillarNav.astro';
+import AffiliateSection from '../components/AffiliateSection.astro';
 import { getCollection } from 'astro:content';
 
 const allDinosaurs = await getCollection('dinosaurs');
@@ -346,6 +347,8 @@ const schema = [
         ))}
       </div>
     </section>
+
+    <AffiliateSection dinoId="page-japan-dinosaurs" subtitle="日本の恐竜や福井県立恐竜博物館に関連する厳選アイテム（Amazon・楽天市場）" />
 
     <!-- Topic Cluster Cross-Nav -->
     <PillarNav currentPillar="japan-dinosaurs" />

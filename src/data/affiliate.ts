@@ -10,6 +10,8 @@ export interface AffiliateProduct {
     details: string[];      // 特徴スペックリスト (例: ["1/10 スケール", "関節可動式"])
     rakutenAffiliateUrl?: string; // 楽天市場用の個別アフィリエイトURL (任意)
     impressionUrl?: string;       // インプレッション計測用URL (任意)
+    visualBrand?: string;         // 画像未設定時のHUDブランドラベル (任意)
+    visualIcon?: string;          // 画像未設定時のHUDアイコン (任意)
 }
 
 // もしもアフィリエイトの広告ID（プロモーションごとに固有のa_idが発行されます）
@@ -456,6 +458,218 @@ const PRODUCT_CATALOG = {
         details: ["荒木一成氏による学術的リアル造形", "トレードマークの親指スパイクを忠実再現", "軽くて落としても壊れにくいソフト素材"],
         rakutenAffiliateUrl: buildRakutenAffiliateUrl("フェバリット イグアノドン ソフトモデル"),
         impressionUrl: MOSHIMO_RAKUTEN_IMPRESSION_URL
+    },
+
+    // --- 2025〜2026年 最新・人気＆高単価アイテム ---
+    plannosaurusTrex1915: {
+        id: "plannosaurus_trex_1915",
+        title: "プラノサウルス ティラノサウルス 1915（バンダイスピリッツ）",
+        subtitle: "2026年新作・歴史的学説モデル！100年前の直立姿勢と最新学説の違いを骨格から比較体験",
+        type: "figure" as const,
+        badgeText: "2026 NEW MODEL",
+        imageUrl: "",
+        visualBrand: "BANDAI SPIRITS",
+        visualIcon: "🦴",
+        affiliateUrl: buildAmazonSearchUrl("プラノサウルス ティラノサウルス 1915"),
+        priceText: "PRICE: オープン価格",
+        details: ["1915年当時の復元学説を再現した話題作", "最新復元モデルと並べて進化研究の歩みを体感", "ニッパー・接着剤不要で組み立て簡単"],
+        rakutenAffiliateUrl: buildRakutenAffiliateUrl("プラノサウルス ティラノサウルス 1915"),
+        impressionUrl: MOSHIMO_RAKUTEN_IMPRESSION_URL
+    },
+    plannosaurusSpino1915: {
+        id: "plannosaurus_spino_1915",
+        title: "プラノサウルス スピノサウルス 1915（バンダイスピリッツ）",
+        subtitle: "2026年新作！学説が劇的に変化し続けるスピノサウルスの歴史的復元姿を骨格から学ぶ",
+        type: "figure" as const,
+        badgeText: "2026 NEW MODEL",
+        imageUrl: "",
+        visualBrand: "BANDAI SPIRITS",
+        visualIcon: "🦴",
+        affiliateUrl: buildAmazonSearchUrl("プラノサウルス スピノサウルス 1915"),
+        priceText: "PRICE: オープン価格",
+        details: ["1915年当時の復元学説を立体化", "現在の半水生説との違いを直感的に理解", "骨格ビルド→外皮ビルドの2段階構成"],
+        rakutenAffiliateUrl: buildRakutenAffiliateUrl("プラノサウルス スピノサウルス 1915"),
+        impressionUrl: MOSHIMO_RAKUTEN_IMPRESSION_URL
+    },
+    plannosaurusRebirthSpino: {
+        id: "plannosaurus_rebirth_spino",
+        title: "プラノサウルス ジュラシック・ワールド スピノサウルス",
+        subtitle: "映画『復活の大地』コラボモデル！迫力の骨格構造と最新作の劇中デザインを組み立てて堪能",
+        type: "figure" as const,
+        badgeText: "MOVIE EDITION",
+        imageUrl: "",
+        visualBrand: "BANDAI SPIRITS",
+        visualIcon: "🦖",
+        affiliateUrl: buildAmazonSearchUrl("プラノサウルス ジュラシック・ワールド スピノサウルス"),
+        priceText: "PRICE: オープン価格",
+        details: ["映画『ジュラシック・ワールド』コラボ仕様", "遊泳に適した尾や背ビレの骨格を精密再現", "工具不要で子どもから大人まで楽しめる"],
+        rakutenAffiliateUrl: buildRakutenAffiliateUrl("プラノサウルス ジュラシック・ワールド スピノサウルス"),
+        impressionUrl: MOSHIMO_RAKUTEN_IMPRESSION_URL
+    },
+    plannosaurusRebirthTitano: {
+        id: "plannosaurus_rebirth_titano",
+        title: "プラノサウルス ジュラシック・ワールド ティタノサウルス",
+        subtitle: "映画『復活の大地』注目の超巨大竜脚類！長い首と巨大な骨格構造を自分の手で組み上げる",
+        type: "figure" as const,
+        badgeText: "MOVIE EDITION",
+        imageUrl: "",
+        visualBrand: "BANDAI SPIRITS",
+        visualIcon: "🦕",
+        affiliateUrl: buildAmazonSearchUrl("プラノサウルス ジュラシック・ワールド ティタノサウルス"),
+        priceText: "PRICE: オープン価格",
+        details: ["映画『復活の大地』コラボ最新モデル", "超巨大竜脚類の気嚢・骨格構造を再現", "骨格標本状態でも飾れる2WAYディスプレイ"],
+        rakutenAffiliateUrl: buildRakutenAffiliateUrl("プラノサウルス ジュラシック・ワールド ティタノサウルス"),
+        impressionUrl: MOSHIMO_RAKUTEN_IMPRESSION_URL
+    },
+    plannosaurusRebirthQuetzal: {
+        id: "plannosaurus_rebirth_quetzal",
+        title: "プラノサウルス ジュラシック・ワールド ケツァルコアトルス",
+        subtitle: "史上最大級の翼竜を骨格から再現！空を飛ぶための軽量な骨組みと巨大な翼を体感",
+        type: "figure" as const,
+        badgeText: "MOVIE EDITION",
+        imageUrl: "",
+        visualBrand: "BANDAI SPIRITS",
+        visualIcon: "🦅",
+        affiliateUrl: buildAmazonSearchUrl("プラノサウルス ジュラシック・ワールド ケツァルコアトルス"),
+        priceText: "PRICE: オープン価格",
+        details: ["映画コラボの注目翼竜プラモデル", "恐竜とは異なる翼竜の翼骨格を学べる", "飛行ポーズで飾れる専用台座付き"],
+        rakutenAffiliateUrl: buildRakutenAffiliateUrl("プラノサウルス ジュラシック・ワールド ケツァルコアトルス"),
+        impressionUrl: MOSHIMO_RAKUTEN_IMPRESSION_URL
+    },
+    aniaFukuiSkeleton: {
+        id: "ania_fukui_skeleton",
+        title: "アニア 福井県立恐竜博物館監修 骨格標本Ver.",
+        subtitle: "福井県立恐竜博物館監修の特別モデル！蓄光素材で暗闇で光る大人気の骨格フィギュアシリーズ",
+        type: "figure" as const,
+        badgeText: "MUSEUM EDITION",
+        imageUrl: "",
+        visualBrand: "TAKARA TOMY × FPDM",
+        visualIcon: "🦴",
+        affiliateUrl: buildAmazonSearchUrl("アニア 福井県立恐竜博物館 骨格標本"),
+        priceText: "PRICE: オープン価格",
+        details: ["福井県立恐竜博物館の公式監修シリーズ", "暗闇で光る蓄光プリントの骨格デザイン", "博物館気分を楽しめる背景シート付き"],
+        rakutenAffiliateUrl: buildRakutenAffiliateUrl("アニア 福井県立恐竜博物館 骨格標本"),
+        impressionUrl: MOSHIMO_RAKUTEN_IMPRESSION_URL
+    },
+    aniaStrongestTrex: {
+        id: "ania_strongest_trex",
+        title: "アニア ジュラシック・ワールド 蹴散らせ！最強T-レックス",
+        subtitle: "クリスマス＆誕生日ランキング常連！大迫力のアクションギミックで遊べる大型T-レックス",
+        type: "goods" as const,
+        badgeText: "POPULAR GIFT",
+        imageUrl: "",
+        visualBrand: "TAKARA TOMY",
+        visualIcon: "🦖",
+        affiliateUrl: buildAmazonSearchUrl("アニア ジュラシック・ワールド 蹴散らせ 最強T-レックス"),
+        priceText: "PRICE: オープン価格",
+        details: ["通販ランキング上位の定番人気ギフト", "大迫力の噛みつき・アクションギミック", "手持ちのアニア恐竜と一緒に遊べる"],
+        rakutenAffiliateUrl: buildRakutenAffiliateUrl("アニア ジュラシック・ワールド 蹴散らせ 最強T-レックス"),
+        impressionUrl: MOSHIMO_RAKUTEN_IMPRESSION_URL
+    },
+    laqDinosaurWorld: {
+        id: "laq_dinosaur_world",
+        title: "LaQ（ラキュー）ダイナソーワールド ディノキングダム",
+        subtitle: "知育ブロックの王道！ティラノサウルスなど14種類以上の恐竜を組み替えられる大人気セット",
+        type: "goods" as const,
+        badgeText: "EDUCATIONAL TOY",
+        imageUrl: "",
+        visualBrand: "LaQ DINOSAUR WORLD",
+        visualIcon: "🧩",
+        affiliateUrl: buildAmazonSearchUrl("LaQ ダイナソーワールド ディノキングダム"),
+        priceText: "PRICE: オープン価格",
+        details: ["日本製の知育ブロックで空間認識力を育成", "福井県立恐竜博物館協力シリーズも展開", "5歳〜小学生のプレゼント指名買いNo.1クラス"],
+        rakutenAffiliateUrl: buildRakutenAffiliateUrl("LaQ ダイナソーワールド ディノキングダム"),
+        impressionUrl: MOSHIMO_RAKUTEN_IMPRESSION_URL
+    },
+    legoDinoFossils: {
+        id: "lego_dino_fossils",
+        title: "レゴ(LEGO) ジュラシック・ワールド 恐竜の化石シリーズ",
+        subtitle: "T-レックスの頭骨や全身骨格をブロックで再現！飾って学べる高満足度のコレクターズセット",
+        type: "goods" as const,
+        badgeText: "LEGO COLLECTOR",
+        imageUrl: "",
+        visualBrand: "LEGO JURASSIC WORLD",
+        visualIcon: "🧱",
+        affiliateUrl: buildAmazonSearchUrl("レゴ ジュラシック・ワールド 恐竜の化石"),
+        priceText: "PRICE: オープン価格",
+        details: ["博物館展示のような骨格ディスプレイが完成", "アゴの開閉や可動ギミックを搭載", "小学生〜大人まで喜ばれる高単価ギフト"],
+        rakutenAffiliateUrl: buildRakutenAffiliateUrl("レゴ ジュラシック・ワールド 恐竜の化石"),
+        impressionUrl: MOSHIMO_RAKUTEN_IMPRESSION_URL
+    },
+    schleichDino: {
+        id: "schleich_dino",
+        title: "シュライヒ（Schleich）恐竜フィギュア・ダイノアドベンチャー",
+        subtitle: "ドイツ発の圧倒的リアル造形＆ハンドペイント！本物志向の子どもから大人まで魅了する名品",
+        type: "figure" as const,
+        badgeText: "REALISTIC FIGURE",
+        imageUrl: "",
+        visualBrand: "SCHLEICH GERMANY",
+        visualIcon: "🦕",
+        affiliateUrl: buildAmazonSearchUrl("シュライヒ 恐竜 フィギュア"),
+        priceText: "PRICE: オープン価格",
+        details: ["1体ずつ手作業で塗装された緻密な質感", "火山・研究所プレイセットも大人気", "リアル志向のプレゼントやコレクションに最適"],
+        rakutenAffiliateUrl: buildRakutenAffiliateUrl("シュライヒ 恐竜 フィギュア"),
+        impressionUrl: MOSHIMO_RAKUTEN_IMPRESSION_URL
+    },
+    mattelHammond: {
+        id: "mattel_hammond",
+        title: "マテル ジュラシック・ワールド ハモンドコレクション",
+        subtitle: "ガラスアイ＆全身多関節可動！圧倒的ディテールを誇るマテル最高峰の恐竜フィギュアシリーズ",
+        type: "figure" as const,
+        badgeText: "COLLECTOR SERIES",
+        imageUrl: "",
+        visualBrand: "MATTEL HAMMOND",
+        visualIcon: "🦖",
+        affiliateUrl: buildAmazonSearchUrl("マテル ジュラシック・ワールド ハモンドコレクション"),
+        priceText: "PRICE: オープン価格",
+        details: ["リアルな質感と広い可動域で自由なポージング", "T-レックス・スピノ・ギガノトなど人気種を展開", "映画ファン・高学年〜大人ファン垂涎のシリーズ"],
+        rakutenAffiliateUrl: buildRakutenAffiliateUrl("マテル ジュラシック・ワールド ハモンドコレクション"),
+        impressionUrl: MOSHIMO_RAKUTEN_IMPRESSION_URL
+    },
+    bookSurvivalDino: {
+        id: "book_survival_dino",
+        title: "科学漫画サバイバルシリーズ『恐竜世界のサバイバル』",
+        subtitle: "小学生に絶大な人気！スリル満点の冒険ストーリーを読みながら恐竜の知識が自然と身につく",
+        type: "book" as const,
+        badgeText: "POPULAR MANGA",
+        imageUrl: "",
+        visualBrand: "朝日新聞出版",
+        visualIcon: "📚",
+        affiliateUrl: buildAmazonSearchUrl("恐竜世界のサバイバル 科学漫画サバイバルシリーズ"),
+        priceText: "PRICE: オープン価格",
+        details: ["累計数千万部超の大ヒット学習漫画シリーズ", "読書が苦手な子も夢中で一気読み", "恐竜クイズ好きの知識アップに最適"],
+        rakutenAffiliateUrl: buildRakutenAffiliateUrl("恐竜世界のサバイバル 科学漫画サバイバルシリーズ"),
+        impressionUrl: MOSHIMO_RAKUTEN_IMPRESSION_URL
+    },
+    bookMapDino: {
+        id: "book_map_dino",
+        title: "地図で見る恐竜の暮らし図鑑（大陸・生息地ビジュアル解説）",
+        subtitle: "「どの大陸にどんな恐竜がいたのか？」世界地図と生態系から古生物の広がりを直感的に学ぶ",
+        type: "book" as const,
+        badgeText: "WORLD ATLAS",
+        imageUrl: "",
+        visualBrand: "GEOGRAPHIC GUIDE",
+        visualIcon: "🌍",
+        affiliateUrl: buildAmazonSearchUrl("地図で見る恐竜の暮らし図鑑"),
+        priceText: "PRICE: オープン価格",
+        details: ["世界マップと連動した生息地・大陸移動解説", "通常の図鑑の次の1冊として最適", "地理感覚と古生物学を同時に養える"],
+        rakutenAffiliateUrl: buildRakutenAffiliateUrl("地図で見る恐竜の暮らし図鑑"),
+        impressionUrl: MOSHIMO_RAKUTEN_IMPRESSION_URL
+    },
+    fossilDigKit: {
+        id: "fossil_dig_kit",
+        title: "恐竜 化石発掘キット（発掘体験＆骨格組み立てセット）",
+        subtitle: "石膏ブロックを削って化石を発掘！ハンマーとノミで古生物学者になりきれる体験型知育トイ",
+        type: "goods" as const,
+        badgeText: "EXCAVATION KIT",
+        imageUrl: "",
+        visualBrand: "SCIENCE KIT",
+        visualIcon: "⛏️",
+        affiliateUrl: buildAmazonSearchUrl("恐竜 化石発掘キット 骨格"),
+        priceText: "PRICE: オープン価格",
+        details: ["削って探すリアルな発掘体験に子どもが大熱中", "発掘したパーツを組み立てて骨格標本が完成", "冬休み・夏休みの自由研究やプチギフトに人気"],
+        rakutenAffiliateUrl: buildRakutenAffiliateUrl("恐竜 化石発掘キット 骨格"),
+        impressionUrl: MOSHIMO_RAKUTEN_IMPRESSION_URL
     }
 } satisfies Record<string, AffiliateProduct>;
 
@@ -480,14 +694,17 @@ export const DINO_AFFILIATE_MAP: Record<string, AffiliateProduct[]> = {
         PRODUCT_CATALOG.bookNeo
     ],
     "spinosaurus": [
-        PRODUCT_CATALOG.aniaJwMosasaurusDx,
-        PRODUCT_CATALOG.bookSpinoStory
+        PRODUCT_CATALOG.plannosaurusSpino1915,
+        PRODUCT_CATALOG.plannosaurusRebirthSpino,
+        PRODUCT_CATALOG.aniaJwMosasaurusDx
     ],
     "stegosaurus": [
-        PRODUCT_CATALOG.aniaStegosaurus
+        PRODUCT_CATALOG.aniaStegosaurus,
+        PRODUCT_CATALOG.schleichDino
     ],
     "ankylosaurus": [
-        PRODUCT_CATALOG.aniaAnkylosaurus
+        PRODUCT_CATALOG.aniaAnkylosaurus,
+        PRODUCT_CATALOG.schleichDino
     ],
     "mosasaurus": [
         PRODUCT_CATALOG.mattelMosasaurus,
@@ -496,11 +713,13 @@ export const DINO_AFFILIATE_MAP: Record<string, AffiliateProduct[]> = {
     ],
     "velociraptor": [
         PRODUCT_CATALOG.aniaVelociraptor,
-        PRODUCT_CATALOG.aniaJp30thSet
+        PRODUCT_CATALOG.aniaJp30thSet,
+        PRODUCT_CATALOG.mattelHammond
     ],
     "brachiosaurus": [
         PRODUCT_CATALOG.aniaBrachiosaurus,
-        PRODUCT_CATALOG.favoriteBrachiosaurus
+        PRODUCT_CATALOG.favoriteBrachiosaurus,
+        PRODUCT_CATALOG.schleichDino
     ],
     "iguanodon": [
         PRODUCT_CATALOG.favoriteIguanodon
@@ -508,6 +727,73 @@ export const DINO_AFFILIATE_MAP: Record<string, AffiliateProduct[]> = {
     "aquilops": [
         PRODUCT_CATALOG.aniaJwMosasaurusDx,
         PRODUCT_CATALOG.mattelLabTrex
+    ],
+    "titanosaurus": [
+        PRODUCT_CATALOG.plannosaurusRebirthTitano,
+        PRODUCT_CATALOG.favoriteBrachiosaurus,
+        PRODUCT_CATALOG.bookNeo
+    ],
+    "quetzalcoatlus": [
+        PRODUCT_CATALOG.plannosaurusRebirthQuetzal,
+        PRODUCT_CATALOG.bookMove,
+        PRODUCT_CATALOG.bookNeo
+    ],
+
+    // === 主力機能・ピラー・マップページ専用マッピング ===
+    "page-size-comparison": [
+        PRODUCT_CATALOG.aniaFukuiSkeleton,
+        PRODUCT_CATALOG.plannosaurusTrex,
+        PRODUCT_CATALOG.legoDinoFossils
+    ],
+    "page-quiz": [
+        PRODUCT_CATALOG.bookSurvivalDino,
+        PRODUCT_CATALOG.bookBattleKing,
+        PRODUCT_CATALOG.bookNeo
+    ],
+    "page-japan-dinosaurs": [
+        PRODUCT_CATALOG.aniaFukuiSkeleton,
+        PRODUCT_CATALOG.laqDinosaurWorld,
+        PRODUCT_CATALOG.bookWonda
+    ],
+    "page-japan-map": [
+        PRODUCT_CATALOG.aniaFukuiSkeleton,
+        PRODUCT_CATALOG.fossilDigKit,
+        PRODUCT_CATALOG.bookWonda
+    ],
+    "page-world-map": [
+        PRODUCT_CATALOG.bookGet,
+        PRODUCT_CATALOG.bookMapDino,
+        PRODUCT_CATALOG.fossilDigKit
+    ],
+    "page-carnivores": [
+        PRODUCT_CATALOG.aniaStrongestTrex,
+        PRODUCT_CATALOG.mattelHammond,
+        PRODUCT_CATALOG.bookBattleKing
+    ],
+    "page-herbivores": [
+        PRODUCT_CATALOG.plannosaurusTriceratops,
+        PRODUCT_CATALOG.favoriteBrachiosaurus,
+        PRODUCT_CATALOG.schleichDino
+    ],
+    "page-marine-reptiles": [
+        PRODUCT_CATALOG.plannosaurusMosasaurus,
+        PRODUCT_CATALOG.legoMosasaurus,
+        PRODUCT_CATALOG.aniaMosasaurusFloat
+    ],
+    "page-period-triassic": [
+        PRODUCT_CATALOG.bookGet,
+        PRODUCT_CATALOG.bookSurvivalDino,
+        PRODUCT_CATALOG.fossilDigKit
+    ],
+    "page-period-jurassic": [
+        PRODUCT_CATALOG.aniaBrachiosaurus,
+        PRODUCT_CATALOG.aniaStegosaurus,
+        PRODUCT_CATALOG.schleichDino
+    ],
+    "page-period-cretaceous": [
+        PRODUCT_CATALOG.aniaStrongestTrex,
+        PRODUCT_CATALOG.plannosaurusTrex,
+        PRODUCT_CATALOG.laqDinosaurWorld
     ],
 
     // === GSCお宝記事・高需要トピック特集 ===
@@ -533,33 +819,43 @@ export const DINO_AFFILIATE_MAP: Record<string, AffiliateProduct[]> = {
     ],
     "strongest-dinosaur-ranking-kids": [
         PRODUCT_CATALOG.bookBattleKing,
-        PRODUCT_CATALOG.aniaBattleWorld,
-        PRODUCT_CATALOG.mattelLabTrex
+        PRODUCT_CATALOG.aniaStrongestTrex,
+        PRODUCT_CATALOG.laqDinosaurWorld
     ],
     "strongest-dinosaur-debate": [
         PRODUCT_CATALOG.bookBattleKing,
-        PRODUCT_CATALOG.bookLiveTrex,
-        PRODUCT_CATALOG.aniaBattleWorld
+        PRODUCT_CATALOG.mattelHammond,
+        PRODUCT_CATALOG.aniaStrongestTrex
     ],
     "popular-dinosaur-ranking-kids": [
-        PRODUCT_CATALOG.aniaTrex,
-        PRODUCT_CATALOG.aniaTriceratops,
+        PRODUCT_CATALOG.laqDinosaurWorld,
+        PRODUCT_CATALOG.aniaStrongestTrex,
         PRODUCT_CATALOG.bookNeo
     ],
     "jurassic-world-rebirth-science": [
+        PRODUCT_CATALOG.plannosaurusRebirthTitano,
         PRODUCT_CATALOG.aniaJwMosasaurusDx,
-        PRODUCT_CATALOG.mattelLabTrex,
-        PRODUCT_CATALOG.aniaJp30thSet
+        PRODUCT_CATALOG.mattelLabTrex
     ],
     "jurassic-world-dinosaurs-vs-reality": [
         PRODUCT_CATALOG.aniaJp30thSet,
-        PRODUCT_CATALOG.aniaJwMosasaurusDx,
-        PRODUCT_CATALOG.bookLiveTrex
+        PRODUCT_CATALOG.plannosaurusRebirthSpino,
+        PRODUCT_CATALOG.legoDinoFossils
     ],
     "trex-feathers": [
         PRODUCT_CATALOG.bookLiveTrex,
-        PRODUCT_CATALOG.plannosaurusTrex,
-        PRODUCT_CATALOG.aniaTrex
+        PRODUCT_CATALOG.plannosaurusTrex1915,
+        PRODUCT_CATALOG.plannosaurusTrex
+    ],
+    "spinosaurus-ecology": [
+        PRODUCT_CATALOG.plannosaurusSpino1915,
+        PRODUCT_CATALOG.plannosaurusRebirthSpino,
+        PRODUCT_CATALOG.bookSpinoStory
+    ],
+    "fossil-reconstruction-science": [
+        PRODUCT_CATALOG.fossilDigKit,
+        PRODUCT_CATALOG.aniaFukuiSkeleton,
+        PRODUCT_CATALOG.plannosaurusTrex
     ],
     "trex-small-arms": [
         PRODUCT_CATALOG.bookLiveTrex,
@@ -577,14 +873,19 @@ export const DINO_AFFILIATE_MAP: Record<string, AffiliateProduct[]> = {
         PRODUCT_CATALOG.bookMove
     ],
     "pteranodon-guide": [
+        PRODUCT_CATALOG.plannosaurusRebirthQuetzal,
         PRODUCT_CATALOG.bookMove,
-        PRODUCT_CATALOG.bookNeo,
-        PRODUCT_CATALOG.aniaMosasaurusFloat
+        PRODUCT_CATALOG.bookNeo
     ],
     "fukui-dinosaur-museum-guide": [
-        PRODUCT_CATALOG.bookNeo,
-        PRODUCT_CATALOG.bookWonda,
-        PRODUCT_CATALOG.bookAtoZ
+        PRODUCT_CATALOG.aniaFukuiSkeleton,
+        PRODUCT_CATALOG.fossilDigKit,
+        PRODUCT_CATALOG.bookNeo
+    ],
+    "japan-dinosaur-spots": [
+        PRODUCT_CATALOG.aniaFukuiSkeleton,
+        PRODUCT_CATALOG.fossilDigKit,
+        PRODUCT_CATALOG.bookWonda
     ],
     "katsuyama-dino-park": [
         PRODUCT_CATALOG.bookAtoZ,
