@@ -237,11 +237,7 @@ faqs:
       <div class="hud-corner top-left" style="position: absolute; top: -1px; left: -1px; width: 6px; height: 6px; border-top: 1px solid var(--primary-neon); border-left: 1px solid var(--primary-neon);"></div>
       <div class="hud-corner bottom-right" style="position: absolute; bottom: -1px; right: -1px; width: 6px; height: 6px; border-bottom: 1px solid var(--primary-neon); border-right: 1px solid var(--primary-neon);"></div>
       <a class="toy-link" href="https://af.moshimo.com/af/c/click?a_id=5603972&amp;p_id=170&amp;pc_id=185&amp;pl_id=4062&amp;url=https%3A%2F%2Fwww.amazon.co.jp%2Fs%3Fk%3D%25E3%2582%25A2%25E3%2583%258B%25E3%2582%25A2%2520%25E3%2582%25B8%25E3%2583%25A5%25E3%2583%25A9%25E3%2582%25B7%25E3%2583%2583%25E3%2582%25AF%25E3%2583%25BB%25E3%2583%25AF%25E3%2583%25BC%25E3%2583%25AB%25E3%2583%2589%2520%25E8%25B9%25B4%25E6%2595%25A3%25E3%2582%2589%25E3%2581%259B%2520%25E6%259C%2580%25E5%25BC%25B7T-%25E3%2583%25AC%25E3%2583%2583%25E3%2582%25AF%25E3%2582%25B9" rel="nofollow sponsored noopener noreferrer" referrerpolicy="no-referrer-when-downgrade" target="_blank" attributionsrc>
-        <div class="toy-visual-hud" data-type="goods">
-          <span class="toy-visual-brand">TAKARA TOMY</span>
-          <span class="toy-visual-icon" aria-hidden="true">🦖</span>
-          <span class="toy-visual-badge">人気ギフト定番</span>
-        </div>
+        <img src="https://thumbnail.image.rakuten.co.jp/@0_mall/forma-ra/cabinet/onesell016/for7b228767dc_1.jpg?_ex=300x300" alt="アニア ジュラシック・ワールド 蹴散らせ！最強T-レックス" style="border: none;" /><br>
         アニア ジュラシック・ワールド 蹴散らせ！最強T-レックス
       </a>
       <a class="amazon-btn" href="https://af.moshimo.com/af/c/click?a_id=5603972&amp;p_id=170&amp;pc_id=185&amp;pl_id=4062&amp;url=https%3A%2F%2Fwww.amazon.co.jp%2Fs%3Fk%3D%25E3%2582%25A2%25E3%2583%258B%25E3%2582%25A2%2520%25E3%2582%25B8%25E3%2583%25A5%25E3%2583%25A9%25E3%2582%25B7%25E3%2583%2583%25E3%2582%25AF%25E3%2583%25BB%25E3%2583%25AF%25E3%2583%25BC%25E3%2583%25AB%25E3%2583%2589%2520%25E8%25B9%25B4%25E6%2595%25A3%25E3%2582%2589%25E3%2581%259B%2520%25E6%259C%2580%25E5%25BC%25B7T-%25E3%2583%25AC%25E3%2583%2583%25E3%2582%25AF%25E3%2582%25B9" rel="nofollow sponsored noopener noreferrer" referrerpolicy="no-referrer-when-downgrade" target="_blank" attributionsrc>
@@ -378,11 +374,7 @@ faqs:
       <div class="hud-corner top-left" style="position: absolute; top: -1px; left: -1px; width: 6px; height: 6px; border-top: 1px solid var(--primary-neon); border-left: 1px solid var(--primary-neon);"></div>
       <div class="hud-corner bottom-right" style="position: absolute; bottom: -1px; right: -1px; width: 6px; height: 6px; border-bottom: 1px solid var(--primary-neon); border-right: 1px solid var(--primary-neon);"></div>
       <a class="toy-link" href="https://af.moshimo.com/af/c/click?a_id=5603972&amp;p_id=170&amp;pc_id=185&amp;pl_id=4062&amp;url=https%3A%2F%2Fwww.amazon.co.jp%2Fs%3Fk%3DLaQ%2520%25E3%2583%2580%25E3%2582%25A4%25E3%2583%258A%25E3%2582%25BD%25E3%2583%25BC%25E3%2583%25AF%25E3%2583%25BC%25E3%2583%25AB%25E3%2583%2589%2520%25E3%2583%2587%25E3%2582%25A3%25E3%2583%258E%25E3%2582%25AD%25E3%2583%25B3%25E3%2582%25B0%25E3%2583%2580%25E3%2583%25A0" rel="nofollow sponsored noopener noreferrer" referrerpolicy="no-referrer-when-downgrade" target="_blank" attributionsrc>
-        <div class="toy-visual-hud" data-type="goods">
-          <span class="toy-visual-brand">LaQ DINOSAUR WORLD</span>
-          <span class="toy-visual-icon" aria-hidden="true">🧩</span>
-          <span class="toy-visual-badge">知育ブロック定番</span>
-        </div>
+        <img src="https://thumbnail.image.rakuten.co.jp/@0_mall/edion/cabinet/goods/ll/img_293/4952907003478_1.jpg?_ex=300x300" alt="LaQ（ラキュー）ダイナソーワールド ディノキングダム" style="border: none;" /><br>
         LaQ（ラキュー）ダイナソーワールド ディノキングダム
       </a>
       <a class="amazon-btn" href="https://af.moshimo.com/af/c/click?a_id=5603972&amp;p_id=170&amp;pc_id=185&amp;pl_id=4062&amp;url=https%3A%2F%2Fwww.amazon.co.jp%2Fs%3Fk%3DLaQ%2520%25E3%2583%2580%25E3%2582%25A4%25E3%2583%258A%25E3%2582%25BD%25E3%2583%25BC%25E3%2583%25AF%25E3%2583%25BC%25E3%2583%25AB%25E3%2583%2589%2520%25E3%2583%2587%25E3%2582%25A3%25E3%2583%258E%25E3%2582%25AD%25E3%2583%25B3%25E3%2582%25B0%25E3%2583%2580%25E3%2583%25A0" rel="nofollow sponsored noopener noreferrer" referrerpolicy="no-referrer-when-downgrade" target="_blank" attributionsrc>
@@ -415,11 +407,7 @@ faqs:
       <div class="hud-corner top-left" style="position: absolute; top: -1px; left: -1px; width: 6px; height: 6px; border-top: 1px solid var(--primary-neon); border-left: 1px solid var(--primary-neon);"></div>
       <div class="hud-corner bottom-right" style="position: absolute; bottom: -1px; right: -1px; width: 6px; height: 6px; border-bottom: 1px solid var(--primary-neon); border-right: 1px solid var(--primary-neon);"></div>
       <a class="toy-link" href="https://af.moshimo.com/af/c/click?a_id=5603972&amp;p_id=170&amp;pc_id=185&amp;pl_id=4062&amp;url=https%3A%2F%2Fwww.amazon.co.jp%2Fs%3Fk%3D%25E3%2583%2597%25E3%2583%25A9%25E3%2583%258E%25E3%2582%25B5%25E3%2582%25A6%25E3%2583%25AB%25E3%2582%25B9%2520%25E3%2583%2586%25E3%2582%25A3%25E3%2583%25A9%25E3%2583%258E%25E3%2582%25B5%25E3%2582%25A6%25E3%2583%25AB%25E3%2582%25B9%25201915" rel="nofollow sponsored noopener noreferrer" referrerpolicy="no-referrer-when-downgrade" target="_blank" attributionsrc>
-        <div class="toy-visual-hud" data-type="figure">
-          <span class="toy-visual-brand">BANDAI SPIRITS</span>
-          <span class="toy-visual-icon" aria-hidden="true">🦴</span>
-          <span class="toy-visual-badge">2026年注目新作</span>
-        </div>
+        <img src="https://thumbnail.image.rakuten.co.jp/@0_mall/edion/cabinet/goods/ll/img_602/4573102742469_1.jpg?_ex=300x300" alt="プラノサウルス ティラノサウルス 1915" style="border: none;" /><br>
         プラノサウルス ティラノサウルス 1915（バンダイスピリッツ）
       </a>
       <a class="amazon-btn" href="https://af.moshimo.com/af/c/click?a_id=5603972&amp;p_id=170&amp;pc_id=185&amp;pl_id=4062&amp;url=https%3A%2F%2Fwww.amazon.co.jp%2Fs%3Fk%3D%25E3%2583%2597%25E3%2583%25A9%25E3%2583%258E%25E3%2582%25B5%25E3%2582%25A6%25E3%2583%25AB%25E3%2582%25B9%2520%25E3%2583%2586%25E3%2582%25A3%25E3%2583%25A9%25E3%2583%258E%25E3%2582%25B5%25E3%2582%25A6%25E3%2583%25AB%25E3%2582%25B9%25201915" rel="nofollow sponsored noopener noreferrer" referrerpolicy="no-referrer-when-downgrade" target="_blank" attributionsrc>
@@ -485,11 +473,7 @@ faqs:
       <div class="hud-corner top-left" style="position: absolute; top: -1px; left: -1px; width: 6px; height: 6px; border-top: 1px solid var(--primary-neon); border-left: 1px solid var(--primary-neon);"></div>
       <div class="hud-corner bottom-right" style="position: absolute; bottom: -1px; right: -1px; width: 6px; height: 6px; border-bottom: 1px solid var(--primary-neon); border-right: 1px solid var(--primary-neon);"></div>
       <a class="toy-link" href="https://af.moshimo.com/af/c/click?a_id=5603972&amp;p_id=170&amp;pc_id=185&amp;pl_id=4062&amp;url=https%3A%2F%2Fwww.amazon.co.jp%2Fs%3Fk%3D%25E3%2582%25B7%25E3%2583%25A5%25E3%2583%25A9%25E3%2582%25A4%25E3%2583%2592%2520%25E6%2581%2590%25E7%25AB%259C%2520%25E3%2583%2595%25E3%2582%25A3%25E3%2582%25AE%25E3%2583%25A5%25E3%2582%25A2" rel="nofollow sponsored noopener noreferrer" referrerpolicy="no-referrer-when-downgrade" target="_blank" attributionsrc>
-        <div class="toy-visual-hud" data-type="figure">
-          <span class="toy-visual-brand">SCHLEICH GERMANY</span>
-          <span class="toy-visual-icon" aria-hidden="true">🦕</span>
-          <span class="toy-visual-badge">リアル造形フィギュア</span>
-        </div>
+        <img src="https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/3489/4059433573489.jpg?_ex=300x300" alt="シュライヒ（Schleich）恐竜フィギュア・ダイノアドベンチャー" style="border: none;" /><br>
         シュライヒ（Schleich）恐竜フィギュア・ダイノアドベンチャー
       </a>
       <a class="amazon-btn" href="https://af.moshimo.com/af/c/click?a_id=5603972&amp;p_id=170&amp;pc_id=185&amp;pl_id=4062&amp;url=https%3A%2F%2Fwww.amazon.co.jp%2Fs%3Fk%3D%25E3%2582%25B7%25E3%2583%25A5%25E3%2583%25A9%25E3%2582%25A4%25E3%2583%2592%2520%25E6%2581%2590%25E7%25AB%259C%2520%25E3%2583%2595%25E3%2582%25A3%25E3%2582%25AE%25E3%2583%25A5%25E3%2582%25A2" rel="nofollow sponsored noopener noreferrer" referrerpolicy="no-referrer-when-downgrade" target="_blank" attributionsrc>
@@ -522,11 +506,7 @@ faqs:
       <div class="hud-corner top-left" style="position: absolute; top: -1px; left: -1px; width: 6px; height: 6px; border-top: 1px solid var(--primary-neon); border-left: 1px solid var(--primary-neon);"></div>
       <div class="hud-corner bottom-right" style="position: absolute; bottom: -1px; right: -1px; width: 6px; height: 6px; border-bottom: 1px solid var(--primary-neon); border-right: 1px solid var(--primary-neon);"></div>
       <a class="toy-link" href="https://af.moshimo.com/af/c/click?a_id=5603972&amp;p_id=170&amp;pc_id=185&amp;pl_id=4062&amp;url=https%3A%2F%2Fwww.amazon.co.jp%2Fs%3Fk%3D%25E3%2583%259E%25E3%2583%2586%25E3%2583%25AB%2520%25E3%2582%25B8%25E3%2583%25A5%25E3%2583%25A9%25E3%2582%25B7%25E3%2583%2583%25E3%2582%25AF%25E3%2583%25BB%25E3%2583%25AF%25E3%2583%25BC%25E3%2583%25AB%25E3%2583%2589%2520%25E3%2583%258F%25E3%2583%25A2%25E3%2583%25B3%25E3%2583%2589%25E3%2582%25B3%25E3%2583%25AC%25E3%2582%25AF%25E3%2582%25B7%25E3%2583%25A7%25E3%2583%25B3" rel="nofollow sponsored noopener noreferrer" referrerpolicy="no-referrer-when-downgrade" target="_blank" attributionsrc>
-        <div class="toy-visual-hud" data-type="figure">
-          <span class="toy-visual-brand">MATTEL HAMMOND</span>
-          <span class="toy-visual-icon" aria-hidden="true">🦖</span>
-          <span class="toy-visual-badge">本格可動モデル</span>
-        </div>
+        <img src="https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/0040/0194735270040_3.jpg?_ex=300x300" alt="マテル ジュラシック・ワールド ハモンドコレクション" style="border: none;" /><br>
         マテル ジュラシック・ワールド ハモンドコレクション
       </a>
       <a class="amazon-btn" href="https://af.moshimo.com/af/c/click?a_id=5603972&amp;p_id=170&amp;pc_id=185&amp;pl_id=4062&amp;url=https%3A%2F%2Fwww.amazon.co.jp%2Fs%3Fk%3D%25E3%2583%259E%25E3%2583%2586%25E3%2583%25AB%2520%25E3%2582%25B8%25E3%2583%25A5%25E3%2583%25A9%25E3%2582%25B7%25E3%2583%2583%25E3%2582%25AF%25E3%2583%25BB%25E3%2583%25AF%25E3%2583%25BC%25E3%2583%25AB%25E3%2583%2589%2520%25E3%2583%258F%25E3%2583%25A2%25E3%2583%25B3%25E3%2583%2589%25E3%2582%25B3%25E3%2583%25AC%25E3%2582%25AF%25E3%2582%25B7%25E3%2583%25A7%25E3%2583%25B3" rel="nofollow sponsored noopener noreferrer" referrerpolicy="no-referrer-when-downgrade" target="_blank" attributionsrc>
@@ -588,11 +568,7 @@ faqs:
       <div class="hud-corner top-left" style="position: absolute; top: -1px; left: -1px; width: 6px; height: 6px; border-top: 1px solid var(--primary-neon); border-left: 1px solid var(--primary-neon);"></div>
       <div class="hud-corner bottom-right" style="position: absolute; bottom: -1px; right: -1px; width: 6px; height: 6px; border-bottom: 1px solid var(--primary-neon); border-right: 1px solid var(--primary-neon);"></div>
       <a class="toy-link" href="https://af.moshimo.com/af/c/click?a_id=5603972&amp;p_id=170&amp;pc_id=185&amp;pl_id=4062&amp;url=https%3A%2F%2Fwww.amazon.co.jp%2Fs%3Fk%3D%25E6%2581%2590%25E7%25AB%259C%25E4%25B8%2596%25E7%2595%258C%25E3%2581%25AE%25E3%2582%25B5%25E3%2583%2590%25E3%2582%25A4%25E3%2583%2590%25E3%2583%25AB%2520%25E7%25A7%2591%25E5%25AD%25A6%25E6%25BC%25AB%25E7%2594%25BB%25E3%2582%25B5%25E3%2583%2590%25E3%2582%25A4%25E3%2583%2590%25E3%2583%25AB%25E3%2582%25B7%25E3%2583%25AA%25E3%2583%25BC%25E3%2582%25BA" rel="nofollow sponsored noopener noreferrer" referrerpolicy="no-referrer-when-downgrade" target="_blank" attributionsrc>
-        <div class="toy-visual-hud" data-type="book">
-          <span class="toy-visual-brand">朝日新聞出版</span>
-          <span class="toy-visual-icon" aria-hidden="true">📚</span>
-          <span class="toy-visual-badge">大人気学習漫画</span>
-        </div>
+        <img src="https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/3087/9784023323087_1_3.jpg?_ex=300x300" alt="科学漫画サバイバルシリーズ『恐竜世界のサバイバル』" style="border: none;" /><br>
         科学漫画サバイバルシリーズ『恐竜世界のサバイバル』
       </a>
       <a class="amazon-btn" href="https://af.moshimo.com/af/c/click?a_id=5603972&amp;p_id=170&amp;pc_id=185&amp;pl_id=4062&amp;url=https%3A%2F%2Fwww.amazon.co.jp%2Fs%3Fk%3D%25E6%2581%2590%25E7%25AB%259C%25E4%25B8%2596%25E7%2595%258C%25E3%2581%25AE%25E3%2582%25B5%25E3%2583%2590%25E3%2582%25A4%25E3%2583%2590%25E3%2583%25AB%2520%25E7%25A7%2591%25E5%25AD%25A6%25E6%25BC%25AB%25E7%2594%25BB%25E3%2582%25B5%25E3%2583%2590%25E3%2582%25A4%25E3%2583%2590%25E3%2583%25AB%25E3%2582%25B7%25E3%2583%25AA%25E3%2583%25BC%25E3%2582%25BA" rel="nofollow sponsored noopener noreferrer" referrerpolicy="no-referrer-when-downgrade" target="_blank" attributionsrc>
