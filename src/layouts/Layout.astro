@@ -361,6 +361,112 @@ const fullOgImageUrl = new URL(ogImage, 'https://dino-portal.com/');
 
         document.addEventListener('astro:after-swap', performScrollRestoration);
         document.addEventListener('astro:page-load', performScrollRestoration);
+
+        // 6. アフィリエイトクリックGA4自動計測 ＆ スマート記憶モール連動（全ページ共通）
+        const SHOP_PREF_KEY = 'dino_preferred_shop';
+
+        function syncInlineToyLinks(shop: 'amazon' | 'rakuten' | 'yahoo') {
+            document.querySelectorAll<HTMLElement>('.toy-affiliate-card').forEach((card) => {
+                const toyLink = card.querySelector<HTMLAnchorElement>('a.toy-link');
+                if (!toyLink) return;
+                const targetBtn =
+                    shop === 'rakuten'
+                        ? card.querySelector<HTMLAnchorElement>('a.rakuten-btn')
+                        : shop === 'yahoo'
+                            ? card.querySelector<HTMLAnchorElement>('a.yahoo-btn')
+                            : card.querySelector<HTMLAnchorElement>('a.amazon-btn');
+                if (targetBtn && targetBtn.href) {
+                    toyLink.href = targetBtn.href;
+                }
+            });
+        }
+
+        function initInlineShopPref() {
+            try {
+                const saved = localStorage.getItem(SHOP_PREF_KEY);
+                if (saved === 'amazon' || saved === 'rakuten' || saved === 'yahoo') {
+                    syncInlineToyLinks(saved);
+                } else {
+                    syncInlineToyLinks('amazon');
+                }
+            } catch (_) {}
+        }
+
+        document.addEventListener('astro:page-load', initInlineShopPref);
+        initInlineShopPref();
+
+        window.addEventListener('dino:shop-pref-changed', (ev: Event) => {
+            const customEv = ev as CustomEvent<{ shop?: 'amazon' | 'rakuten' | 'yahoo' }>;
+            if (customEv.detail?.shop) {
+                syncInlineToyLinks(customEv.detail.shop);
+            }
+        });
+
+        document.addEventListener('click', (e) => {
+            const anchor = (e.target as HTMLElement)?.closest('a');
+            if (!anchor || !anchor.href) return;
+            const href = anchor.href;
+            if (!href.includes('af.moshimo.com')) return;
+
+            let shop: 'amazon' | 'rakuten' | 'yahoo' | 'other' = 'other';
+            const dataShop = anchor.getAttribute('data-shop');
+            if (dataShop === 'amazon' || dataShop === 'rakuten' || dataShop === 'yahoo') {
+                shop = dataShop;
+            } else if (href.includes('p_id=170')) {
+                shop = 'amazon';
+            } else if (href.includes('p_id=54')) {
+                shop = 'rakuten';
+            } else if (href.includes('p_id=1225')) {
+                shop = 'yahoo';
+            }
+
+            const isExplicitShopBtn =
+                anchor.classList.contains('amazon-btn') ||
+                anchor.classList.contains('rakuten-btn') ||
+                anchor.classList.contains('yahoo-btn');
+
+            if (isExplicitShopBtn && (shop === 'amazon' || shop === 'rakuten' || shop === 'yahoo')) {
+                try {
+                    localStorage.setItem(SHOP_PREF_KEY, shop);
+                } catch (_) {}
+                window.dispatchEvent(new CustomEvent('dino:shop-pref-changed', { detail: { shop } }));
+            }
+
+            // 配置場所・クリック対象・商品名を自動判定
+            const directBox = anchor.closest<HTMLElement>('.dino-direct-search');
+            const inlineCard = anchor.closest<HTMLElement>('.toy-affiliate-card');
+            const sectionCard = anchor.closest<HTMLElement>('.product-card');
+
+            let placement = 'other';
+            let productName = '';
+            if (directBox) {
+                placement = 'dino_direct_search';
+                productName = directBox.getAttribute('data-product-name') || '恐竜ダイレクト検索';
+            } else if (inlineCard) {
+                placement = 'inline_card';
+                const toyLinkText = inlineCard.querySelector('a.toy-link')?.textContent?.replace(/\s+/g, ' ').trim();
+                productName = toyLinkText || '記事内おすすめ商品';
+            } else if (sectionCard) {
+                placement = 'affiliate_section';
+                productName = sectionCard.querySelector('.product-title')?.textContent?.replace(/\s+/g, ' ').trim() || 'おすすめ商品';
+            }
+
+            const clickTarget =
+                anchor.classList.contains('product-primary-link') || anchor.classList.contains('toy-link')
+                    ? 'image_or_title'
+                    : 'button';
+
+            const w = window as unknown as { gtag?: (...args: unknown[]) => void };
+            if (typeof w.gtag === 'function') {
+                w.gtag('event', 'affiliate_click', {
+                    shop,
+                    product_name: productName.slice(0, 100),
+                    placement,
+                    click_target: clickTarget,
+                    page_path: window.location.pathname,
+                });
+            }
+        }, { capture: true, passive: true });
     </script>
 </body>
 </html>

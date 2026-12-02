@@ -4,7 +4,10 @@ import {
     DEFAULT_AFFILIATE_PRODUCTS,
     buildRakutenAffiliateUrl,
     buildAmazonSearchUrl,
+    buildYahooAffiliateUrl,
+    getYahooUrlForProduct,
     MOSHIMO_AMAZON_IMPRESSION_URL,
+    MOSHIMO_YAHOO_IMPRESSION_URL,
     getSmartAffiliatePool,
     pickInitialBalancedThree,
     type AffiliateProduct
@@ -14,13 +17,14 @@ interface Props {
     dinoId: string;
     isTopic?: boolean;
     subtitle?: string;
+    specimenName?: string;
     diet?: string;
     era?: string;
     region?: string;
     group?: string;
 }
 
-const { dinoId, isTopic = false, subtitle, diet, era, region, group } = Astro.props;
+const { dinoId, isTopic = false, subtitle, specimenName, diet, era, region, group } = Astro.props;
 
 const mapped = DINO_AFFILIATE_MAP[dinoId] || [];
 const hasCustomMap = mapped.length > 0;
@@ -32,7 +36,6 @@ const enableShuffle = !hasCustomMap && smartPool.length > 3;
 let products: AffiliateProduct[] = [];
 
 if (hasCustomMap) {
-    // 個別マッピング優先（3件未満の枠は属性スマートプール→デフォルトの順に補填）
     products = [...mapped];
     const fallbackPool = [...smartPool, ...DEFAULT_AFFILIATE_PRODUCTS];
     for (const candidate of fallbackPool) {
@@ -50,9 +53,14 @@ if (hasCustomMap) {
         }
     }
 } else {
-    // 属性スマートプールから恐竜IDシードで初期3商品（本1＋フィギュア1＋トイ1）を決定論的に選出
     products = pickInitialBalancedThree(smartPool, dinoId);
 }
+
+// 今見ている恐竜のダイレクト検索URL（全381種自動対応）
+const directSearchQuery = specimenName ? `${specimenName} フィギュア` : '';
+const directAmazonUrl = directSearchQuery ? buildAmazonSearchUrl(directSearchQuery) : '';
+const directRakutenUrl = directSearchQuery ? buildRakutenAffiliateUrl(directSearchQuery) : '';
+const directYahooUrl = directSearchQuery ? buildYahooAffiliateUrl(directSearchQuery) : '';
 
 // クライアント側ランダム抽選用の軽量ペイロード
 const shufflePoolPayload = enableShuffle
@@ -68,6 +76,7 @@ const shufflePoolPayload = enableShuffle
           details: p.details,
           amazonUrl: p.affiliateUrl || buildAmazonSearchUrl(p.title),
           rakutenUrl: p.rakutenAffiliateUrl || buildRakutenAffiliateUrl(p.title),
+          yahooUrl: getYahooUrlForProduct(p),
       }))
     : null;
 ---
@@ -78,10 +87,10 @@ const shufflePoolPayload = enableShuffle
             <h3 class="header-title">おすすめ商品紹介</h3>
             <p class="header-subtitle">
                 {subtitle
-                    ? subtitle
+                    ? subtitle.replace('（Amazon・楽天市場）', '（Amazon・楽天市場・Yahoo!ショッピング）')
                     : isTopic
-                        ? 'この記事のテーマに関連する厳選図鑑・フィギュア（Amazon・楽天市場）'
-                        : 'この古生物に関連する厳選図鑑・フィギュア（Amazon・楽天市場）'}
+                        ? 'この記事のテーマに関連する厳選図鑑・フィギュア（Amazon・楽天市場・Yahoo!）'
+                        : 'この古生物に関連する厳選図鑑・フィギュア（Amazon・楽天市場・Yahoo!）'}
             </p>
         </div>
         {enableShuffle && (
@@ -92,10 +101,49 @@ const shufflePoolPayload = enableShuffle
         )}
     </div>
 
+    {specimenName && (
+        <div class="dino-direct-search hud-panel" data-product-name={`${specimenName} フィギュア（ダイレクト検索）`}>
+            <div class="direct-search-label">
+                <span class="direct-search-icon" aria-hidden="true">🔍</span>
+                <span><strong>「{specimenName}」</strong>のフィギュア・関連グッズを直接探す</span>
+            </div>
+            <div class="direct-search-buttons">
+                <a
+                    href={directAmazonUrl}
+                    target="_blank"
+                    rel="nofollow sponsored noopener noreferrer"
+                    referrerpolicy="no-referrer-when-downgrade"
+                    attributionsrc
+                    class="direct-shop-btn amazon-btn"
+                    data-shop="amazon"
+                >Amazon ↗</a>
+                <a
+                    href={directRakutenUrl}
+                    target="_blank"
+                    rel="nofollow sponsored noopener noreferrer"
+                    referrerpolicy="no-referrer-when-downgrade"
+                    attributionsrc
+                    class="direct-shop-btn rakuten-btn"
+                    data-shop="rakuten"
+                >楽天市場 ↗</a>
+                <a
+                    href={directYahooUrl}
+                    target="_blank"
+                    rel="nofollow sponsored noopener noreferrer"
+                    referrerpolicy="no-referrer-when-downgrade"
+                    attributionsrc
+                    class="direct-shop-btn yahoo-btn"
+                    data-shop="yahoo"
+                >Yahoo! ↗</a>
+            </div>
+        </div>
+    )}
+
     <div class="affiliate-grid">
         {products.map((product) => {
             const amazonUrl = product.affiliateUrl || buildAmazonSearchUrl(product.title);
             const rakutenUrl = product.rakutenAffiliateUrl || buildRakutenAffiliateUrl(product.title);
+            const yahooUrl = getYahooUrlForProduct(product);
             return (
                 <div class="product-card hud-panel" data-product-id={product.id}>
                     <!-- 装飾コーナー -->
@@ -107,8 +155,19 @@ const shufflePoolPayload = enableShuffle
                         [ {product.badgeText} ]
                     </span>
 
-                    <!-- 画像枠 -->
-                    <div class="product-img-wrap">
+                    <!-- 画像枠（スマート記憶方式リンク） -->
+                    <a
+                        href={amazonUrl}
+                        target="_blank"
+                        rel="nofollow sponsored noopener noreferrer"
+                        referrerpolicy="no-referrer-when-downgrade"
+                        attributionsrc
+                        class="product-img-wrap product-primary-link"
+                        data-amazon-url={amazonUrl}
+                        data-rakuten-url={rakutenUrl}
+                        data-yahoo-url={yahooUrl}
+                        aria-label={`${product.title} の商品ページを見る`}
+                    >
                         <div class="img-grid-overlay"></div>
                         {product.imageUrl ? (
                             <>
@@ -133,11 +192,24 @@ const shufflePoolPayload = enableShuffle
                                 <span class="visual-label">{product.badgeText}</span>
                             </div>
                         )}
-                    </div>
+                        <span class="img-shop-badge" data-shop-badge="amazon">Amazonで見る ↗</span>
+                    </a>
 
                     <!-- 情報領域 -->
                     <div class="product-info">
-                        <h4 class="product-title">{product.title}</h4>
+                        <h4 class="product-title">
+                            <a
+                                href={amazonUrl}
+                                target="_blank"
+                                rel="nofollow sponsored noopener noreferrer"
+                                referrerpolicy="no-referrer-when-downgrade"
+                                attributionsrc
+                                class="product-title-link product-primary-link"
+                                data-amazon-url={amazonUrl}
+                                data-rakuten-url={rakutenUrl}
+                                data-yahoo-url={yahooUrl}
+                            >{product.title}</a>
+                        </h4>
                         <p class="product-desc">{product.subtitle}</p>
                         
                         <ul class="product-specs">
@@ -147,7 +219,7 @@ const shufflePoolPayload = enableShuffle
                         </ul>
                     </div>
 
-                    <!-- アクション領域 -->
+                    <!-- アクション領域（3大ECモール） -->
                     <div class="product-actions">
                         <div class="shop-buttons-group">
                             <a 
@@ -157,6 +229,7 @@ const shufflePoolPayload = enableShuffle
                                 referrerpolicy="no-referrer-when-downgrade"
                                 attributionsrc
                                 class="shop-action-btn amazon-btn"
+                                data-shop="amazon"
                             >
                                 <span>Amazon</span>
                                 <span class="btn-arrow">&raquo;</span>
@@ -166,9 +239,23 @@ const shufflePoolPayload = enableShuffle
                                 target="_blank" 
                                 rel="nofollow sponsored noopener noreferrer" 
                                 referrerpolicy="no-referrer-when-downgrade"
+                                attributionsrc
                                 class="shop-action-btn rakuten-btn"
+                                data-shop="rakuten"
                             >
                                 <span>楽天市場</span>
+                                <span class="btn-arrow">&raquo;</span>
+                            </a>
+                            <a 
+                                href={yahooUrl} 
+                                target="_blank" 
+                                rel="nofollow sponsored noopener noreferrer" 
+                                referrerpolicy="no-referrer-when-downgrade"
+                                attributionsrc
+                                class="shop-action-btn yahoo-btn"
+                                data-shop="yahoo"
+                            >
+                                <span>Yahoo!</span>
                                 <span class="btn-arrow">&raquo;</span>
                             </a>
                         </div>
@@ -182,12 +269,15 @@ const shufflePoolPayload = enableShuffle
         })}
     </div>
     <img src={MOSHIMO_AMAZON_IMPRESSION_URL} alt="" loading="lazy" width="1" height="1" style="border: 0px; display: none;" />
+    <img src={MOSHIMO_YAHOO_IMPRESSION_URL} alt="" loading="lazy" width="1" height="1" style="border: 0px; display: none;" />
     {shufflePoolPayload && (
         <script type="application/json" class="affiliate-pool-data" set:html={JSON.stringify(shufflePoolPayload)} />
     )}
 </section>
 
 <script>
+    type ShopKey = 'amazon' | 'rakuten' | 'yahoo';
+
     interface PoolItem {
         id: string;
         title: string;
@@ -200,6 +290,51 @@ const shufflePoolPayload = enableShuffle
         details: string[];
         amazonUrl: string;
         rakutenUrl: string;
+        yahooUrl: string;
+    }
+
+    const SHOP_PREF_KEY = 'dino_preferred_shop';
+    const SHOP_BADGE_LABELS: Record<ShopKey, string> = {
+        amazon: 'Amazonで見る ↗',
+        rakuten: '楽天市場で見る ↗',
+        yahoo: 'Yahoo!で見る ↗',
+    };
+
+    function getPreferredShop(): ShopKey {
+        try {
+            const saved = localStorage.getItem(SHOP_PREF_KEY);
+            if (saved === 'amazon' || saved === 'rakuten' || saved === 'yahoo') {
+                return saved;
+            }
+        } catch {
+            // ignore storage errors
+        }
+        return 'amazon';
+    }
+
+    function syncCardPrimaryLinks(card: HTMLElement, shop: ShopKey) {
+        const links = card.querySelectorAll<HTMLAnchorElement>('.product-primary-link');
+        links.forEach((link) => {
+            const targetUrl =
+                shop === 'rakuten'
+                    ? link.dataset.rakutenUrl
+                    : shop === 'yahoo'
+                        ? link.dataset.yahooUrl
+                        : link.dataset.amazonUrl;
+            if (targetUrl) link.href = targetUrl;
+        });
+
+        const badge = card.querySelector<HTMLElement>('.img-shop-badge');
+        if (badge) {
+            badge.textContent = SHOP_BADGE_LABELS[shop];
+            badge.setAttribute('data-shop-badge', shop);
+        }
+    }
+
+    function syncAllPrimaryLinks(shop: ShopKey) {
+        document.querySelectorAll<HTMLElement>('.affiliate-container .product-card').forEach((card) => {
+            syncCardPrimaryLinks(card, shop);
+        });
     }
 
     function pickRandomItem(list: PoolItem[], excludeIds: Set<string>): PoolItem | null {
@@ -222,7 +357,6 @@ const shufflePoolPayload = enableShuffle
             }
         }
 
-        // 万一3件未満ならプール全体から重複なしで補填
         const remaining = pool.filter((p) => !usedIds.has(p.id));
         while (chosen.length < 3 && remaining.length > 0) {
             const idx = Math.floor(Math.random() * remaining.length);
@@ -234,7 +368,7 @@ const shufflePoolPayload = enableShuffle
         return chosen;
     }
 
-    function renderCard(card: HTMLElement, item: PoolItem) {
+    function renderCard(card: HTMLElement, item: PoolItem, preferredShop: ShopKey) {
         card.setAttribute('data-product-id', item.id);
 
         const badge = card.querySelector('.product-badge');
@@ -242,6 +376,16 @@ const shufflePoolPayload = enableShuffle
             badge.className = `product-badge ${item.type}`;
             badge.textContent = `[ ${item.badgeText} ]`;
         }
+
+        const primaryLinks = card.querySelectorAll<HTMLAnchorElement>('.product-primary-link');
+        primaryLinks.forEach((link) => {
+            link.dataset.amazonUrl = item.amazonUrl;
+            link.dataset.rakutenUrl = item.rakutenUrl;
+            link.dataset.yahooUrl = item.yahooUrl;
+        });
+
+        const imgLink = card.querySelector<HTMLAnchorElement>('.product-img-wrap');
+        if (imgLink) imgLink.setAttribute('aria-label', `${item.title} の商品ページを見る`);
 
         const img = card.querySelector<HTMLImageElement>('.product-image');
         const visualCard = card.querySelector<HTMLElement>('.product-visual-card');
@@ -269,8 +413,8 @@ const shufflePoolPayload = enableShuffle
             if (labelEl) labelEl.textContent = item.badgeText;
         }
 
-        const titleEl = card.querySelector('.product-title');
-        if (titleEl) titleEl.textContent = item.title;
+        const titleLink = card.querySelector<HTMLAnchorElement>('.product-title-link');
+        if (titleLink) titleLink.textContent = item.title;
 
         const descEl = card.querySelector('.product-desc');
         if (descEl) descEl.textContent = item.subtitle;
@@ -290,9 +434,17 @@ const shufflePoolPayload = enableShuffle
 
         const rakBtn = card.querySelector<HTMLAnchorElement>('.rakuten-btn');
         if (rakBtn) rakBtn.href = item.rakutenUrl;
+
+        const yahBtn = card.querySelector<HTMLAnchorElement>('.yahoo-btn');
+        if (yahBtn) yahBtn.href = item.yahooUrl;
+
+        syncCardPrimaryLinks(card, preferredShop);
     }
 
-    function initAffiliateShuffle() {
+    function initAffiliateSections() {
+        const preferredShop = getPreferredShop();
+        syncAllPrimaryLinks(preferredShop);
+
         const sections = document.querySelectorAll<HTMLElement>('.affiliate-container[data-affiliate-shuffle="true"]');
         sections.forEach((section) => {
             if (section.dataset.shuffleReady === 'true') return;
@@ -313,24 +465,24 @@ const shufflePoolPayload = enableShuffle
             const grid = section.querySelector<HTMLElement>('.affiliate-grid');
 
             const applyShuffle = (animate: boolean) => {
+                const currentShop = getPreferredShop();
                 const currentIds = new Set(cards.map((c) => c.getAttribute('data-product-id') || ''));
                 const picked = pickBalancedRandomThree(pool, currentIds);
                 if (animate && grid) {
                     grid.classList.add('is-shuffling');
                     window.setTimeout(() => {
                         picked.forEach((item, idx) => {
-                            if (cards[idx]) renderCard(cards[idx], item);
+                            if (cards[idx]) renderCard(cards[idx], item, currentShop);
                         });
                         grid.classList.remove('is-shuffling');
                     }, 120);
                 } else {
                     picked.forEach((item, idx) => {
-                        if (cards[idx]) renderCard(cards[idx], item);
+                        if (cards[idx]) renderCard(cards[idx], item, currentShop);
                     });
                 }
             };
 
-            // ページアクセス時に属性マッチプールから毎回ランダム表示
             applyShuffle(false);
 
             const btn = section.querySelector<HTMLButtonElement>('.affiliate-shuffle-btn');
@@ -340,8 +492,17 @@ const shufflePoolPayload = enableShuffle
         });
     }
 
-    document.addEventListener('astro:page-load', initAffiliateShuffle);
-    initAffiliateShuffle();
+    if (!(window as unknown as Record<string, boolean>).__dinoShopPrefListenerBound) {
+        (window as unknown as Record<string, boolean>).__dinoShopPrefListenerBound = true;
+        window.addEventListener('dino:shop-pref-changed', (ev: Event) => {
+            const customEv = ev as CustomEvent<{ shop?: ShopKey }>;
+            const shop = customEv.detail?.shop || getPreferredShop();
+            syncAllPrimaryLinks(shop);
+        });
+    }
+
+    document.addEventListener('astro:page-load', initAffiliateSections);
+    initAffiliateSections();
 </script>
 
 <style>
@@ -353,7 +514,7 @@ const shufflePoolPayload = enableShuffle
     }
     
     .affiliate-header {
-        margin-bottom: 25px;
+        margin-bottom: 20px;
         font-family: var(--font-mono);
         display: flex;
         align-items: flex-end;
@@ -405,15 +566,53 @@ const shufflePoolPayload = enableShuffle
         opacity: 0.45;
         transition: opacity 0.12s ease;
     }
-    
-    .header-label {
-        font-size: 10px;
-        color: var(--primary-neon);
-        letter-spacing: 2px;
-        display: block;
-        margin-bottom: 4px;
+
+    /* 今見ている恐竜ダイレクト検索バー */
+    .dino-direct-search {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        flex-wrap: wrap;
+        padding: 12px 16px;
+        margin-bottom: 22px;
+        background: rgba(0, 242, 255, 0.04);
+        border: 1px solid rgba(0, 242, 255, 0.25);
+        border-radius: 4px;
     }
-    
+
+    .direct-search-label {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 13px;
+        color: var(--text-main);
+        line-height: 1.4;
+    }
+
+    .direct-search-label strong {
+        color: var(--primary-neon);
+    }
+
+    .direct-search-buttons {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+    }
+
+    .direct-shop-btn {
+        font-family: var(--font-mono);
+        font-size: 11px;
+        font-weight: 700;
+        padding: 6px 12px;
+        border-radius: 4px;
+        text-decoration: none;
+        border: 1px solid;
+        transition: all 0.25s ease;
+        white-space: nowrap;
+    }
+
     .header-title {
         font-size: 18px;
         color: var(--text-main);
@@ -425,7 +624,7 @@ const shufflePoolPayload = enableShuffle
         font-size: 11px;
         color: var(--text-dim);
         margin: 0;
-        letter-spacing: 1px;
+        letter-spacing: 0.5px;
     }
 
     .affiliate-grid {
@@ -471,7 +670,7 @@ const shufflePoolPayload = enableShuffle
     }
     
     .product-badge.goods {
-        color: #ff9f1c; /* ネオンオレンジ */
+        color: #ff9f1c;
     }
 
     .product-img-wrap {
@@ -485,6 +684,40 @@ const shufflePoolPayload = enableShuffle
         justify-content: center;
         overflow: hidden;
         position: relative;
+        text-decoration: none;
+        cursor: pointer;
+    }
+
+    .img-shop-badge {
+        position: absolute;
+        right: 6px;
+        bottom: 6px;
+        font-family: var(--font-mono);
+        font-size: 9px;
+        font-weight: 700;
+        padding: 3px 7px;
+        border-radius: 3px;
+        background: rgba(1, 10, 18, 0.86);
+        border: 1px solid rgba(255, 153, 0, 0.55);
+        color: #ffaa2b;
+        letter-spacing: 0.4px;
+        pointer-events: none;
+        transition: all 0.2s ease;
+    }
+
+    .img-shop-badge[data-shop-badge="rakuten"] {
+        border-color: rgba(0, 255, 102, 0.55);
+        color: var(--secondary-neon);
+    }
+
+    .img-shop-badge[data-shop-badge="yahoo"] {
+        border-color: rgba(255, 77, 125, 0.65);
+        color: #ff6b93;
+    }
+
+    .product-img-wrap:hover .img-shop-badge {
+        background: rgba(1, 10, 18, 0.96);
+        transform: translateY(-1px);
     }
     
     .img-grid-overlay {
@@ -587,6 +820,17 @@ const shufflePoolPayload = enableShuffle
         margin: 0 0 8px 0;
         line-height: 1.4;
     }
+
+    .product-title-link {
+        color: inherit;
+        text-decoration: none;
+        transition: color 0.2s ease;
+    }
+
+    .product-title-link:hover {
+        color: var(--primary-neon);
+        text-decoration: underline;
+    }
     
     .product-desc {
         font-size: 12px;
@@ -623,24 +867,24 @@ const shufflePoolPayload = enableShuffle
     
     .shop-buttons-group {
         display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 10px;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 7px;
         width: 100%;
     }
 
     .shop-action-btn {
         font-family: var(--font-mono);
         font-weight: 700;
-        font-size: 11px;
-        padding: 9px 12px;
+        font-size: 10.5px;
+        padding: 9px 6px;
         text-decoration: none;
         border-radius: 4px;
         display: flex;
         align-items: center;
         justify-content: center;
-        gap: 6px;
-        transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
-        letter-spacing: 0.5px;
+        gap: 3px;
+        transition: all 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+        letter-spacing: 0.2px;
         border: 1px solid;
         white-space: nowrap;
     }
@@ -671,8 +915,21 @@ const shufflePoolPayload = enableShuffle
         box-shadow: 0 0 15px var(--secondary-neon);
     }
 
+    .yahoo-btn {
+        background: rgba(255, 77, 125, 0.08);
+        border-color: #ff4d7d;
+        color: #ff6b93;
+        box-shadow: 0 0 8px rgba(255, 77, 125, 0.12);
+    }
+
+    .yahoo-btn:hover {
+        background: #ff4d7d;
+        color: #000;
+        box-shadow: 0 0 15px rgba(255, 77, 125, 0.85);
+    }
+
     .btn-arrow {
-        font-size: 12px;
+        font-size: 11px;
         transition: transform 0.3s ease;
     }
     
@@ -693,19 +950,28 @@ const shufflePoolPayload = enableShuffle
         .product-card {
             min-height: auto;
         }
-        .product-actions {
+        .dino-direct-search {
             flex-direction: column;
-            gap: 15px;
             align-items: flex-start;
+        }
+        .direct-search-buttons {
+            width: 100%;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+        }
+        .direct-shop-btn {
+            text-align: center;
         }
         .shop-buttons-group {
             width: 100%;
-            grid-template-columns: 1fr 1fr;
-            gap: 8px;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 6px;
         }
         .shop-action-btn {
             width: 100%;
             justify-content: center;
+            font-size: 11px;
+            padding: 9px 4px;
         }
     }
 </style>

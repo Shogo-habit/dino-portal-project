@@ -234,8 +234,13 @@ relatedSpecimens: ["stegosaurus","kentrosaurus","wuerhosaurus","miragaia"]
         <span>楽天市場で見る</span>
         <span class="btn-arrow">&raquo;</span>
       </a>
+      <a class="yahoo-btn" href="https://af.moshimo.com/af/c/click?a_id=5939193&amp;p_id=1225&amp;pc_id=1925&amp;pl_id=18502&amp;url=https%3A%2F%2Fshopping.yahoo.co.jp%2Fsearch%3Fp%3D%25E3%2582%25A2%25E3%2583%258B%25E3%2582%25A2%2520AL-03%2520%25E3%2582%25B9%25E3%2583%2586%25E3%2582%25B4%25E3%2582%25B5%25E3%2582%25A6%25E3%2583%25AB%25E3%2582%25B9" rel="nofollow sponsored noopener noreferrer" referrerpolicy="no-referrer-when-downgrade" target="_blank" attributionsrc style="display: flex; align-items: center; justify-content: center; gap: 8px; padding: 10px; background: rgba(255, 77, 125, 0.12); border: 1px solid #ff4d7d; border-radius: 4px; color: #ff6b93; font-weight: bold; text-decoration: none; transition: background 0.2s; font-size: 13px; margin-bottom: 8px;">
+        <span>Yahoo!ショッピングで見る</span>
+        <span class="btn-arrow">&raquo;</span>
+      </a>
       <img src="//i.moshimo.com/af/i/impression?a_id=5603988&amp;p_id=54&amp;pc_id=54&amp;pl_id=616" alt="" loading="lazy" width="1" height="1" style="border: 0px; display: block; margin: 0 auto;">
           <img src="https://i.moshimo.com/af/i/impression?a_id=5603972&amp;p_id=170&amp;pc_id=185&amp;pl_id=4062" alt="" loading="lazy" width="1" height="1" style="border: 0px; display: none;">
+      <img src="https://i.moshimo.com/af/i/impression?a_id=5939193&amp;p_id=1225&amp;pc_id=1925&amp;pl_id=18502" alt="" loading="lazy" width="1" height="1" style="border: 0px; display: none;">
 </div>
   </div>
 </div>

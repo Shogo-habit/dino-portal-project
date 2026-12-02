@@ -258,8 +258,13 @@ faqs:
         <span>楽天市場で見る</span>
         <span class="btn-arrow">&raquo;</span>
       </a>
+      <a class="yahoo-btn" href="https://af.moshimo.com/af/c/click?a_id=5939193&amp;p_id=1225&amp;pc_id=1925&amp;pl_id=18502&amp;url=https%3A%2F%2Fshopping.yahoo.co.jp%2Fsearch%3Fp%3D%25E3%2583%259E%25E3%2583%2586%25E3%2583%25AB%2520%25E3%2582%25B8%25E3%2583%25A5%25E3%2583%25A9%25E3%2582%25B7%25E3%2583%2583%25E3%2582%25AF%2520%25E3%2583%25AF%25E3%2583%25BC%25E3%2583%25AB%25E3%2583%2589%2520%25E3%2583%25A9%25E3%2583%259C%25E8%25A5%25B2%25E6%2592%2583%2520T-%25E3%2583%25AC%25E3%2583%2583%25E3%2582%25AF%25E3%2582%25B9" rel="nofollow sponsored noopener noreferrer" referrerpolicy="no-referrer-when-downgrade" target="_blank" attributionsrc>
+        <span>Yahoo!ショッピングで見る</span>
+        <span class="btn-arrow">&raquo;</span>
+      </a>
       <img src="//i.moshimo.com/af/i/impression?a_id=5603988&amp;p_id=54&amp;pc_id=54&amp;pl_id=616" alt="" loading="lazy" width="1" height="1" style="border: 0px;">
           <img src="https://i.moshimo.com/af/i/impression?a_id=5603972&amp;p_id=170&amp;pc_id=185&amp;pl_id=4062" alt="" loading="lazy" width="1" height="1" style="border: 0px; display: none;">
+      <img src="https://i.moshimo.com/af/i/impression?a_id=5939193&amp;p_id=1225&amp;pc_id=1925&amp;pl_id=18502" alt="" loading="lazy" width="1" height="1" style="border: 0px; display: none;">
 </div>
   </div>
 </div>

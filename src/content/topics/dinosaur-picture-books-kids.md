@@ -135,8 +135,13 @@ relatedSpecimens: ["triceratops", "tyrannosaurus", "brachiosaurus"]
         <span>楽天市場で見る</span>
         <span class="btn-arrow">&raquo;</span>
       </a>
+      <a class="yahoo-btn" href="https://af.moshimo.com/af/c/click?a_id=5939193&amp;p_id=1225&amp;pc_id=1925&amp;pl_id=18502&amp;url=https%3A%2F%2Fshopping.yahoo.co.jp%2Fsearch%3Fp%3D%25E3%2581%25AF%25E3%2581%25A3%25E3%2581%2591%25E3%2582%2593%25E3%2581%259A%25E3%2581%258B%25E3%2582%2593%2520%25E3%2581%258D%25E3%2582%2587%25E3%2581%2586%25E3%2582%258A%25E3%2582%2585%25E3%2581%2586%2520%25E6%2596%25B0%25E7%2589%2588" rel="nofollow sponsored noopener noreferrer" referrerpolicy="no-referrer-when-downgrade" target="_blank" attributionsrc>
+        <span>Yahoo!ショッピングで見る</span>
+        <span class="btn-arrow">&raquo;</span>
+      </a>
       <img src="//i.moshimo.com/af/i/impression?a_id=5603988&amp;p_id=54&amp;pc_id=54&amp;pl_id=616" alt="" loading="lazy" width="1" height="1" style="border: 0px;">
           <img src="https://i.moshimo.com/af/i/impression?a_id=5603972&amp;p_id=170&amp;pc_id=185&amp;pl_id=4062" alt="" loading="lazy" width="1" height="1" style="border: 0px; display: none;">
+      <img src="https://i.moshimo.com/af/i/impression?a_id=5939193&amp;p_id=1225&amp;pc_id=1925&amp;pl_id=18502" alt="" loading="lazy" width="1" height="1" style="border: 0px; display: none;">
 </div>
   </div>
 </div>
@@ -168,8 +173,13 @@ relatedSpecimens: ["triceratops", "tyrannosaurus", "brachiosaurus"]
         <span>楽天市場で見る</span>
         <span class="btn-arrow">&raquo;</span>
       </a>
+      <a class="yahoo-btn" href="https://af.moshimo.com/af/c/click?a_id=5939193&amp;p_id=1225&amp;pc_id=1925&amp;pl_id=18502&amp;url=https%3A%2F%2Fshopping.yahoo.co.jp%2Fsearch%3Fp%3D%25E3%2582%2588%25E3%2581%25BF%25E3%2581%258D%25E3%2581%258B%25E3%2581%259B%25E3%2581%259A%25E3%2581%258B%25E3%2582%2593%2520%25E3%2581%258D%25E3%2582%2587%25E3%2581%2586%25E3%2582%258A%25E3%2582%2585%25E3%2581%2586%2520%25E7%259C%259F%25E9%258D%258B%25E7%259C%259F" rel="nofollow sponsored noopener noreferrer" referrerpolicy="no-referrer-when-downgrade" target="_blank" attributionsrc>
+        <span>Yahoo!ショッピングで見る</span>
+        <span class="btn-arrow">&raquo;</span>
+      </a>
       <img src="//i.moshimo.com/af/i/impression?a_id=5603988&amp;p_id=54&amp;pc_id=54&amp;pl_id=616" alt="" loading="lazy" width="1" height="1" style="border: 0px;">
           <img src="https://i.moshimo.com/af/i/impression?a_id=5603972&amp;p_id=170&amp;pc_id=185&amp;pl_id=4062" alt="" loading="lazy" width="1" height="1" style="border: 0px; display: none;">
+      <img src="https://i.moshimo.com/af/i/impression?a_id=5939193&amp;p_id=1225&amp;pc_id=1925&amp;pl_id=18502" alt="" loading="lazy" width="1" height="1" style="border: 0px; display: none;">
 </div>
   </div>
 </div>
@@ -201,8 +211,13 @@ relatedSpecimens: ["triceratops", "tyrannosaurus", "brachiosaurus"]
         <span>楽天市場で見る</span>
         <span class="btn-arrow">&raquo;</span>
       </a>
+      <a class="yahoo-btn" href="https://af.moshimo.com/af/c/click?a_id=5939193&amp;p_id=1225&amp;pc_id=1925&amp;pl_id=18502&amp;url=https%3A%2F%2Fshopping.yahoo.co.jp%2Fsearch%3Fp%3D%25E5%25B0%258F%25E5%25AD%25A6%25E9%25A4%25A8%25E3%2581%25AE%25E5%259B%25B3%25E9%2591%2591NEO%2520%25E3%2581%25BE%25E3%2581%25A9%25E3%2581%2582%25E3%2581%2591%25E3%2581%259A%25E3%2581%258B%25E3%2582%2593%2520%25E3%2581%258D%25E3%2582%2587%25E3%2581%2586%25E3%2582%258A%25E3%2582%2585%25E3%2581%2586" rel="nofollow sponsored noopener noreferrer" referrerpolicy="no-referrer-when-downgrade" target="_blank" attributionsrc>
+        <span>Yahoo!ショッピングで見る</span>
+        <span class="btn-arrow">&raquo;</span>
+      </a>
       <img src="//i.moshimo.com/af/i/impression?a_id=5603988&amp;p_id=54&amp;pc_id=54&amp;pl_id=616" alt="" loading="lazy" width="1" height="1" style="border: 0px;">
           <img src="https://i.moshimo.com/af/i/impression?a_id=5603972&amp;p_id=170&amp;pc_id=185&amp;pl_id=4062" alt="" loading="lazy" width="1" height="1" style="border: 0px; display: none;">
+      <img src="https://i.moshimo.com/af/i/impression?a_id=5939193&amp;p_id=1225&amp;pc_id=1925&amp;pl_id=18502" alt="" loading="lazy" width="1" height="1" style="border: 0px; display: none;">
 </div>
   </div>
 </div>
@@ -240,8 +255,13 @@ relatedSpecimens: ["triceratops", "tyrannosaurus", "brachiosaurus"]
         <span>楽天市場で見る</span>
         <span class="btn-arrow">&raquo;</span>
       </a>
+      <a class="yahoo-btn" href="https://af.moshimo.com/af/c/click?a_id=5939193&amp;p_id=1225&amp;pc_id=1925&amp;pl_id=18502&amp;url=https%3A%2F%2Fshopping.yahoo.co.jp%2Fsearch%3Fp%3D%25E3%2581%2598%25E3%2581%25B6%25E3%2582%2593%25E3%2581%25A7%25E3%2582%2588%25E3%2582%2581%25E3%2582%258B%2520%25E3%2581%258D%25E3%2582%2587%25E3%2581%2586%25E3%2582%258A%25E3%2582%2585%25E3%2581%2586%25E3%2581%259A%25E3%2581%258B%25E3%2582%2593%2520%25E6%2588%2590%25E7%25BE%258E%25E5%25A0%2582%25E5%2587%25BA%25E7%2589%2588" rel="nofollow sponsored noopener noreferrer" referrerpolicy="no-referrer-when-downgrade" target="_blank" attributionsrc>
+        <span>Yahoo!ショッピングで見る</span>
+        <span class="btn-arrow">&raquo;</span>
+      </a>
       <img src="//i.moshimo.com/af/i/impression?a_id=5603988&amp;p_id=54&amp;pc_id=54&amp;pl_id=616" alt="" loading="lazy" width="1" height="1" style="border: 0px;">
           <img src="https://i.moshimo.com/af/i/impression?a_id=5603972&amp;p_id=170&amp;pc_id=185&amp;pl_id=4062" alt="" loading="lazy" width="1" height="1" style="border: 0px; display: none;">
+      <img src="https://i.moshimo.com/af/i/impression?a_id=5939193&amp;p_id=1225&amp;pc_id=1925&amp;pl_id=18502" alt="" loading="lazy" width="1" height="1" style="border: 0px; display: none;">
 </div>
   </div>
 </div>
@@ -273,8 +293,13 @@ relatedSpecimens: ["triceratops", "tyrannosaurus", "brachiosaurus"]
         <span>楽天市場で見る</span>
         <span class="btn-arrow">&raquo;</span>
       </a>
+      <a class="yahoo-btn" href="https://af.moshimo.com/af/c/click?a_id=5939193&amp;p_id=1225&amp;pc_id=1925&amp;pl_id=18502&amp;url=https%3A%2F%2Fshopping.yahoo.co.jp%2Fsearch%3Fp%3D%25E3%2581%25AF%25E3%2581%2598%25E3%2582%2581%25E3%2581%25A6%25E3%2581%25AE%25E6%2581%2590%25E7%25AB%259C%25E5%259B%25B3%25E9%2591%2591%2520%25E6%2581%2590%25E7%25AB%259C%25E5%25A4%25A7%25E8%25A1%258C%25E9%2580%25B2%2520AtoZ" rel="nofollow sponsored noopener noreferrer" referrerpolicy="no-referrer-when-downgrade" target="_blank" attributionsrc>
+        <span>Yahoo!ショッピングで見る</span>
+        <span class="btn-arrow">&raquo;</span>
+      </a>
       <img src="//i.moshimo.com/af/i/impression?a_id=5603988&amp;p_id=54&amp;pc_id=54&amp;pl_id=616" alt="" loading="lazy" width="1" height="1" style="border: 0px;">
           <img src="https://i.moshimo.com/af/i/impression?a_id=5603972&amp;p_id=170&amp;pc_id=185&amp;pl_id=4062" alt="" loading="lazy" width="1" height="1" style="border: 0px; display: none;">
+      <img src="https://i.moshimo.com/af/i/impression?a_id=5939193&amp;p_id=1225&amp;pc_id=1925&amp;pl_id=18502" alt="" loading="lazy" width="1" height="1" style="border: 0px; display: none;">
 </div>
   </div>
 </div>
@@ -306,8 +331,13 @@ relatedSpecimens: ["triceratops", "tyrannosaurus", "brachiosaurus"]
         <span>楽天市場で見る</span>
         <span class="btn-arrow">&raquo;</span>
       </a>
+      <a class="yahoo-btn" href="https://af.moshimo.com/af/c/click?a_id=5939193&amp;p_id=1225&amp;pc_id=1925&amp;pl_id=18502&amp;url=https%3A%2F%2Fshopping.yahoo.co.jp%2Fsearch%3Fp%3D%25E8%25AC%259B%25E8%25AB%2587%25E7%25A4%25BE%25E3%2581%25AE%25E5%258B%2595%25E3%2581%258F%25E5%259B%25B3%25E9%2591%2591MOVE%2520%25E6%2581%2590%25E7%25AB%259C%2520%25E6%2596%25B0%25E8%25A8%2582%25E4%25BA%258C%25E7%2589%2588" rel="nofollow sponsored noopener noreferrer" referrerpolicy="no-referrer-when-downgrade" target="_blank" attributionsrc>
+        <span>Yahoo!ショッピングで見る</span>
+        <span class="btn-arrow">&raquo;</span>
+      </a>
       <img src="//i.moshimo.com/af/i/impression?a_id=5603988&amp;p_id=54&amp;pc_id=54&amp;pl_id=616" alt="" loading="lazy" width="1" height="1" style="border: 0px;">
           <img src="https://i.moshimo.com/af/i/impression?a_id=5603972&amp;p_id=170&amp;pc_id=185&amp;pl_id=4062" alt="" loading="lazy" width="1" height="1" style="border: 0px; display: none;">
+      <img src="https://i.moshimo.com/af/i/impression?a_id=5939193&amp;p_id=1225&amp;pc_id=1925&amp;pl_id=18502" alt="" loading="lazy" width="1" height="1" style="border: 0px; display: none;">
 </div>
   </div>
 </div>

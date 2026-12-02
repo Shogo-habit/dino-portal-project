@@ -28,6 +28,7 @@ export interface AffiliateProduct {
     priceText: string;      // 価格目安テキスト (内部管理用)
     details: string[];      // 特徴スペックリスト (例: ["1/10 スケール", "関節可動式"])
     rakutenAffiliateUrl?: string; // 楽天市場用の個別アフィリエイトURL (任意)
+    yahooAffiliateUrl?: string;   // Yahoo!ショッピング用のアフィリエイトURL (任意)
     impressionUrl?: string;       // インプレッション計測用URL (任意)
     visualBrand?: string;         // 画像未設定時のHUDブランドラベル (任意)
     visualIcon?: string;          // 画像未設定時のHUDアイコン (任意)
@@ -36,10 +37,12 @@ export interface AffiliateProduct {
 // もしもアフィリエイトの広告ID（プロモーションごとに固有のa_idが発行されます）
 export const MOSHIMO_AMAZON_ID = "5603972";
 export const MOSHIMO_RAKUTEN_ID = "5603988";
+export const MOSHIMO_YAHOO_ID = "5939193";
 
 // もしもアフィリエイト 計測用インプレッションURL
 export const MOSHIMO_AMAZON_IMPRESSION_URL = `https://i.moshimo.com/af/i/impression?a_id=${MOSHIMO_AMAZON_ID}&p_id=170&pc_id=185&pl_id=4062`;
 const MOSHIMO_RAKUTEN_IMPRESSION_URL = `https://i.moshimo.com/af/i/impression?a_id=${MOSHIMO_RAKUTEN_ID}&p_id=54&pc_id=54&pl_id=616`;
+export const MOSHIMO_YAHOO_IMPRESSION_URL = `https://i.moshimo.com/af/i/impression?a_id=${MOSHIMO_YAHOO_ID}&p_id=1225&pc_id=1925&pl_id=18502`;
 
 // Amazon用アフィリエイトリンク生成（商品個別URL・検索URL共通）
 export function buildAffiliateUrl(amazonUrl: string): string {
@@ -68,6 +71,36 @@ export function buildRakutenAffiliateUrl(searchQuery: string): string {
     const encodedUrl = encodeURIComponent(defaultRakutenUrl);
     // もしもアフィリエイト楽天市場プロモーションID (p_id=54, pc_id=54, pl_id=616)
     return `https://af.moshimo.com/af/c/click?a_id=${MOSHIMO_RAKUTEN_ID}&p_id=54&pc_id=54&pl_id=616&url=${encodedUrl}`;
+}
+
+// Yahoo!ショッピング用アフィリエイトリンク生成（検索キーワードから自動生成）
+export function buildYahooAffiliateUrl(searchQuery: string): string {
+    const cleanedQuery = searchQuery.replace(/[\(\)\[\]【】｜\|『』「」・]/g, ' ').replace(/\s+/g, ' ').trim();
+    const defaultYahooUrl = `https://shopping.yahoo.co.jp/search?p=${encodeURIComponent(cleanedQuery)}`;
+    if (!MOSHIMO_YAHOO_ID) {
+        return defaultYahooUrl;
+    }
+    const encodedUrl = encodeURIComponent(defaultYahooUrl);
+    // もしもアフィリエイトYahoo!ショッピングプロモーションID (p_id=1225, pc_id=1925, pl_id=18502)
+    return `https://af.moshimo.com/af/c/click?a_id=${MOSHIMO_YAHOO_ID}&p_id=1225&pc_id=1925&pl_id=18502&url=${encodedUrl}`;
+}
+
+// 既存商品のAmazon検索URLからクリーンな検索キーワードを抽出してYahoo!リンクを生成
+export function getYahooUrlForProduct(product: AffiliateProduct): string {
+    if (product.yahooAffiliateUrl) return product.yahooAffiliateUrl;
+    const urlMatch = product.affiliateUrl.match(/url=([^&]+)/);
+    if (urlMatch) {
+        try {
+            const decodedAmazon = decodeURIComponent(urlMatch[1]);
+            const qMatch = decodedAmazon.match(/[?&]k=([^&]+)/);
+            if (qMatch) {
+                return buildYahooAffiliateUrl(decodeURIComponent(qMatch[1]));
+            }
+        } catch {
+            // fall through to title
+        }
+    }
+    return buildYahooAffiliateUrl(product.title);
 }
 
 // 実在・表示検証済みの厳選商品カタログ（Amazon / 楽天 ダブル対応）
