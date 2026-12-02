@@ -54,6 +54,24 @@ const recentlyAddedIds = ['australovenator', 'leaellynasaura', 'savannasaurus'];
 const recentlyAddedDinos = dinosaurs
   .filter(d => recentlyAddedIds.includes(d.id))
   .map(d => d.data);
+
+const websiteSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "恐竜図鑑 DINO-PORTAL",
+  "alternateName": ["DINO-PORTAL", "ディノ・ポータル", "Dino-Portal Lab"],
+  "url": "https://dino-portal.com/",
+  "inLanguage": "ja",
+  "description": "375種以上の恐竜・古生物データを最新学説と一次文献に基づき網羅した日本最大級の次世代デジタル恐竜図鑑。",
+  "potentialAction": {
+    "@type": "SearchAction",
+    "target": {
+      "@type": "EntryPoint",
+      "urlTemplate": "https://dino-portal.com/dictionary/?search={search_term_string}"
+    },
+    "query-input": "required name=search_term_string"
+  }
+};
 ---
 
 <Layout 
@@ -61,6 +79,7 @@ const recentlyAddedDinos = dinosaurs
   activeTab="home" 
   description="【国内最大級の恐竜図鑑】375種以上の恐竜・古生物データを最新学説に基づき完全網羅。人間や車、シロナガスクジラと実寸大1:1で並べられるサイズ比較シミュレータ、時代・系統・地域別検索、化石や生物学的特徴の徹底解説まで完全収録した次世代デジタル恐竜図鑑。" 
   ogImage="/images/map/world/cyber_world_map.webp"
+  schema={websiteSchema}
 >
     <!-- トップページ 国内No.1ヒーローバナー -->
     <section class="home-hero-portal hud-panel" style="margin-bottom: 25px; padding: 28px 30px; background: linear-gradient(135deg, rgba(0, 242, 255, 0.08) 0%, rgba(1, 10, 20, 0.95) 100%); border: 1px solid var(--primary-neon); border-radius: 6px; position: relative;">

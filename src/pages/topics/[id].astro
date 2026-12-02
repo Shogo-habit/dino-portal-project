@@ -10,13 +10,47 @@ export async function getStaticPaths() {
   const topicEntries = await getCollection('topics');
   return topicEntries.map(entry => ({
     params: { id: entry.id },
-    props: { entry }
+    props: { entry, allTopics: topicEntries }
   }));
 }
 
-const { entry } = Astro.props;
+const { entry, allTopics } = Astro.props;
 const { data: topic } = entry;
 const { Content } = await render(entry);
+
+// Extract H2 headings from raw body at build time for static TOC
+const rawBody = entry.body || '';
+const tocItems: { id: string; text: string }[] = [];
+const h2Regex = /<h2\b([^>]*)>([\s\S]*?)<\/h2>/gi;
+let h2Match: RegExpExecArray | null;
+let h2Index = 0;
+while ((h2Match = h2Regex.exec(rawBody)) !== null) {
+  h2Index += 1;
+  const attrs = h2Match[1] || '';
+  const idMatch = attrs.match(/\bid=["']([^"']+)["']/i);
+  const cleanText = h2Match[2].replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+  if (cleanText) {
+    tocItems.push({
+      id: idMatch ? idMatch[1] : `sec-${h2Index}`,
+      text: cleanText,
+    });
+  }
+}
+
+// Compute top 4 related topic articles (shared relatedSpecimens + same category)
+const currentSpecimens = new Set(topic.relatedSpecimens || []);
+const relatedTopics = allTopics
+  .filter(t => t.id !== entry.id)
+  .map(t => {
+    let score = t.data.category === topic.category ? 2 : 0;
+    for (const s of t.data.relatedSpecimens || []) {
+      if (currentSpecimens.has(s)) score += 3;
+    }
+    return { entry: t, score };
+  })
+  .sort((a, b) => b.score - a.score || b.entry.data.date.localeCompare(a.entry.data.date))
+  .slice(0, 4)
+  .map(item => item.entry);
 
 // Fetch related specimens data
 const dinosaurEntries = await getCollection('dinosaurs');
@@ -32,8 +66,36 @@ const affiliateId = DINO_AFFILIATE_MAP[topic.id]
         ? entry.id
         : (topic.relatedSpecimens && topic.relatedSpecimens.length > 0 ? topic.relatedSpecimens[0] : 'default');
 
-// ISO 8601 formatted date
-const isoDate = topic.date.replace(/\./g, '-');
+// ISO 8601 formatted dates
+const isoPublishedDate = topic.date.replace(/\./g, '-');
+const isoModifiedDate = (topic.updatedDate || topic.date).replace(/\./g, '-');
+const displayLastUpdated = topic.updatedDate || topic.date;
+
+// BreadcrumbList Schema
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "ホーム",
+      "item": "https://dino-portal.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "トピックス",
+      "item": "https://dino-portal.com/topics/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": topic.title,
+      "item": `https://dino-portal.com/topics/${entry.id}/`
+    }
+  ]
+};
 
 // Create structured data (JSON-LD) for Article SEO with E-E-A-T enrichments
 const articleSchema = {
@@ -44,8 +106,8 @@ const articleSchema = {
   "image": [
     `https://dino-portal.com/${topic.image}`
   ],
-  "datePublished": `${isoDate}T09:00:00+09:00`,
-  "dateModified": `${isoDate}T09:00:00+09:00`,
+  "datePublished": `${isoPublishedDate}T09:00:00+09:00`,
+  "dateModified": `${isoModifiedDate}T09:00:00+09:00`,
   "mainEntityOfPage": {
     "@type": "WebPage",
     "@id": `https://dino-portal.com/topics/${entry.id}/`
@@ -86,16 +148,41 @@ const faqSchema = (topic.faqs && topic.faqs.length > 0) ? {
   }))
 } : null;
 
-const pageSchemas = faqSchema ? [articleSchema, faqSchema] : articleSchema;
+const pageSchemas = faqSchema
+  ? [breadcrumbSchema, articleSchema, faqSchema]
+  : [breadcrumbSchema, articleSchema];
 ---
 
-<Layout title={`${topic.title} | Dino-Portal`} activeTab="topics" description={topic.summary} ogImage={`/${topic.image}`} schema={pageSchemas} preloadImage={`/${topic.image}`}>
+<Layout title={`${topic.title} | Dino-Portal`} activeTab="topics" description={topic.summary} ogImage={`/${topic.image}`} ogType="article" schema={pageSchemas} preloadImage={`/${topic.image}`}>
+
+    <!-- パンくずナビゲーション -->
+    <nav class="breadcrumb-nav" aria-label="パンくずリスト" style="max-width: 900px; margin: 0 auto 14px;">
+        <ol class="breadcrumb-list">
+            <li class="breadcrumb-item">
+                <a href="/" class="breadcrumb-link"><span>ホーム</span></a>
+                <span class="breadcrumb-separator" aria-hidden="true">&rsaquo;</span>
+            </li>
+            <li class="breadcrumb-item">
+                <a href="/topics/" class="breadcrumb-link"><span>トピックス</span></a>
+                <span class="breadcrumb-separator" aria-hidden="true">&rsaquo;</span>
+            </li>
+            <li class="breadcrumb-item current" aria-current="page">
+                <span>{topic.title}</span>
+            </li>
+        </ol>
+    </nav>
 
     <article class="topic-article hud-panel">
         <div class="topic-detail-header" style="border-bottom: 1px solid var(--panel-border); padding-bottom: 15px; margin-bottom: 20px;">
             <div class="topic-meta" style="font-size: 11px; color: var(--primary-neon); font-family: var(--font-mono); margin-bottom: 8px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;">
                 <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
-                    <span>公開・査読: {topic.date}</span>
+                    <span>公開: {topic.date}</span>
+                    {topic.updatedDate && topic.updatedDate !== topic.date && (
+                        <>
+                            <span>|</span>
+                            <span>最終更新: {topic.updatedDate}</span>
+                        </>
+                    )}
                     <span>|</span>
                     <span>執筆・検証: DINOパパ</span>
                 </div>
@@ -107,6 +194,23 @@ const pageSchemas = faqSchema ? [articleSchema, faqSchema] : articleSchema;
         </div>
         
         <img src={`/${topic.image}`} class="topic-detail-img" alt={topic.title} width="800" height="400" decoding="async" fetchpriority="high">
+
+        {tocItems.length >= 3 && (
+            <nav class="topic-toc hud-panel" aria-label="この記事の目次" style="margin: 24px 0 28px; padding: 18px 22px; border: 1px solid rgba(0, 242, 255, 0.25); background: rgba(0, 20, 32, 0.55); border-radius: 6px;">
+                <div style="font-size: 12px; font-family: var(--font-mono); color: var(--primary-neon); font-weight: bold; letter-spacing: 1px; margin-bottom: 10px; border-bottom: 1px solid rgba(0, 242, 255, 0.15); padding-bottom: 6px;">
+                    [ この記事の目次 ]
+                </div>
+                <ol style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; font-size: 13.5px; line-height: 1.6;">
+                    {tocItems.map(item => (
+                        <li>
+                            <a href={`#${item.id}`} style="color: #d8edf2; text-decoration: none; border-bottom: 1px dotted rgba(0, 242, 255, 0.35); padding-bottom: 1px;">
+                                {item.text}
+                            </a>
+                        </li>
+                    ))}
+                </ol>
+            </nav>
+        )}
         
         <div class="topic-content">
             <Content />
@@ -134,7 +238,7 @@ const pageSchemas = faqSchema ? [articleSchema, faqSchema] : articleSchema;
         )}
 
         <!-- 執筆者・編集体制（E-E-A-T）ボックス -->
-        <AuthorBox lastUpdated={topic.date} />
+        <AuthorBox lastUpdated={displayLastUpdated} />
 
         {affiliateId && (
             <AffiliateSection dinoId={affiliateId} isTopic={true} />
@@ -157,6 +261,27 @@ const pageSchemas = faqSchema ? [articleSchema, faqSchema] : articleSchema;
                                 <span style="font-size: 10px; color: var(--primary-neon); font-family: var(--font-mono); display: block; margin-top: 6px; font-weight: bold;">
                                     実寸比較・詳細図鑑 &raquo;
                                 </span>
+                            </div>
+                        </a>
+                    ))}
+                </div>
+            </section>
+        )}
+
+        {relatedTopics.length > 0 && (
+            <section class="related-topics-section" style="margin-top: 50px;">
+                <h2 style="border-bottom: 1px solid var(--panel-border); padding-bottom: 10px; margin-bottom: 20px; font-size: 14px; color: var(--primary-neon); font-weight: bold; letter-spacing: 0.5px;">
+                    あわせて読みたい関連特集記事
+                </h2>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px;">
+                    {relatedTopics.map(rt => (
+                        <a href={`/topics/${rt.id}/`} class="hud-panel" style="text-decoration: none; color: inherit; display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--panel-border); border-radius: 6px; background: rgba(0, 18, 28, 0.55); transition: border-color 0.2s ease;">
+                            <div style="width: 100%; aspect-ratio: 2 / 1; overflow: hidden; background: #000;">
+                                <img src={`/${rt.data.image}`} alt={rt.data.title} width="400" height="200" loading="lazy" decoding="async" style="width: 100%; height: 100%; object-fit: cover; display: block;">
+                            </div>
+                            <div style="padding: 12px 14px; display: flex; flex-direction: column; flex: 1; justify-content: space-between; gap: 8px;">
+                                <h3 style="font-size: 13.5px; line-height: 1.5; margin: 0; color: #eaf7fa; font-weight: bold;">{rt.data.title}</h3>
+                                <span style="font-size: 11px; color: var(--primary-neon); font-family: var(--font-mono); font-weight: bold;">記事を読む &raquo;</span>
                             </div>
                         </a>
                     ))}
@@ -190,9 +315,19 @@ const pageSchemas = faqSchema ? [articleSchema, faqSchema] : articleSchema;
     </article>
 
     <script>
-        function initBackToTopicsLink() {
+        function initTopicEnhancements() {
+            // Assign anchor IDs to H2 headings so static TOC links jump cleanly
+            const headings = document.querySelectorAll('.topic-content h2');
+            headings.forEach((h, idx) => {
+                if (!h.id) {
+                    h.id = `sec-${idx + 1}`;
+                }
+                (h as HTMLElement).style.scrollMarginTop = '90px';
+            });
+
             const backLink = document.getElementById('back-to-topics-link');
-            if (!backLink) return;
+            if (!backLink || backLink.dataset.bound === '1') return;
+            backLink.dataset.bound = '1';
 
             backLink.addEventListener('click', (e) => {
                 sessionStorage.setItem('dino_force_back_navigation', 'true');
@@ -211,7 +346,7 @@ const pageSchemas = faqSchema ? [articleSchema, faqSchema] : articleSchema;
             });
         }
 
-        initBackToTopicsLink();
-        document.addEventListener('astro:page-load', initBackToTopicsLink);
+        initTopicEnhancements();
+        document.addEventListener('astro:page-load', initTopicEnhancements);
     </script>
 </Layout>

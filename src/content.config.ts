@@ -6,6 +6,7 @@ const topicsCollection = defineCollection({
   schema: z.object({
     id: z.string(),
     date: z.string(),
+    updatedDate: z.string().optional(),
     category: z.string(),
     title: z.string(),
     summary: z.string(),

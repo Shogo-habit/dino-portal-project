@@ -30,6 +30,14 @@
 
 ## ✅ 完了済みタスク (Done)
 
+- [x] **【テクニカルSEO重大減点解消 ＆ トピック構造強化 ＆ 1位記事リライト一括実装】** (2026/12/02 完了)
+  - **図鑑375種の構造化データ重複解消＆LCP高速化**: `src/pages/dictionary/[id].astro` で重複出力されていたHTML側Microdata（`FAQPage` / `BreadcrumbList`）を削除しJSON-LDへ一本化。あわせてメイン復元画像の `preloadImage` を全図鑑ページへ適用。
+  - **全444ページの `logo.png` 404エラー解消**: `public/logo.png`（180x180 PNG）を正式配置し、`Organization.logo` / `Article.publisher.logo` の参照切れを全ページ一括解消。
+  - **開発テストページ `/size-comparison/test/` 除外 ＆ サイトマップ `<lastmod>` 自動付与**: `test.astro` へ `noindex={true}` を付与し、`astro.config.mjs` のサイトマップ除外対象へ追加。さらに `serialize` により全URLへファイル更新日時ベースの `<lastmod>` を自動出力。
+  - **トップページ `WebSite` スキーマ ＆ 全ページE-E-A-T/OGP強化**: `src/pages/index.astro` に `WebSite`（`SearchAction` 含む）JSON-LDを実装。`src/layouts/Layout.astro` に `og:site_name`・`og:locale`・`twitter:site` を追加し、全ページフッターへ `[ 運営者・編集方針 ]`（`/about/`）導線を新設。
+  - **全42トピック記事テンプレート刷新（`src/pages/topics/[id].astro`）**: `ogType="article"`、`BreadcrumbList`（JSON-LD＋パンくずUI）、H2自動目次（TOC＋アンカーID）、関連トピック記事4件の相互内部リンク、`updatedDate` による `dateModified` 分離を一括実装。
+  - **サイト内クリック1位記事 `trex-feathers.md` の抜本強化**: 結論早見まとめ枠、ティラノサウルス類「羽毛 vs ウロコ」比較表、一次論文（Xu et al. 2012 / Bell et al. 2017 / Cullen et al. 2023）に基づく解説、`FAQPage`（5問）および `updatedDate: "2026.12.02"` を実装。全444ページビルド＆16項目の出力自動検証をすべてパス。
+
 - [x] **【3大ECモール完全網羅＆CVR/計測基盤強化】Yahoo!ショッピング追加・スマート記憶画像リンク化・恐竜ダイレクト検索・GA4自動クリック計測実装** (2026/12/02 完了)
   - **Yahoo!ショッピング追加（もしも `a_id=5939193`, `p_id=1225`, `pc_id=1925`, `pl_id=18502`）**: `src/data/affiliate.ts` に検索URL生成関数 `buildYahooAffiliateUrl` と計測タグを追加し、`AffiliateSection.astro`（全444ページ）および全16トピック記事内インラインカード42箇所へAmazon・楽天市場・Yahoo!ショッピングの3大ECモール体制を完全展開。
   - **スマート記憶方式による画像・タイトルリンク化**: `AffiliateSection.astro` の商品画像・商品名をクリック可能にし、デフォルトAmazon＋ユーザーの選択モールを `localStorage` に自動記憶して遷移先と右下バッジ（`Amazonで見る ↗` 等）を全ページ＆インラインカードで自動最適化。

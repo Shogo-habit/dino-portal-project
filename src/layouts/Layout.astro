@@ -52,6 +52,8 @@ const fullOgImageUrl = new URL(ogImage, 'https://dino-portal.com/');
 
     <!-- Open Graph / Facebook (SEO & SNS) -->
     <meta property="og:type" content={ogType}>
+    <meta property="og:site_name" content="恐竜図鑑 DINO-PORTAL">
+    <meta property="og:locale" content="ja_JP">
     <meta property="og:url" content={canonicalURL.href}>
     <meta property="og:title" content={title}>
     <meta property="og:description" content={description}>
@@ -59,6 +61,7 @@ const fullOgImageUrl = new URL(ogImage, 'https://dino-portal.com/');
 
     <!-- Twitter -->
     <meta property="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@DinoPortalLab">
     <meta property="twitter:url" content={canonicalURL.href}>
     <meta property="twitter:title" content={title}>
     <meta property="twitter:description" content={description}>
@@ -205,12 +208,15 @@ const fullOgImageUrl = new URL(ogImage, 'https://dino-portal.com/');
 
             <div class="ai-disclaimer" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px; border-top: 1px solid rgba(0, 242, 255, 0.15); padding-top: 20px; max-width: 1300px; margin: 0 auto;">
                 <span style="font-size: 12px; color: var(--text-dim);">本図鑑の視覚データは、最新の古生物学的知見に基づきAIによって生成されたシミュレーション画像です。</span>
-                <div class="footer-links" style="display: flex; gap: 15px;">
+                <div class="footer-links" style="display: flex; gap: 15px; flex-wrap: wrap;">
+                    <a href="/about/" class="footer-privacy-link" style="color: var(--primary-neon); text-decoration: none; font-size: 11px; font-family: var(--font-mono); transition: opacity 0.3s ease;">
+                        [ 運営者・編集方針 ]
+                    </a>
                     <a href="/privacy/" class="footer-privacy-link" style="color: var(--primary-neon); text-decoration: none; font-size: 11px; font-family: var(--font-mono); transition: opacity 0.3s ease;">
-                        [ PRIVACY POLICY ]
+                        [ プライバシーポリシー ]
                     </a>
                     <a href="/contact/" class="footer-privacy-link" style="color: var(--primary-neon); text-decoration: none; font-size: 11px; font-family: var(--font-mono); transition: opacity 0.3s ease;">
-                        [ CONTACT ]
+                        [ お問い合わせ ]
                     </a>
                 </div>
             </div>

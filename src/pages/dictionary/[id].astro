@@ -811,34 +811,30 @@ if (hasComparison && h3List.length > 0) {
 }
 ---
 
-<Layout title={pageTitle} activeTab="dictionary" description={pageDescription} ogImage={`/${d.image}`} schema={schema}>
+<Layout title={pageTitle} activeTab="dictionary" description={pageDescription} ogImage={`/${d.image}`} schema={schema} preloadImage={`/${d.image}`}>
     <!-- パンくずナビゲーション -->
     <nav class="breadcrumb-nav" aria-label="パンくずリスト">
-        <ol class="breadcrumb-list" itemscope itemtype="https://schema.org/BreadcrumbList">
-            <li class="breadcrumb-item" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
-                <a href="/" itemprop="item" class="breadcrumb-link">
-                    <span itemprop="name">ホーム</span>
+        <ol class="breadcrumb-list">
+            <li class="breadcrumb-item">
+                <a href="/" class="breadcrumb-link">
+                    <span>ホーム</span>
                 </a>
-                <meta itemprop="position" content="1" />
                 <span class="breadcrumb-separator" aria-hidden="true">&rsaquo;</span>
             </li>
-            <li class="breadcrumb-item" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
-                <a href="/dictionary/" itemprop="item" class="breadcrumb-link">
-                    <span itemprop="name">恐竜図鑑</span>
+            <li class="breadcrumb-item">
+                <a href="/dictionary/" class="breadcrumb-link">
+                    <span>恐竜図鑑</span>
                 </a>
-                <meta itemprop="position" content="2" />
                 <span class="breadcrumb-separator" aria-hidden="true">&rsaquo;</span>
             </li>
-            <li class="breadcrumb-item" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
-                <a href={`/dictionary/?group=${encodeURIComponent(d.group)}`} itemprop="item" class="breadcrumb-link">
-                    <span itemprop="name">{d.group}</span>
+            <li class="breadcrumb-item">
+                <a href={`/dictionary/?group=${encodeURIComponent(d.group)}`} class="breadcrumb-link">
+                    <span>{d.group}</span>
                 </a>
-                <meta itemprop="position" content="3" />
                 <span class="breadcrumb-separator" aria-hidden="true">&rsaquo;</span>
             </li>
-            <li class="breadcrumb-item current" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem" aria-current="page">
-                <span itemprop="name">{d.name}</span>
-                <meta itemprop="position" content="4" />
+            <li class="breadcrumb-item current" aria-current="page">
+                <span>{d.name}</span>
             </li>
         </ol>
     </nav>
@@ -1312,15 +1308,15 @@ if (hasComparison && h3List.length > 0) {
                 </div>
 
                 <!-- よくある質問（FAQ） -->
-                <div class="geo-faq-section" id="sec-faq" style="margin-top: 40px;" itemscope itemtype="https://schema.org/FAQPage">
+                <div class="geo-faq-section" id="sec-faq" style="margin-top: 40px;">
                     <h2 style="color: var(--primary-neon); margin-bottom: 18px; font-size: 15px; font-family: var(--font-mono); letter-spacing: 1px; font-weight: bold;">
                         [ よくある質問（FAQ） ]
                     </h2>
                     {faqs.map((faq, idx) => (
-                        <details class="faq-item hud-panel" open={idx === 0} style="margin-bottom: 12px;" itemprop="mainEntity" itemscope itemtype="https://schema.org/Question">
-                            <summary class="faq-summary" style="cursor: pointer; padding: 12px 16px; color: var(--primary-neon); font-weight: bold; font-size: 14px;" itemprop="name">{faq.q}</summary>
-                            <div class="faq-content" style="padding: 14px 16px; line-height: 1.7; font-size: 14px; border-top: 1px solid var(--panel-border);" itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer">
-                                <span itemprop="text">{faq.a}</span>
+                        <details class="faq-item hud-panel" open={idx === 0} style="margin-bottom: 12px;">
+                            <summary class="faq-summary" style="cursor: pointer; padding: 12px 16px; color: var(--primary-neon); font-weight: bold; font-size: 14px;">{faq.q}</summary>
+                            <div class="faq-content" style="padding: 14px 16px; line-height: 1.7; font-size: 14px; border-top: 1px solid var(--panel-border);">
+                                <span>{faq.a}</span>
                             </div>
                         </details>
                     ))}
