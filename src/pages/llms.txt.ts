@@ -35,6 +35,7 @@ export const GET: APIRoute = async () => {
     `- [中生代の海生爬虫類図鑑](${site}/marine-reptiles/)`,
     `- [中生代の翼竜図鑑](${site}/pterosaurs/)`,
     `- [日本の恐竜完全名鑑](${site}/japan-dinosaurs/)`,
+    `- [日本の恐竜・古生物 発掘年表＆都道府県別データベース](${site}/japan-dinosaurs/timeline/)`,
     `- [獣脚類図鑑](${site}/group/theropods/)`,
     `- [竜脚類図鑑](${site}/group/sauropods/)`,
     `- [角竜類図鑑](${site}/group/ceratopsians/)`,

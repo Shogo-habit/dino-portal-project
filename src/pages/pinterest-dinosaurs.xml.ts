@@ -1,5 +1,7 @@
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
+import fs from 'node:fs';
+import path from 'node:path';
 
 function escapeXml(str: string): string {
   return str
@@ -22,7 +24,7 @@ const FEATURED_ORDER = [
   'stegosaurus', 'ankylosaurus', 'mosasaurus', 'pteranodon', 'quetzalcoatlus',
   'argentinosaurus', 'patagotitan', 'giganotosaurus', 'allosaurus', 'carnotaurus',
   'parasaurolophus', 'pachycephalosaurus', 'therizinosaurus', 'deinocheirus', 'baryonyx',
-  'fukuiraptor', 'kamuysaurus', 'tambatitanis', 'sasayamagnomus', 'wakayama-soryu',
+  'fukuiraptor', 'kamuysaurus', 'tambatitan', 'sasayamagnomus', 'wakayama-soryu',
   'dilophosaurus', 'yutyrannus', 'borealopelta', 'plesiosaurus', 'elasmosaurus',
 ];
 
@@ -45,8 +47,11 @@ export const GET: APIRoute = async () => {
   const itemsXml = feedItems.map((entry, idx) => {
     const d = entry.data;
     const url = `${site}/dictionary/${entry.id}/`;
-    const imgUrl = `${site}/${d.image.replace(/^\/+/, '')}`;
-    const mime = getMimeType(d.image);
+    const verticalRel = `images/pinterest/dinosaurs/${entry.id}.jpg`;
+    const hasVertical = fs.existsSync(path.join(process.cwd(), 'public', verticalRel));
+    const chosenImg = hasVertical ? verticalRel : d.image.replace(/^\/+/, '');
+    const imgUrl = `${site}/${chosenImg}`;
+    const mime = getMimeType(chosenImg);
     const pubDate = new Date(now - idx * 3600 * 1000).toUTCString();
     const title = `【恐竜図鑑】${d.name}（${d.scientificName}）｜${d.era}・全長${d.length}`;
     const desc = `${d.description} 生息時代：${d.era}／分類：${d.group}／食性：${d.diet}／全長：${d.length}。人間との1:1実寸サイズ比較も公開中！ #恐竜 #恐竜図鑑 #${d.name} #古生物`;

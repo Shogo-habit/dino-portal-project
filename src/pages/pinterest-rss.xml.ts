@@ -1,5 +1,7 @@
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
+import fs from 'node:fs';
+import path from 'node:path';
 
 function escapeXml(str: string): string {
   return str
@@ -34,8 +36,11 @@ export const GET: APIRoute = async () => {
   const site = 'https://dino-portal.com';
   const itemsXml = sorted.map(t => {
     const url = `${site}/topics/${t.id}/`;
-    const imgUrl = `${site}/${t.data.image.replace(/^\/+/, '')}`;
-    const mime = getMimeType(t.data.image);
+    const verticalRel = `images/pinterest/topics/${t.id}.jpg`;
+    const hasVertical = fs.existsSync(path.join(process.cwd(), 'public', verticalRel));
+    const chosenImg = hasVertical ? verticalRel : t.data.image.replace(/^\/+/, '');
+    const imgUrl = `${site}/${chosenImg}`;
+    const mime = getMimeType(chosenImg);
     const pubDate = toRfc2822(t.data.updatedDate || t.data.date);
     return `    <item>
       <title>${escapeXml(t.data.title)}</title>
