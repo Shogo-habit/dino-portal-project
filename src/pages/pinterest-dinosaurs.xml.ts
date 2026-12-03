@@ -66,7 +66,7 @@ export const GET: APIRoute = async () => {
   <channel>
     <title>恐竜図鑑 DINO-PORTAL｜古生物・恐竜標本アーカイブ</title>
     <link>${site}/dictionary/</link>
-    <description>375種以上の恐竜・翼竜・海生爬虫類を1:1実寸サイズ比較と最新学説で網羅する次世代恐竜図鑑。</description>
+    <description>380種以上の恐竜・翼竜・海生爬虫類を1:1実寸サイズ比較と最新学説で網羅する次世代恐竜図鑑。</description>
     <language>ja</language>
     <lastBuildDate>${new Date().toUTCString()}</lastBuildDate>
     <atom:link href="${site}/pinterest-dinosaurs.xml" rel="self" type="application/rss+xml" />

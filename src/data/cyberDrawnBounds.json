@@ -2482,5 +2482,29 @@
     "drawnWidth": 926,
     "bottomGap": 228,
     "topGap": 249
+  },
+  "lythronax": {
+    "drawnHeight": 381,
+    "drawnWidth": 936,
+    "bottomGap": 322,
+    "topGap": 321
+  },
+  "talarurus": {
+    "drawnHeight": 333,
+    "drawnWidth": 944,
+    "bottomGap": 344,
+    "topGap": 347
+  },
+  "buitreraptor": {
+    "drawnHeight": 403,
+    "drawnWidth": 951,
+    "bottomGap": 310,
+    "topGap": 311
+  },
+  "tupuxuara": {
+    "drawnHeight": 855,
+    "drawnWidth": 823,
+    "bottomGap": 80,
+    "topGap": 89
   }
 }

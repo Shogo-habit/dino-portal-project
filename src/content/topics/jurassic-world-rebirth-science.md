@@ -437,7 +437,7 @@ faqs:
   <li>オウムのような嘴を持ち、大陸を越えて命を繋いだ極小のアキロプス</li>
 </ul>
 <p class="article-paragraph">
-  太古の地球に実際に存在していたこれらの生命体は、人間の貧困な想像力を軽々と凌駕する進化の奇跡そのものです。映画のサスペンスを心ゆくまで満喫した後は、ぜひ当ポータルの<a href="/dictionary/" style="color: #00f2ff; text-decoration: underline;">全375頭の恐竜図鑑</a>や<a href="/size-comparison/" style="color: #00f2ff; text-decoration: underline;">実寸サイズ比較シミュレータ</a>で、本物の古生物たちが織りなした真の歴史に触れてみてください。あなたの恐竜の世界は、きっと何十倍にも広がることでしょう！
+  太古の地球に実際に存在していたこれらの生命体は、人間の貧困な想像力を軽々と凌駕する進化の奇跡そのものです。映画のサスペンスを心ゆくまで満喫した後は、ぜひ当ポータルの<a href="/dictionary/" style="color: #00f2ff; text-decoration: underline;">全380頭の恐竜図鑑</a>や<a href="/size-comparison/" style="color: #00f2ff; text-decoration: underline;">実寸サイズ比較シミュレータ</a>で、本物の古生物たちが織りなした真の歴史に触れてみてください。あなたの恐竜の世界は、きっと何十倍にも広がることでしょう！
 </p>
 
 <!-- 関連記事・実寸シミュレータ案内HUDバナー -->
