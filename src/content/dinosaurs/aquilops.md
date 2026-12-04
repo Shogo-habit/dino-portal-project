@@ -23,10 +23,10 @@ bioTraits:
     value: "高い敏捷性と隠密性"
     detail: "体重わずか1.5kgの小型軽量ボディーと発達した二足歩行の後肢で捕食者から素早く逃走"
 cyberMetadata:
-  bottomGap: 228
+  bottomGap: 274
   realHeight: 0.25
   realLength: 0.6
-  contentHeightPx: 386
+  contentHeightPx: 395
   sourceRes: 1024
   dinoLeft: "0%"
   refRight: "8%"
