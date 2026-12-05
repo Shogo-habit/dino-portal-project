@@ -35,9 +35,17 @@
     - **ナガティタン (*Nagatitan chaiyaphumensis*)**: 2026年5月『Scientific Reports』発表・東南アジア最大級のティタノサウルス形類（全長27.0m / 全高7.5m）。首傾斜約30度の自然な姿勢で再生成したヴィンテージ復元図・4ch透過サイバー骨格側面図（`contentHeightPx: 274`, `bottomGap: 325`）・学術解説（2,067字）完備。
     - **ザヴァケファレ (*Zavacephale rinpoche*)**: 2025年『Nature』発表・世界最古の堅頭竜類（全長1.0m / 全高0.45m）。ヴィンテージ復元図・4ch透過サイバー骨格側面図（`contentHeightPx: 433`, `bottomGap: 237`）・学術解説（2,032字）完備。
     - 全5頭で `validate_tier.cjs` 100% PASS、`npm run test:drawn-heights` 0 errors、サイト内種数表記を385種以上（全386種）へ完全同期・全457ページの静的ビルド正常確認。
-  - [ ] **【12月度目標 前倒し着手】累計400種達成に向けた新規恐竜追加（Tier 28〜 / 残り14頭）**
-    - **【今後の検討候補（2026/12/03 トレンドリサーチ反映）】**
-      - 2026年発表・注目新種：ダソサウルス、ニッポノペルタ 等
+  - [x] **【Tier 28 Part 1 完遂】新規5種（ニッポノペルタ、ダソサウルス、インフェルノガルス、ノレルラプトル、パルドハドロス）のフル実装 ＆ 累計391種到達！** (2026/12/05 完了)
+    - **ニッポノペルタ (*Nipponopelta yezoensis*)**: 2026年8月『Cretaceous Research』発表・日本初の学名付きヨロイ竜類（全長5.0m / 全高1.5m）。ユーザー提供ヴィンテージ復元図・16:9ワイド4ch透過サイバー骨格側面図（`contentHeightPx: 276`, `drawnHeight: 223`, `bottomGap: 395`）・学術解説（1,901字）完備。
+    - **ダソサウルス (*Dasosaurus tocantinensis*)**: 2026年『Journal of Systematic Palaeontology』発表・ブラジル北東部の全長20m竜脚類（全長20.0m / 全高5.5m）。ユーザー提供ヴィンテージ復元図＆長頸ワイド4ch透過サイバー骨格側面図（`contentHeightPx: 258`, `drawnHeight: 297`, `bottomGap: 364`・比率3.15:1）・学術解説（2,005字）完備。
+    - **インフェルノガルス (*Infernogallus jamesi*)**: 2026年10月『Nature Communications』発表・史上初の果実食恐竜（全長1.5m / 全高0.7m）。ヴィンテージ復元図・4ch透過サイバー骨格側面図（`contentHeightPx: 442`, `bottomGap: 226`）・学術解説（2,070字）完備。
+    - **ノレルラプトル (*Norellraptor barsboldi*)**: 2026年9月『Nature Communications』発表・中国東北部の四翼羽毛恐竜（全長0.6m / 全高0.25m）。ヴィンテージ復元図・4ch透過サイバー骨格側面図（`contentHeightPx: 398`, `bottomGap: 295`）・学術解説（1,866字）完備。
+    - **パルドハドロス (*Paludohadros proudlovii*)**: 2026年10月『Journal of Systematic Palaeontology』発表・英国サリー州の初期ハドロサウルス上科（全長5.0m / 全高1.8m）。ユーザー提供ヴィンテージ復元図・16:9ワイド4ch透過サイバー骨格側面図（`contentHeightPx: 347`, `drawnHeight: 344`, `bottomGap: 314`）・学術解説（2,114字）完備。
+    - 全5頭で `validate_tier.cjs` 100% PASS、`npm run test:drawn-heights` 0 errors、全462ページの静的ビルド正常確認。
+  - [ ] **【12月度目標 前倒し着手】累計400種達成に向けた新規恐竜追加（Tier 28 Part 2〜 / 残り9頭）**
+    - **【次期 Tier 28 Part 2 検討候補】**
+      - ロキケラトプス（*Lokiceratops rangiformis*）：北欧神話のロキの兜に似た巨大非対称ホーン角竜
+      - スピコメルス（*Spicomellus afer*）：首に長大な骨質トゲが直接癒合したモロッコの異形鎧竜
   - [ ] 既存恐竜データの解説文・メタデータ（体長・体重・生息地域・食性）の精査
 - [ ] **トピック・特集記事の作成 (`src/content/topics/`)**
   - [ ] **【12月度特集記事企画】高需要テーマの新規特集記事公開**（目標期日: 2026/12月中旬〜下旬）

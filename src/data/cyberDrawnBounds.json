@@ -2536,5 +2536,35 @@
     "drawnWidth": 973,
     "bottomGap": 324,
     "topGap": 372
+  },
+  "dasosaurus": {
+    "drawnHeight": 297,
+    "drawnWidth": 937,
+    "bottomGap": 364,
+    "topGap": 363
+  },
+  "infernogallus": {
+    "drawnHeight": 567,
+    "drawnWidth": 947,
+    "bottomGap": 226,
+    "topGap": 231
+  },
+  "nipponopelta": {
+    "drawnHeight": 223,
+    "drawnWidth": 920,
+    "bottomGap": 395,
+    "topGap": 406
+  },
+  "norellraptor": {
+    "drawnHeight": 433,
+    "drawnWidth": 955,
+    "bottomGap": 295,
+    "topGap": 296
+  },
+  "paludohadros": {
+    "drawnHeight": 344,
+    "drawnWidth": 964,
+    "bottomGap": 314,
+    "topGap": 366
   }
 }
