@@ -2506,5 +2506,35 @@
     "drawnWidth": 823,
     "bottomGap": 80,
     "topGap": 89
+  },
+  "mnyamawamtuka": {
+    "drawnHeight": 388,
+    "drawnWidth": 978,
+    "bottomGap": 313,
+    "topGap": 323
+  },
+  "kostensuchus": {
+    "drawnHeight": 250,
+    "drawnWidth": 958,
+    "bottomGap": 386,
+    "topGap": 388
+  },
+  "nagatitan": {
+    "drawnHeight": 375,
+    "drawnWidth": 985,
+    "bottomGap": 325,
+    "topGap": 324
+  },
+  "zavacephale": {
+    "drawnHeight": 533,
+    "drawnWidth": 962,
+    "bottomGap": 237,
+    "topGap": 254
+  },
+  "poposaurus": {
+    "drawnHeight": 328,
+    "drawnWidth": 973,
+    "bottomGap": 324,
+    "topGap": 372
   }
 }

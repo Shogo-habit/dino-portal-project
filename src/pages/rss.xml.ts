@@ -42,7 +42,7 @@ export const GET: APIRoute = async () => {
   <channel>
     <title>恐竜図鑑 DINO-PORTAL｜最新学説・特集記事フィード</title>
     <link>${site}/</link>
-    <description>一次学術文献と最新古生物学に基づく380種以上のデジタル恐竜図鑑と特集記事アーカイブ。</description>
+    <description>一次学術文献と最新古生物学に基づく385種以上のデジタル恐竜図鑑と特集記事アーカイブ。</description>
     <language>ja</language>
     <lastBuildDate>${new Date().toUTCString()}</lastBuildDate>
     <atom:link href="${site}/rss.xml" rel="self" type="application/rss+xml" />
