@@ -183,7 +183,7 @@ const faqs = generateDynamicFAQs(d);
 const primaryAlias = (d.aliases || []).find((a: string) => !a.match(/^[\u3041-\u3096]+$/) && a !== d.name);
 const nameWithAlias = primaryAlias ? `${d.name}（${primaryAlias}）` : d.name;
 // 施策5: 恐竜以外の古生物に対する生物学的解説判定
-const isDinosaur = ['獣脚', '竜脚', '鳥脚', '剣竜', '堅頭竜', 'よろい竜', '曲竜', '角竜', '鳥類'].some(g => d.group.includes(g)) || d.id === 'lesothosaurus';
+const isDinosaur = ['獣脚', '竜脚', '鳥脚', '剣竜', '堅頭竜', 'よろい竜', '鎧竜', '曲竜', '角竜', '鳥類'].some(g => d.group.includes(g)) || d.id === 'lesothosaurus';
 const isPterosaur = d.group.includes('翼竜');
 const isMarineReptile = ['首長竜', '魚竜', '海棲爬虫類', '魚竜・首長竜'].some(g => d.group.includes(g)) || d.id === 'mosasaurus';
 const isPaleozoicOrOther = !isDinosaur && !isPterosaur && !isMarineReptile;
@@ -1522,7 +1522,7 @@ if (hasComparison && h3List.length > 0) {
                 <a href="/dictionary/" class="seq-nav-hub" title="五十音順の恐竜図鑑一覧へ">
                     <span class="seq-hub-icon">❖</span>
                     <span class="seq-hub-title">五十音順図鑑 INDEX</span>
-                    <span class="seq-hub-desc">全391種アーカイブ</span>
+                    <span class="seq-hub-desc">全396種アーカイブ</span>
                 </a>
 
                 <a href={`/dictionary/${nextDino.id}/`} class="seq-nav-card seq-next" title={`五十音順で次の恐竜: ${nextDino.name}（${nextDino.kana}）`}>

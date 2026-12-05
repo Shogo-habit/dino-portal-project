@@ -2566,5 +2566,35 @@
     "drawnWidth": 964,
     "bottomGap": 314,
     "topGap": 366
+  },
+  "lokiceratops": {
+    "drawnHeight": 468,
+    "drawnWidth": 902,
+    "bottomGap": 278,
+    "topGap": 278
+  },
+  "spicomellus": {
+    "drawnHeight": 382,
+    "drawnWidth": 892,
+    "bottomGap": 316,
+    "topGap": 326
+  },
+  "duonychus": {
+    "drawnHeight": 548,
+    "drawnWidth": 834,
+    "bottomGap": 242,
+    "topGap": 234
+  },
+  "khankhuuluu": {
+    "drawnHeight": 307,
+    "drawnWidth": 921,
+    "bottomGap": 339,
+    "topGap": 378
+  },
+  "joaquinraptor": {
+    "drawnHeight": 309,
+    "drawnWidth": 952,
+    "bottomGap": 353,
+    "topGap": 362
   }
 }

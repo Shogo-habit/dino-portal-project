@@ -42,10 +42,14 @@
     - **ノレルラプトル (*Norellraptor barsboldi*)**: 2026年9月『Nature Communications』発表・中国東北部の四翼羽毛恐竜（全長0.6m / 全高0.25m）。ヴィンテージ復元図・4ch透過サイバー骨格側面図（`contentHeightPx: 398`, `bottomGap: 295`）・学術解説（1,866字）完備。
     - **パルドハドロス (*Paludohadros proudlovii*)**: 2026年10月『Journal of Systematic Palaeontology』発表・英国サリー州の初期ハドロサウルス上科（全長5.0m / 全高1.8m）。ユーザー提供ヴィンテージ復元図・16:9ワイド4ch透過サイバー骨格側面図（`contentHeightPx: 347`, `drawnHeight: 344`, `bottomGap: 314`）・学術解説（2,114字）完備。
     - 全5頭で `validate_tier.cjs` 100% PASS、`npm run test:drawn-heights` 0 errors、全462ページの静的ビルド正常確認。
-  - [ ] **【12月度目標 前倒し着手】累計400種達成に向けた新規恐竜追加（Tier 28 Part 2〜 / 残り9頭）**
-    - **【次期 Tier 28 Part 2 検討候補】**
-      - ロキケラトプス（*Lokiceratops rangiformis*）：北欧神話のロキの兜に似た巨大非対称ホーン角竜
-      - スピコメルス（*Spicomellus afer*）：首に長大な骨質トゲが直接癒合したモロッコの異形鎧竜
+  - [x] **【Tier 28 Part 2 完遂】新規5種（ロキケラトプス、スピコメルス、ドゥオニクス、カンクウルウ、ホアキンラプトル）のフル実装 ＆ 累計396種到達！** (2026/12/05 完了)
+    - **ロキケラトプス (*Lokiceratops rangiformis*)**: 2024年『PeerJ』発表・角竜史上最大の非対称ブレードホーン＆鼻角なし角竜（全長6.7m / 全高2.4m）。ユーザー提供ヴィンテージ復元図＆4ch透過サイバー骨格側面図（`contentHeightPx: 323`, `drawnHeight: 468`, `bottomGap: 278`）・学術解説（2,008字）完備。
+    - **スピコメルス (*Spicomellus afer*)**: 2025年『Nature』全身標本発表・1m級首襟スパイク＆肋骨癒合トゲのモロッコ最古鎧竜（全長3.5m / 全高1.1m）。ユーザー提供ヴィンテージ復元図＆4ch透過サイバー骨格側面図（`contentHeightPx: 280`, `drawnHeight: 382`, `bottomGap: 316`）・学術解説（1,941字）完備。
+    - **ドゥオニクス (*Duonychus tsogtbaatari*)**: 2025年『iScience』（北大・小林教授ら）発表・史上初の二指性（2本指）テリジノサウルス類（全長3.0m / 全高2.2m）。ユーザー提供ヴィンテージ復元図＆4ch透過サイバー骨格側面図（`contentHeightPx: 612`, `drawnHeight: 548`, `bottomGap: 242`）・学術解説（1,878字）完備。
+    - **カンクウルウ (*Khankhuuluu mongoliensis*)**: 2025年『Nature』発表・「モンゴルの竜の王子」中間型ティラノサウルス上科（全長4.5m / 全高1.6m）。ユーザー提供ヴィンテージ復元図＆4ch透過サイバー骨格側面図（`contentHeightPx: 327`, `drawnHeight: 307`, `bottomGap: 339`）・学術解説（1,992字）完備。
+    - **ホアキンラプトル (*Joaquinraptor casali*)**: 2025年『Nature Communications』発表・パタゴニア最末期の大型メガラプトル科（全長7.0m / 全高2.2m）。ユーザー提供ヴィンテージ復元図＆4ch透過サイバー骨格側面図（`contentHeightPx: 299`, `drawnHeight: 309`, `bottomGap: 353`）・学術解説（1,901字）完備。
+    - 全5頭で `validate_tier.cjs` 100% PASS、`npm run test:drawn-heights` 0 errors、サイト内種数表記を395種以上（全396種）へ完全同期・全467ページの静的ビルド正常確認。
+  - [ ] **【12月度目標 ファイナル！】累計400種達成に向けた新規恐竜追加（残り4頭！）**
   - [ ] 既存恐竜データの解説文・メタデータ（体長・体重・生息地域・食性）の精査
 - [ ] **トピック・特集記事の作成 (`src/content/topics/`)**
   - [ ] **【12月度特集記事企画】高需要テーマの新規特集記事公開**（目標期日: 2026/12月中旬〜下旬）
