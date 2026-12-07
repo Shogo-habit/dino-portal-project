@@ -2,12 +2,12 @@
 id: "triceratops-frill-mystery"
 date: "2026.05.23"
 category: "theory"
-title: "トリケラトプスの頭の「フリル」、実は盾（たて）じゃなかった！？"
-summary: "ティラノサウルスの攻撃を防ぐ最強のバリアだと思われていたトリケラトプスのフリル。実は防御用としては脆かった？最新の研究から浮かび上がった意外な使い道を解説。"
+title: "【結論】トリケラトプスのフリルの役割とは？実は盾じゃなかった3つの理由と最新学説"
+summary: "トリケラトプスの巨大なフリル（襟飾り）の本当の役割を最新学説で徹底解説！ティラノサウルスを防ぐ盾ではなかった3つの科学的根拠と、求愛ディスプレイ・体温調節・顎筋支点という3大機能をわかりやすく紹介します。"
 image: "images/topics/triceratops-frill-mystery/triceratops_frill.webp"
 securityLevel: "LEVEL 2 (SCIENTIFIC REVISION)"
 relatedSpecimens: ["triceratops","protoceratops","styracosaurus","torosaurus","chasmosaurus"]
-updatedDate: "2026.12.02"
+updatedDate: "2026.12.08"
 faqs:
   - question: "トリケラトプスのフリル（襟飾り）は本当に盾じゃなかったのですか？"
     answer: "他の多くの角竜類のフリルには軽量化のための大きな穴が空いており防具には向きませんが、トリケラトプスのフリルは例外的に穴のない分厚い一枚板でした。ただし最大の役割は「種識別・求愛ディスプレイ」であり、防具としての機能は副次的だったと考えられています。"
@@ -18,6 +18,30 @@ faqs:
   - question: "フリルには顎の筋肉をつける役割もあったのですか？"
     answer: "はい、フリルの前縁〜基部には強力な顎を動かす筋肉が付着しており、硬い白亜紀の植物をデンタルバッテリーで裁断するための支点としても機能していました。"
 ---
+
+<div class="hud-panel" style="margin: 0 0 28px 0; padding: 18px 20px; border: 1px solid rgba(0, 242, 255, 0.45); background: linear-gradient(135deg, rgba(0, 242, 255, 0.08), rgba(1, 10, 20, 0.9)); border-radius: 6px;">
+  <div style="font-size: 12px; font-weight: bold; color: var(--primary-neon); margin-bottom: 10px;">📌 30秒でわかる！トリケラトプスのフリルの役割・結論早見表</div>
+  <table style="width: 100%; border-collapse: collapse; font-size: 13.5px; color: #e0f4f8;">
+    <tbody>
+      <tr style="border-bottom: 1px solid rgba(0, 242, 255, 0.18);">
+        <th style="text-align: left; padding: 8px 10px; color: #8ad8e6; width: 32%;">最大の役割</th>
+        <td style="padding: 8px 10px;"><strong>仲間を見分ける種識別・求愛アピール（ディスプレイ）</strong></td>
+      </tr>
+      <tr style="border-bottom: 1px solid rgba(0, 242, 255, 0.18);">
+        <th style="text-align: left; padding: 8px 10px; color: #8ad8e6;">その他の重要機能</th>
+        <td style="padding: 8px 10px;"><strong>体温調節（ラジエーター）</strong>、<strong>強力な顎の筋肉を支える土台</strong>、副次的な首元の保護</td>
+      </tr>
+      <tr style="border-bottom: 1px solid rgba(0, 242, 255, 0.18);">
+        <th style="text-align: left; padding: 8px 10px; color: #8ad8e6;">盾（防具）向きでない理由</th>
+        <td style="padding: 8px 10px;">骨が数cmと薄く、表面に無数の血管が走っているため、T-REXの噛みつきには耐えられない</td>
+      </tr>
+      <tr>
+        <th style="text-align: left; padding: 8px 10px; color: #8ad8e6;">頭骨のサイズ</th>
+        <td style="padding: 8px 10px;">フリルを含め<strong>最大2.5m超</strong>（陸上動物として史上最大級）</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
 
 <h2 class="article-section-title">誰もが信じる「最強の防具」のイメージと、古生物学の常識破り</h2>
 <p class="article-paragraph">

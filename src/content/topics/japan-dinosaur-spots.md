@@ -7,7 +7,7 @@ title: "日本は恐竜王国？国内の主要発掘エリアと化石発掘体
 summary: "福井県勝山市、兵庫県丹波篠山市、北海道むかわ町、熊本県御船町、群馬県神流町——日本各地の主要恐竜発掘エリアと、大人も子どもも本物の化石発掘体験ができる全国のおすすめスポット5選を徹底ガイド！"
 image: "images/topics/japan-dinosaur-spots/japan_dinosaur_spots.webp"
 securityLevel: "LEVEL 3 (PUBLIC)"
-relatedSpecimens: ["fukuiraptor","fukuisaurus","kamuysaurus","tambatitanis","sasayamagnomus"]
+relatedSpecimens: ["fukuiraptor","fukuisaurus","kamuysaurus","tambatitan","sasayamagnomus"]
 faqs:
   - question: "日本で本物の恐竜化石発掘体験ができる一番人気のスポットはどこですか？"
     answer: "福井県勝山市の「福井県立恐竜博物館（野外恐竜博物館・どきどき恐竜発掘ランド）」が日本最大級です。実際にフクイラプトルなどが見つかった北谷発掘現場の岩石を使ってハンマーとタガネで本物の発掘体験ができます（事前予約必須）。"
@@ -54,7 +54,7 @@ faqs:
       </tr>
       <tr>
         <td style="padding: 12px; border: 1px solid var(--panel-border); font-weight: bold;">兵庫県丹波市・丹波篠山市<br>丹波竜化石工房ちーたんの館</td>
-        <td style="padding: 12px; border: 1px solid var(--panel-border);"><a href="/dictionary/tambatitanis/">タンバティタニス</a>、<a href="/dictionary/sasayamagnomus/">ササヤマグノームス</a></td>
+        <td style="padding: 12px; border: 1px solid var(--panel-border);"><a href="/dictionary/tambatitan/">タンバティタニス</a>、<a href="/dictionary/sasayamagnomus/">ササヤマグノームス</a></td>
         <td style="padding: 12px; border: 1px solid var(--panel-border);">丹波竜の里公園での化石発掘体験（季節・日程開催）</td>
         <td style="padding: 12px; border: 1px solid var(--panel-border);">2024年命名の角竜など新種発見が続く関西随一の発掘ホットスポット。</td>
       </tr>
@@ -90,7 +90,7 @@ faqs:
 
 <h2 id="sec-3" class="article-section-title">2. 兵庫県丹波地域｜新種が続出する前期白亜紀の宝庫</h2>
 <p class="article-paragraph">
-  兵庫県丹波市〜丹波篠山市に広がる「篠山層群（約1億1,000万年前）」は、2006年に国内最大級の竜脚類<a href="/dictionary/tambatitanis/">タンバティタニス（丹波竜）</a>が発見されて以降、日本有数の発掘拠点へと躍進しました。2024年には東アジア最古級の原始的角竜<a href="/dictionary/sasayamagnomus/">ササヤマグノームス</a>や新種トロオドン類「ヒプノベナトル」も相次いで命名されており、いま最も目が離せないエリアです。
+  兵庫県丹波市〜丹波篠山市に広がる「篠山層群（約1億1,000万年前）」は、2006年に国内最大級の竜脚類<a href="/dictionary/tambatitan/">タンバティタニス（丹波竜）</a>が発見されて以降、日本有数の発掘拠点へと躍進しました。2024年には東アジア最古級の原始的角竜<a href="/dictionary/sasayamagnomus/">ササヤマグノームス</a>や新種トロオドン類「ヒプノベナトル」も相次いで命名されており、いま最も目が離せないエリアです。
 </p>
 
 <h2 id="sec-4" class="article-section-title">3. 北海道むかわ町｜奇跡の全身骨格「カムイサウルス」の故郷</h2>

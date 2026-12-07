@@ -107,9 +107,10 @@ Googleカレンダー（`kosako20200405@gmail.com`）と完全に同期してい
   - `/topics/dinosaur-intelligence-eq-ranking/` 執筆・AIクオータ消費ゼロの3:1専用バナー生成・TOP10早見HUD表・2023-2024年T-REXニューロン論争比較表・`FAQPage` 5問実装完了。
 - [ ] **【12月度特集記事②】「絶滅しなかった恐竜たち：鳥類への進化と生き残りミステリー」公開**（目標期日: 2026/12月中旬〜下旬）
   - K-Pg境界大量絶滅を乗り越えた羽毛恐竜〜鳥類進化の科学特集（12月中に引き続き公開予定）。
-- [ ] **【月間総括点検】サイト内リンク・パフォーマンス・SEO進捗総点検**（実施日: 2026/12/08）
+- [x] **【月間総括点検】サイト内リンク・パフォーマンス・SEO進捗総点検**（実施日: 2026/12/08 完了）
   - Googleカレンダー: [イベントリンク](https://www.google.com/calendar/event?eid=dXZ0dnVibzA3OWdtMWgzbmZlOGZhOG5hZzAga29zYWtvMjAyMDA0MDVAbQ) (ID: `uvtvubo079gm1h3nfe8fa8nag0`)
-  - 1ヶ月間の成果総括、表示速度・Core Web Vitals・検索順位推移のレポート作成、およびAmazon・楽天・Yahoo!ショッピングの収益化クリック/発生分析（もしもアフィリエイト）
+  - **総括結果**: GSC日次推移が10月平均（5.0クリック/406表示/7.92位）➔ 12月初旬（21.8クリック/2,140表示/6.96位）へクリック4.4倍・表示5.3倍の急成長。全400種中355種（88.8%）がGSC露出、12/2新設ピラー全6種も公開3日で表示開始。GA4は3,989PV/940ユーザー（自然検索エンゲージメント率60.3%、AI Assistant流入5セッション初観測）。もしもアフィリエイト計65クリック（楽天46・Amazon16・Yahoo!3、発生0）。
+  - **ローカル監査で発見した即時対応項目**: ①`Layout.astro`の`window.gtag`スコープバグ（`affiliate_click`/`poster_pdf_download`未計測）、②`japan-dinosaur-spots.md`のリンク切れ2箇所（`/dictionary/tambatitanis/`）、③沖縄名護記事の3.7MB超画像群の軽量化。
 
 ---
 

@@ -86,9 +86,9 @@ const fullOgImageUrl = new URL(ogImage, 'https://dino-portal.com/');
         <script is:inline type="text/javascript" src={`https://www.googletagmanager.com/gtag/js?id=${import.meta.env.PUBLIC_GA_TRACKING_ID}`} defer></script>
         <script is:inline type="text/javascript" define:vars={{ gaId: import.meta.env.PUBLIC_GA_TRACKING_ID }}>
           window.dataLayer = window.dataLayer || [];
-          function gtag(){dataLayer.push(arguments);}
-          gtag('js', new Date());
-          gtag('config', gaId);
+          window.gtag = function gtag(){window.dataLayer.push(arguments);};
+          window.gtag('js', new Date());
+          window.gtag('config', gaId);
         </script>
       </>
     )}

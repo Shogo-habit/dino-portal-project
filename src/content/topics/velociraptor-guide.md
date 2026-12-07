@@ -2,12 +2,12 @@
 id: "velociraptor-guide"
 date: "2026.07.09"
 category: "introduction"
-title: "ヴェロキラプトルってどんな恐竜？大きさ・特徴・生態を子供でもわかりやすく解説"
-summary: "映画で大人気の恐竜ヴェロキラプトル。実は本当の姿は小さくてフサフサの羽毛があった？「死の鉤爪」の秘密や、ライバル恐竜との戦いまで、最新科学をもとに子供向けに分かりやすく解説！"
+title: "【本当の姿】ヴェロキラプトルの大きさ・羽毛・特徴を最新科学で徹底解説！映画との違いもわかる"
+summary: "本物のヴェロキラプトルは全長約2m・体高60cmの中型犬サイズで全身に羽毛が生えていた！映画『ジュラシック・パーク』との違い、後ろ足のカギ爪の本当の使い方、知能・生態まで最新学説でわかりやすく解説します。"
 image: "images/topics/velociraptor-guide/velociraptor_detail.webp"
 securityLevel: "LEVEL 2 (SCIENTIFIC REVISION)"
 relatedSpecimens: ["velociraptor", "deinonychus", "utahraptor", "microraptor", "protoceratops"]
-updatedDate: "2026.12.02"
+updatedDate: "2026.12.08"
 faqs:
   - question: "本物のヴェロキラプトルの大きさはどれくらいですか？"
     answer: "映画『ジュラシック・パーク』では人間より大きく描かれましたが、実物のヴェロキラプトルは全長約1.8〜2m、背の高さ約50〜60cm、体重約15〜20kg（大型犬や七面鳥サイズ）の小型肉食恐竜でした。映画のモデルは近縁の「デイノニクス」です。"
@@ -18,6 +18,30 @@ faqs:
   - question: "ヴェロキラプトルとプロトケラトプスが戦ったまま見つかった化石があるって本当ですか？"
     answer: "はい、モンゴル・ゴビ砂漠で発見された「闘争化石（ファイティング・ダイナソアーズ）」です。ヴェロキラプトルがプロトケラトプスの首にカギ爪を突き立て、プロトケラトプスがヴェロキラプトルの腕に噛みついた瞬間のまま砂嵐に埋もれた、古生物学史上屈指の奇跡の標本です。"
 ---
+
+<div class="hud-panel" style="margin: 0 0 28px 0; padding: 18px 20px; border: 1px solid rgba(0, 242, 255, 0.45); background: linear-gradient(135deg, rgba(0, 242, 255, 0.08), rgba(1, 10, 20, 0.9)); border-radius: 6px;">
+  <div style="font-size: 12px; font-weight: bold; color: var(--primary-neon); margin-bottom: 10px;">📌 30秒でわかる！本物のヴェロキラプトル 早見スペック（映画との違い）</div>
+  <table style="width: 100%; border-collapse: collapse; font-size: 13.5px; color: #e0f4f8;">
+    <tbody>
+      <tr style="border-bottom: 1px solid rgba(0, 242, 255, 0.18);">
+        <th style="text-align: left; padding: 8px 10px; color: #8ad8e6; width: 32%;">本当の大きさ</th>
+        <td style="padding: 8px 10px;"><strong>全長 約1.8〜2.0m・高さ 約50〜60cm・体重 約15kg</strong>（中型犬・七面鳥サイズ）</td>
+      </tr>
+      <tr style="border-bottom: 1px solid rgba(0, 242, 255, 0.18);">
+        <th style="text-align: left; padding: 8px 10px; color: #8ad8e6;">羽毛の有無</th>
+        <td style="padding: 8px 10px;"><strong>あり（科学的に100%実証）</strong>：前腕の骨から羽毛の土台「羽柄突起」を発見</td>
+      </tr>
+      <tr style="border-bottom: 1px solid rgba(0, 242, 255, 0.18);">
+        <th style="text-align: left; padding: 8px 10px; color: #8ad8e6;">カギ爪の使い方</th>
+        <td style="padding: 8px 10px;">腹を切り裂くのではなく、<strong>ワシやタカのように獲物を押さえつけて固定</strong></td>
+      </tr>
+      <tr>
+        <th style="text-align: left; padding: 8px 10px; color: #8ad8e6;">映画との違い</th>
+        <td style="padding: 8px 10px;">映画の人間サイズのラプトルは、近縁の<strong>「デイノニクス（全長3.4m）」がモデル</strong></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
 
 <p class="article-paragraph">
   映画『ジュラシック・パーク』や『ジュラシック・ワールド』シリーズで、高い知能を持つ恐ろしいハンターとして大活躍する恐竜、<strong style="color: var(--primary-neon);">ヴェロキラプトル</strong>（通称ラプトル）。映画の中では、人間と同じくらいの大きさで、ウロコ肌のすばしっこい姿がとても印象的ですよね。

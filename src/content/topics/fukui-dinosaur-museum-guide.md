@@ -281,3 +281,12 @@ faqs:
   フクイラプトルや<a href="/dictionary/fukuisaurus/">フクイサウルス</a>の実物大の骨格模型を目の当たりにし、目を輝かせていた4歳の息子の姿は、忘れられない思い出です。
   遠方から子連れでの来館を検討している皆様も、ぜひこの記事を参考に、事前の準備をしっかり整えて太古の恐竜たちの世界を楽しんできてくださいね！
 </p>
+
+<a href="/topics/dinosaur-gift-guide-kids/" class="hud-panel" style="display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; margin: 25px 0 10px 0; padding: 16px 20px; text-decoration: none; color: inherit; border: 1px solid rgba(255, 209, 102, 0.5); background: linear-gradient(135deg, rgba(255, 209, 102, 0.09) 0%, rgba(1, 10, 20, 0.85) 100%); border-radius: 6px;">
+  <div style="flex: 1; min-width: 220px;">
+    <span style="font-size: 11px; color: #ffd166; font-weight: bold; display: block; margin-bottom: 4px;">🎁 博物館のお土産・おうち遊び・クリスマスプレゼントに！</span>
+    <strong style="font-size: 14.5px; color: #fff; display: block; margin-bottom: 3px;">【2026年最新】恐竜好きの子どもが絶対喜ぶプレゼントおすすめ完全ガイド</strong>
+    <span style="font-size: 12px; color: var(--text-dim); display: block;">福井県立恐竜博物館監修のアニア骨格標本Ver.や最新図鑑・発掘キットを年齢別＆予算別に厳選比較！</span>
+  </div>
+  <span style="font-size: 12px; font-weight: bold; color: #01060f; background: #ffd166; padding: 8px 14px; border-radius: 4px; white-space: nowrap;">特集を見る &raquo;</span>
+</a>
