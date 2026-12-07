@@ -1,0 +1,716 @@
+---
+import Layout from '../layouts/Layout.astro';
+import AffiliateSection from '../components/AffiliateSection.astro';
+
+interface PosterItem {
+  id: string;
+  badge: string;
+  title: string;
+  subtitle: string;
+  description: string;
+  pdfUrl: string;
+  previewUrl: string;
+  sizeLabel: string;
+  accent: string;
+  species: { id: string; name: string; length: string }[];
+}
+
+const POSTERS: PosterItem[] = [
+  {
+    id: 'popular-dinosaurs',
+    badge: '第1弾・リアル復元版（公開中）',
+    title: '人気恐竜・古生物 1:1 実寸サイズ比較ポスター',
+    subtitle: 'ティラノサウルス・スピノサウルス・ブラキオサウルスなど人気8種と人間（1.7m）を同一縮尺・フルカラーで比較',
+    description:
+      '子どもから大人まで圧倒的人気を誇る8種の古生物を、迫力のリアル復元イラスト（全頭左向き統一）で上段・下段に精密配置。1m方眼グリッドと身長1.7mの人間を基準に、図鑑の数字だけでは分かりにくい「本当の大きさ」をひと目で体感できます。',
+    pdfUrl: '/downloads/posters/popular-dinosaurs-scale-poster.pdf',
+    previewUrl: '/images/posters/popular-dinosaurs-scale-poster.webp',
+    sizeLabel: 'PDF（約786KB / A4・A3横印刷対応）',
+    accent: '#00f2ff',
+    species: [
+      { id: 'brachiosaurus', name: 'ブラキオサウルス', length: '25.0m' },
+      { id: 'mosasaurus', name: 'モササウルス', length: '17.0m' },
+      { id: 'spinosaurus', name: 'スピノサウルス', length: '15.0m' },
+      { id: 'tyrannosaurus', name: 'ティラノサウルス', length: '12.0m' },
+      { id: 'triceratops', name: 'トリケラトプス', length: '9.0m' },
+      { id: 'stegosaurus', name: 'ステゴサウルス', length: '9.0m' },
+      { id: 'ankylosaurus', name: 'アンキロサウルス', length: '7.0m' },
+      { id: 'velociraptor', name: 'ヴェロキラプトル', length: '2.0m' },
+    ],
+  },
+];
+
+const UPCOMING_POSTERS = [
+  {
+    badge: '第2弾・近日公開予定',
+    title: '超巨大恐竜 vs 現代の巨大生物 1:1 実寸比較ポスター',
+    desc: 'パタゴティタン（37m）・アルゼンチノサウルス（35m）とシロナガスクジラ（30m）・アフリカゾウをリアル復元画像で比較する特別編を制作中です。',
+  },
+  {
+    badge: '第3弾・近日公開予定',
+    title: '日本の恐竜・古生物 1:1 実寸サイズ比較ポスター',
+    desc: 'タンバティタニス・カムイサウルス・フクイラプトル・フタバサウルスなど日本を代表する8種のリアル復元版ポスターを制作中です。',
+  },
+];
+
+const FAQS = [
+  {
+    question: 'この1:1サイズ比較ポスターPDFは本当に無料でダウンロード・印刷できますか？',
+    answer:
+      'はい、会員登録やメールアドレス入力などは一切不要で、すべて無料でダウンロード・印刷していただけます。ご家庭の壁への掲示、夏休み・冬休みの自由研究、学校の理科・総合学習、図書館や児童館での掲示教材として自由にご活用ください（商用販売・データ単体の無断再配布は禁止しています）。',
+  },
+  {
+    question: '家庭用プリンタのA4用紙でもきれいに印刷できますか？',
+    answer:
+      'はい。すべてのポスターは白紙基調のインク節約・高コントラスト設計図デザインで制作しています。プリンタの印刷設定で「用紙サイズ：A4（またはA3）」「向き：横」「ページサイズ処理：用紙に合わせる」を選択していただければ、文字や骨格の細部まで鮮明に印刷できます。',
+  },
+  {
+    question: 'ポスターに載っている恐竜の大きさは最新の古生物学に基づいていますか？',
+    answer:
+      'はい。当サイト（恐竜アーカイブ図鑑）で査読付き一次論文および博物館公式標本データをもとに検証した最新学説の全長データを使用し、すべての骨格シルエットを1m方眼グリッド上で厳密な1:1比率にスケーリングしています。',
+  },
+  {
+    question: 'ブログやSNS、学校の配布プリントで紹介・リンクしてもよいですか？',
+    answer:
+      '大歓迎です！本ページ下部にワンクリックでコピーできる出典表記・HTMLリンクコードをご用意しています。PDFファイルへの直リンクではなく、本配布ページ（https://dino-portal.com/posters/）へのリンクにてご紹介いただけますと幸いです。',
+  },
+];
+
+const SITE_URL = 'https://dino-portal.com';
+const PAGE_URL = `${SITE_URL}/posters/`;
+
+const schemaList = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'ホーム', item: `${SITE_URL}/` },
+      { '@type': 'ListItem', position: 2, name: '実寸サイズ比較シミュレータ', item: `${SITE_URL}/size-comparison/` },
+      { '@type': 'ListItem', position: 3, name: '無料1:1サイズ比較ポスターPDF', item: PAGE_URL },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'LearningResource',
+    name: '恐竜・古生物 1:1 実寸サイズ比較ポスターPDF（全3種・無料ダウンロード）',
+    description:
+      'ティラノサウルス・ブラキオサウルス・パタゴティタン・シロナガスクジラ・日本の恐竜を人間（1.7m）と1:1実寸比較できるA4・A3印刷対応の無料PDFポスター教材3枚セット。',
+    url: PAGE_URL,
+    inLanguage: 'ja',
+    isAccessibleForFree: true,
+    educationalUse: ['家庭学習', '自由研究', '学校教材', '図書館掲示'],
+    learningResourceType: 'ポスター教材（PDF）',
+    publisher: {
+      '@type': 'Organization',
+      name: '恐竜アーカイブ図鑑',
+      url: SITE_URL,
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: FAQS.map((f) => ({
+      '@type': 'Question',
+      name: f.question,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: f.answer,
+      },
+    })),
+  },
+];
+---
+
+<Layout
+  title="【無料ダウンロード】恐竜 1:1 実寸サイズ比較ポスターPDF（A4・A3印刷対応）｜人気種・超巨大種・日本の恐竜"
+  description="会員登録不要・完全無料！ティラノサウルス・ブラキオサウルス・アルゼンチノサウルス・シロナガスクジラ・日本の恐竜を人間（1.7m）と1:1実寸で比較できる印刷用ポスターPDF（全3枚セット）。インク節約の白背景設計で家庭学習・自由研究・学校教材に最適です。"
+  ogImage="/images/posters/popular-dinosaurs-scale-poster.webp"
+>
+  {schemaList.map((schema) => (
+    <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+  ))}
+
+  <article class="posters-container">
+    <!-- パンくずナビ -->
+    <nav class="breadcrumb-nav" aria-label="パンくずリスト">
+      <a href="/">ホーム</a>
+      <span aria-hidden="true">›</span>
+      <a href="/size-comparison/">実寸サイズ比較シミュレータ</a>
+      <span aria-hidden="true">›</span>
+      <span aria-current="page">無料1:1サイズ比較ポスターPDF</span>
+    </nav>
+
+    <!-- ヒーローヘッダー -->
+    <header class="posters-hero hud-panel">
+      <div class="hero-badges">
+        <span class="badge-pill badge-free">登録不要・完全無料</span>
+        <span class="badge-pill badge-print">A4・A3 横印刷対応</span>
+        <span class="badge-pill badge-eco">インク節約ホワイト設計</span>
+      </div>
+      <h1 class="hero-title">恐竜・古生物 1:1 実寸サイズ比較ポスター（無料PDF）</h1>
+      <p class="hero-lead">
+        当ポータルの最新古生物学データと迫力のリアル復元イラストをそのまま印刷用図版にした、<strong>無料ダウンロード教材</strong>です。
+        子ども部屋への掲示、夏休み・冬休みの自由研究、学校の授業・図書館展示にぜひご活用ください。
+      </p>
+    </header>
+
+    <!-- ポスター一覧 -->
+    <section class="posters-grid" aria-label="無料ダウンロードポスター一覧">
+      {POSTERS.map((poster) => (
+        <div id={poster.id} class="poster-card hud-panel">
+          <div class="poster-card-header">
+            <span class="poster-badge" style={`color: ${poster.accent}; border-color: ${poster.accent}66; background: ${poster.accent}14;`}>
+              {poster.badge}
+            </span>
+            <h2 class="poster-title">{poster.title}</h2>
+            <p class="poster-subtitle">{poster.subtitle}</p>
+          </div>
+
+          <div class="poster-preview-wrap">
+            <a href={poster.pdfUrl} target="_blank" rel="noopener noreferrer" class="poster-preview-link" aria-label={`${poster.title} のPDFを開く`}>
+              <img
+                src={poster.previewUrl}
+                alt={`${poster.title}のプレビュー画像`}
+                width="1400"
+                height="990"
+                loading="lazy"
+                class="poster-preview-img"
+              />
+              <span class="preview-zoom-hint">クリックして高画質PDFをプレビュー ↗</span>
+            </a>
+          </div>
+
+          <div class="poster-body">
+            <p class="poster-desc">{poster.description}</p>
+
+            <div class="poster-species-block">
+              <div class="species-label">収録されている古生物（図鑑詳細へリンク）</div>
+              <div class="species-chips">
+                {poster.species.map((sp) => (
+                  <a href={`/dictionary/${sp.id}/`} class="species-chip">
+                    <span>{sp.name}</span>
+                    <span class="chip-len">{sp.length}</span>
+                  </a>
+                ))}
+              </div>
+            </div>
+
+            <div class="poster-actions">
+              <a
+                href={poster.pdfUrl}
+                download={`${poster.id}-dino-portal.pdf`}
+                class="download-primary-btn"
+                data-poster-id={poster.id}
+                style={`border-color: ${poster.accent}; box-shadow: 0 0 18px ${poster.accent}25;`}
+              >
+                <span>📥 PDFを無料ダウンロード</span>
+                <span class="dl-meta">{poster.sizeLabel}</span>
+              </a>
+              <a href={poster.pdfUrl} target="_blank" rel="noopener noreferrer" class="preview-secondary-btn">
+                ブラウザで開く ↗
+              </a>
+            </div>
+          </div>
+        </div>
+      ))}
+    </section>
+
+    <!-- 今後公開予定シリーズ -->
+    <section class="print-guide hud-panel" aria-label="今後公開予定のポスターシリーズ">
+      <h2 class="section-heading">今後公開予定のポスターシリーズ（リアル復元版制作中）</h2>
+      <div class="guide-grid">
+        {UPCOMING_POSTERS.map((up) => (
+          <div class="guide-box">
+            <div style="font-size: 11.5px; font-weight: bold; color: #ffd166; margin-bottom: 6px;">{up.badge}</div>
+            <h3 style="margin-bottom: 8px;">{up.title}</h3>
+            <p style="margin: 0; font-size: 13px; line-height: 1.7; color: #cfe6eb;">{up.desc}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- 印刷のコツ＆利用ガイド -->
+    <section class="print-guide hud-panel">
+      <h2 class="section-heading">きれいに印刷するコツ ＆ ご利用ガイド</h2>
+      <div class="guide-grid">
+        <div class="guide-box">
+          <h3>家庭用プリンタ（A4・A3）の推奨設定</h3>
+          <ul>
+            <li>用紙の向きは<strong>「横（ランドスケープ）」</strong>を指定してください。</li>
+            <li>倍率は<strong>「用紙に合わせる」</strong>（または「大きいページを縮小」）を選ぶと余白まで綺麗に収まります。</li>
+            <li>白紙ベース＋濃紺骨格のインク節約設計なので、普通紙・カラー印刷でもインク消費を抑えられます。</li>
+          </ul>
+        </div>
+        <div class="guide-box">
+          <h3>ご利用いただける範囲（フリー教材ライセンス）</h3>
+          <ul>
+            <li><strong>OK</strong>：ご家庭での学習・壁掲示、小中学校・塾・放課後デイ等の授業配布、自由研究の資料貼付、図書館・児童館での展示。</li>
+            <li><strong>OK</strong>：ブログ・SNS・教育メディアでの本ページ紹介およびスクリーンショット引用（出典リンク付き）。</li>
+            <li><strong>NG</strong>：PDFデータ自体の有料販売、出典クレジットの削除・改変、他サイトでのファイル単体再配布。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ブロガー・教育関係者向け 引用＆リンクコード -->
+    <section class="citation-box hud-panel">
+      <h2 class="section-heading">ブログ・SNS・教材でご紹介いただける方へ（出典コピー）</h2>
+      <p class="citation-note">
+        子育てブログ・自由研究まとめ・教育サイト等で本ポスターをご紹介いただく際は、以下の出典テキストやHTMLリンクをそのままコピーしてお使いいただけます。
+      </p>
+      <div class="citation-grid">
+        <div class="citation-item">
+          <div class="citation-label">出典テキスト</div>
+          <pre id="cite-text" class="cite-code">出典：恐竜アーカイブ図鑑「無料 1:1 実寸サイズ比較ポスターPDF」（https://dino-portal.com/posters/）</pre>
+          <button type="button" class="copy-btn" data-copy-target="cite-text">テキストをコピー</button>
+        </div>
+        <div class="citation-item">
+          <div class="citation-label">HTMLリンクコード</div>
+          <pre id="cite-html" class="cite-code">&lt;a href="https://dino-portal.com/posters/" target="_blank" rel="noopener"&gt;恐竜 1:1 実寸サイズ比較ポスターPDF（無料ダウンロード）｜恐竜アーカイブ図鑑&lt;/a&gt;</pre>
+          <button type="button" class="copy-btn" data-copy-target="cite-html">HTMLをコピー</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- シミュレータ＆年表への回遊導線 -->
+    <section class="related-hub hud-panel">
+      <div class="related-hub-grid">
+        <a href="/size-comparison/" class="hub-link-card">
+          <div class="hub-badge">全400種対応</div>
+          <div class="hub-title">実寸サイズ比較シミュレータで遊ぶ ➔</div>
+          <div class="hub-desc">ポスター以外の全400種も自由に組み合わせて比較！恐竜同士のリアル対決モードも体験できます。</div>
+        </a>
+        <a href="/japan-dinosaurs/timeline/" class="hub-link-card">
+          <div class="hub-badge">自由研究におすすめ</div>
+          <div class="hub-title">日本の恐竜発掘年表＆都道府県DBを見る ➔</div>
+          <div class="hub-desc">1934年〜2026年の日本の恐竜発見史と、全国11道県の主要地層・博物館データを一覧できます。</div>
+        </a>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq-section hud-panel">
+      <h2 class="section-heading">よくある質問</h2>
+      <div class="faq-list">
+        {FAQS.map((faq) => (
+          <details class="faq-item" open>
+            <summary class="faq-q">{faq.question}</summary>
+            <p class="faq-a">{faq.answer}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+
+    <AffiliateSection dinoId="page-size-comparison" subtitle="ポスターと一緒に楽しめる最新恐竜図鑑・骨格モデル" />
+  </article>
+
+  <script>
+    document.querySelectorAll('.copy-btn').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const targetId = btn.getAttribute('data-copy-target');
+        const el = targetId ? document.getElementById(targetId) : null;
+        if (!el) return;
+        try {
+          await navigator.clipboard.writeText(el.textContent || '');
+          const orig = btn.textContent;
+          btn.textContent = 'コピーしました！';
+          setTimeout(() => {
+            btn.textContent = orig;
+          }, 1800);
+        } catch (_) {}
+      });
+    });
+
+    document.querySelectorAll('.download-primary-btn').forEach((link) => {
+      link.addEventListener('click', () => {
+        const posterId = link.getAttribute('data-poster-id') || 'unknown';
+        if (typeof (window as any).gtag === 'function') {
+          (window as any).gtag('event', 'poster_pdf_download', {
+            poster_id: posterId,
+            page_path: window.location.pathname,
+          });
+        }
+      });
+    });
+  </script>
+
+  <style>
+    .posters-container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 20px 16px 60px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+    .breadcrumb-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      color: var(--text-dim);
+    }
+    .breadcrumb-nav a {
+      color: var(--primary-neon);
+      text-decoration: none;
+    }
+    .breadcrumb-nav a:hover {
+      text-decoration: underline;
+    }
+    .posters-hero {
+      padding: 28px 24px;
+      border: 1px solid rgba(0, 242, 255, 0.35);
+      background: linear-gradient(135deg, rgba(0, 242, 255, 0.07), rgba(6, 18, 32, 0.92));
+      border-radius: 10px;
+    }
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .badge-pill {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      border: 1px solid currentColor;
+    }
+    .badge-free {
+      color: #00ffaa;
+      background: rgba(0, 255, 170, 0.12);
+    }
+    .badge-print {
+      color: #00f2ff;
+      background: rgba(0, 242, 255, 0.12);
+    }
+    .badge-eco {
+      color: #ffd166;
+      background: rgba(255, 209, 102, 0.12);
+    }
+    .hero-title {
+      font-size: clamp(22px, 3.2vw, 32px);
+      line-height: 1.35;
+      color: #fff;
+      margin: 0 0 12px;
+    }
+    .hero-lead {
+      font-size: 14.5px;
+      line-height: 1.8;
+      color: #d7e8f5;
+      margin: 0 0 18px;
+    }
+    .hero-quick-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .quick-jump-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 6px;
+      border: 1px solid rgba(0, 242, 255, 0.35);
+      background: rgba(0, 18, 34, 0.65);
+      color: #e6f4ff;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+    .quick-jump-btn:hover {
+      transform: translateY(-1px);
+      background: rgba(0, 242, 255, 0.12);
+    }
+    .posters-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+    .poster-card {
+      padding: 24px;
+      border: 1px solid var(--panel-border);
+      background: rgba(6, 17, 30, 0.85);
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .poster-badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 11px;
+      border-radius: 999px;
+      border: 1px solid;
+      margin-bottom: 8px;
+    }
+    .poster-title {
+      font-size: clamp(19px, 2.5vw, 24px);
+      color: #fff;
+      margin: 0 0 6px;
+      line-height: 1.4;
+    }
+    .poster-subtitle {
+      font-size: 13.5px;
+      color: var(--text-dim);
+      margin: 0;
+    }
+    .poster-preview-wrap {
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: #f4f8fc;
+    }
+    .poster-preview-link {
+      display: block;
+      position: relative;
+      text-decoration: none;
+    }
+    .poster-preview-img {
+      display: block;
+      width: 100%;
+      height: auto;
+      transition: transform 0.25s ease;
+    }
+    .poster-preview-link:hover .poster-preview-img {
+      transform: scale(1.01);
+    }
+    .preview-zoom-hint {
+      position: absolute;
+      right: 12px;
+      bottom: 12px;
+      background: rgba(8, 28, 48, 0.88);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 6px;
+      border: 1px solid rgba(0, 242, 255, 0.45);
+    }
+    .poster-desc {
+      font-size: 14px;
+      line-height: 1.8;
+      color: #d6e7f4;
+      margin: 0 0 16px;
+    }
+    .poster-species-block {
+      margin-bottom: 18px;
+    }
+    .species-label {
+      font-size: 12px;
+      color: var(--text-dim);
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+    .species-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .species-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 6px;
+      background: rgba(0, 242, 255, 0.06);
+      border: 1px solid rgba(0, 242, 255, 0.25);
+      color: #e4f4ff;
+      text-decoration: none;
+      font-size: 12.5px;
+      transition: background 0.15s ease;
+    }
+    .species-chip:hover {
+      background: rgba(0, 242, 255, 0.16);
+    }
+    .chip-len {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--primary-neon);
+    }
+    .poster-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+    .download-primary-btn {
+      display: inline-flex;
+      flex-direction: column;
+      gap: 2px;
+      padding: 12px 22px;
+      border-radius: 8px;
+      border: 1.5px solid var(--primary-neon);
+      background: rgba(0, 242, 255, 0.12);
+      color: #fff;
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: 700;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+    .download-primary-btn:hover {
+      transform: translateY(-2px);
+      background: rgba(0, 242, 255, 0.22);
+    }
+    .dl-meta {
+      font-size: 11.5px;
+      font-weight: 500;
+      color: #b7d8eb;
+    }
+    .preview-secondary-btn {
+      display: inline-flex;
+      align-items: center;
+      padding: 12px 18px;
+      border-radius: 8px;
+      border: 1px solid var(--panel-border);
+      background: rgba(255, 255, 255, 0.04);
+      color: #cfe6eb;
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+    .preview-secondary-btn:hover {
+      border-color: var(--primary-neon);
+      color: #fff;
+    }
+    .section-heading {
+      font-size: 19px;
+      color: #fff;
+      margin: 0 0 14px;
+      padding-left: 12px;
+      border-left: 4px solid var(--primary-neon);
+    }
+    .print-guide,
+    .citation-box,
+    .related-hub,
+    .faq-section {
+      padding: 22px 24px;
+      border: 1px solid var(--panel-border);
+      background: rgba(6, 17, 30, 0.85);
+      border-radius: 10px;
+    }
+    .guide-grid,
+    .citation-grid,
+    .related-hub-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+    .guide-box {
+      padding: 16px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .guide-box h3 {
+      font-size: 15px;
+      color: var(--primary-neon);
+      margin: 0 0 10px;
+    }
+    .guide-box ul {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 13.5px;
+      line-height: 1.75;
+      color: #d6e7f4;
+    }
+    .citation-note {
+      font-size: 13.5px;
+      color: #cfe6eb;
+      margin: 0 0 14px;
+      line-height: 1.7;
+    }
+    .citation-item {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .citation-label {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--primary-neon);
+    }
+    .cite-code {
+      margin: 0;
+      padding: 12px;
+      border-radius: 6px;
+      background: rgba(0, 10, 20, 0.85);
+      border: 1px solid rgba(0, 242, 255, 0.25);
+      color: #cfe6eb;
+      font-size: 12px;
+      white-space: pre-wrap;
+      word-break: break-all;
+      font-family: var(--font-mono);
+    }
+    .copy-btn {
+      align-self: flex-start;
+      padding: 7px 14px;
+      border-radius: 6px;
+      border: 1px solid var(--primary-neon);
+      background: rgba(0, 242, 255, 0.1);
+      color: #fff;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .copy-btn:hover {
+      background: rgba(0, 242, 255, 0.22);
+    }
+    .hub-link-card {
+      display: block;
+      padding: 18px;
+      border-radius: 8px;
+      border: 1px solid rgba(0, 242, 255, 0.3);
+      background: rgba(0, 242, 255, 0.05);
+      text-decoration: none;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+    .hub-link-card:hover {
+      transform: translateY(-2px);
+      background: rgba(0, 242, 255, 0.11);
+    }
+    .hub-badge {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #00ffaa;
+      margin-bottom: 6px;
+    }
+    .hub-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 6px;
+    }
+    .hub-desc {
+      font-size: 13px;
+      line-height: 1.65;
+      color: #cfe6eb;
+    }
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .faq-item {
+      padding: 14px 16px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .faq-q {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #fff;
+      cursor: pointer;
+    }
+    .faq-a {
+      font-size: 13.5px;
+      line-height: 1.8;
+      color: #d6e7f4;
+      margin: 10px 0 0;
+    }
+  </style>
+</Layout>
