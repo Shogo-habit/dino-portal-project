@@ -2614,5 +2614,11 @@
     "drawnWidth": 934,
     "bottomGap": 310,
     "topGap": 322
+  },
+  "regaliceratops": {
+    "drawnHeight": 460,
+    "drawnWidth": 824,
+    "bottomGap": 283,
+    "topGap": 281
   }
 }

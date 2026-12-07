@@ -25,6 +25,7 @@ export const RIGHT_FACING_SKELETONS: Set<string> = new Set([
     'proganochelys',
     'protoceratops',
     'quetzalcoatlus',
+    'regaliceratops',
     'saichania',
     'shonisaurus',
     'suchomimus',

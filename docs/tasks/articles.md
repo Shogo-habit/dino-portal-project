@@ -54,7 +54,9 @@
     - **ヒパクロサウルス (*Hypacrosaurus altispinus*)**: 高い背中の神経棘と子育て化石で有名な北米の大型ハドロサウルス科（全長9.0m / 全高3.2m）。ヴィンテージ復元図・4ch透過サイバー骨格側面図（`contentHeightPx: 322`, `drawnHeight: 389`, `bottomGap: 306`）・学術解説（2,117字）完備。
     - **アキロバトル (*Achillobator giganticus*)**: アジア最大級の大型羽毛ドロマエオサウルス科（全長5.5m / 全高1.8m）。ヴィンテージ復元図・4ch透過サイバー骨格側面図（`contentHeightPx: 306`, `drawnHeight: 392`, `bottomGap: 310`）・学術解説（2,070字）完備。
     - 全3頭で `validate_tier.cjs` 100% PASS、`npm run test:drawn-heights` 0 errors。
-  - [ ] **【12月度目標 ファイナル！】累計400種達成に向けた最終1種の追加（残り1頭！）**
+  - [x] **【Tier 29 Part 2 完遂・累計400種達成！】記念すべき400種目：レガリケラトプス（*Regaliceratops peterhewsi*）フル実装 ＆ 12月度目標100%完遂！** (2026/12/07 完了)
+    - **レガリケラトプス (*Regaliceratops peterhewsi*)**: 「ヘルボーイ」「王冠の角竜」の異名で世界的人気を誇り、角竜の収斂進化を実証したカナダのカスモサウルス亜科角竜（全長5.0m / 全高1.8m）。水辺のヴィンテージ復元図・4ch透過サイバー骨格側面図（`contentHeightPx: 297`, `drawnHeight: 460`, `bottomGap: 283`）・学術解説完備。
+    - `validate_tier.cjs` PASS、`npm run test:drawn-heights` 0 errors、サイト内全ページの種数表記を「400種」「全400種アーカイブ」へ完全同期。
   - [ ] 既存恐竜データの解説文・メタデータ（体長・体重・生息地域・食性）の精査
 - [ ] **トピック・特集記事の作成 (`src/content/topics/`)**
   - [ ] **【12月度特集記事企画】高需要テーマの新規特集記事公開**（目標期日: 2026/12月中旬〜下旬）
