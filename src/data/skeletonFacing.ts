@@ -3,7 +3,9 @@
 // 'left': 原画で頭が左を向いている
 
 export const RIGHT_FACING_SKELETONS: Set<string> = new Set([
+    'achillobator',
     'anhanguera',
+    'anzu',
     'bajadasaurus',
     'barosaurus',
     'borealopelta',
@@ -13,6 +15,7 @@ export const RIGHT_FACING_SKELETONS: Set<string> = new Set([
     'elasmosaurus',
     'gorgosaurus',
     'hallucigenia',
+    'hypacrosaurus',
     'kentrosaurus',
     'majungasaurus',
     'mamenchisaurus',

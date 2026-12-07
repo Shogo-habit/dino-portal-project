@@ -2596,5 +2596,23 @@
     "drawnWidth": 952,
     "bottomGap": 353,
     "topGap": 362
+  },
+  "anzu": {
+    "drawnHeight": 471,
+    "drawnWidth": 769,
+    "bottomGap": 275,
+    "topGap": 278
+  },
+  "hypacrosaurus": {
+    "drawnHeight": 391,
+    "drawnWidth": 906,
+    "bottomGap": 304,
+    "topGap": 329
+  },
+  "achillobator": {
+    "drawnHeight": 392,
+    "drawnWidth": 934,
+    "bottomGap": 310,
+    "topGap": 322
   }
 }
