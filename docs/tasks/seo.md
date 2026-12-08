@@ -6,6 +6,11 @@
 
 ## 📌 現在の進行中・未完了タスク (Todo)
 
+- [x] **【12月度CVR＆高表示図鑑SEO強化】クリスマス記事検索クエリ精密化・高表示図鑑8種専用メタ最適化・特集記事②公開**（2026/12/08 完了）
+  - `/topics/dinosaur-gift-guide-kids/`（28箇所）および `/topics/dinosaur-picture-books-kids/`（8箇所）のAmazon・楽天・Yahoo!検索URLを出版社・シリーズ名入り精密クエリへ一括最適化（計36箇所）。
+  - `src/pages/dictionary/[id].astro` にて高表示図鑑8種（トリケラトプス・ゴジラサウルス・メガロドン・ステゴサウルス・エオトリケラトプス・クロノサウルス・アノマロカリス・アウストラロヴェナトル）に専用SEOタイトル＆メタディスクリプションを実装し、全400種の標準タイトルも「大きさ（全長）」入りへ強化。
+  - 12月特集記事② `/topics/dinosaurs-evolved-into-birds/`（専用3:1バナー・`FAQPage` 5問・一次論文引用）を新規公開。
+
 - [x] **【月間総括点検 派生・最優先修正】GA4計測バグ修正・リンク切れ解消・3.7MB超画像軽量化**（2026/12/08 完了）
   - `src/layouts/Layout.astro` L87-92 にて `window.gtag = function gtag(){window.dataLayer.push(arguments);};` へ修正し、`affiliate_click`・`poster_pdf_download` のGA4イベント送信を完全復旧。
   - `src/content/topics/japan-dinosaur-spots.md` のリンク切れ2箇所＆`relatedSpecimens`（`/dictionary/tambatitanis/` ➔ `/dictionary/tambatitan/`）を修正し、全474HTMLページの内部リンク切れゼロを達成。

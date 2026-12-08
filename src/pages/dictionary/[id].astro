@@ -266,9 +266,49 @@ if (isPterosaur) {
     };
 }
 
-const pageTitle = `【${nameWithAlias}】実寸サイズ比較・生息年代・生態 | Dino-Portal ${categoryLabel}図鑑`;
+const CUSTOM_SEO_META: Record<string, { title: string; description: string }> = {
+    triceratops: {
+        title: '【トリケラトプス】大きさ（全長9m・頭骨2.5m）・角とフリルの秘密・人間との実寸比較 | 恐竜図鑑',
+        description: 'トリケラトプス（Triceratops horridus）の大きさを人間（1.7m）と1:1実寸比較！全長9m・体重10t・頭骨2.5mのスペック、3本の角とフリルの役割、生え変わり続ける歯（デンタルバッテリー）、トロサウルス同種論争の最新学説まで徹底解説。'
+    },
+    gojirasaurus: {
+        title: '【ゴジラサウルス】本当に実在した怪獣名の恐竜！大きさ（全長5.5m）・特徴・実寸比較 | 恐竜図鑑',
+        description: '日本の怪獣『ゴジラ』が公式学名の由来となった実在の三畳紀肉食恐竜ゴジラサウルス（Gojirasaurus）を徹底解説！全長5.5m・体重180kgの大きさを人間と実寸比較し、発見史・キメラ標本論争の真相までわかりやすく紹介します。'
+    },
+    megalodon: {
+        title: '【メガロドン】大きさ（全長16m・体重60t）・最強の噛む力・絶滅理由を実寸比較で解説 | 古生物図鑑',
+        description: '史上最大の巨大ザメ「メガロドン」の大きさを人間（1.7m）と1:1実寸比較！全長16m・体重60tの巨体、ティラノサウルスを凌ぐ史上最強の咬合力、2023年最新研究の温血性証明、絶滅の真相まで徹底解説します。'
+    },
+    stegosaurus: {
+        title: '【ステゴサウルス】大きさ（全長9m）・背中の骨板と尾のトゲの秘密・人間との実寸比較 | 恐竜図鑑',
+        description: 'ジュラ紀を代表する剣竜ステゴサウルス（Stegosaurus）の大きさを人間と1:1実寸比較！全長9m・背中の2列の骨板の役割（体温調節・ディスプレイ）、尾の4本のスパイクの威力、「第2の脳」説の真相まで最新学説で解説。'
+    },
+    eotriceratops: {
+        title: '【エオトリケラトプス】トリケラトプスを超える史上最大級の角竜！大きさ（全長9m）・実寸比較 | 恐竜図鑑',
+        description: '頭骨だけで約3mに達する史上最大級の角竜エオトリケラトプス（Eotriceratops）を徹底解説！トリケラトプスとの違い、全長9m・体重10tの大きさを人間と1:1実寸比較し、発見の経緯と生態を最新研究に基づき紹介します。'
+    },
+    kronosaurus: {
+        title: '【クロノサウルス】海のティラノサウルス！大きさ（全長10m）・最強の顎を実寸比較で解説 | 古生物図鑑',
+        description: '白亜紀の海を支配した史上最大級の首長竜（プリオサウルス類）クロノサウルスを徹底解説！全長10m・頭骨2.4mの大きさを人間と1:1実寸比較し、強力な噛む力・モササウルスとの違い・最新分類研究まで紹介します。'
+    },
+    anomalocaris: {
+        title: '【アノマロカリス】カンブリア紀最強の捕食者！大きさ（全長1m）・特徴を実寸比較で解説 | 古生物図鑑',
+        description: '約5億年前の海で頂点に君臨したカンブリア紀の怪物アノマロカリスの大きさを人間と比較！全長約1mの体格、1万6,000個以上のレンズを持つ複眼、2本の触手と円形の口の秘密、最新研究による食性説まで詳しく解説。'
+    },
+    australovenator: {
+        title: '【アウストラロヴェナトル】オーストラリア最強の肉食恐竜！大きさ（全長6m）・カギ爪を実寸比較 | 恐竜図鑑',
+        description: '「南のハンター」の異名を持つオーストラリア最大級の肉食恐竜アウストラロヴェナトル（メガラプトル類）を徹底解説！全長6mの俊敏な体格を人間と1:1実寸比較し、巨大な前肢のカギ爪と最新の化石研究を紹介します。'
+    }
+};
+
+const customMeta = CUSTOM_SEO_META[d.id];
+const pageTitle = customMeta
+    ? customMeta.title
+    : `【${nameWithAlias}】大きさ（全長${d.length}）・特徴・人間との実寸比較 | Dino-Portal ${categoryLabel}図鑑`;
 const cleanDesc = d.description ? d.description.replace(/\r?\n/g, ' ').trim() : '';
-const pageDescription = `【${nameWithAlias}（${d.scientificName}）】全長${d.length}・体重${d.weight}。人間（170cm）との実寸サイズ比較スケールを搭載。${cleanDesc}`;
+const pageDescription = customMeta
+    ? customMeta.description
+    : `【${nameWithAlias}（${d.scientificName}）】全長${d.length}・体重${d.weight}。人間（170cm）との1:1実寸サイズ比較スケール搭載。${cleanDesc}`;
 
 // 3. JSON-LD Schema (Taxon, Breadcrumb, Article, FAQ)
 const taxonSchema = {
