@@ -1,12 +1,13 @@
 ---
 id: "japan-new-dinosaurs-2024-2026"
 date: "2026.11.27"
+updatedDate: "2026.12.09"
 category: "fossil"
-title: "【最新】日本で発見された新種恐竜まとめ（2024〜2026年）！ササヤマグノームスからヒプノベナトルまで徹底解説"
-summary: "2024年〜2026年にかけて日本で命名・発表された最新の新種恐竜たちを徹底解剖！丹波篠山の原始的角竜ササヤマグノームス、眠る姿で見つかったトロオドン科ヒプノベナトル、福井のティラノミムスなど、なぜ今日本で新種ラッシュが起きているのか？発掘地・サイズ・学術的意義をわかりやすく解説。"
+title: "【最新】日本で発見された新種恐竜まとめ（2024〜2026年）！ニッポノペルタからササヤマグノームスまで徹底解説"
+summary: "2024年〜2026年にかけて日本で命名・発表された最新の新種恐竜たちを徹底解剖！2026年8月命名の日本初ヨロイ竜ニッポノペルタ、丹波篠山のササヤマグノームス＆ヒプノベナトル、福井のティラノミムスに加え、丹波竜20周年イベントや2027年最新トピックまで網羅します。"
 image: "images/topics/sasayamagnomus-discovery/sasayamagnomus_habitat.webp"
 securityLevel: "LEVEL 2 (SCIENTIFIC REVISION)"
-relatedSpecimens: ["sasayamagnomus","kamuysaurus","fukuiraptor","fukuisaurus","tambatitan","yamatosaurus","tyrannosaurus","triceratops"]
+relatedSpecimens: ["nipponopelta","sasayamagnomus","kamuysaurus","fukuiraptor","fukuisaurus","tambatitan","yamatosaurus","tyrannosaurus","triceratops"]
 faqs:
   - question: "日本で発見された恐竜で一番新しい新種は何ですか？"
     answer: "2024年9月に命名された兵庫県丹波篠山市の小型角竜「ササヤマグノームス・サエキ（Sasayamagnomus saeki）」や、同じく2024年7月に命名された兵庫県丹波市のトロオドン科「ヒプノベナトル・マツバラオラム（Hypnovenator matsubarae）」が代表的です。ともに白亜紀前期の篠山層群から発見されました。"
@@ -50,6 +51,14 @@ faqs:
         </tr>
       </thead>
       <tbody>
+        <tr style="border-bottom: 1px solid rgba(0, 242, 255, 0.15); background: rgba(0, 255, 170, 0.06);">
+          <td style="padding: 10px; font-weight: bold; color: #00ffaa;"><a href="/dictionary/nipponopelta/" style="color: #00ffaa;">ニッポノペルタ</a></td>
+          <td style="padding: 10px; font-family: var(--font-mono); color: #00ffaa; font-weight: bold;">2026年</td>
+          <td style="padding: 10px;">ノドサウルス科（鎧竜類）</td>
+          <td style="padding: 10px; font-family: var(--font-mono);">約5.0m / 約1.5t</td>
+          <td style="padding: 10px;">北海道三笠市<br><span style="font-size: 11px; color: var(--text-dim);">（蝦夷層群 / 約9,000万年前）</span></td>
+          <td style="padding: 10px;">日本初の学名付きヨロイ竜類。2026年8月『Cretaceous Research』で新属新種命名。</td>
+        </tr>
         <tr style="border-bottom: 1px solid rgba(0, 242, 255, 0.1);">
           <td style="padding: 10px; font-weight: bold; color: #fff;"><a href="/dictionary/sasayamagnomus/">ササヤマグノームス</a></td>
           <td style="padding: 10px; font-family: var(--font-mono);">2024年</td>
@@ -246,6 +255,25 @@ faqs:
 <p class="article-paragraph">
   日本全国の恐竜化石発掘スポットや地域別の恐竜一覧は、当サイトのインタラクティブマップ機能<strong>「<a href="/japan-map/">日本恐竜マップ（JAPAN MAP）</a>」</strong>および<strong>「<a href="/japan-dinosaurs/">日本の恐竜完全名鑑</a>」</strong>で詳しく探索できます。ぜひあわせてチェックしてみてください！
 </p>
+
+<h2 class="article-section-title">【2026〜2027年最新ニュース】ニッポノペルタ命名・丹波竜20周年・映画『フクイラプトル』</h2>
+
+<div class="hud-panel" style="margin: 20px 0 30px 0; padding: 20px; border: 1px solid rgba(0, 255, 170, 0.4); background: rgba(0, 255, 170, 0.05); border-radius: 6px;">
+  <ul style="margin: 0; padding-left: 20px; color: #d8edf2; font-size: 13.5px; line-height: 1.85;">
+    <li style="margin-bottom: 10px;">
+      <strong style="color: #00ffaa;">2026年8月・日本初の学名付きヨロイ竜「<a href="/dictionary/nipponopelta/" style="color: #00ffaa;">ニッポノペルタ（Nipponopelta yezoensis）</a>」命名：</strong>
+      北海道三笠市の蝦夷層群から発見された鎧竜化石が、国際学術誌『Cretaceous Research』にて新属新種として正式命名されました。全長約5mの重装甲ボディを持ち、日本の白亜紀生態系における植物食恐竜の多様性を塗り替える歴史的発見です。
+    </li>
+    <li style="margin-bottom: 10px;">
+      <strong style="color: #ffd166;">丹波竜発見20周年・たんば恐竜博物館「大恐竜展（〜2027年2月23日）」：</strong>
+      2006年に兵庫県丹波市で<a href="/dictionary/tambatitan/">タンバティタニス（丹波竜）</a>が発見されてから20周年を迎える節目として、たんば恐竜博物館にて特別展が開催中。ササヤマグノームスやヒプノベナトルを含む篠山層群20年の研究成果を体感できる絶好の機会です。
+    </li>
+    <li>
+      <strong style="color: var(--primary-neon);">2027年公開予定・特撮映画『フクイラプトル』で日本の恐竜がスクリーンへ：</strong>
+      日本の代表的肉食恐竜<a href="/dictionary/fukuiraptor/">フクイラプトル</a>を題材にした特撮映画プロジェクトも2027年公開に向けて進行中。学術研究とエンターテインメントの両輪で、日本の恐竜ブームはさらなる盛り上がりを見せています。
+    </li>
+  </ul>
+</div>
 
 <h2 class="article-section-title">まとめ：これからも続く日本の恐竜新発見</h2>
 <p class="article-paragraph">

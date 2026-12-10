@@ -1,6 +1,7 @@
 ---
 id: "okinawa-nago-dinosaur-spots"
 date: "2026.11.01"
+updatedDate: "2026.12.09"
 category: "museum_goods"
 title: "【沖縄・名護】恐竜好き必見！「DINO恐竜PARK」＆「ナゴパイナップルパーク」子連れ体験記！ベビーカー事情や所要時間を徹底比較"
 summary: "沖縄・名護で恐竜に出会える2大スポット「DINO恐竜PARK やんばる亜熱帯の森」と「ナゴパイナップルパーク」。実際に子連れで両方を巡ったリアルな体験レポート！ベビーカー事情（階段だらけ vs 自動カート）、恐竜の迫力、所要時間、記念撮影の落とし穴まで、事前に知っておくべき攻略ポイントを徹底解説します。"
@@ -16,6 +17,8 @@ faqs:
     answer: "恐竜そのものの迫力や探検感を重視するなら80体以上の恐竜が潜む「DINO恐竜PARK」がおすすめです。一方、ベビーカー利用の乳幼児連れや、乗り物（トレイン・自動カート）・スイーツも楽しみたいファミリーには「ナゴパイナップルパーク」が快適です。"
   - question: "見学の所要時間はどれくらいかかりますか？"
     answer: "DINO恐竜PARKは写真撮影や売店・すべり台を含めて約1時間〜1時間半。ナゴパイナップルパークは乗り物鑑賞と恐竜エリア見学で約1時間（食事・カフェ利用を含むと約2時間）が目安です。両方をハシゴする場合は約3時間〜4時間（半日）を見ておくと無理なく回れます。"
+  - question: "冬休みや雨の日に沖縄で楽しめる屋内恐竜イベントはありますか？"
+    answer: "はい。那覇空港から車で約20分の豊見城市にある「DMMかりゆし水族館」では、2027年2月14日まで特別企画展「恐竜の進化展」が開催されています。完全屋内＆バリアフリーでベビーカーも快適なため、名護エリアの2大スポットと合わせて冬の沖縄・雨天時の立ち寄り先として最適です。"
 ---
 
 <!-- 結論早見クイックアンサー枠 -->
@@ -293,43 +296,36 @@ faqs:
   </div>
 
   <div style="display: flex; flex-direction: column; gap: 14px;">
-    <div style="background: rgba(0, 242, 255, 0.03); padding: 14px; border-radius: 4px; border-left: 3px solid var(--primary-neon);">
-      <h3 style="font-size: 14px; color: #fff; margin: 0 0 6px 0; font-weight: bold;">
-        Q. DINO恐竜PARKとナゴパイナップルパークは同じ日に回れますか？
-      </h3>
-      <p style="font-size: 13px; color: #cfe6eb; margin: 0; line-height: 1.7;">
-        はい、2つの施設は<strong>車でわずか約5分（約2km）の至近距離</strong>に位置しているため、半日で両方ハシゴするのに最適です。午前中にDINO恐竜PARKの森を探検し、お昼前にパイナップルパークへ移動してランチと乗り物を楽しむルートがおすすめです。
-      </p>
-    </div>
-
-    <div style="background: rgba(0, 242, 255, 0.03); padding: 14px; border-radius: 4px; border-left: 3px solid #ff4b4b;">
-      <h3 style="font-size: 14px; color: #fff; margin: 0 0 6px 0; font-weight: bold;">
-        Q. DINO恐竜PARKはベビーカーで回れますか？
-      </h3>
-      <p style="font-size: 13px; color: #cfe6eb; margin: 0; line-height: 1.7;">
-        いいえ、DINO恐竜PARKは原生林の斜面や谷筋を利用したコースのため、<strong>階段や急な段差が多くベビーカーでの通行はできません</strong>。まだ歩けない赤ちゃんや幼児がいる場合は「抱っこ紐」の持参が必須です。一方、隣のナゴパイナップルパークはスロープ完備で自動運転カートもあるためベビーカーのまま快適に楽しめます。
-      </p>
-    </div>
-
-    <div style="background: rgba(0, 242, 255, 0.03); padding: 14px; border-radius: 4px; border-left: 3px solid var(--secondary-neon);">
-      <h3 style="font-size: 14px; color: #fff; margin: 0 0 6px 0; font-weight: bold;">
-        Q. どちらのスポットが小さな子ども・幼児連れにおすすめですか？
-      </h3>
-      <p style="font-size: 13px; color: #cfe6eb; margin: 0; line-height: 1.7;">
-        恐竜そのものの迫力や探検感を重視するなら80体以上の恐竜が潜む<strong>「DINO恐竜PARK」</strong>がおすすめです。一方、ベビーカー利用の乳幼児連れや、乗り物（トレイン・自動カート）・スイーツも楽しみたいファミリーには<strong>「ナゴパイナップルパーク」</strong>が快適です。
-      </p>
-    </div>
-
-    <div style="background: rgba(0, 242, 255, 0.03); padding: 14px; border-radius: 4px; border-left: 3px solid #00ffaa;">
-      <h3 style="font-size: 14px; color: #fff; margin: 0 0 6px 0; font-weight: bold;">
-        Q. 見学の所要時間はどれくらいかかりますか？
-      </h3>
-      <p style="font-size: 13px; color: #cfe6eb; margin: 0; line-height: 1.7;">
-        DINO恐竜PARKは写真撮影や売店・すべり台を含めて<strong>約1時間〜1時間半</strong>。ナゴパイナップルパークは乗り物鑑賞と恐竜エリア見学で<strong>約1時間（食事・カフェ利用を含むと約2時間）</strong>が目安です。両方をハシゴする場合は<strong>約3時間〜4時間（半日）</strong>を見ておくと無理なく回れます。
-      </p>
-    </div>
+  <div style="background: rgba(0, 242, 255, 0.03); padding: 14px; border-radius: 4px; border-left: 3px solid var(--primary-neon);">
+    <h3 style="font-size: 14px; color: #fff; margin: 0 0 6px 0; font-weight: bold;">Q. DINO恐竜PARKとナゴパイナップルパークは同じ日に回れますか？</h3>
+    <p style="font-size: 13px; color: #cfe6eb; margin: 0; line-height: 1.7;">はい、2つの施設は<strong>車でわずか約5分（約2km）の至近距離</strong>に位置しているため、半日で両方ハシゴするのに最適です。午前中にDINO恐竜PARKの森を探検し、お昼前にパイナップルパークへ移動してランチと乗り物を楽しむルートがおすすめです。</p>
+  </div>
+  <div style="background: rgba(0, 242, 255, 0.03); padding: 14px; border-radius: 4px; border-left: 3px solid #ff4b4b;">
+    <h3 style="font-size: 14px; color: #fff; margin: 0 0 6px 0; font-weight: bold;">Q. DINO恐竜PARKはベビーカーで回れますか？</h3>
+    <p style="font-size: 13px; color: #cfe6eb; margin: 0; line-height: 1.7;">いいえ、DINO恐竜PARKは原生林の斜面や谷筋を利用したコースのため、<strong>階段や急な段差が多くベビーカーでの通行はできません</strong>。まだ歩けない赤ちゃんや幼児がいる場合は「抱っこ紐」の持参が必須です。一方、隣のナゴパイナップルパークはスロープ完備で自動運転カートもあるためベビーカーのまま快適に楽しめます。</p>
+  </div>
+  <div style="background: rgba(0, 242, 255, 0.03); padding: 14px; border-radius: 4px; border-left: 3px solid var(--secondary-neon);">
+    <h3 style="font-size: 14px; color: #fff; margin: 0 0 6px 0; font-weight: bold;">Q. どちらのスポットが小さな子ども・幼児連れにおすすめですか？</h3>
+    <p style="font-size: 13px; color: #cfe6eb; margin: 0; line-height: 1.7;">恐竜そのものの迫力や探検感を重視するなら80体以上の恐竜が潜む<strong>「DINO恐竜PARK」</strong>がおすすめです。一方、ベビーカー利用の乳幼児連れや、乗り物（トレイン・自動カート）・スイーツも楽しみたいファミリーには<strong>「ナゴパイナップルパーク」</strong>が快適です。</p>
+  </div>
+  <div style="background: rgba(0, 242, 255, 0.03); padding: 14px; border-radius: 4px; border-left: 3px solid #00ffaa;">
+    <h3 style="font-size: 14px; color: #fff; margin: 0 0 6px 0; font-weight: bold;">Q. 見学の所要時間はどれくらいかかりますか？</h3>
+    <p style="font-size: 13px; color: #cfe6eb; margin: 0; line-height: 1.7;">DINO恐竜PARKは写真撮影や売店・すべり台を含めて<strong>約1時間〜1時間半</strong>。ナゴパイナップルパークは乗り物鑑賞と恐竜エリア見学で<strong>約1時間（食事・カフェ利用を含むと約2時間）</strong>が目安です。両方をハシゴする場合は<strong>約3時間〜4時間（半日）</strong>を見ておくと無理なく回れます。</p>
+  </div>
   </div>
 </section>
+
+<h2 class="article-section-title">【2026〜2027年冬最新】那覇エリアの注目企画展「DMMかりゆし水族館 恐竜の進化展」</h2>
+
+<div class="hud-panel" style="margin: 18px 0 30px 0; padding: 20px; border: 1px solid rgba(0, 242, 255, 0.4); background: rgba(0, 242, 255, 0.05); border-radius: 6px;">
+  <p style="margin: 0 0 12px 0; color: #d8edf2; font-size: 13.5px; line-height: 1.8;">
+    2026年冬〜2027年早春の沖縄旅行を計画中なら、名護市の2大スポットに加えて、那覇空港から車で約20分の豊見城市（イーアス沖縄豊崎内）にある<strong>「DMMかりゆし水族館」の特別企画展『恐竜の進化展（〜2027年2月14日まで開催予定）』</strong>も見逃せません！
+  </p>
+  <ul style="margin: 0; padding-left: 20px; color: #cfe6eb; font-size: 13px; line-height: 1.8;">
+    <li style="margin-bottom: 6px;"><strong>雨の日＆冬場でも完全屋内＆ベビーカー快適：</strong>名護のDINO恐竜PARKは屋外の階段コースですが、DMMかりゆし水族館は完全屋内でスロープ完備。雨天時の代替プランとしても最強です。</li>
+    <li><strong>おすすめ周遊ルート：</strong>到着日または帰国日に空港近くの「DMMかりゆし水族館（恐竜の進化展）」を楽しみ、中日に北部・名護で「DINO恐竜PARK ＆ ナゴパイナップルパーク」を巡れば、沖縄の恐竜スポットを完全制覇できます。</li>
+  </ul>
+</div>
 
 <h2 class="article-section-title">終わりに：どちらも違った魅力があって大満足！</h2>
 

@@ -1208,6 +1208,11 @@ export const DINO_AFFILIATE_MAP: Record<string, AffiliateProduct[]> = {
         PRODUCT_CATALOG.plannosaurusTrex1915,
         PRODUCT_CATALOG.plannosaurusTrex
     ],
+    "dinosaur-reconstruction-history-1915-2026": [
+        PRODUCT_CATALOG.plannosaurusTrex1915,
+        PRODUCT_CATALOG.plannosaurusSpino1915,
+        PRODUCT_CATALOG.plannosaurusTrex
+    ],
     "dinosaurs-evolved-into-birds": [
         PRODUCT_CATALOG.bookNeo,
         PRODUCT_CATALOG.bookMove,

@@ -28,7 +28,11 @@ while ((h2Match = h2Regex.exec(rawBody)) !== null) {
   h2Index += 1;
   const attrs = h2Match[1] || '';
   const idMatch = attrs.match(/\bid=["']([^"']+)["']/i);
-  const cleanText = h2Match[2].replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+  const cleanText = h2Match[2]
+    .replace(/<[^>]+>/g, '')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .replace(/^[0-9０-９]+[\.\．、\)\）]\s*/, '');
   if (cleanText) {
     tocItems.push({
       id: idMatch ? idMatch[1] : `sec-${h2Index}`,

@@ -126,9 +126,10 @@ Googleカレンダー（`kosako20200405@gmail.com`）と完全に同期してい
 - [x] **【特集記事公開①】12月度高需要特集「恐竜の知能ランキング・脳化指数(EQ)の科学」**（予定日: 2026/12/18 ➔ **2026/12/07 前倒し公開完了！**）
   - Googleカレンダー: [イベントリンク](https://www.google.com/calendar/event?eid=ZGtkODB1amwxZmY3c2sybHE1cDI4NTN2bmcga29zYWtvMjAyMDA0MDVAbQ) (ID: `dkd80ujl1ff7sk2lq5p2853vng`)
   - 第2弾「絶滅しなかった恐竜たち：鳥類への進化と生き残りミステリー」も12月中に引き続き執筆・公開予定
-- [ ] **【トレンド・鮮度更新】お出かけ記事2027年情報追記 ＆ 復元史特集**（予定日: 2026/12/22）
+- [x] **【トレンド・鮮度更新】お出かけ記事2027年情報追記 ＆ 復元史特集**（予定日: 2026/12/22 ➔ **2026/12/09 大幅前倒し完遂！**）
   - Googleカレンダー: [イベントリンク](https://www.google.com/calendar/event?eid=azN1dGJsN2RzOTY5aHNpMnUxc2JjYXA0amcga29zYWtvMjAyMDA0MDVAbQ) (ID: `k3utbl7ds969hsi2u1sbcap4jg`)
-  - 福井（リゾナーレ福井等）・沖縄（DMMかりゆし展）・兵庫（丹波竜20周年）の鮮度更新、または「1915年 vs 2026年」恐竜復元史＆最新学説特集の公開
+  - 福井（リゾナーレ福井・冬期3面ダイノシアター・雪道注意）、かつやまディノパーク（冬季休業注意）、沖縄（DMMかりゆし水族館「恐竜の進化展」）、日本新種（ニッポノペルタ追加・丹波竜20周年・映画『フクイラプトル』）の4記事へ2027年最新情報を追記し `updatedDate: "2026.12.09"` 更新完了。
+  - さらに新規特集 `/topics/dinosaur-reconstruction-history-1915-2026/`（1915年 vs 2026年 恐竜復元史＆最新学説特集・専用3:1バナー・プラノサウルス1915直結・`FAQPage` 5問）をAIクオータ消費ゼロで公開完了！
 - [x] **【被リンク資産＆UI】1:1サイズ比較ポスターPDF（案A）公開**（予定日: 2026/12/25 ➔ **2026/12/07 大幅前倒し公開完了！**）
   - Googleカレンダー: [イベントリンク](https://www.google.com/calendar/event?eid=bHVmaGhqZWlvODBsdjhycGM3Z20xb2xwOGMga29zYWtvMjAyMDA0MDVAbQ) (ID: `lufhhjeio80lv8rpc7gm1olp8c`)
   - 無料ダウンロード1:1比較ポスターPDF全3種（人気種8種・超巨大種vs現代生物・日本の恐竜8種）と配布ページ（`/posters/`）・引用コピーボックス・導線接続をAIクオータ消費ゼロで実装完了。クオータ回復後はリアル対決アセット（アマルガサウルス・ケラトサウルス等）を優先追加予定。

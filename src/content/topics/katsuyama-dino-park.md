@@ -1,6 +1,7 @@
 ---
 id: "katsuyama-dino-park"
 date: "2026.08.19"
+updatedDate: "2026.12.09"
 category: "museum_goods"
 title: "恐竜博物館のついでじゃない！子連れ（4歳・2歳）で楽しむ「かつやまディノパーク」混雑状況とベビーカー移動の注意点"
 summary: "福井県立恐竜博物館のすぐ隣にある「かつやまディノパーク」。日曜日に4歳・2歳の子連れで訪れたリアルな体験記。想像以上の恐竜たちのクオリティと大迫力の演出、混雑状況に加え、ベビーカー利用時の激しいアップダウンや服装・荷物の注意点など、事前に知っておくべき攻略ポイントを徹底解説します！"
@@ -16,6 +17,8 @@ faqs:
     answer: "はい、同じ「かつやま恐竜の森」公園敷地内に隣接しており、徒歩数分で移動できるため同日巡回に最適です。午前中に博物館で涼しく骨格標本を見学し、午後にディノパークの森で動く恐竜を体感する、または前泊して前日にディノパークを楽しむプランがおすすめです。"
   - question: "雨の日でも楽しめますか？傘やレインコートは必要ですか？"
     answer: "屋外の森林コースのため、雨天時は傘を差しながらの移動となります。足元が滑りやすくなるほか、ベビーカーの取り回しが難しくなるため、雨の日はレインコート（雨具）を着用し、スニーカー等の滑りにくい靴での来園をおすすめします。"
+  - question: "冬休み（12月〜3月）でも営業していますか？"
+    answer: "いいえ、かつやまディノパークは積雪地域にある屋外施設のため、例年11月下旬〜4月中旬ごろまで冬季休業（雪期クローズ）となります。冬休み期間に勝山を訪れる場合は、隣接する屋内施設「福井県立恐竜博物館」本館・新館（3面ダイノシアター等）を中心に計画するのがおすすめです。"
 ---
 
 <!-- 結論早見クイックアンサー枠 -->
@@ -43,7 +46,8 @@ faqs:
     </div>
   </div>
   <div style="font-size: 12px; color: var(--text-dim); line-height: 1.6; border-top: 1px solid rgba(0, 242, 255, 0.15); padding-top: 8px;">
-    ※森の中に実物大の動く恐竜が潜む大迫力スポット。急勾配の坂道があるため、大人もスニーカー着用が鉄則です。
+    ※森の中に実物大の動く恐竜が潜む大迫力スポット。急勾配の坂道があるため、大人もスニーカー着用が鉄則です。<br />
+    <strong style="color: #ffd166;">【冬季休業に注意】</strong>例年11月下旬〜4月中旬は積雪のため冬季休業となります。冬休みは隣接する屋内施設「福井県立恐竜博物館」を中心に計画してください。
   </div>
 </div>
 
@@ -215,43 +219,39 @@ faqs:
   </div>
 
   <div style="display: flex; flex-direction: column; gap: 14px;">
-    <div style="background: rgba(0, 242, 255, 0.03); padding: 14px; border-radius: 4px; border-left: 3px solid var(--primary-neon);">
-      <h3 style="font-size: 14px; color: #fff; margin: 0 0 6px 0; font-weight: bold;">
-        Q. 見学の所要時間はどれくらいですか？
-      </h3>
-      <p style="font-size: 13px; color: #cfe6eb; margin: 0; line-height: 1.7;">
-        歩いて森を巡る恐竜コース（全長約460m）は、小さな子ども連れで恐竜の写真を撮りながらゆっくり回って<strong>約20〜30分</strong>が目安です。巨大昆虫ツアーやガオガオトレイン（乗り物アトラクション）も合わせて体験する場合は、全体で<strong>約1時間〜1時間半程度</strong>を想定しておくと安心です。
-      </p>
-    </div>
-
-    <div style="background: rgba(0, 242, 255, 0.03); padding: 14px; border-radius: 4px; border-left: 3px solid #ffaa00;">
-      <h3 style="font-size: 14px; color: #fff; margin: 0 0 6px 0; font-weight: bold;">
-        Q. ベビーカーで回ることはできますか？抱っこ紐は必要ですか？
-      </h3>
-      <p style="font-size: 13px; color: #cfe6eb; margin: 0; line-height: 1.7;">
-        園内の通路は舗装されておりスロープもあるためベビーカーの持ち込みは可能ですが、自然の森の傾斜をそのまま生かした設計のため<strong>急な上り坂と下り坂が連続</strong>します。大人の腕や膝に大きな負担がかかるため、歩行が不安定な幼児連れの場合はベビーカーに加えて<strong>「抱っこ紐」の持参を強く推奨</strong>します。
-      </p>
-    </div>
-
-    <div style="background: rgba(0, 242, 255, 0.03); padding: 14px; border-radius: 4px; border-left: 3px solid var(--secondary-neon);">
-      <h3 style="font-size: 14px; color: #fff; margin: 0 0 6px 0; font-weight: bold;">
-        Q. 福井県立恐竜博物館と同じ日にセットで回れますか？
-      </h3>
-      <p style="font-size: 13px; color: #cfe6eb; margin: 0; line-height: 1.7;">
-        はい、同じ「かつやま恐竜の森」公園敷地内に隣接しており、<strong>徒歩数分で移動できるため同日巡回に最適</strong>です。午前中に博物館で涼しく骨格標本を見学し、午後にディノパークの森で動く恐竜を体感する、または前泊して前日にディノパークを楽しむプランがおすすめです。
-      </p>
-    </div>
-
-    <div style="background: rgba(0, 242, 255, 0.03); padding: 14px; border-radius: 4px; border-left: 3px solid #00ffaa;">
-      <h3 style="font-size: 14px; color: #fff; margin: 0 0 6px 0; font-weight: bold;">
-        Q. 雨の日でも楽しめますか？傘やレインコートは必要ですか？
-      </h3>
-      <p style="font-size: 13px; color: #cfe6eb; margin: 0; line-height: 1.7;">
-        屋外の森林コースのため、雨天時は傘を差しながらの移動となります。足元が滑りやすくなるほか、ベビーカーの取り回しが難しくなるため、雨の日は<strong>レインコート（雨具）を着用し、スニーカー等の滑りにくい靴</strong>での来園をおすすめします。
-      </p>
-    </div>
+  <div style="background: rgba(0, 242, 255, 0.03); padding: 14px; border-radius: 4px; border-left: 3px solid var(--primary-neon);">
+    <h3 style="font-size: 14px; color: #fff; margin: 0 0 6px 0; font-weight: bold;">Q. 見学の所要時間はどれくらいですか？</h3>
+    <p style="font-size: 13px; color: #cfe6eb; margin: 0; line-height: 1.7;">歩いて森を巡る恐竜コース（全長約460m）は、小さな子ども連れで恐竜の写真を撮りながらゆっくり回って<strong>約20〜30分</strong>が目安です。巨大昆虫ツアーやガオガオトレイン（乗り物アトラクション）も合わせて体験する場合は、全体で<strong>約1時間〜1時間半程度</strong>を想定しておくと安心です。</p>
+  </div>
+  <div style="background: rgba(0, 242, 255, 0.03); padding: 14px; border-radius: 4px; border-left: 3px solid #ffaa00;">
+    <h3 style="font-size: 14px; color: #fff; margin: 0 0 6px 0; font-weight: bold;">Q. ベビーカーで回ることはできますか？抱っこ紐は必要ですか？</h3>
+    <p style="font-size: 13px; color: #cfe6eb; margin: 0; line-height: 1.7;">園内の通路は舗装されておりスロープもあるためベビーカーの持ち込みは可能ですが、自然の森の傾斜をそのまま生かした設計のため<strong>急な上り坂と下り坂が連続</strong>します。大人の腕や膝に大きな負担がかかるため、歩行が不安定な幼児連れの場合はベビーカーに加えて<strong>「抱っこ紐」の持参を強く推奨</strong>します。</p>
+  </div>
+  <div style="background: rgba(0, 242, 255, 0.03); padding: 14px; border-radius: 4px; border-left: 3px solid var(--secondary-neon);">
+    <h3 style="font-size: 14px; color: #fff; margin: 0 0 6px 0; font-weight: bold;">Q. 福井県立恐竜博物館と同じ日にセットで回れますか？</h3>
+    <p style="font-size: 13px; color: #cfe6eb; margin: 0; line-height: 1.7;">はい、同じ「かつやま恐竜の森」公園敷地内に隣接しており、<strong>徒歩数分で移動できるため同日巡回に最適</strong>です。午前中に博物館で涼しく骨格標本を見学し、午後にディノパークの森で動く恐竜を体感する、または前泊して前日にディノパークを楽しむプランがおすすめです。</p>
+  </div>
+  <div style="background: rgba(0, 242, 255, 0.03); padding: 14px; border-radius: 4px; border-left: 3px solid #00ffaa;">
+    <h3 style="font-size: 14px; color: #fff; margin: 0 0 6px 0; font-weight: bold;">Q. 雨の日でも楽しめますか？傘やレインコートは必要ですか？</h3>
+    <p style="font-size: 13px; color: #cfe6eb; margin: 0; line-height: 1.7;">屋外の森林コースのため、雨天時は傘を差しながらの移動となります。足元が滑りやすくなるほか、ベビーカーの取り回しが難しくなるため、雨の日は<strong>レインコート（雨具）を着用し、スニーカー等の滑りにくい靴</strong>での来園をおすすめします。</p>
+  </div>
   </div>
 </section>
+
+<h2 class="article-section-title">【2027年最新トピック】冬季休業の注意点と春以降の勝山エリア注目情報</h2>
+
+<div class="hud-panel" style="margin: 18px 0 30px 0; padding: 20px; border: 1px solid rgba(255, 209, 102, 0.4); background: rgba(255, 209, 102, 0.05); border-radius: 6px;">
+  <ul style="margin: 0; padding-left: 20px; color: #d8edf2; font-size: 13.5px; line-height: 1.85;">
+    <li style="margin-bottom: 10px;">
+      <strong style="color: #ffd166;">雪期クローズ（冬季休業）と再開シーズン：</strong>
+      かつやまディノパークは積雪のため例年<strong>11月下旬〜4月中旬</strong>は冬季休業となります。春休み後半〜ゴールデンウィーク・夏休みシーズンに合わせて開園するため、最新営業カレンダーを公式サイトで確認のうえ旅行日程を組むのが鉄則です。
+    </li>
+    <li>
+      <strong style="color: #00ffaa;">2027年9月開業予定「リゾナーレ福井」とセットで楽しむ1泊2日プラン：</strong>
+      同じ勝山市エリアに2027年9月開業予定のファミリーリゾート「リゾナーレ福井」が誕生すれば、「1日目にディノパーク＆公園遊び → 宿泊 → 2日目朝イチに福井県立恐竜博物館」という我が家実践済みの最強ルートがさらに快適に楽しめるようになります。
+    </li>
+  </ul>
+</div>
 
 <h2 class="article-section-title">終わりに：恐竜の森の冒険は、想像を超える大満足の旅</h2>
 
