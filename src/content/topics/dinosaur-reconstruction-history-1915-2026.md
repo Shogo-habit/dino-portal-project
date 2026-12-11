@@ -87,12 +87,12 @@ faqs:
   <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; align-items: stretch;">
   <div style="background: #1c150d; border: 1px solid rgba(217, 164, 91, 0.45); border-radius: 6px; padding: 12px; text-align: center; display: flex; flex-direction: column; justify-content: space-between;">
     <div style="font-size: 12px; font-weight: bold; color: #e8bc79; margin-bottom: 8px;">1915年：古典復元（ゴジラ型直立・尾引きずり）</div>
-    <img src="/images/topics/dinosaur-reconstruction-history-1915-2026/trex-1915.webp" alt="1915年当時の古典的な直立姿勢のティラノサウルス復元イラスト" width="800" height="800" loading="lazy" style="width: 100%; max-height: 240px; object-fit: contain; border-radius: 4px; display: block; margin: 0 auto;" />
+    <img src="/images/topics/dinosaur-reconstruction-history-1915-2026/trex-1915.webp" alt="1915年当時の古典的な直立姿勢のティラノサウルス復元イラスト" width="800" height="520" loading="lazy" style="width: 100%; height: auto; border-radius: 4px; display: block; margin: 0 auto;" />
     <div style="font-size: 11.5px; color: #ccb698; margin-top: 8px;">体を起こして尻尾を地面につけた3点支持姿勢</div>
   </div>
   <div style="background: #061524; border: 1px solid rgba(0, 242, 255, 0.45); border-radius: 6px; padding: 12px; text-align: center; display: flex; flex-direction: column; justify-content: space-between;">
     <div style="font-size: 12px; font-weight: bold; color: #00f2ff; margin-bottom: 8px;">2026年：最新復元（軽快な前傾・水平バランス）</div>
-    <img src="/images/cyber/tyrannosaurus_battle.webp" alt="2026年最新学説に基づく水平前傾姿勢のティラノサウルス復元イラスト" width="1024" height="1024" loading="lazy" style="width: 100%; max-height: 240px; object-fit: contain; border-radius: 4px; display: block; margin: 0 auto;" />
+    <img src="/images/topics/dinosaur-reconstruction-history-1915-2026/trex-2026.webp" alt="2026年最新学説に基づく水平前傾姿勢のティラノサウルス復元イラスト" width="800" height="520" loading="lazy" style="width: 100%; height: auto; border-radius: 4px; display: block; margin: 0 auto;" />
     <div style="font-size: 11.5px; color: #a7d4e8; margin-top: 8px;">背骨と尾を水平に保ち、尾でバランスを取って歩行</div>
   </div>
   </div>
@@ -114,12 +114,12 @@ faqs:
   <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; align-items: stretch;">
   <div style="background: #1c150d; border: 1px solid rgba(217, 164, 91, 0.45); border-radius: 6px; padding: 12px; text-align: center; display: flex; flex-direction: column; justify-content: space-between;">
     <div style="font-size: 12px; font-weight: bold; color: #e8bc79; margin-bottom: 8px;">1915年：古典復元（長い脚・丸い帆・細い尾）</div>
-    <img src="/images/topics/dinosaur-reconstruction-history-1915-2026/spinosaurus-1915.webp" alt="1915年当時の古典的な陸上二足歩行型スピノサウルス復元イラスト" width="800" height="800" loading="lazy" style="width: 100%; max-height: 240px; object-fit: contain; border-radius: 4px; display: block; margin: 0 auto;" />
+    <img src="/images/topics/dinosaur-reconstruction-history-1915-2026/spinosaurus-1915.webp" alt="1915年当時の古典的な陸上二足歩行型スピノサウルス復元イラスト" width="800" height="520" loading="lazy" style="width: 100%; height: auto; border-radius: 4px; display: block; margin: 0 auto;" />
     <div style="font-size: 11.5px; color: #ccb698; margin-top: 8px;">一般的な大型肉食恐竜の背中に帆を乗せた姿</div>
   </div>
   <div style="background: #061524; border: 1px solid rgba(0, 242, 255, 0.45); border-radius: 6px; padding: 12px; text-align: center; display: flex; flex-direction: column; justify-content: space-between;">
     <div style="font-size: 12px; font-weight: bold; color: #00f2ff; margin-bottom: 8px;">2026年：最新復元（短後肢・M字帆・オール状ヒレ尾）</div>
-    <img src="/images/cyber/spinosaurus_battle.webp" alt="2026年最新学説に基づく半水生オール状ヒレ尾のスピノサウルス復元イラスト" width="1024" height="1024" loading="lazy" style="width: 100%; max-height: 240px; object-fit: contain; border-radius: 4px; display: block; margin: 0 auto;" />
+    <img src="/images/topics/dinosaur-reconstruction-history-1915-2026/spinosaurus-2026.webp" alt="2026年最新学説に基づく半水生オール状ヒレ尾のスピノサウルス復元イラスト" width="800" height="520" loading="lazy" style="width: 100%; height: auto; border-radius: 4px; display: block; margin: 0 auto;" />
     <div style="font-size: 11.5px; color: #a7d4e8; margin-top: 8px;">2014〜2020年の新標本により半水生ハンターへ大変身</div>
   </div>
   </div>
