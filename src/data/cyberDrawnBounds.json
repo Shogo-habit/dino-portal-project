@@ -2620,5 +2620,167 @@
     "drawnWidth": 824,
     "bottomGap": 283,
     "topGap": 281
+  },
+  "amargasaurus_battle": {
+    "drawnHeight": 400,
+    "drawnWidth": 980,
+    "bottomGap": 312,
+    "topGap": 312
+  },
+  "ceratosaurus_battle": {
+    "drawnHeight": 396,
+    "drawnWidth": 980,
+    "bottomGap": 314,
+    "topGap": 314
+  },
+  "megalosaurus_battle": {
+    "drawnHeight": 428,
+    "drawnWidth": 980,
+    "bottomGap": 298,
+    "topGap": 298
+  },
+  "archaeopteryx_battle": {
+    "drawnHeight": 540,
+    "drawnWidth": 980,
+    "bottomGap": 242,
+    "topGap": 242
+  },
+  "deinonychus_battle": {
+    "drawnHeight": 385,
+    "drawnWidth": 980,
+    "bottomGap": 320,
+    "topGap": 319
+  },
+  "diplodocus_battle": {
+    "drawnHeight": 240,
+    "drawnWidth": 980,
+    "bottomGap": 392,
+    "topGap": 392
+  },
+  "fukuisaurus_battle": {
+    "drawnHeight": 362,
+    "drawnWidth": 980,
+    "bottomGap": 331,
+    "topGap": 331
+  },
+  "supersaurus_battle": {
+    "drawnHeight": 274,
+    "drawnWidth": 980,
+    "bottomGap": 375,
+    "topGap": 375
+  },
+  "utahraptor_battle": {
+    "drawnHeight": 419,
+    "drawnWidth": 980,
+    "bottomGap": 303,
+    "topGap": 302
+  },
+  "deinocheirus_battle": {
+    "drawnHeight": 413,
+    "drawnWidth": 980,
+    "bottomGap": 306,
+    "topGap": 305
+  },
+  "apatosaurus_battle": {
+    "drawnHeight": 329,
+    "drawnWidth": 980,
+    "bottomGap": 348,
+    "topGap": 347
+  },
+  "fukuititan_battle": {
+    "drawnHeight": 454,
+    "drawnWidth": 980,
+    "bottomGap": 285,
+    "topGap": 285
+  },
+  "fukuivenator_battle": {
+    "drawnHeight": 447,
+    "drawnWidth": 980,
+    "bottomGap": 289,
+    "topGap": 288
+  },
+  "kamuysaurus_battle": {
+    "drawnHeight": 366,
+    "drawnWidth": 980,
+    "bottomGap": 329,
+    "topGap": 329
+  },
+  "kentrosaurus_battle": {
+    "drawnHeight": 409,
+    "drawnWidth": 980,
+    "bottomGap": 308,
+    "topGap": 307
+  },
+  "plesiosaurus_battle": {
+    "drawnHeight": 290,
+    "drawnWidth": 980,
+    "bottomGap": 367,
+    "topGap": 367
+  },
+  "coelophysis_battle": {
+    "drawnHeight": 405,
+    "drawnWidth": 980,
+    "bottomGap": 310,
+    "topGap": 309
+  },
+  "compsognathus_battle": {
+    "drawnHeight": 454,
+    "drawnWidth": 980,
+    "bottomGap": 285,
+    "topGap": 285
+  },
+  "gallimimus_battle": {
+    "drawnHeight": 534,
+    "drawnWidth": 980,
+    "bottomGap": 245,
+    "topGap": 245
+  },
+  "oviraptor_battle": {
+    "drawnHeight": 542,
+    "drawnWidth": 980,
+    "bottomGap": 241,
+    "topGap": 241
+  },
+  "suchomimus_battle": {
+    "drawnHeight": 337,
+    "drawnWidth": 980,
+    "bottomGap": 344,
+    "topGap": 343
+  },
+  "tarbosaurus_battle": {
+    "drawnHeight": 442,
+    "drawnWidth": 980,
+    "bottomGap": 291,
+    "topGap": 291
+  },
+  "baryonyx_battle": {
+    "drawnHeight": 329,
+    "drawnWidth": 980,
+    "bottomGap": 348,
+    "topGap": 347
+  },
+  "dimorphodon_battle": {
+    "drawnHeight": 441,
+    "drawnWidth": 980,
+    "bottomGap": 292,
+    "topGap": 291
+  },
+  "edmontosaurus_battle": {
+    "drawnHeight": 333,
+    "drawnWidth": 980,
+    "bottomGap": 346,
+    "topGap": 345
+  },
+  "ichthyosaurus_battle": {
+    "drawnHeight": 343,
+    "drawnWidth": 980,
+    "bottomGap": 341,
+    "topGap": 340
+  },
+  "psittacosaurus_battle": {
+    "drawnHeight": 443,
+    "drawnWidth": 980,
+    "bottomGap": 291,
+    "topGap": 290
   }
 }

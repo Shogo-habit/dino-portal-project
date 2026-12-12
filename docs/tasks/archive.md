@@ -8,16 +8,55 @@
 
 > **画像生成クオータ配分方針（2026/12/07 確定）**: 図鑑アーカイブ400種達成を受け、当面は画像生成クオータを**サイズ比較シミュレータのリアル対決版アセット拡充および高付加価値ビジュアル制作へ優先配分**する（新種恐竜の発見・有名恐竜の登録漏れは随時追加）。
 
-- [ ] **【リアル対決モード最優先追加候補】アマルガサウルス ＆ ケラトサウルスのリアル対決アセット制作・実装**
-  - [ ] **アマルガサウルス (`amargasaurus_battle.webp`)**:
+- [x] **【リアル対決モード拡充バッチ第4弾（50種突破・計51種達成）】ディモルフォドン・プシッタコサウルス・バリオニクス・エドモントサウルス・イクチオサウルス（5種）** (2026/12/13 完了)
+  - [x] **ディモルフォドン (`dimorphodon_battle.webp`)**（翼開長1.4m / `contentHeightPx: 420`, `bottomGap: 292`, `drawnHeightPx: 441`）
+  - [x] **プシッタコサウルス (`psittacosaurus_battle.webp`)**（全長2.0m / `contentHeightPx: 392`, `bottomGap: 291`, `drawnHeightPx: 443` / 尾の剛毛間ポケット除去済み）
+  - [x] **バリオニクス (`baryonyx_battle.webp`)**（全長9.5m / `contentHeightPx: 309`, `bottomGap: 348`, `drawnHeightPx: 329`）
+  - [x] **エドモントサウルス (`edmontosaurus_battle.webp`)**（全長12.0m / `contentHeightPx: 474`, `bottomGap: 346`, `drawnHeightPx: 333`）
+  - [x] **イクチオサウルス (`ichthyosaurus_battle.webp`)**（全長3.3m / `contentHeightPx: 445`, `bottomGap: 341`, `drawnHeightPx: 343`）
+  - [x] `size-comparison.astro`（`BATTLE_ASSETS` ＆ `BONE_CALIBRATED_ASSETS` ＆ 1タップ対決プリセット `🐊 バリオニクス vs スコミムス 🌊`）登録、`cyberDrawnBounds.json` 同期・全476ページビルド検証完了。
+
+- [x] **【リアル対決モード拡充バッチ第3弾】オヴィラプトル・コンプソグナトゥス・コエロフィシス・ガリミムス・スコミムス・タルボサウルス（6種）** (2026/12/12 完了)
+  - [x] **オヴィラプトル (`oviraptor_battle.webp`)**（全長2.0m / `contentHeightPx: 735`, `bottomGap: 241`, `drawnHeightPx: 542` / 両脚間・爪間ポケット除去済み）
+  - [x] **コンプソグナトゥス (`compsognathus_battle.webp`)**（全長1.0m / `contentHeightPx: 549`, `bottomGap: 285`, `drawnHeightPx: 454`）
+  - [x] **コエロフィシス (`coelophysis_battle.webp`)**（全長3.0m / `contentHeightPx: 477`, `bottomGap: 324`, `drawnHeightPx: 377`）
+  - [x] **ガリミムス (`gallimimus_battle.webp`)**（全長7.0m / `contentHeightPx: 490`, `bottomGap: 245`, `drawnHeightPx: 534`）
+  - [x] **スコミムス (`suchomimus_battle.webp`)**（全長11.0m / `contentHeightPx: 330`, `bottomGap: 344`, `drawnHeightPx: 337`）
+  - [x] **タルボサウルス (`tarbosaurus_battle.webp`)**（全長11.0m / `contentHeightPx: 339`, `bottomGap: 291`, `drawnHeightPx: 442`）
+  - [x] `size-comparison.astro`（`BATTLE_ASSETS` ＆ `BONE_CALIBRATED_ASSETS` ＆ 1タップ対決プリセット `👑 タルボサウルス vs デイノケイルス 🦆`）登録、`cyberDrawnBounds.json` 同期・全476ページビルド検証完了。
+
+- [x] **【リアル対決モード拡充バッチ第2弾】ケントロサウルス・アパトサウルス・プレシオサウルス・フクイベナトル・カムイサウルス・フクイティタン（6種）** (2026/12/11 完了)
+  - [x] **ケントロサウルス (`kentrosaurus_battle.webp`)**（全長4.5m / `contentHeightPx: 436`, `bottomGap: 311`, `drawnHeightPx: 403`）
+  - [x] **アパトサウルス (`apatosaurus_battle.webp`)**（全長23.0m / `contentHeightPx: 341`, `bottomGap: 348`, `drawnHeightPx: 329`）
+  - [x] **プレシオサウルス (`plesiosaurus_battle.webp`)**（全長3.5m / `contentHeightPx: 476`, `bottomGap: 367`, `drawnHeightPx: 290`）
+  - [x] **フクイベナトル (`fukuivenator_battle.webp`)**（全長2.5m / `contentHeightPx: 392`, `bottomGap: 289`, `drawnHeightPx: 447` / 爪間ポケット除去済み）
+  - [x] **カムイサウルス (`kamuysaurus_battle.webp`)**（全長8.0m / `contentHeightPx: 368`, `bottomGap: 329`, `drawnHeightPx: 366`）
+  - [x] **フクイティタン (`fukuititan_battle.webp`)**（全長10.0m / `contentHeightPx: 392`, `bottomGap: 285`, `drawnHeightPx: 454`）
+  - [x] `size-comparison.astro`（`BATTLE_ASSETS` ＆ `BONE_CALIBRATED_ASSETS` ＆ 1タップ対決プリセット `🇯🇵 カムイサウルス vs フクイティタン 🦕`）登録、`cyberDrawnBounds.json` 同期・全476ページビルド検証完了。
+
+- [x] **【リアル対決モード拡充バッチ】アーケオプテリクス・フクイサウルス・デイノニクス・ディプロドクス・スーパーサウルス・ユタラプトル（6種）** (2026/12/11 完了)
+  - [x] **アーケオプテリクス (`archaeopteryx_battle.webp`)**（全長0.5m / `contentHeightPx: 980`, `bottomGap: 242`, `drawnHeightPx: 540`）
+  - [x] **フクイサウルス (`fukuisaurus_battle.webp`)**（全長4.7m / `contentHeightPx: 473`, `bottomGap: 331`, `drawnHeightPx: 362`）
+  - [x] **デイノニクス (`deinonychus_battle.webp`)**（全長3.4m / `contentHeightPx: 404`, `bottomGap: 320`, `drawnHeightPx: 385` / 爪間内部ポケット除去済み）
+  - [x] **ディプロドクス (`diplodocus_battle.webp`)**（全長27.0m / `contentHeightPx: 163`, `bottomGap: 392`, `drawnHeightPx: 240`）
+  - [x] **スーパーサウルス (`supersaurus_battle.webp`)**（全長39.0m / `contentHeightPx: 163`, `bottomGap: 375`, `drawnHeightPx: 274`）
+  - [x] **ユタラプトル (`utahraptor_battle.webp`)**（全長7.0m / `contentHeightPx: 364`, `bottomGap: 303`, `drawnHeightPx: 419` / 爪間内部ポケット除去済み）
+  - [x] `size-comparison.astro`（`BATTLE_ASSETS` ＆ `BONE_CALIBRATED_ASSETS` ＆ 1タップ対決プリセット `🇯🇵 フクイラプトル vs フクイサウルス 🌿` / `🦅 ユタラプトル vs デイノニクス 🪶`）登録、`cyberDrawnBounds.json` 同期・全476ページビルド検証完了。
+- [x] **【リアル対決モード追加】デイノケイルス (`deinocheirus_battle.webp`) のリアル対決アセット制作・実装** (2026/12/11 完了)
+  - 特徴: 2014年『Nature』全身復元に基づく白亜紀末期モンゴル・ネメグト層の巨獣（全長11.0m・全高4.5m、背中のコブ帆、長さ2.4mの巨大鉤爪前肢、アヒル状クチバシ、尾の羽毛扇）。
+  - 実装内容: フォトリアルCG側面プロファイル（右向き）を生成し、4ch完全背景透過（Alpha=0、白残り0px・爪間ポケット除去済み）、1024x1024正方形化、自動接地スキャン・実寸1:1キャリブレーション（`contentHeightPx: 401`, `bottomGap: 306`, `drawnHeightPx: 413`）を完了。`size-comparison.astro`（`BATTLE_ASSETS` ＆ `BONE_CALIBRATED_ASSETS`）、1タップ対決プリセット（`🦆 デイノケイルス vs テリジノサウルス 🪓`）、および `cyberDrawnBounds.json` へ登録・全476ページビルド検証完了。
+
+- [x] **【リアル対決モード最優先追加候補】アマルガサウルス ＆ ケラトサウルスのリアル対決アセット制作・実装** (2026/12/10 完了)
+  - [x] **アマルガサウルス (`amargasaurus_battle.webp`)**:
     - 特徴: 首から背中にかけて伸びる2列の長大な神経棘（トゲ/帆）が極めて特徴的な南米・白亜紀前期の小型竜脚類（全長約9-10m）。
-    - リアル対決の魅力: 現代動物や人間、大型肉食恐竜と対峙した際に、首のトゲを扇状に広げた独特の威嚇シルエットが際立つドリームマッチを実現可能。
-    - 実装要件: 4ch完全背景透過（Alpha=0）、AIマーク消去、1:1正方形化、自動接地スキャンおよび実寸比率計算（`contentHeightPx`, `bottomGap`）、トゲ立ち高さを考慮した `drawnHeightPx` 設定。
-  - [ ] **ケラトサウルス (`ceratosaurus_battle.webp`)**:
+    - 実装内容: フォトリアルCG側面プロファイル（右向き・首の2列スパイク間をヒレ／帆状の皮膜で繋いだ復元）を生成し、4ch完全背景透過（Alpha=0、白残り0px）、1024x1024正方形化、自動接地スキャン・実寸1:1キャリブレーション（`contentHeightPx: 294`, `bottomGap: 312`, `drawnHeightPx: 400`）を完了。`size-comparison.astro`（`BATTLE_ASSETS` ＆ `BONE_CALIBRATED_ASSETS`）および `cyberDrawnBounds.json` へ登録済み。
+  - [x] **ケラトサウルス (`ceratosaurus_battle.webp`)**:
     - 特徴: 鼻先の鋭い角、眼窩上の角状突起、背中正中線の皮骨板、長い牙を持つジュラ紀後期の代表的肉食恐竜（全長約6-7m）。
-    - リアル対決の魅力: 同時代・同地域に生息した宿敵「アロサウルス vs ケラトサウルス」や「ステゴサウルス vs ケラトサウルス」のジュラ紀対決プリセットの拡充。
-    - 実装要件: 4ch完全背景透過（Alpha=0）、AIマーク消去、1:1正方形化、自動接地スキャンおよび実寸比率計算（`contentHeightPx`, `bottomGap`, `drawnHeightPx`）。
-  - [ ] `size-comparison.astro` への登録（`BATTLE_ASSETS`）、実寸1:1同期、宿命の対決プリセット（例: アロサウルス vs ケラトサウルス）追加。
+    - 実装内容: フォトリアルCG側面プロファイル（右向き・鼻角・眼窩上突起・背部皮骨板・4本指前肢・開口咆哮）を生成し、4ch完全背景透過（Alpha=0、白残り0px）、1024x1024正方形化、自動接地スキャン・実寸1:1キャリブレーション（`contentHeightPx: 359`, `bottomGap: 314`, `drawnHeightPx: 396`）を完了。
+  - [x] `size-comparison.astro` への登録（`BATTLE_ASSETS` ＆ `BONE_CALIBRATED_ASSETS`）、実寸1:1同期、宿命の対決プリセット（`⚔️ アロサウルス vs ケラトサウルス 🦏`）追加、および `cyberDrawnBounds.json` 同期・全476ページビルド検証完了。
+- [x] **【リアル対決モード追加】メガロサウルス (`megalosaurus_battle.webp`) のリアル対決アセット制作・実装** (2026/12/11 完了)
+  - 特徴: 1824年に世界で最初に正式命名されたジュラ紀中期の大型肉食恐竜（全長9.0m、頑強な胸郭・3本指カギ爪・鋸歯状の牙）。
+  - 実装内容: フォトリアルCG側面プロファイル（右向き咆哮ポーズ）を生成し、4ch完全背景透過（Alpha=0、白残り0px）、1024x1024正方形化、自動接地スキャン・実寸1:1キャリブレーション（`contentHeightPx: 327`, `bottomGap: 298`, `drawnHeightPx: 428`）を完了。`size-comparison.astro`（`BATTLE_ASSETS` ＆ `BONE_CALIBRATED_ASSETS`）、宿命の対決プリセット（`🏛️ メガロサウルス vs イグアノドン 👍`）、および `cyberDrawnBounds.json` へ登録・全476ページビルド検証完了。
 
 ---
 

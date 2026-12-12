@@ -289,6 +289,30 @@ const schema = {
                         <button type="button" class="preset-btn matchup-btn" data-dino-id="futabasaurus" data-vs-id="mosasaurus">
                             🌊 フタバサウルス vs モササウルス 🦈
                         </button>
+                        <button type="button" class="preset-btn matchup-btn" data-dino-id="allosaurus" data-vs-id="ceratosaurus">
+                            ⚔️ アロサウルス vs ケラトサウルス 🦏
+                        </button>
+                        <button type="button" class="preset-btn matchup-btn" data-dino-id="megalosaurus" data-vs-id="iguanodon">
+                            🏛️ メガロサウルス vs イグアノドン 👍
+                        </button>
+                        <button type="button" class="preset-btn matchup-btn" data-dino-id="fukuiraptor" data-vs-id="fukuisaurus">
+                            🇯🇵 フクイラプトル vs フクイサウルス 🌿
+                        </button>
+                        <button type="button" class="preset-btn matchup-btn" data-dino-id="utahraptor" data-vs-id="deinonychus">
+                            🦅 ユタラプトル vs デイノニクス 🪶
+                        </button>
+                        <button type="button" class="preset-btn matchup-btn" data-dino-id="deinocheirus" data-vs-id="therizinosaurus">
+                            🦆 デイノケイルス vs テリジノサウルス 🪓
+                        </button>
+                        <button type="button" class="preset-btn matchup-btn" data-dino-id="kamuysaurus" data-vs-id="fukuititan">
+                            🇯🇵 カムイサウルス vs フクイティタン 🦕
+                        </button>
+                        <button type="button" class="preset-btn matchup-btn" data-dino-id="tarbosaurus" data-vs-id="deinocheirus">
+                            👑 タルボサウルス vs デイノケイルス 🦆
+                        </button>
+                        <button type="button" class="preset-btn matchup-btn" data-dino-id="baryonyx" data-vs-id="suchomimus">
+                            🐊 バリオニクス vs スコミムス 🌊
+                        </button>
                     </div>
                 </div>
 
@@ -432,7 +456,34 @@ const schema = {
             isisaurus: { contentHeightPx: 239, bottomGap: 206, drawnHeightPx: 618 },
             epachthosaurus: { contentHeightPx: 258, bottomGap: 336, drawnHeightPx: 349 },
             notocolossus: { contentHeightPx: 299, bottomGap: 375, drawnHeightPx: 274 },
-            agustinia: { contentHeightPx: 228, bottomGap: 324, drawnHeightPx: 397 }
+            agustinia: { contentHeightPx: 228, bottomGap: 324, drawnHeightPx: 397 },
+            amargasaurus: { contentHeightPx: 293, bottomGap: 194, drawnHeightPx: 582 },
+            ceratosaurus: { contentHeightPx: 355, bottomGap: 225, drawnHeightPx: 575 },
+            megalosaurus: { contentHeightPx: 328, bottomGap: 269, drawnHeightPx: 397 },
+            archaeopteryx: { contentHeightPx: 938, bottomGap: 170, drawnHeightPx: 696 },
+            fukuisaurus: { contentHeightPx: 471, bottomGap: 261, drawnHeightPx: 472 },
+            deinonychus: { contentHeightPx: 384, bottomGap: 284, drawnHeightPx: 382 },
+            diplodocus: { contentHeightPx: 162, bottomGap: 389, drawnHeightPx: 242 },
+            supersaurus: { contentHeightPx: 165, bottomGap: 403, drawnHeightPx: 213 },
+            utahraptor: { contentHeightPx: 363, bottomGap: 318, drawnHeightPx: 369 },
+            deinocheirus: { contentHeightPx: 402, bottomGap: 278, drawnHeightPx: 469 },
+            kentrosaurus: { contentHeightPx: 432, bottomGap: 239, drawnHeightPx: 517 },
+            apatosaurus: { contentHeightPx: 317, bottomGap: 171, drawnHeightPx: 701 },
+            plesiosaurus: { contentHeightPx: 456, bottomGap: 258, drawnHeightPx: 533 },
+            fukuivenator: { contentHeightPx: 388, bottomGap: 226, drawnHeightPx: 580 },
+            kamuysaurus: { contentHeightPx: 362, bottomGap: 309, drawnHeightPx: 395 },
+            fukuititan: { contentHeightPx: 388, bottomGap: 274, drawnHeightPx: 488 },
+            oviraptor: { contentHeightPx: 700, bottomGap: 153, drawnHeightPx: 742 },
+            compsognathus: { contentHeightPx: 528, bottomGap: 232, drawnHeightPx: 524 },
+            coelophysis: { contentHeightPx: 479, bottomGap: 251, drawnHeightPx: 469 },
+            gallimimus: { contentHeightPx: 462, bottomGap: 276, drawnHeightPx: 471 },
+            suchomimus: { contentHeightPx: 329, bottomGap: 290, drawnHeightPx: 431 },
+            tarbosaurus: { contentHeightPx: 332, bottomGap: 268, drawnHeightPx: 435 },
+            dimorphodon: { contentHeightPx: 396, bottomGap: 66, drawnHeightPx: 901 },
+            psittacosaurus: { contentHeightPx: 389, bottomGap: 258, drawnHeightPx: 488 },
+            baryonyx: { contentHeightPx: 295, bottomGap: 317, drawnHeightPx: 390 },
+            edmontosaurus: { contentHeightPx: 470, bottomGap: 262, drawnHeightPx: 469 },
+            ichthyosaurus: { contentHeightPx: 432, bottomGap: 279, drawnHeightPx: 446 }
         };
 
         // Battle Assets Registry (Calibrated for strict length & posture proportion)
@@ -585,6 +636,195 @@ const schema = {
                 contentHeightPx: 406,
                 bottomGap: 401,
                 drawnHeightPx: 223
+            },
+            amargasaurus: {
+                image: '/images/cyber/amargasaurus_battle.webp',
+                // Dicraeosaurid sauropod with double row of tall neck spines, realHeight 3.0m, Length 10.0m (3.0 * 980 / 10.0 = 294px)
+                contentHeightPx: 294,
+                bottomGap: 312,
+                drawnHeightPx: 400
+            },
+            ceratosaurus: {
+                image: '/images/cyber/ceratosaurus_battle.webp',
+                // Late Jurassic horned theropod, realHeight 2.2m, Length 6.0m (2.2 * 980 / 6.0 = 359px)
+                contentHeightPx: 359,
+                bottomGap: 314,
+                drawnHeightPx: 396
+            },
+            megalosaurus: {
+                image: '/images/cyber/megalosaurus_battle.webp',
+                // First named dinosaur (1824), Middle Jurassic apex theropod, realHeight 3.0m, Length 9.0m (3.0 * 980 / 9.0 = 327px)
+                contentHeightPx: 327,
+                bottomGap: 298,
+                drawnHeightPx: 428
+            },
+            archaeopteryx: {
+                image: '/images/cyber/archaeopteryx_battle.webp',
+                // Iconic feathered Urvogel, realHeight 0.5m, Length 0.5m (0.5 * 980 / 0.5 = 980px)
+                contentHeightPx: 980,
+                bottomGap: 242,
+                drawnHeightPx: 540
+            },
+            fukuisaurus: {
+                image: '/images/cyber/fukuisaurus_battle.webp',
+                // Japanese iguanodontian ornithopod, realHeight 2.27m, Length 4.7m (2.27 * 980 / 4.7 = 473px)
+                contentHeightPx: 473,
+                bottomGap: 331,
+                drawnHeightPx: 362
+            },
+            deinonychus: {
+                image: '/images/cyber/deinonychus_battle.webp',
+                // Feathered dromaeosaurid with sickle claws, realHeight 1.4m, Length 3.4m (1.4 * 980 / 3.4 = 404px)
+                contentHeightPx: 404,
+                bottomGap: 320,
+                drawnHeightPx: 385
+            },
+            diplodocus: {
+                image: '/images/cyber/diplodocus_battle.webp',
+                // Ultra-long whip-tailed sauropod, realHeight 4.5m, Length 27.0m (4.5 * 980 / 27.0 = 163px)
+                contentHeightPx: 163,
+                bottomGap: 392,
+                drawnHeightPx: 240
+            },
+            supersaurus: {
+                image: '/images/cyber/supersaurus_battle.webp',
+                // World's longest dinosaur candidate, realHeight 6.5m, Length 39.0m (6.5 * 980 / 39.0 = 163px)
+                contentHeightPx: 163,
+                bottomGap: 375,
+                drawnHeightPx: 274
+            },
+            utahraptor: {
+                image: '/images/cyber/utahraptor_battle.webp',
+                // Largest known dromaeosaurid, heavy-boned feathered apex raptor, realHeight 2.6m, Length 7.0m (2.6 * 980 / 7.0 = 364px)
+                contentHeightPx: 364,
+                bottomGap: 303,
+                drawnHeightPx: 419
+            },
+            deinocheirus: {
+                image: '/images/cyber/deinocheirus_battle.webp',
+                // Giant humped duck-billed ornithomimosaur with 2.4m clawed arms, realHeight 4.5m, Length 11.0m (4.5 * 980 / 11.0 = 401px)
+                contentHeightPx: 401,
+                bottomGap: 306,
+                drawnHeightPx: 413
+            },
+            kentrosaurus: {
+                image: '/images/cyber/kentrosaurus_battle.webp',
+                // African stegosaur with sharp plates, shoulder & tail spikes, realHeight 2.0m, Length 4.5m (2.0 * 980 / 4.5 = 436px)
+                contentHeightPx: 436,
+                bottomGap: 308,
+                drawnHeightPx: 409
+            },
+            apatosaurus: {
+                image: '/images/cyber/apatosaurus_battle.webp',
+                // Heavy-built bull-necked diplodocid sauropod, realHeight 8.0m, Length 23.0m (8.0 * 980 / 23.0 = 341px)
+                contentHeightPx: 341,
+                bottomGap: 348,
+                drawnHeightPx: 329
+            },
+            plesiosaurus: {
+                image: '/images/cyber/plesiosaurus_battle.webp',
+                // Classic Early Jurassic long-necked marine reptile (smooth tapering tail), realHeight 1.7m, Length 3.5m (1.7 * 980 / 3.5 = 476px)
+                contentHeightPx: 476,
+                bottomGap: 367,
+                drawnHeightPx: 291
+            },
+            fukuivenator: {
+                image: '/images/cyber/fukuivenator_battle.webp',
+                // Japanese feathered basal coelurosaur, realHeight 1.0m, Length 2.5m (1.0 * 980 / 2.5 = 392px)
+                contentHeightPx: 392,
+                bottomGap: 289,
+                drawnHeightPx: 447
+            },
+            kamuysaurus: {
+                image: '/images/cyber/kamuysaurus_battle.webp',
+                // Mukawa-ryu, Japan's largest complete hadrosaurid, realHeight 3.0m, Length 8.0m (3.0 * 980 / 8.0 = 368px)
+                contentHeightPx: 368,
+                bottomGap: 329,
+                drawnHeightPx: 366
+            },
+            fukuititan: {
+                image: '/images/cyber/fukuititan_battle.webp',
+                // Japanese titanosauriform sauropod, realHeight 4.0m, Length 10.0m (4.0 * 980 / 10.0 = 392px)
+                contentHeightPx: 392,
+                bottomGap: 285,
+                drawnHeightPx: 454
+            },
+            oviraptor: {
+                image: '/images/cyber/oviraptor_battle.webp',
+                // Crested feathered oviraptorid, realHeight 1.5m, Length 2.0m (1.5 * 980 / 2.0 = 735px)
+                contentHeightPx: 735,
+                bottomGap: 241,
+                drawnHeightPx: 542
+            },
+            compsognathus: {
+                image: '/images/cyber/compsognathus_battle.webp',
+                // Tiny agile Late Jurassic theropod, realHeight 0.56m, Length 1.0m (0.56 * 980 / 1.0 = 549px)
+                contentHeightPx: 549,
+                bottomGap: 286,
+                drawnHeightPx: 452
+            },
+            coelophysis: {
+                image: '/images/cyber/coelophysis_battle.webp',
+                // Slender Late Triassic early theropod (long S-curved neck), realHeight 1.46m, Length 3.0m (1.46 * 980 / 3.0 = 477px)
+                contentHeightPx: 477,
+                bottomGap: 310,
+                drawnHeightPx: 405
+            },
+            gallimimus: {
+                image: '/images/cyber/gallimimus_battle.webp',
+                // Giant ostrich-like ornithomimid, realHeight 3.5m, Length 7.0m (3.5 * 980 / 7.0 = 490px)
+                contentHeightPx: 490,
+                bottomGap: 245,
+                drawnHeightPx: 534
+            },
+            suchomimus: {
+                image: '/images/cyber/suchomimus_battle.webp',
+                // Crocodile-snouted spinosaurid with low sail & giant thumb claw, realHeight 3.7m, Length 11.0m (3.7 * 980 / 11.0 = 330px)
+                contentHeightPx: 330,
+                bottomGap: 344,
+                drawnHeightPx: 337
+            },
+            tarbosaurus: {
+                image: '/images/cyber/tarbosaurus_battle.webp',
+                // Asian apex tyrannosaurid, realHeight 3.8m, Length 11.0m (3.8 * 980 / 11.0 = 339px)
+                contentHeightPx: 339,
+                bottomGap: 291,
+                drawnHeightPx: 442
+            },
+            dimorphodon: {
+                image: '/images/cyber/dimorphodon_battle.webp',
+                // Puffin-skulled Early Jurassic long-tailed pterosaur, realHeight 0.6m, Length 1.4m (0.6 * 980 / 1.4 = 420px)
+                contentHeightPx: 420,
+                bottomGap: 292,
+                drawnHeightPx: 441
+            },
+            psittacosaurus: {
+                image: '/images/cyber/psittacosaurus_battle.webp',
+                // Basal ceratopsian with Senckenberg countershading & tail bristles, realHeight 0.8m, Length 2.0m (0.8 * 980 / 2.0 = 392px)
+                contentHeightPx: 392,
+                bottomGap: 291,
+                drawnHeightPx: 443
+            },
+            baryonyx: {
+                image: '/images/cyber/baryonyx_battle.webp',
+                // Sail-less European spinosaurid with Heavy Claw, realHeight 3.0m, Length 9.5m (3.0 * 980 / 9.5 = 309px)
+                contentHeightPx: 309,
+                bottomGap: 348,
+                drawnHeightPx: 329
+            },
+            edmontosaurus: {
+                image: '/images/cyber/edmontosaurus_battle.webp',
+                // Giant North American hadrosaurid with fleshy head comb, realHeight 5.8m, Length 12.0m (5.8 * 980 / 12.0 = 474px)
+                contentHeightPx: 474,
+                bottomGap: 346,
+                drawnHeightPx: 333
+            },
+            ichthyosaurus: {
+                image: '/images/cyber/ichthyosaurus_battle.webp',
+                // Dolphin-like Early Jurassic marine reptile, realHeight 1.5m, Length 3.3m (1.5 * 980 / 3.3 = 445px)
+                contentHeightPx: 445,
+                bottomGap: 341,
+                drawnHeightPx: 343
             },
             human: {
                 image: '/images/cyber/dino_papa_real.webp',
