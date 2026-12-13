@@ -313,6 +313,9 @@ const schema = {
                         <button type="button" class="preset-btn matchup-btn" data-dino-id="baryonyx" data-vs-id="suchomimus">
                             🐊 バリオニクス vs スコミムス 🌊
                         </button>
+                        <button type="button" class="preset-btn matchup-btn" data-dino-id="bajadasaurus" data-vs-id="amargasaurus">
+                            🦕 バジャダサウルス vs アマルガサウルス ⚡
+                        </button>
                     </div>
                 </div>
 
@@ -483,7 +486,8 @@ const schema = {
             psittacosaurus: { contentHeightPx: 389, bottomGap: 258, drawnHeightPx: 488 },
             baryonyx: { contentHeightPx: 295, bottomGap: 317, drawnHeightPx: 390 },
             edmontosaurus: { contentHeightPx: 470, bottomGap: 262, drawnHeightPx: 469 },
-            ichthyosaurus: { contentHeightPx: 432, bottomGap: 279, drawnHeightPx: 446 }
+            ichthyosaurus: { contentHeightPx: 432, bottomGap: 279, drawnHeightPx: 446 },
+            bajadasaurus: { contentHeightPx: 292, bottomGap: 168, drawnHeightPx: 647 }
         };
 
         // Battle Assets Registry (Calibrated for strict length & posture proportion)
@@ -825,6 +829,13 @@ const schema = {
                 contentHeightPx: 445,
                 bottomGap: 341,
                 drawnHeightPx: 343
+            },
+            bajadasaurus: {
+                image: '/images/cyber/bajadasaurus_battle.webp',
+                // Forward-curving double-row neck-spined dicraeosaurid sauropod, realHeight 3.5m, Length 10.0m (3.5 * 980 / 10.0 = 343px)
+                contentHeightPx: 343,
+                bottomGap: 297,
+                drawnHeightPx: 431
             },
             human: {
                 image: '/images/cyber/dino_papa_real.webp',

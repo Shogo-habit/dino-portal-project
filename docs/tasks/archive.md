@@ -15,6 +15,9 @@
   - [x] **エドモントサウルス (`edmontosaurus_battle.webp`)**（全長12.0m / `contentHeightPx: 474`, `bottomGap: 346`, `drawnHeightPx: 333`）
   - [x] **イクチオサウルス (`ichthyosaurus_battle.webp`)**（全長3.3m / `contentHeightPx: 445`, `bottomGap: 341`, `drawnHeightPx: 343`）
   - [x] `size-comparison.astro`（`BATTLE_ASSETS` ＆ `BONE_CALIBRATED_ASSETS` ＆ 1タップ対決プリセット `🐊 バリオニクス vs スコミムス 🌊`）登録、`cyberDrawnBounds.json` 同期・全476ページビルド検証完了。
+- [x] **【リアル対決モード追加】バジャダサウルス (`bajadasaurus_battle.webp`) のリアル対決アセット制作・実装** (2026/12/13 完了)
+  - 特徴: 既存イラスト（`public/images/bajadasaurus.webp`）をリファレンスに、首から前上方へ大きくしなる2列の剥き出し角質スパイクと水平な鞭状尾を備えたフォトリアルCG側面プロファイルを生成（全長10.0m・全高3.5m）。
+  - 実装内容: 4ch完全背景透過（Alpha=0、白残り0px・棘間ポケット除去済み）、1024x1024正方形化、自動接地スキャン・実寸1:1キャリブレーション（`contentHeightPx: 343`, `bottomGap: 297`, `drawnHeightPx: 431`）を完了。`size-comparison.astro`（`BATTLE_ASSETS` ＆ `BONE_CALIBRATED_ASSETS`）、1タップ対決プリセット（`🦕 バジャダサウルス vs アマルガサウルス ⚡`）、および `cyberDrawnBounds.json` へ登録・全476ページビルド検証完了。
 
 - [x] **【リアル対決モード拡充バッチ第3弾】オヴィラプトル・コンプソグナトゥス・コエロフィシス・ガリミムス・スコミムス・タルボサウルス（6種）** (2026/12/12 完了)
   - [x] **オヴィラプトル (`oviraptor_battle.webp`)**（全長2.0m / `contentHeightPx: 735`, `bottomGap: 241`, `drawnHeightPx: 542` / 両脚間・爪間ポケット除去済み）

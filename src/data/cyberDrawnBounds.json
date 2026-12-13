@@ -2782,5 +2782,11 @@
     "drawnWidth": 980,
     "bottomGap": 291,
     "topGap": 290
+  },
+  "bajadasaurus_battle": {
+    "drawnHeight": 431,
+    "drawnWidth": 980,
+    "bottomGap": 297,
+    "topGap": 296
   }
 }
