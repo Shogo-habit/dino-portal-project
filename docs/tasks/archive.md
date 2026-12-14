@@ -8,6 +8,12 @@
 
 > **画像生成クオータ配分方針（2026/12/07 確定）**: 図鑑アーカイブ400種達成を受け、当面は画像生成クオータを**サイズ比較シミュレータのリアル対決版アセット拡充および高付加価値ビジュアル制作へ優先配分**する（新種恐竜の発見・有名恐竜の登録漏れは随時追加）。
 
+- [x] **【リアル対決モード拡充バッチ第5弾】カルカロドントサウルス・オウラノサウルス・ランベオサウルス（3種）** (2026/12/14 完了)
+  - [x] **カルカロドントサウルス (`carcharodontosaurus_battle.webp`)**（全長13.0m / `contentHeightPx: 302`, `bottomGap: 329`, `drawnHeightPx: 367` / 大型肉食恐竜クイックプリセット完全コンプリート）
+  - [x] **オウラノサウルス (`ouranosaurus_battle.webp`)**（全長7.0m / `contentHeightPx: 420`, `bottomGap: 293`, `drawnHeightPx: 438`）
+  - [x] **ランベオサウルス (`lambeosaurus_battle.webp`)**（全長9.0m / `contentHeightPx: 436`, `bottomGap: 302`, `drawnHeightPx: 421`）
+  - [x] `size-comparison.astro`（`BATTLE_ASSETS` ＆ `BONE_CALIBRATED_ASSETS` ＆ 1タップ対決プリセット `🦈 カルカロドントサウルス vs スピノサウルス 🌊`）登録、`cyberDrawnBounds.json` 同期・全476ページビルド検証完了。
+
 - [x] **【リアル対決モード拡充バッチ第4弾（50種突破・計51種達成）】ディモルフォドン・プシッタコサウルス・バリオニクス・エドモントサウルス・イクチオサウルス（5種）** (2026/12/13 完了)
   - [x] **ディモルフォドン (`dimorphodon_battle.webp`)**（翼開長1.4m / `contentHeightPx: 420`, `bottomGap: 292`, `drawnHeightPx: 441`）
   - [x] **プシッタコサウルス (`psittacosaurus_battle.webp`)**（全長2.0m / `contentHeightPx: 392`, `bottomGap: 291`, `drawnHeightPx: 443` / 尾の剛毛間ポケット除去済み）

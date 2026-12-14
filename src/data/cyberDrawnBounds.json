@@ -2800,5 +2800,23 @@
     "drawnWidth": 980,
     "bottomGap": 324,
     "topGap": 325
+  },
+  "carcharodontosaurus_battle": {
+    "drawnHeight": 364,
+    "drawnWidth": 980,
+    "bottomGap": 330,
+    "topGap": 330
+  },
+  "lambeosaurus_battle": {
+    "drawnHeight": 421,
+    "drawnWidth": 980,
+    "bottomGap": 302,
+    "topGap": 301
+  },
+  "ouranosaurus_battle": {
+    "drawnHeight": 438,
+    "drawnWidth": 980,
+    "bottomGap": 293,
+    "topGap": 293
   }
 }

@@ -316,6 +316,9 @@ const schema = {
                         <button type="button" class="preset-btn matchup-btn" data-dino-id="bajadasaurus" data-vs-id="amargasaurus">
                             🦕 バジャダサウルス vs アマルガサウルス ⚡
                         </button>
+                        <button type="button" class="preset-btn matchup-btn" data-dino-id="carcharodontosaurus" data-vs-id="spinosaurus">
+                            🦈 カルカロドントサウルス vs スピノサウルス 🌊
+                        </button>
                     </div>
                 </div>
 
@@ -487,7 +490,10 @@ const schema = {
             baryonyx: { contentHeightPx: 295, bottomGap: 317, drawnHeightPx: 390 },
             edmontosaurus: { contentHeightPx: 470, bottomGap: 262, drawnHeightPx: 469 },
             ichthyosaurus: { contentHeightPx: 432, bottomGap: 279, drawnHeightPx: 446 },
-            bajadasaurus: { contentHeightPx: 292, bottomGap: 168, drawnHeightPx: 647 }
+            bajadasaurus: { contentHeightPx: 292, bottomGap: 168, drawnHeightPx: 647 },
+            carcharodontosaurus: { contentHeightPx: 305, bottomGap: 318, drawnHeightPx: 326 },
+            ouranosaurus: { contentHeightPx: 423, bottomGap: 296, drawnHeightPx: 417 },
+            lambeosaurus: { contentHeightPx: 435, bottomGap: 87, drawnHeightPx: 840 }
         };
 
         // Battle Assets Registry (Calibrated for strict length & posture proportion)
@@ -836,6 +842,27 @@ const schema = {
                 contentHeightPx: 343,
                 bottomGap: 297,
                 drawnHeightPx: 431
+            },
+            carcharodontosaurus: {
+                image: '/images/cyber/carcharodontosaurus_battle.webp',
+                // North African shark-toothed giant theropod, realHeight 4.0m, Length 13.0m (4.0 * 980 / 13.0 = 302px)
+                contentHeightPx: 302,
+                bottomGap: 330,
+                drawnHeightPx: 364
+            },
+            ouranosaurus: {
+                image: '/images/cyber/ouranosaurus_battle.webp',
+                // Early Cretaceous African sail-backed iguanodontian, realHeight 3.0m, Length 7.0m (3.0 * 980 / 7.0 = 420px)
+                contentHeightPx: 420,
+                bottomGap: 293,
+                drawnHeightPx: 438
+            },
+            lambeosaurus: {
+                image: '/images/cyber/lambeosaurus_battle.webp',
+                // Hatchet-crested Late Cretaceous hadrosaurid, realHeight 4.0m, Length 9.0m (4.0 * 980 / 9.0 = 436px)
+                contentHeightPx: 436,
+                bottomGap: 302,
+                drawnHeightPx: 421
             },
             human: {
                 image: '/images/cyber/dino_papa_real.webp',
