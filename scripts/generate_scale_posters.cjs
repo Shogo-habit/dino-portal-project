@@ -40,18 +40,22 @@ async function prepareRealAsset(filePath, flipX = false) {
   if (flipX) img = img.flop();
   const { data, info } = await img.raw().toBuffer({ resolveWithObject: true });
 
-  let minX = info.width, maxX = 0, minY = info.height, maxY = 0;
+  // 左右（顔・尾先）は2px以上、上下（接地ライン）は3px以上を実体として抽出（細い頭部や尾先を絶対に削らない）
+  const rowCounts = new Int32Array(info.height);
+  const colCounts = new Int32Array(info.width);
   for (let y = 0; y < info.height; y++) {
     for (let x = 0; x < info.width; x++) {
-      const a = data[(y * info.width + x) * 4 + 3];
-      if (a > 24) {
-        if (x < minX) minX = x;
-        if (x > maxX) maxX = x;
-        if (y < minY) minY = y;
-        if (y > maxY) maxY = y;
+      if (data[(y * info.width + x) * 4 + 3] > 32) {
+        rowCounts[y]++;
+        colCounts[x]++;
       }
     }
   }
+  let minY = 0, maxY = info.height - 1, minX = 0, maxX = info.width - 1;
+  while (minY < info.height && rowCounts[minY] < 3) minY++;
+  while (maxY > minY && rowCounts[maxY] < 3) maxY--;
+  while (minX < info.width && colCounts[minX] < 2) minX++;
+  while (maxX > minX && colCounts[maxX] < 2) maxX--;
   const cropW = Math.max(1, maxX - minX + 1);
   const cropH = Math.max(1, maxY - minY + 1);
 
@@ -242,15 +246,6 @@ async function renderPoster(config) {
           fill="${subColor}" font-family="Menlo, 'Hiragino Sans', sans-serif">${esc(item.spec)}</text>
       `);
 
-      if (!item.isReference && drawW >= 110) {
-        const brY = Math.max(gridTopY + 6, top - 12);
-        labelSvgParts.push(`
-          <line x1="${left}" y1="${brY}" x2="${left + drawW}" y2="${brY}" stroke="${accentColor}" stroke-width="2" stroke-dasharray="4 3"/>
-          <line x1="${left}" y1="${brY - 5}" x2="${left}" y2="${brY + 5}" stroke="${accentColor}" stroke-width="2"/>
-          <line x1="${left + drawW}" y1="${brY - 5}" x2="${left + drawW}" y2="${brY + 5}" stroke="${accentColor}" stroke-width="2"/>
-        `);
-      }
-
       cursorX += Math.max(drawW, item.minSlotW || 130) + itemGapPx;
     }
   }
@@ -336,7 +331,7 @@ async function main() {
           gridStepM: 5,
           itemGapPx: 36,
           items: [
-            { id: 'human', file: 'human_real.webp', label: '人間', spec: '身長 1.7m', meters: 1.7, scaleBy: 'height', isReference: true, minSlotW: 72, flipX: true },
+            { id: 'human', file: 'dino_papa_real.webp', label: 'DINOパパ', spec: '身長 1.7m', meters: 1.7, scaleBy: 'height', isReference: true, minSlotW: 72, flipX: true },
             { id: 'brachiosaurus', file: 'brachiosaurus_battle.webp', label: 'ブラキオサウルス', spec: '全長 25.0m', meters: 25.0, flipX: true },
             { id: 'mosasaurus', file: 'mosasaurus_battle.webp', label: 'モササウルス', spec: '全長 17.0m', meters: 17.0, flipX: true },
             { id: 'spinosaurus', file: 'spinosaurus_battle.webp', label: 'スピノサウルス', spec: '全長 15.0m', meters: 15.0, flipX: true },
@@ -349,7 +344,7 @@ async function main() {
           gridStepM: 2,
           itemGapPx: 50,
           items: [
-            { id: 'human', file: 'human_real.webp', label: '人間', spec: '身長 1.7m', meters: 1.7, scaleBy: 'height', isReference: true, minSlotW: 90, flipX: true },
+            { id: 'human', file: 'dino_papa_real.webp', label: 'DINOパパ', spec: '身長 1.7m', meters: 1.7, scaleBy: 'height', isReference: true, minSlotW: 90, flipX: true },
             { id: 'triceratops', file: 'triceratops_battle.webp', label: 'トリケラトプス', spec: '全長 9.0m', meters: 9.0, flipX: true },
             { id: 'stegosaurus', file: 'stegosaurus_battle.webp', label: 'ステゴサウルス', spec: '全長 9.0m', meters: 9.0, flipX: true },
             { id: 'ankylosaurus', file: 'ankylosaurus_battle.webp', label: 'アンキロサウルス', spec: '全長 7.0m', meters: 7.0, flipX: true },
@@ -358,14 +353,75 @@ async function main() {
         },
       ],
     },
+    {
+      slug: 'giant-dinosaurs-vs-modern-poster',
+      badge: '無料ダウンロード教材 第2弾（リアル復元版）',
+      title: '超巨大恐竜 vs 現代の巨大生物 1:1 実寸比較ポスター',
+      subtitle: '世界最長級スーパーサウルス（39m）・アルゼンチノサウルス（35m）とシロナガスクジラ（30m）・ゾウ・乗用車を比較',
+      accentColor: '#0f9d7a',
+      rows: [
+        {
+          rowTitle: '上段：地球史上最大の超巨大竜脚類（縮尺：1m = 32px）',
+          pxPerMeter: 32,
+          gridStepM: 5,
+          itemGapPx: 52,
+          items: [
+            { id: 'human', file: 'dino_papa_real.webp', label: 'DINOパパ', spec: '身長 1.7m', meters: 1.7, scaleBy: 'height', isReference: true, minSlotW: 72, flipX: true },
+            { id: 'supersaurus', file: 'supersaurus_battle.webp', label: 'スーパーサウルス', spec: '全長 39.0m（世界最長級）', meters: 39.0, flipX: true },
+            { id: 'argentinosaurus', file: 'argentinosaurus_battle.webp', label: 'アルゼンチノサウルス', spec: '全長 35.0m（史上最大級）', meters: 35.0, flipX: true },
+          ],
+        },
+        {
+          rowTitle: '下段：現代の王者たち＆肉食王者との比較（縮尺：1m = 44px）',
+          pxPerMeter: 44,
+          gridStepM: 5,
+          itemGapPx: 44,
+          items: [
+            { id: 'human', file: 'dino_papa_real.webp', label: 'DINOパパ', spec: '身長 1.7m', meters: 1.7, scaleBy: 'height', isReference: true, minSlotW: 70, flipX: true },
+            { id: 'car', file: 'car_real.webp', label: '乗用車', spec: '全長 4.5m', meters: 4.5, isReference: true, flipX: false },
+            { id: 'elephant', file: 'elephant_real.webp', label: 'アフリカゾウ', spec: '体高 3.2m', meters: 3.2, scaleBy: 'height', isReference: true, minSlotW: 190, flipX: false },
+            { id: 'tyrannosaurus', file: 'tyrannosaurus_battle.webp', label: 'ティラノサウルス', spec: '全長 12.0m', meters: 12.0, flipX: true },
+            { id: 'whale', file: 'whale_real.webp', label: 'シロナガスクジラ', spec: '全長 30.0m（現生最大）', meters: 30.0, isReference: true, flipX: false },
+          ],
+        },
+      ],
+    },
+    {
+      slug: 'japan-dinosaurs-scale-poster',
+      badge: '無料ダウンロード教材 第3弾（リアル復元版）',
+      title: '日本の恐竜・古生物 1:1 実寸サイズ比較ポスター',
+      subtitle: '兵庫・福井・北海道・福島で発見された日本を代表する8種と人間（1.7m）を同一縮尺・フルカラーで完全比較',
+      accentColor: '#d97706',
+      rows: [
+        {
+          rowTitle: '上段：日本の大型恐竜＆首長竜（縮尺：1m = 56px）',
+          pxPerMeter: 56,
+          gridStepM: 2,
+          itemGapPx: 42,
+          items: [
+            { id: 'human', file: 'dino_papa_real.webp', label: 'DINOパパ', spec: '身長 1.7m', meters: 1.7, scaleBy: 'height', isReference: true, minSlotW: 78, flipX: true },
+            { id: 'tambatitan', file: 'tambatitan_battle.webp', label: 'タンバティタニス', spec: '全長 15.0m（兵庫県）', meters: 15.0, flipX: true },
+            { id: 'fukuititan', file: 'fukuititan_battle.webp', label: 'フクイティタン', spec: '全長 10.0m（福井県）', meters: 10.0, flipX: true },
+            { id: 'kamuysaurus', file: 'kamuysaurus_battle.webp', label: 'カムイサウルス', spec: '全長 8.0m（北海道）', meters: 8.0, flipX: true },
+            { id: 'futabasaurus', file: 'futabasaurus_battle.webp', label: 'フタバサウルス', spec: '全長 7.0m（福島県）', meters: 7.0, flipX: true },
+          ],
+        },
+        {
+          rowTitle: '下段：福井の代表種＆2026年新種ヨロイ竜（縮尺：1m = 132px）',
+          pxPerMeter: 132,
+          gridStepM: 1,
+          itemGapPx: 54,
+          items: [
+            { id: 'human', file: 'dino_papa_real.webp', label: 'DINOパパ', spec: '身長 1.7m', meters: 1.7, scaleBy: 'height', isReference: true, minSlotW: 100, flipX: true },
+            { id: 'nipponopelta', file: 'nipponopelta_battle.webp', label: 'ニッポノペルタ', spec: '全長 5.0m（北海道・2026年命名）', meters: 5.0, flipX: true },
+            { id: 'fukuisaurus', file: 'fukuisaurus_battle.webp', label: 'フクイサウルス', spec: '全長 4.7m（福井県）', meters: 4.7, flipX: true },
+            { id: 'fukuiraptor', file: 'fukuiraptor_battle.webp', label: 'フクイラプトル', spec: '全長 4.2m（福井県）', meters: 4.2, flipX: true },
+            { id: 'fukuivenator', file: 'fukuivenator_battle.webp', label: 'フクイベナトル', spec: '全長 2.5m（福井県）', meters: 2.5, flipX: true },
+          ],
+        },
+      ],
+    },
   ];
-
-  // 旧骨格版の第2弾・第3弾ファイルが残っていればクリーンアップ
-  for (const oldSlug of ['giant-dinosaurs-vs-modern-poster', 'japan-dinosaurs-scale-poster']) {
-    for (const p of [path.join(OUT_PDF_DIR, `${oldSlug}.pdf`), path.join(OUT_IMG_DIR, `${oldSlug}.webp`)]) {
-      if (fs.existsSync(p)) fs.unlinkSync(p);
-    }
-  }
 
   for (const poster of posters) {
     await renderPoster(poster);

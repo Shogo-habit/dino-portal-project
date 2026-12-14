@@ -18,14 +18,14 @@ interface PosterItem {
 const POSTERS: PosterItem[] = [
   {
     id: 'popular-dinosaurs',
-    badge: '第1弾・リアル復元版（公開中）',
+    badge: '第1弾・人気スター集合（リアル復元版）',
     title: '人気恐竜・古生物 1:1 実寸サイズ比較ポスター',
     subtitle: 'ティラノサウルス・スピノサウルス・ブラキオサウルスなど人気8種と人間（1.7m）を同一縮尺・フルカラーで比較',
     description:
       '子どもから大人まで圧倒的人気を誇る8種の古生物を、迫力のリアル復元イラスト（全頭左向き統一）で上段・下段に精密配置。1m方眼グリッドと身長1.7mの人間を基準に、図鑑の数字だけでは分かりにくい「本当の大きさ」をひと目で体感できます。',
-    pdfUrl: '/downloads/posters/popular-dinosaurs-scale-poster.pdf',
-    previewUrl: '/images/posters/popular-dinosaurs-scale-poster.webp',
-    sizeLabel: 'PDF（約786KB / A4・A3横印刷対応）',
+    pdfUrl: '/downloads/posters/popular-dinosaurs-scale-poster.pdf?v=20261214',
+    previewUrl: '/images/posters/popular-dinosaurs-scale-poster.webp?v=20261214',
+    sizeLabel: 'PDF（約733KB / A4・A3横印刷対応）',
     accent: '#00f2ff',
     species: [
       { id: 'brachiosaurus', name: 'ブラキオサウルス', length: '25.0m' },
@@ -38,18 +38,44 @@ const POSTERS: PosterItem[] = [
       { id: 'velociraptor', name: 'ヴェロキラプトル', length: '2.0m' },
     ],
   },
-];
-
-const UPCOMING_POSTERS = [
   {
-    badge: '第2弾・近日公開予定',
+    id: 'giant-vs-modern',
+    badge: '第2弾・史上最大級バトル（リアル復元版）',
     title: '超巨大恐竜 vs 現代の巨大生物 1:1 実寸比較ポスター',
-    desc: 'パタゴティタン（37m）・アルゼンチノサウルス（35m）とシロナガスクジラ（30m）・アフリカゾウをリアル復元画像で比較する特別編を制作中です。',
+    subtitle: '世界最長級スーパーサウルス（39m）・アルゼンチノサウルス（35m）とシロナガスクジラ（30m）・ゾウ・乗用車を比較',
+    description:
+      '「恐竜とクジラ、どっちが大きい？」「ゾウや乗用車とティラノサウルスはどれくらい違う？」という疑問に一発で答える特別編ポスター。地球史上最大級の竜脚類と現代最大の動物シロナガスクジラ・アフリカゾウ・乗用車・人間を厳密な同一スケールで並べています。',
+    pdfUrl: '/downloads/posters/giant-dinosaurs-vs-modern-poster.pdf?v=20261214b',
+    previewUrl: '/images/posters/giant-dinosaurs-vs-modern-poster.webp?v=20261214b',
+    sizeLabel: 'PDF（約656KB / A4・A3横印刷対応）',
+    accent: '#00ffaa',
+    species: [
+      { id: 'supersaurus', name: 'スーパーサウルス', length: '39.0m' },
+      { id: 'argentinosaurus', name: 'アルゼンチノサウルス', length: '35.0m' },
+      { id: 'tyrannosaurus', name: 'ティラノサウルス', length: '12.0m' },
+    ],
   },
   {
-    badge: '第3弾・近日公開予定',
+    id: 'japan-dinosaurs',
+    badge: '第3弾・日本の恐竜8種完全版（リアル復元版）',
     title: '日本の恐竜・古生物 1:1 実寸サイズ比較ポスター',
-    desc: 'タンバティタニス・カムイサウルス・フクイラプトル・フタバサウルスなど日本を代表する8種のリアル復元版ポスターを制作中です。',
+    subtitle: '兵庫・福井・北海道・福島で発見された日本を代表する8種と人間（1.7m）を同一縮尺・フルカラーで完全比較',
+    description:
+      '日本列島から発見された大型竜脚類タンバティタニス（15m）・フクイティタン（10m）、北海道のカムイサウルス（8m）、2026年命名の日本初ヨロイ竜ニッポノペルタ（5m）、福井の代表種（フクイサウルス・フクイラプトル・フクイベナトル）とフタバサウルスまで完全網羅。自由研究や博物館見学の予習に最適です。',
+    pdfUrl: '/downloads/posters/japan-dinosaurs-scale-poster.pdf?v=20261214',
+    previewUrl: '/images/posters/japan-dinosaurs-scale-poster.webp?v=20261214',
+    sizeLabel: 'PDF（約720KB / A4・A3横印刷対応）',
+    accent: '#ffd166',
+    species: [
+      { id: 'tambatitan', name: 'タンバティタニス', length: '15.0m' },
+      { id: 'fukuititan', name: 'フクイティタン', length: '10.0m' },
+      { id: 'kamuysaurus', name: 'カムイサウルス', length: '8.0m' },
+      { id: 'futabasaurus', name: 'フタバサウルス', length: '7.0m' },
+      { id: 'nipponopelta', name: 'ニッポノペルタ', length: '5.0m' },
+      { id: 'fukuisaurus', name: 'フクイサウルス', length: '4.7m' },
+      { id: 'fukuiraptor', name: 'フクイラプトル', length: '4.2m' },
+      { id: 'fukuivenator', name: 'フクイベナトル', length: '2.5m' },
+    ],
   },
 ];
 
@@ -149,9 +175,16 @@ const schemaList = [
       </div>
       <h1 class="hero-title">恐竜・古生物 1:1 実寸サイズ比較ポスター（無料PDF）</h1>
       <p class="hero-lead">
-        当ポータルの最新古生物学データと迫力のリアル復元イラストをそのまま印刷用図版にした、<strong>無料ダウンロード教材</strong>です。
+        当ポータルの最新古生物学データと迫力のリアル復元イラストをそのまま印刷用図版にした、<strong>全3枚セットの無料ダウンロード教材</strong>です。
         子ども部屋への掲示、夏休み・冬休みの自由研究、学校の授業・図書館展示にぜひご活用ください。
       </p>
+      <div class="hero-quick-links">
+        {POSTERS.map((p) => (
+          <a href={`#${p.id}`} class="quick-jump-btn" style={`border-color: ${p.accent}55;`}>
+            <span style={`color: ${p.accent};`}>▼</span> {p.badge}
+          </a>
+        ))}
+      </div>
     </header>
 
     <!-- ポスター一覧 -->
@@ -213,20 +246,6 @@ const schemaList = [
           </div>
         </div>
       ))}
-    </section>
-
-    <!-- 今後公開予定シリーズ -->
-    <section class="print-guide hud-panel" aria-label="今後公開予定のポスターシリーズ">
-      <h2 class="section-heading">今後公開予定のポスターシリーズ（リアル復元版制作中）</h2>
-      <div class="guide-grid">
-        {UPCOMING_POSTERS.map((up) => (
-          <div class="guide-box">
-            <div style="font-size: 11.5px; font-weight: bold; color: #ffd166; margin-bottom: 6px;">{up.badge}</div>
-            <h3 style="margin-bottom: 8px;">{up.title}</h3>
-            <p style="margin: 0; font-size: 13px; line-height: 1.7; color: #cfe6eb;">{up.desc}</p>
-          </div>
-        ))}
-      </div>
     </section>
 
     <!-- 印刷のコツ＆利用ガイド -->

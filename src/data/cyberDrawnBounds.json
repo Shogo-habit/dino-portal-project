@@ -300,10 +300,10 @@
     "topGap": 337
   },
   "car_real": {
-    "drawnHeight": 388,
+    "drawnHeight": 373,
     "drawnWidth": 980,
-    "bottomGap": 318,
-    "topGap": 318
+    "bottomGap": 325,
+    "topGap": 326
   },
   "car_side": {
     "drawnHeight": 316,
@@ -642,10 +642,10 @@
     "topGap": 388
   },
   "elephant_real": {
-    "drawnHeight": 596,
-    "drawnWidth": 900,
-    "bottomGap": 214,
-    "topGap": 214
+    "drawnHeight": 817,
+    "drawnWidth": 980,
+    "bottomGap": 103,
+    "topGap": 104
   },
   "elephant_side": {
     "drawnHeight": 616,
@@ -2316,10 +2316,10 @@
     "topGap": 159
   },
   "whale_real": {
-    "drawnHeight": 210,
-    "drawnWidth": 980,
-    "bottomGap": 407,
-    "topGap": 407
+    "drawnHeight": 196,
+    "drawnWidth": 922,
+    "bottomGap": 405,
+    "topGap": 423
   },
   "whale_side": {
     "drawnHeight": 239,
@@ -2788,5 +2788,17 @@
     "drawnWidth": 980,
     "bottomGap": 297,
     "topGap": 296
+  },
+  "nipponopelta_battle": {
+    "drawnHeight": 352,
+    "drawnWidth": 980,
+    "bottomGap": 336,
+    "topGap": 336
+  },
+  "tambatitan_battle": {
+    "drawnHeight": 375,
+    "drawnWidth": 980,
+    "bottomGap": 324,
+    "topGap": 325
   }
 }
