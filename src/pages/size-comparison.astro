@@ -197,6 +197,44 @@ const schema = {
             </div>
         </div>
 
+        <!-- VIRAL ACTION BAR: CUSTOM HEIGHT + CARD IMAGE EXPORT + STUDIO MODE -->
+        <div class="hud-panel viral-action-bar" id="viral-action-bar">
+            <div class="viral-height-group">
+                <div class="viral-label">📏 自分の身長と1:1比較（子ども・大人）</div>
+                <div class="viral-height-controls">
+                    <div class="height-presets">
+                        <button type="button" class="height-chip" data-height-cm="100">幼児 100cm</button>
+                        <button type="button" class="height-chip" data-height-cm="125">小学生 125cm</button>
+                        <button type="button" class="height-chip active" data-height-cm="170">大人 170cm</button>
+                    </div>
+                    <div class="height-input-wrap">
+                        <input type="range" id="custom-height-range" min="50" max="220" step="1" value="170" aria-label="身長スライダー" />
+                        <input type="number" id="custom-height-input" min="50" max="220" step="1" value="170" aria-label="身長入力（cm）" />
+                        <span class="height-unit">cm</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="viral-export-group">
+                <div class="viral-label">📸 1枚比較カードを保存・シェア</div>
+                <div class="viral-export-btns">
+                    <button type="button" class="viral-btn btn-export-land" id="btn-export-landscape">横長カード保存</button>
+                    <button type="button" class="viral-btn btn-export-port" id="btn-export-portrait">縦長カード保存</button>
+                    <button type="button" class="viral-btn btn-share-card" id="btn-share-card">シェア</button>
+                    <button type="button" class="viral-btn btn-studio-mode" id="btn-toggle-studio" title="ショート動画録画用の9:16縦型モードへ切替">🎬 撮影モード</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- STUDIO MODE FLOATING CONTROLS -->
+        <div class="studio-controls-bar" id="studio-controls-bar">
+            <button type="button" class="studio-btn" id="studio-btn-mode">💀↔⚡ 骨格/リアル切替</button>
+            <button type="button" class="studio-btn studio-btn-accent" id="studio-btn-demo">▶ 自動デモ再生</button>
+            <button type="button" class="studio-btn" id="studio-btn-hide">👁 バーを隠す</button>
+            <button type="button" class="studio-btn studio-btn-exit" id="studio-btn-exit">✕ 終了</button>
+        </div>
+        <button type="button" class="studio-restore-btn" id="studio-restore-btn">⚙ 操作バー表示</button>
+
         <!-- HUB NAVIGATION: ACTIVE SPECIMEN SMART CARD -->
         <div class="hud-panel specimen-card-hud" id="active-specimen-card">
             <div class="hud-corner top-left"></div>
@@ -319,6 +357,9 @@ const schema = {
                         <button type="button" class="preset-btn matchup-btn" data-dino-id="carcharodontosaurus" data-vs-id="spinosaurus">
                             🦈 カルカロドントサウルス vs スピノサウルス 🌊
                         </button>
+                        <button type="button" class="preset-btn matchup-btn" data-dino-id="bruhathkayosaurus" data-vs-id="argentinosaurus">
+                            👑 ブルハトカヨサウルス vs アルゼンチノサウルス 🦕
+                        </button>
                     </div>
                 </div>
 
@@ -431,6 +472,9 @@ const schema = {
 
         // Mode: 'bone' (cyber skeleton) or 'battle' (photorealistic threat battle)
         let currentMode: 'bone' | 'battle' = 'bone';
+        let customHumanHeightM = 1.70;
+        let isCustomHeightActive = false;
+        let viralControlsBound = false;
 
         // 骨格モード時の公式全長（realLength）整合用キャリブレーション（骨格⇔リアル切替でサイズ差0%を実現）
         const BONE_CALIBRATED_ASSETS: Record<string, { contentHeightPx: number; bottomGap: number; drawnHeightPx?: number }> = {
@@ -493,7 +537,10 @@ const schema = {
             bajadasaurus: { contentHeightPx: 292, bottomGap: 168, drawnHeightPx: 647 },
             carcharodontosaurus: { contentHeightPx: 305, bottomGap: 318, drawnHeightPx: 326 },
             ouranosaurus: { contentHeightPx: 423, bottomGap: 296, drawnHeightPx: 417 },
-            lambeosaurus: { contentHeightPx: 435, bottomGap: 87, drawnHeightPx: 840 }
+            lambeosaurus: { contentHeightPx: 435, bottomGap: 87, drawnHeightPx: 840 },
+            mamenchisaurus: { contentHeightPx: 690, bottomGap: 168, drawnHeightPx: 680 },
+            dreadnoughtus: { contentHeightPx: 308, bottomGap: 375, drawnHeightPx: 274 },
+            bruhathkayosaurus: { contentHeightPx: 283, bottomGap: 369, drawnHeightPx: 284 }
         };
 
         // Battle Assets Registry (Calibrated for strict length & posture proportion)
@@ -864,6 +911,27 @@ const schema = {
                 bottomGap: 302,
                 drawnHeightPx: 421
             },
+            mamenchisaurus: {
+                image: '/images/cyber/mamenchisaurus_battle.webp',
+                // Asia's legendary ultra-long-necked sauropod (1:1 skeleton-matched 15.3m tall), realHeight 15.5m, Length 22.0m (15.5 * 980 / 22.0 = 690px)
+                contentHeightPx: 690,
+                bottomGap: 172,
+                drawnHeightPx: 680
+            },
+            dreadnoughtus: {
+                image: '/images/cyber/dreadnoughtus_battle.webp',
+                // Heavy-built Patagonian super-titanosaur, realHeight 9.0m, Length 26.0m (9.0 * 980 / 26.0 = 339px)
+                contentHeightPx: 339,
+                bottomGap: 292,
+                drawnHeightPx: 440
+            },
+            bruhathkayosaurus: {
+                image: '/images/cyber/bruhathkayosaurus_battle.webp',
+                // Colossal Indian mega-titanosaur, realHeight 11.0m, Length 38.0m (11.0 * 980 / 38.0 = 284px)
+                contentHeightPx: 284,
+                bottomGap: 315,
+                drawnHeightPx: 395
+            },
             human: {
                 image: '/images/cyber/dino_papa_real.webp',
                 // Photorealistic DINO Papa (1.7m) for real battle mode
@@ -1124,14 +1192,27 @@ const schema = {
             } else {
                 currentMode = 'bone';
             }
+            const targetHeightCm = parseInt(urlParams.get('height') || '', 10);
+            if (!isNaN(targetHeightCm) && targetHeightCm >= 50 && targetHeightCm <= 220) {
+                customHumanHeightM = targetHeightCm / 100;
+                isCustomHeightActive = targetHeightCm !== 170;
+                const rangeEl = document.getElementById('custom-height-range') as HTMLInputElement | null;
+                const numEl = document.getElementById('custom-height-input') as HTMLInputElement | null;
+                if (rangeEl) rangeEl.value = String(targetHeightCm);
+                if (numEl) numEl.value = String(targetHeightCm);
+            }
             filterSelectorsForMode(currentMode);
             updateModeButtons();
+            if (urlParams.get('studio') === '1') {
+                document.body.classList.add('studio-mode');
+            }
 
             // Bind mode buttons
             const btnBone = document.getElementById('btn-mode-bone');
             const btnBattle = document.getElementById('btn-mode-battle');
             btnBone?.addEventListener('click', () => setMode('bone'));
             btnBattle?.addEventListener('click', () => setMode('battle'));
+            initViralControls();
 
             // Bind preset buttons
             const presetButtons = document.querySelectorAll('.preset-btn');
@@ -1495,8 +1576,12 @@ const schema = {
                 } else if (activeAsset.isDino) {
                     refTag.innerText = `${activeAsset.name} / 全長 ${formatVal(activeAsset.realLength)}m`;
                 } else if (activeAsset.id === 'human') {
-                    const labelName = currentMode === 'battle' ? 'DINOパパ' : '人間';
-                    refTag.innerText = `${labelName} / 身長 ${formatVal(activeAsset.realHeight)}m`;
+                    activeAsset.realHeight = customHumanHeightM;
+                    const cmVal = Math.round(customHumanHeightM * 100);
+                    const labelName = isCustomHeightActive ? 'あなた' : (currentMode === 'battle' ? 'DINOパパ' : '人間');
+                    refTag.innerText = isCustomHeightActive
+                        ? `${labelName} / 身長 ${formatVal(activeAsset.realHeight)}m (${cmVal}cm)`
+                        : `${labelName} / 身長 ${formatVal(activeAsset.realHeight)}m`;
                 } else if (activeAsset.id === 'car') {
                     refTag.innerText = `${activeAsset.name} / 車高 ${formatVal(activeAsset.realHeight)}m`;
                 } else if (activeAsset.id === 'elephant') {
@@ -1780,6 +1865,306 @@ const schema = {
                 
                 ruler.appendChild(tick);
             }
+        }
+
+        function applyCustomHeight(cmInput: number) {
+            const cm = Math.max(50, Math.min(220, Math.round(cmInput)));
+            customHumanHeightM = cm / 100;
+            isCustomHeightActive = cm !== 170;
+
+            const rangeEl = document.getElementById('custom-height-range') as HTMLInputElement | null;
+            const numEl = document.getElementById('custom-height-input') as HTMLInputElement | null;
+            if (rangeEl) rangeEl.value = String(cm);
+            if (numEl) numEl.value = String(cm);
+
+            document.querySelectorAll('.height-chip').forEach((chip) => {
+                const chipVal = parseInt(chip.getAttribute('data-height-cm') || '0', 10);
+                chip.classList.toggle('active', chipVal === cm);
+            });
+
+            if (selector && selector.value !== 'human') {
+                const humanOpt = Array.from(selector.options).find((o) => o.value === 'human');
+                if (humanOpt) {
+                    selector.value = 'human';
+                }
+            }
+            updateSelectedAsset();
+
+            try {
+                const u = new URL(window.location.href);
+                if (isCustomHeightActive) {
+                    u.searchParams.set('height', String(cm));
+                } else {
+                    u.searchParams.delete('height');
+                }
+                window.history.replaceState({}, '', u.toString());
+            } catch (_) {}
+        }
+
+        function loadCanvasImage(src: string): Promise<HTMLImageElement> {
+            return new Promise((resolve, reject) => {
+                const img = new Image();
+                img.crossOrigin = 'anonymous';
+                img.onload = () => resolve(img);
+                img.onerror = (err) => reject(err);
+                img.src = src;
+            });
+        }
+
+        async function exportComparisonCard(orientation: 'landscape' | 'portrait', shareMode = false) {
+            if (!activeDino || !activeAsset || !dinoImg || !refImg) return;
+            const W = orientation === 'landscape' ? 1200 : 1080;
+            const H = orientation === 'landscape' ? 630 : 1920;
+
+            const canvas = document.createElement('canvas');
+            canvas.width = W;
+            canvas.height = H;
+            const ctx = canvas.getContext('2d');
+            if (!ctx) return;
+
+            // 1. Cyber background
+            const bgGrad = ctx.createLinearGradient(0, 0, 0, H);
+            bgGrad.addColorStop(0, '#040a14');
+            bgGrad.addColorStop(0.65, '#071526');
+            bgGrad.addColorStop(1, '#02060c');
+            ctx.fillStyle = bgGrad;
+            ctx.fillRect(0, 0, W, H);
+
+            // 2. Load both specimen images
+            let leftImage: HTMLImageElement;
+            let rightImage: HTMLImageElement;
+            try {
+                [leftImage, rightImage] = await Promise.all([
+                    loadCanvasImage(dinoImg.src),
+                    loadCanvasImage(refImg.src),
+                ]);
+            } catch (_) {
+                alert('画像の読み込みに失敗しました。もう一度お試しください。');
+                return;
+            }
+
+            // 3. Calculate exact 1:1 scale on export canvas
+            const groundY = orientation === 'landscape' ? 500 : 1380;
+            const topSafeY = orientation === 'landscape' ? 125 : 460;
+            const maxDrawH = groundY - topSafeY;
+            const sidePad = orientation === 'landscape' ? 60 : 50;
+            const gapPx = orientation === 'landscape' ? 36 : 24;
+            const maxTotalW = W - sidePad * 2 - gapPx;
+
+            const leftBounds = (CYBER_DRAWN_BOUNDS as any)[currentMode === 'battle' ? `${activeDino.id}_battle` : activeDino.id] || {};
+            const rightKey = currentMode === 'battle'
+                ? (activeAsset.id === 'human' ? 'dino_papa_real' : `${activeAsset.id}_battle`)
+                : activeAsset.id;
+            const rightBounds = (CYBER_DRAWN_BOUNDS as any)[rightKey] || (CYBER_DRAWN_BOUNDS as any)[activeAsset.id] || {};
+
+            const leftContentH = dinoContentH || 400;
+            const leftDrawnH = dinoDrawnH || leftContentH;
+            const leftDrawnW = Number(leftBounds.drawnWidth || 850);
+            const leftEffH = (leftDrawnH * dinoRealH) / leftContentH;
+            const leftEffW = (leftDrawnW * dinoRealH) / leftContentH;
+
+            const rightRealH = Number(activeAsset.realHeight || 1.7);
+            const rightContentH = Number(activeAsset.contentHeightPx || 450);
+            const rightDrawnH = Number(activeAsset.drawnHeightPx || rightContentH);
+            const rightDrawnW = Number(rightBounds.drawnWidth || (activeAsset.id === 'human' ? 330 : 800));
+            const rightEffH = (rightDrawnH * rightRealH) / rightContentH;
+            const rightEffW = (rightDrawnW * rightRealH) / rightContentH;
+
+            const pxPerMeter = Math.min(
+                maxDrawH / Math.max(leftEffH, rightEffH, 0.5),
+                maxTotalW / Math.max(leftEffW + rightEffW, 1.0)
+            );
+
+            // 4. 1m Grid lines
+            const gridStep = Math.max(18, pxPerMeter);
+            ctx.strokeStyle = 'rgba(0, 242, 255, 0.08)';
+            ctx.lineWidth = 1;
+            for (let x = 0; x <= W; x += gridStep) {
+                ctx.beginPath();
+                ctx.moveTo(x, 0);
+                ctx.lineTo(x, H);
+                ctx.stroke();
+            }
+            for (let y = groundY; y >= 0; y -= gridStep) {
+                ctx.beginPath();
+                ctx.moveTo(0, y);
+                ctx.lineTo(W, y);
+                ctx.stroke();
+            }
+
+            // 5. Ground neon line
+            const groundGrad = ctx.createLinearGradient(0, groundY, W, groundY);
+            groundGrad.addColorStop(0, 'rgba(0, 242, 255, 0)');
+            groundGrad.addColorStop(0.15, '#00f2ff');
+            groundGrad.addColorStop(0.85, '#00ffaa');
+            groundGrad.addColorStop(1, 'rgba(0, 255, 170, 0)');
+            ctx.strokeStyle = groundGrad;
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            ctx.moveTo(0, groundY);
+            ctx.lineTo(W, groundY);
+            ctx.stroke();
+
+            // 6. Draw left (dino) and right (target) at 1:1 scale
+            const leftSizePx = (1024 / leftContentH) * dinoRealH * pxPerMeter;
+            const rightSizePx = (1024 / rightContentH) * rightRealH * pxPerMeter;
+            const leftDrawW = leftEffW * pxPerMeter;
+            const rightDrawW = rightEffW * pxPerMeter;
+            const pairStartX = (W - (leftDrawW + gapPx + rightDrawW)) / 2;
+            const leftCenterX = pairStartX + leftDrawW / 2;
+            const rightCenterX = pairStartX + leftDrawW + gapPx + rightDrawW / 2;
+
+            const leftBottomY = groundY + (dinoBottomGap / 1024) * leftSizePx;
+            const rightBottomY = groundY + (Number(activeAsset.bottomGap || 0) / 1024) * rightSizePx;
+
+            const leftFlip = dinoImg.style.transform.includes('scaleX(-1)');
+            const rightFlip = refImg.style.transform.includes('scaleX(-1)');
+
+            ctx.save();
+            ctx.translate(leftCenterX, leftBottomY - leftSizePx / 2);
+            if (leftFlip) ctx.scale(-1, 1);
+            ctx.drawImage(leftImage, -leftSizePx / 2, -leftSizePx / 2, leftSizePx, leftSizePx);
+            ctx.restore();
+
+            ctx.save();
+            ctx.translate(rightCenterX, rightBottomY - rightSizePx / 2);
+            if (rightFlip) ctx.scale(-1, 1);
+            ctx.drawImage(rightImage, -rightSizePx / 2, -rightSizePx / 2, rightSizePx, rightSizePx);
+            ctx.restore();
+
+            // 7. Header & Footer Labels
+            const leftLabelText = `${activeDino.name}（全長 ${activeDino.length}）`;
+            const rightLabelText = activeAsset.id === 'human'
+                ? (isCustomHeightActive ? `あなた（身長 ${Math.round(customHumanHeightM * 100)}cm）` : (currentMode === 'battle' ? 'DINOパパ（170cm）' : '人間（170cm）'))
+                : `${activeAsset.name}（${activeAsset.isDino ? `全長 ${formatVal(activeAsset.realLength)}m` : `${formatVal(activeAsset.realLength || activeAsset.realHeight)}m`}）`;
+
+            ctx.textAlign = 'center';
+            ctx.fillStyle = '#00f2ff';
+            ctx.font = orientation === 'landscape' ? 'bold 18px sans-serif' : 'bold 28px sans-serif';
+            ctx.fillText('1:1 実寸スケール比較カード', W / 2, orientation === 'landscape' ? 42 : 160);
+
+            ctx.fillStyle = '#ffffff';
+            ctx.font = orientation === 'landscape' ? 'bold 30px sans-serif' : 'bold 42px sans-serif';
+            ctx.fillText(`${leftLabelText}  vs  ${rightLabelText}`, W / 2, orientation === 'landscape' ? 84 : 230, W - 80);
+
+            // Specimen ground tags
+            ctx.font = orientation === 'landscape' ? 'bold 18px sans-serif' : 'bold 26px sans-serif';
+            ctx.fillStyle = '#00f2ff';
+            ctx.fillText(leftLabelText, Math.max(160, Math.min(W - 160, leftCenterX)), groundY + (orientation === 'landscape' ? 32 : 48));
+            ctx.fillStyle = '#00ffaa';
+            ctx.fillText(rightLabelText, Math.max(160, Math.min(W - 160, rightCenterX)), groundY + (orientation === 'landscape' ? 58 : 88));
+
+            // Brand watermark footer
+            ctx.fillStyle = 'rgba(207, 230, 235, 0.85)';
+            ctx.font = orientation === 'landscape' ? 'bold 16px monospace' : 'bold 26px monospace';
+            ctx.fillText('DINO-PORTAL  |  dino-portal.com/size-comparison/', W / 2, H - (orientation === 'landscape' ? 24 : 90));
+
+            if (typeof (window as any).gtag === 'function') {
+                (window as any).gtag('event', 'simulator_card_export', {
+                    orientation,
+                    share_mode: shareMode,
+                    dino_id: activeDino.id,
+                    target_id: activeAsset.id,
+                    custom_height_cm: activeAsset.id === 'human' ? Math.round(customHumanHeightM * 100) : 0,
+                });
+            }
+
+            const filename = `dino-portal-${activeDino.id}-vs-${activeAsset.id}-${orientation}.png`;
+            if (shareMode && navigator.share) {
+                canvas.toBlob(async (blob) => {
+                    if (!blob) return;
+                    const file = new File([blob], filename, { type: 'image/png' });
+                    const shareText = `${leftLabelText} と ${rightLabelText} を1:1実寸で比べてみた！ #DINOPORTAL #恐竜`;
+                    try {
+                        if ((navigator as any).canShare && (navigator as any).canShare({ files: [file] })) {
+                            await navigator.share({ files: [file], title: '恐竜1:1実寸比較｜DINO-PORTAL', text: shareText });
+                            return;
+                        }
+                    } catch (_) {}
+                    const url = URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.download = filename;
+                    a.click();
+                    URL.revokeObjectURL(url);
+                }, 'image/png');
+                return;
+            }
+
+            const dataUrl = canvas.toDataURL('image/png');
+            const link = document.createElement('a');
+            link.href = dataUrl;
+            link.download = filename;
+            link.click();
+        }
+
+        function setStudioMode(enable: boolean) {
+            document.body.classList.toggle('studio-mode', enable);
+            document.body.classList.remove('studio-ui-hidden');
+            try {
+                const u = new URL(window.location.href);
+                if (enable) {
+                    u.searchParams.set('studio', '1');
+                } else {
+                    u.searchParams.delete('studio');
+                }
+                window.history.replaceState({}, '', u.toString());
+            } catch (_) {}
+            setTimeout(() => recalculateAutofocus(), 60);
+        }
+
+        function initViralControls() {
+            if (viralControlsBound) return;
+            viralControlsBound = true;
+
+            const rangeEl = document.getElementById('custom-height-range') as HTMLInputElement | null;
+            const numEl = document.getElementById('custom-height-input') as HTMLInputElement | null;
+
+            rangeEl?.addEventListener('input', () => {
+                applyCustomHeight(parseInt(rangeEl.value, 10) || 170);
+            });
+            numEl?.addEventListener('change', () => {
+                applyCustomHeight(parseInt(numEl.value, 10) || 170);
+            });
+            document.querySelectorAll('.height-chip').forEach((chip) => {
+                chip.addEventListener('click', () => {
+                    const cm = parseInt(chip.getAttribute('data-height-cm') || '170', 10);
+                    applyCustomHeight(cm);
+                });
+            });
+
+            document.getElementById('btn-export-landscape')?.addEventListener('click', () => {
+                exportComparisonCard('landscape', false);
+            });
+            document.getElementById('btn-export-portrait')?.addEventListener('click', () => {
+                exportComparisonCard('portrait', false);
+            });
+            document.getElementById('btn-share-card')?.addEventListener('click', () => {
+                exportComparisonCard('landscape', true);
+            });
+            document.getElementById('btn-toggle-studio')?.addEventListener('click', () => {
+                setStudioMode(!document.body.classList.contains('studio-mode'));
+            });
+            document.getElementById('studio-btn-exit')?.addEventListener('click', () => {
+                setStudioMode(false);
+            });
+            document.getElementById('studio-btn-mode')?.addEventListener('click', () => {
+                setMode(currentMode === 'bone' ? 'battle' : 'bone');
+            });
+            document.getElementById('studio-btn-hide')?.addEventListener('click', () => {
+                document.body.classList.add('studio-ui-hidden');
+            });
+            document.getElementById('studio-restore-btn')?.addEventListener('click', () => {
+                document.body.classList.remove('studio-ui-hidden');
+            });
+            document.getElementById('studio-btn-demo')?.addEventListener('click', () => {
+                setMode('bone');
+                setTimeout(() => {
+                    if (activeDino && BATTLE_ASSETS[activeDino.id]) {
+                        setMode('battle');
+                    }
+                }, 1600);
+            });
         }
 
         // Initialize on astro page load
@@ -2346,6 +2731,197 @@ const schema = {
         .sim-shop-link.yahoo-btn:hover {
             background: #ff4d7d;
             color: #000;
+        }
+
+        /* Viral Action Bar (Custom Height + Card Export + Studio Mode) */
+        .viral-action-bar {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 18px;
+            padding: 16px 20px;
+            border-color: rgba(0, 242, 255, 0.35);
+            background: linear-gradient(135deg, rgba(0, 242, 255, 0.06), rgba(0, 255, 170, 0.04));
+        }
+        .viral-label {
+            font-size: 12px;
+            font-weight: 700;
+            color: #00f2ff;
+            margin-bottom: 10px;
+            letter-spacing: 0.4px;
+        }
+        .viral-height-controls {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 10px;
+        }
+        .height-presets {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+        .height-chip {
+            cursor: pointer;
+            padding: 5px 10px;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            background: rgba(255, 255, 255, 0.05);
+            color: #d6e9f2;
+            font-size: 12px;
+            font-weight: 600;
+            transition: all 0.2s ease;
+        }
+        .height-chip.active,
+        .height-chip:hover {
+            border-color: #00ffaa;
+            background: rgba(0, 255, 170, 0.16);
+            color: #fff;
+        }
+        .height-input-wrap {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        #custom-height-range {
+            width: 110px;
+            accent-color: #00ffaa;
+        }
+        #custom-height-input {
+            width: 64px;
+            padding: 5px 6px;
+            border-radius: 4px;
+            border: 1px solid rgba(0, 242, 255, 0.45);
+            background: rgba(2, 10, 18, 0.85);
+            color: #fff;
+            font-family: var(--font-mono);
+            font-size: 13px;
+            text-align: right;
+        }
+        .height-unit {
+            font-size: 12px;
+            color: #cfe4ee;
+        }
+        .viral-export-btns {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .viral-btn {
+            cursor: pointer;
+            padding: 7px 12px;
+            border-radius: 6px;
+            font-size: 12.5px;
+            font-weight: 700;
+            border: 1px solid rgba(0, 242, 255, 0.45);
+            background: rgba(0, 242, 255, 0.12);
+            color: #fff;
+            transition: all 0.2s ease;
+        }
+        .viral-btn:hover {
+            background: rgba(0, 242, 255, 0.25);
+            transform: translateY(-1px);
+        }
+        .btn-export-port {
+            border-color: rgba(0, 255, 170, 0.5);
+            background: rgba(0, 255, 170, 0.12);
+        }
+        .btn-share-card {
+            border-color: rgba(255, 209, 102, 0.55);
+            background: rgba(255, 209, 102, 0.14);
+            color: #ffd166;
+        }
+        .btn-studio-mode {
+            border-color: rgba(255, 92, 138, 0.55);
+            background: rgba(255, 92, 138, 0.14);
+            color: #ff8fb1;
+        }
+
+        /* Studio Mode (9:16 Vertical Short-Video Recording Layout) */
+        .studio-controls-bar,
+        .studio-restore-btn {
+            display: none;
+        }
+        :global(body.studio-mode header),
+        :global(body.studio-mode footer),
+        :global(body.studio-mode .page-header),
+        :global(body.studio-mode .control-hud),
+        :global(body.studio-mode .viral-action-bar),
+        :global(body.studio-mode .specimen-card-hud),
+        :global(body.studio-mode .related-topics-hud),
+        :global(body.studio-mode .preset-hud),
+        :global(body.studio-mode .affiliate-section) {
+            display: none !important;
+        }
+        :global(body.studio-mode) {
+            background: #02060c !important;
+        }
+        :global(body.studio-mode #comparison-stage-container) {
+            width: min(96vw, 410px) !important;
+            height: min(84vh, 728px) !important;
+            margin: 14px auto 0 !important;
+            border-radius: 14px !important;
+            border: 2px solid rgba(0, 242, 255, 0.55) !important;
+            box-shadow: 0 0 40px rgba(0, 242, 255, 0.18) !important;
+        }
+        :global(body.studio-mode .studio-controls-bar) {
+            display: flex !important;
+            position: fixed;
+            bottom: 14px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 9999;
+            gap: 8px;
+            flex-wrap: wrap;
+            justify-content: center;
+            background: rgba(4, 12, 24, 0.92);
+            border: 1px solid rgba(0, 242, 255, 0.45);
+            padding: 8px 12px;
+            border-radius: 999px;
+            backdrop-filter: blur(8px);
+        }
+        :global(body.studio-mode.studio-ui-hidden .studio-controls-bar) {
+            display: none !important;
+        }
+        :global(body.studio-mode.studio-ui-hidden .studio-restore-btn) {
+            display: inline-flex !important;
+            position: fixed;
+            bottom: 10px;
+            right: 10px;
+            z-index: 9999;
+            padding: 5px 10px;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            background: rgba(4, 12, 24, 0.55);
+            color: rgba(255, 255, 255, 0.65);
+            font-size: 11px;
+            cursor: pointer;
+        }
+        .studio-btn {
+            cursor: pointer;
+            padding: 6px 12px;
+            border-radius: 999px;
+            border: 1px solid rgba(0, 242, 255, 0.45);
+            background: rgba(0, 242, 255, 0.14);
+            color: #fff;
+            font-size: 12px;
+            font-weight: 700;
+        }
+        .studio-btn-accent {
+            border-color: #00ffaa;
+            background: rgba(0, 255, 170, 0.2);
+            color: #00ffaa;
+        }
+        .studio-btn-exit {
+            border-color: rgba(255, 92, 138, 0.55);
+            background: rgba(255, 92, 138, 0.18);
+            color: #ff8fb1;
+        }
+
+        @media (max-width: 820px) {
+            .viral-action-bar {
+                grid-template-columns: 1fr;
+                padding: 14px;
+            }
         }
     </style>
 </Layout>

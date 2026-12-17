@@ -1,0 +1,891 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import AffiliateSection from '../../components/AffiliateSection.astro';
+import { VS_MATCHUPS, VS_CATEGORY_META } from '../../data/vsMatchups';
+import { BATTLE_ASSETS } from '../../data/battleAssets';
+import cyberDrawnBounds from '../../data/cyberDrawnBounds.json';
+
+export async function getStaticPaths() {
+  return VS_MATCHUPS.map(matchup => ({
+    params: { slug: matchup.slug },
+    props: { matchup },
+  }));
+}
+
+const { matchup } = Astro.props as { matchup: (typeof VS_MATCHUPS)[number] };
+const allDinosaurs = await getCollection('dinosaurs');
+const dinoMap = new Map(allDinosaurs.map((d) => [d.data.id, d.data]));
+const left = dinoMap.get(matchup.leftId) as any;
+const right = dinoMap.get(matchup.rightId) as any;
+const catMeta = VS_CATEGORY_META[matchup.category];
+
+const leftBattle = BATTLE_ASSETS[left.id];
+const rightBattle = BATTLE_ASSETS[right.id];
+const drawnBoundsMap: Record<string, any> = cyberDrawnBounds;
+
+function getStageMetrics(specimen: any, battle: any) {
+  const bounds = drawnBoundsMap[`${specimen.id}_battle`] || {};
+  const realH = Number(specimen.cyberMetadata?.realHeight || 3.0);
+  const realL = Number(specimen.cyberMetadata?.realLength || 10.0);
+  const contentH = Number(battle?.contentHeightPx || specimen.cyberMetadata?.contentHeightPx || 350);
+  const bottomGap = Number(battle?.bottomGap ?? bounds.bottomGap ?? 300);
+  const drawnH = Number(battle?.drawnHeightPx ?? bounds.drawnHeight ?? contentH);
+  const drawnW = Number(bounds.drawnWidth ?? 850);
+  const effectiveH = (drawnH * realH) / contentH;
+  const effectiveW = (drawnW * realH) / contentH;
+  return {
+    image: battle?.image || `/images/cyber/${specimen.id}_battle.webp`,
+    realH,
+    realL,
+    contentH,
+    bottomGap,
+    drawnH,
+    drawnW,
+    effectiveH,
+    effectiveW,
+  };
+}
+
+const leftM = getStageMetrics(left, leftBattle);
+const rightM = getStageMetrics(right, rightBattle);
+
+// Virtual 1000 x 440 stage with ground line at y = 395 (bottom = 45px)
+const STAGE_W = 1000;
+const STAGE_H = 440;
+const GROUND_BOTTOM_PX = 45;
+const MAX_DRAW_H = 335;
+const MAX_COMBINED_W = 880;
+const GAP_PX = 36;
+
+const maxEffH = Math.max(leftM.effectiveH, rightM.effectiveH, 0.5);
+const sumEffW = Math.max(leftM.effectiveW + rightM.effectiveW, 1.0);
+
+const pxPerMeterByH = MAX_DRAW_H / maxEffH;
+const pxPerMeterByW = (MAX_COMBINED_W - GAP_PX) / sumEffW;
+const pxPerMeter = Math.min(pxPerMeterByH, pxPerMeterByW);
+
+const leftImgSizePx = (1024 / leftM.contentH) * leftM.realH * pxPerMeter;
+const rightImgSizePx = (1024 / rightM.contentH) * rightM.realH * pxPerMeter;
+
+const leftDrawW = leftM.effectiveW * pxPerMeter;
+const rightDrawW = rightM.effectiveW * pxPerMeter;
+const totalPairW = leftDrawW + rightDrawW + GAP_PX;
+const pairStartX = (STAGE_W - totalPairW) / 2;
+
+const leftCenterX = pairStartX + leftDrawW / 2;
+const rightCenterX = pairStartX + leftDrawW + GAP_PX + rightDrawW / 2;
+
+const leftBottomOffsetPx = GROUND_BOTTOM_PX - (leftM.bottomGap / 1024) * leftImgSizePx;
+const rightBottomOffsetPx = GROUND_BOTTOM_PX - (rightM.bottomGap / 1024) * rightImgSizePx;
+
+const leftWidthPct = ((leftImgSizePx / STAGE_W) * 100).toFixed(3);
+const leftLeftPct = (((leftCenterX - leftImgSizePx / 2) / STAGE_W) * 100).toFixed(3);
+const leftBottomPct = ((leftBottomOffsetPx / STAGE_H) * 100).toFixed(3);
+
+const rightWidthPct = ((rightImgSizePx / STAGE_W) * 100).toFixed(3);
+const rightLeftPct = (((rightCenterX - rightImgSizePx / 2) / STAGE_W) * 100).toFixed(3);
+const rightBottomPct = ((rightBottomOffsetPx / STAGE_H) * 100).toFixed(3);
+
+const leftStyle = 'width:' + leftWidthPct + '%; left:' + leftLeftPct + '%; bottom:' + leftBottomPct + '%;';
+const rightStyle = 'width:' + rightWidthPct + '%; left:' + rightLeftPct + '%; bottom:' + rightBottomPct + '%;';
+
+// Related matchups sharing either specimen or same category
+const relatedMatchups = VS_MATCHUPS.filter(
+  (m) => m.slug !== matchup.slug && (m.leftId === left.id || m.rightId === left.id || m.leftId === right.id || m.rightId === right.id || m.category === matchup.category)
+).slice(0, 6);
+
+const relDinoMap = dinoMap;
+
+const SITE_URL = 'https://dino-portal.com';
+const PAGE_URL = `${SITE_URL}/vs/${matchup.slug}/`;
+const pageTitle = `【1:1実寸対決】${left.name} vs ${right.name} 大きさ・強さを最新学説で徹底比較！`;
+const pageDesc = `${left.name}（全長${left.length}）と${right.name}（全長${right.length}）を厳密な1:1実寸リアル画像で徹底比較！実際に戦ったことはある？どちらが強い？スペック比較表と条件別シミュレーションで完全検証。`;
+const simulatorUrl = `/size-comparison/?dino=${left.id}&vs=${right.id}&mode=battle`;
+
+const schemaList = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'ホーム', item: `${SITE_URL}/` },
+      { '@type': 'ListItem', position: 2, name: '恐竜1:1実寸対決アーカイブ', item: `${SITE_URL}/vs/` },
+      { '@type': 'ListItem', position: 3, name: `${left.name} vs ${right.name}`, item: PAGE_URL },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: pageTitle,
+    description: pageDesc,
+    url: PAGE_URL,
+    image: `${SITE_URL}${leftM.image}`,
+    datePublished: '2026-12-16',
+    dateModified: '2026-12-16',
+    author: {
+      '@type': 'Organization',
+      name: '恐竜アーカイブ図鑑',
+      url: SITE_URL,
+    },
+    publisher: {
+      '@type': 'Organization',
+      name: '恐竜アーカイブ図鑑',
+      logo: {
+        '@type': 'ImageObject',
+        url: `${SITE_URL}/logo.png`,
+      },
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: matchup.faqs.map((f) => ({
+      '@type': 'Question',
+      name: f.question,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: f.answer,
+      },
+    })),
+  },
+];
+
+const encounterBadgeColor =
+  matchup.realEncounter === 'yes'
+    ? '#00ffaa'
+    : matchup.realEncounter === 'close'
+    ? '#ffd166'
+    : '#00f2ff';
+---
+
+<Layout title={pageTitle} description={pageDesc} ogImage={leftM.image} ogType="article">
+  {schemaList.map((schema) => (
+    <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+  ))}
+
+  <article class="vs-container">
+    <!-- パンくず -->
+    <nav class="vs-breadcrumb" aria-label="パンくずリスト">
+      <a href="/">ホーム</a>
+      <span aria-hidden="true">›</span>
+      <a href="/vs/">恐竜1:1実寸対決</a>
+      <span aria-hidden="true">›</span>
+      <span aria-current="page">{left.name} vs {right.name}</span>
+    </nav>
+
+    <!-- ヒーローヘッダー -->
+    <header class="vs-hero hud-panel">
+      <div class="vs-badges">
+        <span class="vs-pill" style={`color:${catMeta.accent}; border-color:${catMeta.accent}66; background:${catMeta.accent}14;`}>
+          {matchup.categoryLabel}
+        </span>
+        <span class="vs-pill" style={`color:${encounterBadgeColor}; border-color:${encounterBadgeColor}66; background:${encounterBadgeColor}14;`}>
+          {matchup.encounterLabel}
+        </span>
+      </div>
+      <h1 class="vs-title">
+        <span class="fighter-name left-accent">{left.name}</span>
+        <span class="vs-mark">VS</span>
+        <span class="fighter-name right-accent">{right.name}</span>
+      </h1>
+      <p class="vs-tagline">{matchup.tagline}</p>
+
+      <!-- 1:1 実寸リアル対決ステージ -->
+      <div class="vs-stage-wrap" aria-label={`${left.name}と${right.name}の1対1実寸比較ビジュアル`}>
+        <div class="vs-stage-grid"></div>
+        <div class="vs-stage-scale-badge">厳密 1:1 実寸スケール比較（リアル復元版）</div>
+
+        <img
+          src={leftM.image}
+          alt={`${left.name}のリアル復元側面図（全長${left.length}）`}
+          class="vs-fighter-img vs-fighter-left"
+          style={leftStyle}
+          width="1024"
+          height="1024"
+          decoding="async"
+        />
+        <img
+          src={rightM.image}
+          alt={`${right.name}のリアル復元側面図（全長${right.length}）`}
+          class="vs-fighter-img vs-fighter-right"
+          style={rightStyle}
+          width="1024"
+          height="1024"
+          decoding="async"
+        />
+
+        <div class="vs-ground-line"></div>
+        <div class="vs-stage-footer">
+          <div class="vs-stage-label left-label">
+            <strong>{left.name}</strong>
+            <span>全長 {left.length} ／ 体重 {left.weight}</span>
+          </div>
+          <div class="vs-stage-label right-label">
+            <strong>{right.name}</strong>
+            <span>全長 {right.length} ／ 体重 {right.weight}</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="vs-hero-cta">
+        <a href={simulatorUrl} class="vs-sim-btn">
+          ⚡ この2頭を実寸シミュレータで動かす（人間・ゾウとも比較） ➔
+        </a>
+      </div>
+    </header>
+
+    <!-- 30秒結論まとめ -->
+    <section class="vs-section hud-panel verdict-panel">
+      <h2 class="vs-section-title">30秒でわかる対決の結論</h2>
+      <p class="verdict-text">{matchup.verdictSummary}</p>
+      <div class="encounter-box">
+        <div class="encounter-box-label">実際に戦ったことはある？</div>
+        <p class="encounter-box-text">{matchup.encounterDetail}</p>
+      </div>
+    </section>
+
+    <!-- スペック徹底比較テーブル -->
+    <section class="vs-section hud-panel">
+      <h2 class="vs-section-title">{left.name} vs {right.name} スペック徹底比較表</h2>
+      <div class="table-scroll">
+        <table class="vs-compare-table">
+          <thead>
+            <tr>
+              <th>比較項目</th>
+              <th class="col-left"><a href={`/dictionary/${left.id}/`}>{left.name}</a></th>
+              <th class="col-right"><a href={`/dictionary/${right.id}/`}>{right.name}</a></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th>学名</th>
+              <td><em>{left.scientificName}</em></td>
+              <td><em>{right.scientificName}</em></td>
+            </tr>
+            <tr>
+              <th>分類グループ</th>
+              <td>{left.group}</td>
+              <td>{right.group}</td>
+            </tr>
+            <tr>
+              <th>推定全長</th>
+              <td><strong>{left.length}</strong></td>
+              <td><strong>{right.length}</strong></td>
+            </tr>
+            <tr>
+              <th>推定体重</th>
+              <td><strong>{left.weight}</strong></td>
+              <td><strong>{right.weight}</strong></td>
+            </tr>
+            <tr>
+              <th>食性</th>
+              <td>{left.diet}</td>
+              <td>{right.diet}</td>
+            </tr>
+            <tr>
+              <th>生息時代</th>
+              <td>{left.era}</td>
+              <td>{right.era}</td>
+            </tr>
+            <tr>
+              <th>主な生息地域</th>
+              <td>{left.region}</td>
+              <td>{right.region}</td>
+            </tr>
+            <tr>
+              <th>最大の武器・強み</th>
+              <td>{matchup.leftWeapon}</td>
+              <td>{matchup.rightWeapon}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 互いの強み比較 -->
+    <section class="vs-section">
+      <div class="strengths-grid">
+        <div class="strength-card hud-panel left-card">
+          <div class="strength-head">
+            <a href={`/dictionary/${left.id}/`} class="strength-name">{left.name}の強み</a>
+            <span class="strength-sub">全長 {left.length}</span>
+          </div>
+          <ul class="strength-list">
+            {matchup.leftStrengths.map((s) => <li>{s}</li>)}
+          </ul>
+          <a href={`/dictionary/${left.id}/`} class="specimen-link-btn">
+            {left.name}の詳しい図鑑データを見る ➔
+          </a>
+        </div>
+
+        <div class="strength-card hud-panel right-card">
+          <div class="strength-head">
+            <a href={`/dictionary/${right.id}/`} class="strength-name">{right.name}の強み</a>
+            <span class="strength-sub">全長 {right.length}</span>
+          </div>
+          <ul class="strength-list">
+            {matchup.rightStrengths.map((s) => <li>{s}</li>)}
+          </ul>
+          <a href={`/dictionary/${right.id}/`} class="specimen-link-btn">
+            {right.name}の詳しい図鑑データを見る ➔
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 条件別シミュレーション -->
+    <section class="vs-section hud-panel">
+      <h2 class="vs-section-title">もし戦ったら？条件別シミュレーション</h2>
+      <div class="scenarios-list">
+        {matchup.scenarios.map((sc) => {
+          const winnerName =
+            sc.advantage === 'left'
+              ? `${left.name} 優位`
+              : sc.advantage === 'right'
+              ? `${right.name} 優位`
+              : '互角・引き分け';
+          const badgeClass =
+            sc.advantage === 'left' ? 'adv-left' : sc.advantage === 'right' ? 'adv-right' : 'adv-draw';
+          return (
+            <div class="scenario-item">
+              <div class="scenario-top">
+                <h3 class="scenario-cond">{sc.condition}</h3>
+                <span class={`scenario-badge ${badgeClass}`}>{winnerName}</span>
+              </div>
+              <p class="scenario-summary">{sc.summary}</p>
+            </div>
+          );
+        })}
+      </div>
+    </section>
+
+    <!-- よくある質問 -->
+    <section class="vs-section hud-panel">
+      <h2 class="vs-section-title">よくある質問</h2>
+      <div class="vs-faq-list">
+        {matchup.faqs.map((faq) => (
+          <details class="vs-faq-item" open>
+            <summary class="vs-faq-q">{faq.question}</summary>
+            <p class="vs-faq-a">{faq.answer}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+
+    <!-- 関連する対決カード -->
+    {relatedMatchups.length > 0 && (
+      <section class="vs-section hud-panel">
+        <div class="related-head">
+          <h2 class="vs-section-title" style="margin-bottom:0;">注目の関連対決カード</h2>
+          <a href="/vs/" class="all-vs-link">全{VS_MATCHUPS.length}カード一覧を見る ➔</a>
+        </div>
+        <div class="related-vs-grid">
+          {relatedMatchups.map((rm) => {
+            const rl = relDinoMap.get(rm.leftId);
+            const rr = relDinoMap.get(rm.rightId);
+            if (!rl || !rr) return null;
+            return (
+              <a href={`/vs/${rm.slug}/`} class="related-vs-card">
+                <div class="rel-vs-cat">{rm.categoryLabel}</div>
+                <div class="rel-vs-names">{rl.name} vs {rr.name}</div>
+                <div class="rel-vs-tag">{rm.tagline}</div>
+              </a>
+            );
+          })}
+        </div>
+      </section>
+    )}
+
+    <!-- ポスター＆シミュレータ誘導 -->
+    <section class="vs-section hud-panel promo-bar">
+      <div class="promo-bar-text">
+        <strong>A4・A3で無料印刷できる「1:1実寸サイズ比較ポスターPDF」も配布中！</strong>
+        <span>子ども部屋や自由研究に使える全3枚セットを会員登録なしで無料ダウンロードできます。</span>
+      </div>
+      <a href="/posters/" class="promo-bar-btn">無料ポスターを見る ➔</a>
+    </section>
+
+    <AffiliateSection dinoId={left.id} specimenName={`${left.name}・${right.name}`} diet={left.diet} era={left.era} region={left.region} group={left.group} />
+  </article>
+</Layout>
+
+<style>
+  .vs-container {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 20px 16px 64px;
+    display: flex;
+    flex-direction: column;
+    gap: 26px;
+  }
+  .vs-breadcrumb {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 12.5px;
+    color: var(--text-dim);
+  }
+  .vs-breadcrumb a {
+    color: var(--primary-neon);
+    text-decoration: none;
+  }
+  .vs-breadcrumb a:hover {
+    text-decoration: underline;
+  }
+  .vs-hero {
+    padding: 26px 22px;
+    border: 1px solid rgba(0, 242, 255, 0.35);
+    background: linear-gradient(160deg, rgba(6, 14, 28, 0.95), rgba(16, 10, 26, 0.92));
+  }
+  .vs-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .vs-pill {
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 11px;
+    border-radius: 999px;
+    border: 1px solid;
+  }
+  .vs-title {
+    margin: 0 0 8px;
+    font-size: clamp(22px, 3.6vw, 34px);
+    line-height: 1.3;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+  }
+  .left-accent {
+    color: #00f2ff;
+  }
+  .right-accent {
+    color: #ff5c8a;
+  }
+  .vs-mark {
+    font-family: var(--font-mono);
+    font-size: 0.72em;
+    padding: 2px 10px;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    color: #fff;
+  }
+  .vs-tagline {
+    margin: 0 0 18px;
+    color: #d6e9f2;
+    font-size: 15px;
+  }
+  .vs-stage-wrap {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1000 / 440;
+    background: radial-gradient(ellipse at 50% 85%, rgba(0, 242, 255, 0.14), rgba(4, 8, 18, 0.98) 70%);
+    border: 1px solid rgba(0, 242, 255, 0.35);
+    border-radius: 8px;
+    overflow: hidden;
+    margin-bottom: 18px;
+  }
+  .vs-stage-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0, 242, 255, 0.07) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0, 242, 255, 0.07) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+  }
+  .vs-stage-scale-badge {
+    position: absolute;
+    top: 10px;
+    left: 12px;
+    z-index: 5;
+    font-size: 11px;
+    font-weight: 700;
+    color: #00f2ff;
+    background: rgba(4, 12, 24, 0.82);
+    border: 1px solid rgba(0, 242, 255, 0.4);
+    padding: 4px 10px;
+    border-radius: 4px;
+  }
+  .vs-fighter-img {
+    position: absolute;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    object-fit: contain;
+    pointer-events: none;
+    z-index: 3;
+    filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.7));
+  }
+  .vs-fighter-right {
+    transform: scaleX(-1);
+  }
+  .vs-ground-line {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 10.227%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, rgba(0, 242, 255, 0.75) 15%, rgba(255, 92, 138, 0.75) 85%, transparent);
+    z-index: 4;
+  }
+  .vs-stage-footer {
+    position: absolute;
+    left: 14px;
+    right: 14px;
+    bottom: 6px;
+    z-index: 6;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    font-size: clamp(10px, 1.5vw, 13px);
+  }
+  .vs-stage-label {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: baseline;
+  }
+  .vs-stage-label.left-label strong {
+    color: #00f2ff;
+  }
+  .vs-stage-label.right-label strong {
+    color: #ff5c8a;
+  }
+  .vs-stage-label span {
+    color: #cfe4ee;
+  }
+  .vs-hero-cta {
+    display: flex;
+    justify-content: center;
+  }
+  .vs-sim-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 13px 24px;
+    border-radius: 8px;
+    background: linear-gradient(90deg, rgba(0, 242, 255, 0.2), rgba(255, 92, 138, 0.2));
+    border: 1px solid #00f2ff;
+    color: #fff;
+    font-weight: 700;
+    font-size: 14.5px;
+    text-decoration: none;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .vs-sim-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 20px rgba(0, 242, 255, 0.35);
+  }
+  .vs-section {
+    padding: 24px 22px;
+  }
+  .vs-section-title {
+    margin: 0 0 16px;
+    font-size: 19px;
+    color: #fff;
+    border-left: 4px solid var(--primary-neon);
+    padding-left: 12px;
+  }
+  .verdict-panel {
+    border-color: rgba(0, 255, 170, 0.35);
+  }
+  .verdict-text {
+    margin: 0 0 16px;
+    font-size: 15.5px;
+    line-height: 1.85;
+    color: #eef7fb;
+  }
+  .encounter-box {
+    background: rgba(0, 242, 255, 0.06);
+    border: 1px solid rgba(0, 242, 255, 0.28);
+    border-radius: 6px;
+    padding: 14px 16px;
+  }
+  .encounter-box-label {
+    font-size: 13px;
+    font-weight: 700;
+    color: #00f2ff;
+    margin-bottom: 6px;
+  }
+  .encounter-box-text {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.75;
+    color: #d6e9f2;
+  }
+  .table-scroll {
+    overflow-x: auto;
+  }
+  .vs-compare-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+  }
+  .vs-compare-table th,
+  .vs-compare-table td {
+    padding: 11px 12px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    text-align: left;
+    vertical-align: top;
+  }
+  .vs-compare-table thead th {
+    background: rgba(255, 255, 255, 0.04);
+    font-size: 14.5px;
+  }
+  .vs-compare-table thead th.col-left a {
+    color: #00f2ff;
+    text-decoration: none;
+  }
+  .vs-compare-table thead th.col-right a {
+    color: #ff5c8a;
+    text-decoration: none;
+  }
+  .vs-compare-table tbody th {
+    width: 22%;
+    color: #9ec0cf;
+    white-space: nowrap;
+  }
+  .strengths-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+  .strength-card {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .left-card {
+    border-color: rgba(0, 242, 255, 0.35);
+  }
+  .right-card {
+    border-color: rgba(255, 92, 138, 0.35);
+  }
+  .strength-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    padding-bottom: 10px;
+  }
+  .strength-name {
+    font-size: 17px;
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .left-card .strength-name {
+    color: #00f2ff;
+  }
+  .right-card .strength-name {
+    color: #ff5c8a;
+  }
+  .strength-sub {
+    font-size: 12.5px;
+    color: var(--text-dim);
+  }
+  .strength-list {
+    margin: 0;
+    padding-left: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 14px;
+    line-height: 1.65;
+    color: #e4f1f7;
+    flex: 1;
+  }
+  .specimen-link-btn {
+    display: inline-block;
+    margin-top: 6px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #fff;
+    text-decoration: none;
+    padding: 9px 14px;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    text-align: center;
+  }
+  .specimen-link-btn:hover {
+    background: rgba(0, 242, 255, 0.14);
+    border-color: #00f2ff;
+  }
+  .scenarios-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .scenario-item {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 6px;
+    padding: 15px 16px;
+  }
+  .scenario-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .scenario-cond {
+    margin: 0;
+    font-size: 15.5px;
+    color: #fff;
+  }
+  .scenario-badge {
+    font-size: 12px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 999px;
+  }
+  .adv-left {
+    color: #00f2ff;
+    background: rgba(0, 242, 255, 0.14);
+    border: 1px solid rgba(0, 242, 255, 0.45);
+  }
+  .adv-right {
+    color: #ff5c8a;
+    background: rgba(255, 92, 138, 0.14);
+    border: 1px solid rgba(255, 92, 138, 0.45);
+  }
+  .adv-draw {
+    color: #ffd166;
+    background: rgba(255, 209, 102, 0.14);
+    border: 1px solid rgba(255, 209, 102, 0.45);
+  }
+  .scenario-summary {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.75;
+    color: #d6e9f2;
+  }
+  .vs-faq-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .vs-faq-item {
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 6px;
+    padding: 12px 15px;
+    background: rgba(255, 255, 255, 0.02);
+  }
+  .vs-faq-q {
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 14.5px;
+    color: #fff;
+  }
+  .vs-faq-a {
+    margin: 8px 0 0;
+    font-size: 14px;
+    line-height: 1.75;
+    color: #d2e6f0;
+  }
+  .related-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .all-vs-link {
+    font-size: 13px;
+    color: #00f2ff;
+    text-decoration: none;
+    font-weight: 700;
+  }
+  .related-vs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 12px;
+  }
+  .related-vs-card {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 14px;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(0, 242, 255, 0.22);
+    text-decoration: none;
+    transition: border-color 0.2s ease, transform 0.2s ease;
+  }
+  .related-vs-card:hover {
+    border-color: #00f2ff;
+    transform: translateY(-2px);
+  }
+  .rel-vs-cat {
+    font-size: 11px;
+    color: #00f2ff;
+    font-weight: 700;
+  }
+  .rel-vs-names {
+    font-size: 14.5px;
+    font-weight: 700;
+    color: #fff;
+  }
+  .rel-vs-tag {
+    font-size: 12px;
+    color: var(--text-dim);
+    line-height: 1.5;
+  }
+  .promo-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+    border-color: rgba(255, 209, 102, 0.45);
+    background: rgba(255, 209, 102, 0.06);
+  }
+  .promo-bar-text {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 13.5px;
+    color: #e9f2f7;
+  }
+  .promo-bar-text strong {
+    color: #ffd166;
+    font-size: 15px;
+  }
+  .promo-bar-btn {
+    padding: 10px 18px;
+    border-radius: 6px;
+    background: rgba(255, 209, 102, 0.16);
+    border: 1px solid #ffd166;
+    color: #ffd166;
+    font-weight: 700;
+    font-size: 13.5px;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  @media (max-width: 720px) {
+    .strengths-grid {
+      grid-template-columns: 1fr;
+    }
+    .vs-hero,
+    .vs-section {
+      padding: 18px 14px;
+    }
+    .vs-stage-wrap {
+      aspect-ratio: 1000 / 500;
+    }
+    .vs-stage-scale-badge {
+      font-size: 10px;
+      padding: 3px 7px;
+    }
+  }
+</style>

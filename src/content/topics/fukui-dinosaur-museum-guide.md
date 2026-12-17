@@ -269,6 +269,35 @@ faqs:
   </ul>
 </div>
 
+<h2 class="article-section-title">【子連れ福井旅行】恐竜博物館周辺・恐竜ルームおすすめホテル（楽天トラベル）</h2>
+
+<div class="hud-panel" style="margin: 18px 0 30px 0; padding: 20px; border: 1px solid rgba(0, 242, 255, 0.45); background: linear-gradient(145deg, rgba(0, 242, 255, 0.06), rgba(5, 12, 24, 0.9)); border-radius: 8px;">
+  <p style="margin: 0 0 14px 0; color: #e2f1f6; font-size: 13.5px; line-height: 1.8;">
+    遠方から子連れで福井県立恐竜博物館へ行くなら、<strong>勝山市内や福井駅周辺の「恐竜ルーム」や大型リゾートに前泊する1泊2日プラン</strong>が断然ラクです。人気シーズンや週末は数ヶ月前から埋まるため、早めの空室チェックをおすすめします。
+  </p>
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; margin-bottom: 14px;">
+    <div style="padding: 14px; border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 6px; background: rgba(255, 255, 255, 0.03);">
+      <div style="font-size: 11px; color: #ffd166; font-weight: bold; margin-bottom: 4px;">博物館から車で約10分・定番恐竜ルーム</div>
+      <div style="font-size: 14.5px; font-weight: bold; color: #fff; margin-bottom: 6px;">勝山ニューホテル</div>
+      <p style="font-size: 12.5px; color: #cfe4ee; margin: 0 0 10px 0; line-height: 1.6;">恐竜づくしの「恐竜ルーム」が子どもに大人気。博物館＆ディノパークの拠点として抜群のアクセス。</p>
+      <a class="rakuten-btn" href="https://af.moshimo.com/af/c/click?a_id=5990917&amp;p_id=55&amp;pc_id=55&amp;pl_id=624&amp;url=https%3A%2F%2Fsearch.travel.rakuten.co.jp%2Fds%2Fyado%2Fkeyword%3Ff_query%3D%25E5%258B%259D%25E5%25B1%25B1%25E3%2583%258B%25E3%2583%25A5%25E3%2583%25BC%25E3%2583%259B%25E3%2583%2586%25E3%2583%25AB" rel="nofollow sponsored noopener noreferrer" referrerpolicy="no-referrer-when-downgrade" target="_blank" attributionsrc data-shop="rakuten_travel" data-product-name="勝山ニューホテル（楽天トラベル）"><span>楽天トラベルで空室を見る</span><span class="btn-arrow">&raquo;</span></a>
+    </div>
+    <div style="padding: 14px; border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 6px; background: rgba(255, 255, 255, 0.03);">
+      <div style="font-size: 11px; color: #00ffaa; font-weight: bold; margin-bottom: 4px;">温泉＆恐竜ラボルーム・家族旅行に最強</div>
+      <div style="font-size: 14.5px; font-weight: bold; color: #fff; margin-bottom: 6px;">ホテルハーヴェストスキージャム勝山</div>
+      <p style="font-size: 12.5px; color: #cfe4ee; margin: 0 0 10px 0; line-height: 1.6;">恐竜博物館から車で約10分。天然温泉・室内プール・恐竜テーマルーム完備で幼児連れでも快適。</p>
+      <a class="rakuten-btn" href="https://af.moshimo.com/af/c/click?a_id=5990917&amp;p_id=55&amp;pc_id=55&amp;pl_id=624&amp;url=https%3A%2F%2Fsearch.travel.rakuten.co.jp%2Fds%2Fyado%2Fkeyword%3Ff_query%3D%25E3%2583%258F%25E3%2583%25BC%25E3%2583%25B4%25E3%2582%25A7%25E3%2582%25B9%25E3%2583%2588%25E3%2582%25B9%25E3%2582%25AD%25E3%2583%25BC%25E3%2582%25B8%25E3%2583%25A3%25E3%2583%25A0%25E5%258B%259D%25E5%25B1%25B1" rel="nofollow sponsored noopener noreferrer" referrerpolicy="no-referrer-when-downgrade" target="_blank" attributionsrc data-shop="rakuten_travel" data-product-name="スキージャム勝山（楽天トラベル）"><span>楽天トラベルで空室を見る</span><span class="btn-arrow">&raquo;</span></a>
+    </div>
+    <div style="padding: 14px; border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 6px; background: rgba(255, 255, 255, 0.03);">
+      <div style="font-size: 11px; color: #00f2ff; font-weight: bold; margin-bottom: 4px;">福井駅・勝山エリアからまとめて比較</div>
+      <div style="font-size: 14.5px; font-weight: bold; color: #fff; margin-bottom: 6px;">福井県の恐竜ルーム・周辺宿一覧</div>
+      <p style="font-size: 12.5px; color: #cfe4ee; margin: 0 0 10px 0; line-height: 1.6;">勝山市・大野市・あわら温泉・福井駅周辺のファミリー向け宿を予算や日程で一覧比較できます。</p>
+      <a class="rakuten-btn" href="https://af.moshimo.com/af/c/click?a_id=5990917&amp;p_id=55&amp;pc_id=55&amp;pl_id=624&amp;url=https%3A%2F%2Fsearch.travel.rakuten.co.jp%2Fds%2Fyado%2Fkeyword%3Ff_query%3D%25E7%25A6%258F%25E4%25BA%2595%2520%25E6%2581%2590%25E7%25AB%259C%25E3%2583%25AB%25E3%2583%25BC%25E3%2583%25A0" rel="nofollow sponsored noopener noreferrer" referrerpolicy="no-referrer-when-downgrade" target="_blank" attributionsrc data-shop="rakuten_travel" data-product-name="福井恐竜ルーム一覧（楽天トラベル）"><span>恐竜ルームの宿を探す</span><span class="btn-arrow">&raquo;</span></a>
+    </div>
+  </div>
+  <img src="https://i.moshimo.com/af/i/impression?a_id=5990917&amp;p_id=55&amp;pc_id=55&amp;pl_id=624" width="1" height="1" style="border:none; display:none;" alt="" loading="lazy" />
+</div>
+
 <h2 class="article-section-title">終わりに：太古のロマンを家族みんなの最高の思い出に</h2>
 
 <p class="article-paragraph">

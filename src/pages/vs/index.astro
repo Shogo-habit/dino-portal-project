@@ -1,0 +1,391 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import AffiliateSection from '../../components/AffiliateSection.astro';
+import { VS_MATCHUPS, VS_CATEGORY_META } from '../../data/vsMatchups';
+import type { VsCategory } from '../../data/vsMatchups';
+import { BATTLE_ASSETS } from '../../data/battleAssets';
+
+const allDinosaurs = await getCollection('dinosaurs');
+const dinoMap = new Map(allDinosaurs.map((d) => [d.data.id, d.data]));
+
+const cards = VS_MATCHUPS.map((m) => {
+  const left = dinoMap.get(m.leftId);
+  const right = dinoMap.get(m.rightId);
+  const leftImg = BATTLE_ASSETS[m.leftId]?.image || `/images/cyber/${m.leftId}_battle.webp`;
+  const rightImg = BATTLE_ASSETS[m.rightId]?.image || `/images/cyber/${m.rightId}_battle.webp`;
+  return { ...m, left, right, leftImg, rightImg };
+}).filter((c) => c.left && c.right);
+
+const categories = Object.entries(VS_CATEGORY_META) as [VsCategory, { label: string; accent: string; description: string }][];
+
+const SITE_URL = 'https://dino-portal.com';
+const PAGE_URL = `${SITE_URL}/vs/`;
+
+const FAQS = [
+  {
+    question: '恐竜1:1実寸対決ページの大きさ比較は正確ですか？',
+    answer: 'はい。査読付き一次論文および博物館公式標本データに基づく全長・全高データと、ピクセル単位の自動接地スキャンにより、すべての対決カードを厳密な1:1実寸比率で描画しています。',
+  },
+  {
+    question: '一覧にない恐竜同士も実寸で戦わせて比べられますか？',
+    answer: 'はい。当サイトの「実寸サイズ比較シミュレータ」では、全400種の骨格実寸モードおよび60種のリアル対決モードから、お好みの恐竜同士や人間・ゾウ・シロナガスクジラと自由に組み合わせて比較できます。',
+  },
+  {
+    question: 'ティラノサウルスとスピノサウルスは実際に戦ったことがありますか？',
+    answer: 'いいえ。スピノサウルスは約9,500万年前の北アフリカ、ティラノサウルスは約6,700万年前の北アメリカに生息していたため、約3,000万年の時代差があり実際には出会っていません。各対決ページでは「実際に共存したか」も科学的に解説しています。',
+  },
+];
+
+const schemaList = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'ホーム', item: `${SITE_URL}/` },
+      { '@type': 'ListItem', position: 2, name: '恐竜1:1実寸対決アーカイブ', item: PAGE_URL },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: `恐竜1:1実寸対決アーカイブ（全${cards.length}カード）`,
+    description: 'ティラノサウルス vs スピノサウルス、トリケラトプス、ギガノトサウルスなど人気恐竜24カードを1:1実寸リアル画像と最新古生物学で徹底比較。',
+    url: PAGE_URL,
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: FAQS.map((f) => ({
+      '@type': 'Question',
+      name: f.question,
+      acceptedAnswer: { '@type': 'Answer', text: f.answer },
+    })),
+  },
+];
+---
+
+<Layout
+  title={`【恐竜1:1実寸対決】人気恐竜バトル全${cards.length}カード徹底比較｜ティラノサウルス vs スピノサウルス等`}
+  description={`ティラノサウルス vs スピノサウルス、トリケラトプス、アンキロサウルス、アルゼンチノサウルス vs ブルハトカヨサウルスなど人気${cards.length}カードを厳密な1:1実寸リアル画像と最新学説で徹底検証！`}
+>
+  {schemaList.map((schema) => (
+    <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+  ))}
+
+  <article class="vs-hub-container">
+    <nav class="vs-breadcrumb" aria-label="パンくずリスト">
+      <a href="/">ホーム</a>
+      <span aria-hidden="true">›</span>
+      <span aria-current="page">恐竜1:1実寸対決アーカイブ</span>
+    </nav>
+
+    <header class="vs-hub-hero hud-panel">
+      <div class="hub-badge">厳選{cards.length}カード・リアル復元1:1実寸検証</div>
+      <h1 class="hub-title">恐竜・古生物 1:1実寸対決アーカイブ</h1>
+      <p class="hub-lead">
+        「ティラノサウルスとスピノサウルスはどちらが大きい？」「アロサウルスとステゴサウルスは本当に戦った？」——
+        人気古生物同士を<strong>厳密な1:1実寸リアル画像・スペック比較表・最新古生物学</strong>で徹底検証する対決データベースです。
+      </p>
+
+      <div class="cat-filter-bar" role="tablist" aria-label="対決カテゴリー絞り込み">
+        <button type="button" class="cat-btn active" data-cat="all">すべて（{cards.length}）</button>
+        {categories.map(([key, meta]) => {
+          const count = cards.filter((c) => c.category === key).length;
+          return (
+            <button type="button" class="cat-btn" data-cat={key}>
+              {meta.label}（{count}）
+            </button>
+          );
+        })}
+      </div>
+    </header>
+
+    <section class="vs-cards-grid" id="vs-cards-grid" aria-label="恐竜対決カード一覧">
+      {cards.map((c) => {
+        const meta = VS_CATEGORY_META[c.category];
+        return (
+          <a href={`/vs/${c.slug}/`} class="vs-card hud-panel" data-category={c.category}>
+            <div class="vs-card-top">
+              <span class="vs-card-cat" style={`color:${meta.accent}; border-color:${meta.accent}55; background:${meta.accent}14;`}>
+                {c.categoryLabel}
+              </span>
+              <span class="vs-card-encounter">
+                {c.realEncounter === 'yes' ? '実在の宿敵' : c.realEncounter === 'close' ? '同時代・近縁' : 'ドリームマッチ'}
+              </span>
+            </div>
+
+            <div class="vs-card-visual">
+              <img src={c.leftImg} alt={c.left.name} class="card-img-left" loading="lazy" decoding="async" width="240" height="240" />
+              <span class="card-vs-badge">VS</span>
+              <img src={c.rightImg} alt={c.right.name} class="card-img-right" loading="lazy" decoding="async" width="240" height="240" />
+            </div>
+
+            <h2 class="vs-card-title">{c.left.name} vs {c.right.name}</h2>
+            <p class="vs-card-tagline">{c.tagline}</p>
+
+            <div class="vs-card-specs">
+              <span>{c.left.length}</span>
+              <span class="spec-sep">vs</span>
+              <span>{c.right.length}</span>
+            </div>
+          </a>
+        );
+      })}
+    </section>
+
+    <section class="hud-panel hub-cta-panel">
+      <div>
+        <h2 style="margin:0 0 6px; font-size:18px; color:#fff;">好きな組み合わせで自由に1:1対決！</h2>
+        <p style="margin:0; font-size:14px; color:#cfe4ee;">
+          実寸サイズ比較シミュレータなら、全400種の骨格実寸モード＋60種のリアル対決モードで、人間やゾウ・クジラとも自由に比べられます。
+        </p>
+      </div>
+      <a href="/size-comparison/" class="hub-sim-btn">シミュレータを開く ➔</a>
+    </section>
+
+    <section class="hud-panel hub-faq-panel">
+      <h2 class="faq-heading">よくある質問</h2>
+      <div class="faq-list">
+        {FAQS.map((f) => (
+          <details class="faq-item" open>
+            <summary class="faq-q">{f.question}</summary>
+            <p class="faq-a">{f.answer}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+
+    <AffiliateSection dinoId="page-size-comparison" subtitle="最強対決をもっと楽しめるおすすめ恐竜図鑑・フィギュア" />
+  </article>
+
+  <script>
+    const buttons = document.querySelectorAll('.cat-btn');
+    const items = document.querySelectorAll('.vs-card');
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const cat = btn.getAttribute('data-cat') || 'all';
+        buttons.forEach((b) => b.classList.toggle('active', b === btn));
+        items.forEach((el) => {
+          const itemCat = el.getAttribute('data-category');
+          (el as HTMLElement).style.display = cat === 'all' || itemCat === cat ? '' : 'none';
+        });
+      });
+    });
+  </script>
+</Layout>
+
+<style>
+  .vs-hub-container {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 20px 16px 64px;
+    display: flex;
+    flex-direction: column;
+    gap: 26px;
+  }
+  .vs-breadcrumb {
+    display: flex;
+    gap: 8px;
+    font-size: 12.5px;
+    color: var(--text-dim);
+  }
+  .vs-breadcrumb a {
+    color: var(--primary-neon);
+    text-decoration: none;
+  }
+  .vs-hub-hero {
+    padding: 28px 24px;
+    border-color: rgba(0, 242, 255, 0.35);
+  }
+  .hub-badge {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    color: #00f2ff;
+    background: rgba(0, 242, 255, 0.12);
+    border: 1px solid rgba(0, 242, 255, 0.4);
+    padding: 4px 12px;
+    border-radius: 999px;
+    margin-bottom: 12px;
+  }
+  .hub-title {
+    margin: 0 0 10px;
+    font-size: clamp(24px, 3.8vw, 34px);
+    color: #fff;
+  }
+  .hub-lead {
+    margin: 0 0 18px;
+    font-size: 14.5px;
+    line-height: 1.8;
+    color: #d6e9f2;
+  }
+  .cat-filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .cat-btn {
+    cursor: pointer;
+    padding: 7px 14px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: rgba(255, 255, 255, 0.04);
+    color: #d6e9f2;
+    font-size: 13px;
+    font-weight: 600;
+    transition: all 0.2s ease;
+  }
+  .cat-btn.active,
+  .cat-btn:hover {
+    border-color: #00f2ff;
+    background: rgba(0, 242, 255, 0.16);
+    color: #fff;
+  }
+  .vs-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+    gap: 18px;
+  }
+  .vs-card {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 16px;
+    text-decoration: none;
+    color: inherit;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+  }
+  .vs-card:hover {
+    transform: translateY(-3px);
+    border-color: #00f2ff;
+  }
+  .vs-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .vs-card-cat {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 999px;
+    border: 1px solid;
+  }
+  .vs-card-encounter {
+    font-size: 11px;
+    color: var(--text-dim);
+  }
+  .vs-card-visual {
+    position: relative;
+    height: 130px;
+    border-radius: 6px;
+    background: radial-gradient(circle at 50% 80%, rgba(0, 242, 255, 0.14), rgba(5, 10, 20, 0.95));
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    overflow: hidden;
+    padding: 6px;
+  }
+  .vs-card-visual img {
+    width: 100%;
+    height: 116px;
+    object-fit: contain;
+  }
+  .card-img-right {
+    transform: scaleX(-1);
+  }
+  .card-vs-badge {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 800;
+    padding: 4px 8px;
+    border-radius: 999px;
+    background: rgba(5, 10, 20, 0.9);
+    border: 1px solid rgba(255, 92, 138, 0.7);
+    color: #ff5c8a;
+  }
+  .vs-card-title {
+    margin: 0;
+    font-size: 16.5px;
+    color: #fff;
+  }
+  .vs-card-tagline {
+    margin: 0;
+    font-size: 12.5px;
+    line-height: 1.55;
+    color: #b7d2df;
+    flex: 1;
+  }
+  .vs-card-specs {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #00f2ff;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    padding-top: 8px;
+  }
+  .spec-sep {
+    color: var(--text-dim);
+    font-weight: 400;
+  }
+  .hub-cta-panel {
+    padding: 22px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    border-color: rgba(0, 242, 255, 0.4);
+  }
+  .hub-sim-btn {
+    padding: 11px 20px;
+    border-radius: 6px;
+    background: rgba(0, 242, 255, 0.16);
+    border: 1px solid #00f2ff;
+    color: #fff;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .hub-faq-panel {
+    padding: 22px;
+  }
+  .faq-heading {
+    margin: 0 0 14px;
+    font-size: 18px;
+    color: #fff;
+    border-left: 4px solid var(--primary-neon);
+    padding-left: 12px;
+  }
+  .faq-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .faq-item {
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 6px;
+    padding: 12px 14px;
+  }
+  .faq-q {
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 14.5px;
+    color: #fff;
+  }
+  .faq-a {
+    margin: 8px 0 0;
+    font-size: 14px;
+    line-height: 1.7;
+    color: #d2e6f0;
+  }
+</style>

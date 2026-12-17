@@ -137,6 +137,7 @@ faqs:
         <img src="//thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/4120/9784052044120.jpg?_ex=128x128" alt="" style="border: none;" /><br>
         きょうりゅう　新版 まどあきしかけ （はっけんずかん） [ 真鍋真 ]
       </a>
+      <div style="font-size: 11.5px; color: #ffd166; font-weight: bold; text-align: center; margin: 6px 0 4px;">＼ 迷ったらコレ！3〜4歳の最初の1冊に一番人気 ／</div>
       <a class="amazon-btn" href="https://af.moshimo.com/af/c/click?a_id=5603972&amp;p_id=170&amp;pc_id=185&amp;pl_id=4062&amp;url=https%3A%2F%2Fwww.amazon.co.jp%2Fs%3Fk%3D%25E5%25AD%25A6%25E7%25A0%2594%2520%25E3%2581%25AF%25E3%2581%25A3%25E3%2581%2591%25E3%2582%2593%25E3%2581%259A%25E3%2581%258B%25E3%2582%2593%2520%25E3%2581%258D%25E3%2582%2587%25E3%2581%2586%25E3%2582%258A%25E3%2582%2585%25E3%2581%2586%2520%25E6%2596%25B0%25E7%2589%2588" rel="nofollow sponsored noopener noreferrer" referrerpolicy="no-referrer-when-downgrade" target="_blank" attributionsrc>
         <span>Amazonで見る</span>
         <span class="btn-arrow">&raquo;</span>
@@ -175,6 +176,7 @@ faqs:
         <img src="//thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/3689/9784041163689_1_11.jpg?_ex=128x128" alt="" style="border: none;" /><br>
         よみきかせずかん　きょうりゅう [ 真鍋　真 ]
       </a>
+      <div style="font-size: 11.5px; color: #00ffaa; font-weight: bold; text-align: center; margin: 6px 0 4px;">＼ 寝かしつけの読み聞かせに大活躍！当サイト人気No.1 ／</div>
       <a class="amazon-btn" href="https://af.moshimo.com/af/c/click?a_id=5603972&amp;p_id=170&amp;pc_id=185&amp;pl_id=4062&amp;url=https%3A%2F%2Fwww.amazon.co.jp%2Fs%3Fk%3D%25E3%2582%2588%25E3%2581%25BF%25E3%2581%258D%25E3%2581%258B%25E3%2581%259B%25E3%2581%259A%25E3%2581%258B%25E3%2582%2593%2520%25E3%2581%258D%25E3%2582%2587%25E3%2581%2586%25E3%2582%258A%25E3%2582%2585%25E3%2581%2586%2520%25E7%259C%259F%25E9%258D%258B%25E7%259C%259F" rel="nofollow sponsored noopener noreferrer" referrerpolicy="no-referrer-when-downgrade" target="_blank" attributionsrc>
         <span>Amazonで見る</span>
         <span class="btn-arrow">&raquo;</span>

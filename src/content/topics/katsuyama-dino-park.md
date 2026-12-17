@@ -253,6 +253,27 @@ faqs:
   </ul>
 </div>
 
+<h2 class="article-section-title">【1泊2日におすすめ】ディノパーク＆博物館周辺の子連れホテル（楽天トラベル）</h2>
+
+<div class="hud-panel" style="margin: 18px 0 30px 0; padding: 20px; border: 1px solid rgba(0, 242, 255, 0.45); background: linear-gradient(145deg, rgba(0, 242, 255, 0.06), rgba(5, 12, 24, 0.9)); border-radius: 8px;">
+  <p style="margin: 0 0 14px 0; color: #e2f1f6; font-size: 13.5px; line-height: 1.8;">
+    かつやまディノパークの坂道探索と福井県立恐竜博物館を1日で詰め込むと幼児はヘトヘトになりがちです。<strong>勝山市内の恐竜ルーム付きホテルに1泊するプラン</strong>なら、翌朝一番に空いている博物館へ入れて満足度が段違いです。
+  </p>
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px;">
+    <div style="padding: 14px; border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 6px; background: rgba(255, 255, 255, 0.03);">
+      <div style="font-size: 11px; color: #ffd166; font-weight: bold; margin-bottom: 4px;">車で約10分・定番の恐竜ルーム</div>
+      <div style="font-size: 14.5px; font-weight: bold; color: #fff; margin-bottom: 6px;">勝山ニューホテル</div>
+      <a class="rakuten-btn" href="https://af.moshimo.com/af/c/click?a_id=5990917&amp;p_id=55&amp;pc_id=55&amp;pl_id=624&amp;url=https%3A%2F%2Fsearch.travel.rakuten.co.jp%2Fds%2Fyado%2Fkeyword%3Ff_query%3D%25E5%258B%259D%25E5%25B1%25B1%25E3%2583%258B%25E3%2583%25A5%25E3%2583%25BC%25E3%2583%259B%25E3%2583%2586%25E3%2583%25AB" rel="nofollow sponsored noopener noreferrer" referrerpolicy="no-referrer-when-downgrade" target="_blank" attributionsrc data-shop="rakuten_travel" data-product-name="勝山ニューホテル（楽天トラベル）"><span>楽天トラベルで空室を見る</span><span class="btn-arrow">&raquo;</span></a>
+    </div>
+    <div style="padding: 14px; border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 6px; background: rgba(255, 255, 255, 0.03);">
+      <div style="font-size: 11px; color: #00ffaa; font-weight: bold; margin-bottom: 4px;">温泉＆恐竜ルーム完備のリゾート</div>
+      <div style="font-size: 14.5px; font-weight: bold; color: #fff; margin-bottom: 6px;">ホテルハーヴェストスキージャム勝山</div>
+      <a class="rakuten-btn" href="https://af.moshimo.com/af/c/click?a_id=5990917&amp;p_id=55&amp;pc_id=55&amp;pl_id=624&amp;url=https%3A%2F%2Fsearch.travel.rakuten.co.jp%2Fds%2Fyado%2Fkeyword%3Ff_query%3D%25E3%2583%258F%25E3%2583%25BC%25E3%2583%25B4%25E3%2582%25A7%25E3%2582%25B9%25E3%2583%2588%25E3%2582%25B9%25E3%2582%25AD%25E3%2583%25BC%25E3%2582%25B8%25E3%2583%25A3%25E3%2583%25A0%25E5%258B%259D%25E5%25B1%25B1" rel="nofollow sponsored noopener noreferrer" referrerpolicy="no-referrer-when-downgrade" target="_blank" attributionsrc data-shop="rakuten_travel" data-product-name="スキージャム勝山（楽天トラベル）"><span>楽天トラベルで空室を見る</span><span class="btn-arrow">&raquo;</span></a>
+    </div>
+  </div>
+  <img src="https://i.moshimo.com/af/i/impression?a_id=5990917&amp;p_id=55&amp;pc_id=55&amp;pl_id=624" width="1" height="1" style="border:none; display:none;" alt="" loading="lazy" />
+</div>
+
 <h2 class="article-section-title">終わりに：恐竜の森の冒険は、想像を超える大満足の旅</h2>
 
 <p class="article-paragraph">

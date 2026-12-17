@@ -2818,5 +2818,23 @@
     "drawnWidth": 980,
     "bottomGap": 293,
     "topGap": 293
+  },
+  "bruhathkayosaurus_battle": {
+    "drawnHeight": 395,
+    "drawnWidth": 980,
+    "bottomGap": 315,
+    "topGap": 314
+  },
+  "dreadnoughtus_battle": {
+    "drawnHeight": 440,
+    "drawnWidth": 980,
+    "bottomGap": 292,
+    "topGap": 292
+  },
+  "mamenchisaurus_battle": {
+    "drawnHeight": 681,
+    "drawnWidth": 980,
+    "bottomGap": 172,
+    "topGap": 171
   }
 }

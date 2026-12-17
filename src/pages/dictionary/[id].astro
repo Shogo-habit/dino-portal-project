@@ -5,6 +5,7 @@ import { REFERENCE_ASSETS } from '../../data/cyberAssets';
 import { RIGHT_FACING_SKELETONS } from '../../data/skeletonFacing';
 import { AUTHOR_DATA } from '../../data/author';
 import { getGroupPillarInfo } from '../../data/cladePillars';
+import { getMatchupsBySpecimenId } from '../../data/vsMatchups';
 import { getCollection, render } from 'astro:content';
 import { createMarkdownProcessor } from '@astrojs/markdown-remark';
 import fs from 'node:fs';
@@ -21,6 +22,12 @@ export async function getStaticPaths() {
 const { entry } = Astro.props;
 const { data: d } = entry;
 const allDinosaurs = (await getCollection('dinosaurs')).map(entry => entry.data);
+const specimenById = new Map(allDinosaurs.map(item => [item.id, item]));
+const relatedVsMatchups = getMatchupsBySpecimenId(d.id).map(m => ({
+  ...m,
+  left: specimenById.get(m.leftId),
+  right: specimenById.get(m.rightId),
+})).filter(m => m.left && m.right);
 
 // 1. FAQ Generation Logic for SEO/GEO
 // 学術的最新知見・検索意図特化型FAQマスター
@@ -1477,6 +1484,40 @@ if (hasComparison && h3List.length > 0) {
 
         <!-- 3. フッターエリア (関連恐竜 ＆ 特集記事) -->
         <section class="opt1-bottom-section">
+            {relatedVsMatchups.length > 0 && (
+                <div class="related-vs-section" style="margin-top: 44px; border-top: 1px solid var(--panel-border); padding-top: 32px;">
+                    <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 10px; margin-bottom: 18px;">
+                        <h2 style="font-family: var(--font-mono); font-size: 15px; color: #ff5c8a; margin: 0; letter-spacing: 1px; font-weight: bold;">
+                            [ {d.name}の 1:1実寸対決カード ]
+                        </h2>
+                        <a href="/vs/" style="font-size: 12px; color: var(--primary-neon); text-decoration: none; font-weight: bold;">
+                            全対決アーカイブを見る &raquo;
+                        </a>
+                    </div>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px;">
+                        {relatedVsMatchups.map(vs => (
+                            <a href={`/vs/${vs.slug}/`} style="text-decoration: none; color: inherit;">
+                                <div class="related-topic-card hud-panel" style="cursor: pointer; display: flex; flex-direction: column; gap: 8px; padding: 16px; border-color: rgba(255, 92, 138, 0.35); background: rgba(255, 92, 138, 0.04); height: 100%;">
+                                    <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 11px;">
+                                        <span style="color: #ff5c8a; font-weight: bold;">{vs.categoryLabel}</span>
+                                        <span style="color: var(--text-dim);">{vs.left?.length} vs {vs.right?.length}</span>
+                                    </div>
+                                    <h3 style="font-size: 14.5px; margin: 0; color: #fff; font-weight: bold; line-height: 1.4;">
+                                        ⚔️ {vs.left?.name} vs {vs.right?.name}
+                                    </h3>
+                                    <p style="font-size: 12.5px; margin: 0; color: #cfe4ee; line-height: 1.55; flex: 1;">
+                                        {vs.tagline}
+                                    </p>
+                                    <span style="font-size: 11.5px; color: var(--primary-neon); font-weight: bold;">
+                                        1:1実寸リアル対決を見る &raquo;
+                                    </span>
+                                </div>
+                            </a>
+                        ))}
+                    </div>
+                </div>
+            )}
+
             {relatedTopics.length > 0 && (
                 <div class="related-topics" style="margin-top: 50px; border-top: 1px solid var(--panel-border); padding-top: 35px;">
                     <h2 style="font-family: var(--font-mono); font-size: 15px; color: var(--primary-neon); margin-bottom: 20px; letter-spacing: 1px; font-weight: bold;">

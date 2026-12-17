@@ -327,6 +327,35 @@ faqs:
   </ul>
 </div>
 
+<h2 class="article-section-title">【子連れ沖縄旅行】名護・北部エリアのおすすめファミリーホテル（楽天トラベル）</h2>
+
+<div class="hud-panel" style="margin: 18px 0 30px 0; padding: 20px; border: 1px solid rgba(0, 242, 255, 0.45); background: linear-gradient(145deg, rgba(0, 242, 255, 0.06), rgba(5, 12, 24, 0.9)); border-radius: 8px;">
+  <p style="margin: 0 0 14px 0; color: #e2f1f6; font-size: 13.5px; line-height: 1.8;">
+    「DINO恐竜PARK」と「ナゴパイナップルパーク」、さらに美ら海水族館まで子連れで無理なく回るなら、<strong>名護市〜本部エリアのファミリー向けリゾートホテルを拠点にするのが最強</strong>です。
+  </p>
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px;">
+    <div style="padding: 14px; border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 6px; background: rgba(255, 255, 255, 0.03);">
+      <div style="font-size: 11px; color: #ffd166; font-weight: bold; margin-bottom: 4px;">名護・やんばる観光＆プール充実</div>
+      <div style="font-size: 14.5px; font-weight: bold; color: #fff; margin-bottom: 6px;">オリエンタルホテル 沖縄リゾート＆スパ</div>
+      <p style="font-size: 12.5px; color: #cfe4ee; margin: 0 0 10px 0; line-height: 1.6;">名護の2大恐竜スポットへ好アクセス。ガーデンプールとキッズスペースが充実し子連れ満足度抜群。</p>
+      <a class="rakuten-btn" href="https://af.moshimo.com/af/c/click?a_id=5990917&amp;p_id=55&amp;pc_id=55&amp;pl_id=624&amp;url=https%3A%2F%2Fsearch.travel.rakuten.co.jp%2Fds%2Fyado%2Fkeyword%3Ff_query%3D%25E3%2582%25AA%25E3%2583%25AA%25E3%2582%25A8%25E3%2583%25B3%25E3%2582%25BF%25E3%2583%25AB%25E3%2583%259B%25E3%2583%2586%25E3%2583%25AB%2520%25E6%25B2%2596%25E7%25B8%2584" rel="nofollow sponsored noopener noreferrer" referrerpolicy="no-referrer-when-downgrade" target="_blank" attributionsrc data-shop="rakuten_travel" data-product-name="オリエンタルホテル沖縄（楽天トラベル）"><span>楽天トラベルで空室を見る</span><span class="btn-arrow">&raquo;</span></a>
+    </div>
+    <div style="padding: 14px; border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 6px; background: rgba(255, 255, 255, 0.03);">
+      <div style="font-size: 11px; color: #00ffaa; font-weight: bold; margin-bottom: 4px;">名護市内の広大なリゾート</div>
+      <div style="font-size: 14.5px; font-weight: bold; color: #fff; margin-bottom: 6px;">カヌチャベイホテル＆ヴィラズ</div>
+      <p style="font-size: 12.5px; color: #cfe4ee; margin: 0 0 10px 0; line-height: 1.6;">カート移動が子どもに大好評の広大なリゾート。和洋室やファミリー向け客室も豊富です。</p>
+      <a class="rakuten-btn" href="https://af.moshimo.com/af/c/click?a_id=5990917&amp;p_id=55&amp;pc_id=55&amp;pl_id=624&amp;url=https%3A%2F%2Fsearch.travel.rakuten.co.jp%2Fds%2Fyado%2Fkeyword%3Ff_query%3D%25E3%2582%25AB%25E3%2583%258C%25E3%2583%2581%25E3%2583%25A3%25E3%2583%2599%25E3%2582%25A4%25E3%2583%259B%25E3%2583%2586%25E3%2583%25AB" rel="nofollow sponsored noopener noreferrer" referrerpolicy="no-referrer-when-downgrade" target="_blank" attributionsrc data-shop="rakuten_travel" data-product-name="カヌチャベイホテル（楽天トラベル）"><span>楽天トラベルで空室を見る</span><span class="btn-arrow">&raquo;</span></a>
+    </div>
+    <div style="padding: 14px; border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 6px; background: rgba(255, 255, 255, 0.03);">
+      <div style="font-size: 11px; color: #00f2ff; font-weight: bold; margin-bottom: 4px;">名護・本部・恩納エリアを一覧比較</div>
+      <div style="font-size: 14.5px; font-weight: bold; color: #fff; margin-bottom: 6px;">名護市周辺の子連れ人気ホテル一覧</div>
+      <p style="font-size: 12.5px; color: #cfe4ee; margin: 0 0 10px 0; line-height: 1.6;">予算・ビーチ直結・添い寝無料プランなど、沖縄北部エリアの宿をまとめて比較できます。</p>
+      <a class="rakuten-btn" href="https://af.moshimo.com/af/c/click?a_id=5990917&amp;p_id=55&amp;pc_id=55&amp;pl_id=624&amp;url=https%3A%2F%2Fsearch.travel.rakuten.co.jp%2Fds%2Fyado%2Fkeyword%3Ff_query%3D%25E5%2590%258D%25E8%25AD%25B7%2520%25E3%2583%259B%25E3%2583%2586%25E3%2583%25AB%2520%25E5%25AD%2590%25E9%2580%25A3%25E3%2582%258C" rel="nofollow sponsored noopener noreferrer" referrerpolicy="no-referrer-when-downgrade" target="_blank" attributionsrc data-shop="rakuten_travel" data-product-name="名護子連れホテル一覧（楽天トラベル）"><span>名護周辺の宿を探す</span><span class="btn-arrow">&raquo;</span></a>
+    </div>
+  </div>
+  <img src="https://i.moshimo.com/af/i/impression?a_id=5990917&amp;p_id=55&amp;pc_id=55&amp;pl_id=624" width="1" height="1" style="border:none; display:none;" alt="" loading="lazy" />
+</div>
+
 <h2 class="article-section-title">終わりに：どちらも違った魅力があって大満足！</h2>
 
 <p class="article-paragraph">

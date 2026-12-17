@@ -38,11 +38,21 @@ export interface AffiliateProduct {
 export const MOSHIMO_AMAZON_ID = "5603972";
 export const MOSHIMO_RAKUTEN_ID = "5603988";
 export const MOSHIMO_YAHOO_ID = "5939193";
+export const MOSHIMO_RAKUTEN_TRAVEL_ID = "5990917";
 
 // もしもアフィリエイト 計測用インプレッションURL
 export const MOSHIMO_AMAZON_IMPRESSION_URL = `https://i.moshimo.com/af/i/impression?a_id=${MOSHIMO_AMAZON_ID}&p_id=170&pc_id=185&pl_id=4062`;
 const MOSHIMO_RAKUTEN_IMPRESSION_URL = `https://i.moshimo.com/af/i/impression?a_id=${MOSHIMO_RAKUTEN_ID}&p_id=54&pc_id=54&pl_id=616`;
 export const MOSHIMO_YAHOO_IMPRESSION_URL = `https://i.moshimo.com/af/i/impression?a_id=${MOSHIMO_YAHOO_ID}&p_id=1225&pc_id=1925&pl_id=18502`;
+export const MOSHIMO_RAKUTEN_TRAVEL_IMPRESSION_URL = `https://i.moshimo.com/af/i/impression?a_id=${MOSHIMO_RAKUTEN_TRAVEL_ID}&p_id=55&pc_id=55&pl_id=624`;
+
+// 楽天トラベル用アフィリエイトリンク生成
+export function buildRakutenTravelUrl(travelUrl: string): string {
+    if (!MOSHIMO_RAKUTEN_TRAVEL_ID) {
+        return travelUrl;
+    }
+    return `https://af.moshimo.com/af/c/click?a_id=${MOSHIMO_RAKUTEN_TRAVEL_ID}&p_id=55&pc_id=55&pl_id=624&url=${encodeURIComponent(travelUrl)}`;
+}
 
 // Amazon用アフィリエイトリンク生成（商品個別URL・検索URL共通）
 export function buildAffiliateUrl(amazonUrl: string): string {
