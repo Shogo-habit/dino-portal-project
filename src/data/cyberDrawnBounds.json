@@ -2622,10 +2622,10 @@
     "topGap": 281
   },
   "amargasaurus_battle": {
-    "drawnHeight": 400,
+    "drawnHeight": 353,
     "drawnWidth": 980,
-    "bottomGap": 312,
-    "topGap": 312
+    "bottomGap": 336,
+    "topGap": 335
   },
   "ceratosaurus_battle": {
     "drawnHeight": 396,
