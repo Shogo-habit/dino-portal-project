@@ -2652,10 +2652,10 @@
     "topGap": 319
   },
   "diplodocus_battle": {
-    "drawnHeight": 240,
+    "drawnHeight": 221,
     "drawnWidth": 980,
-    "bottomGap": 392,
-    "topGap": 392
+    "bottomGap": 402,
+    "topGap": 401
   },
   "fukuisaurus_battle": {
     "drawnHeight": 362,
@@ -2664,10 +2664,10 @@
     "topGap": 331
   },
   "supersaurus_battle": {
-    "drawnHeight": 274,
+    "drawnHeight": 253,
     "drawnWidth": 980,
-    "bottomGap": 375,
-    "topGap": 375
+    "bottomGap": 386,
+    "topGap": 385
   },
   "utahraptor_battle": {
     "drawnHeight": 419,
@@ -2826,10 +2826,10 @@
     "topGap": 368
   },
   "dreadnoughtus_battle": {
-    "drawnHeight": 298,
+    "drawnHeight": 372,
     "drawnWidth": 980,
-    "bottomGap": 363,
-    "topGap": 363
+    "bottomGap": 326,
+    "topGap": 326
   },
   "mamenchisaurus_battle": {
     "drawnHeight": 681,
