@@ -363,6 +363,9 @@ const schema = {
                         <button type="button" class="preset-btn matchup-btn" data-dino-id="megalodon" data-vs-id="mosasaurus">
                             🦈 メガロドン vs モササウルス 🌊
                         </button>
+                        <button type="button" class="preset-btn matchup-btn" data-dino-id="deinosuchus" data-vs-id="titanoboa">
+                            🐊 デイノスクス vs ティタノボア 🐍
+                        </button>
                     </div>
                 </div>
 
@@ -545,7 +548,11 @@ const schema = {
             dreadnoughtus: { contentHeightPx: 308, bottomGap: 375, drawnHeightPx: 274 },
             bruhathkayosaurus: { contentHeightPx: 283, bottomGap: 369, drawnHeightPx: 284 },
             megalodon: { contentHeightPx: 264, bottomGap: 255, drawnHeightPx: 527 },
-            archelon: { contentHeightPx: 300, bottomGap: 156, drawnHeightPx: 577 }
+            archelon: { contentHeightPx: 300, bottomGap: 156, drawnHeightPx: 577 },
+            patagotitan: { contentHeightPx: 475, bottomGap: 271, drawnHeightPx: 481 },
+            dimetrodon: { contentHeightPx: 519, bottomGap: 152, drawnHeightPx: 720 },
+            deinosuchus: { contentHeightPx: 133, bottomGap: 372, drawnHeightPx: 268 },
+            titanoboa: { contentHeightPx: 876, bottomGap: 77, drawnHeightPx: 876 }
         };
 
         // Battle Assets Registry (Calibrated for strict length & posture proportion)
@@ -950,6 +957,34 @@ const schema = {
                 contentHeightPx: 327,
                 bottomGap: 291,
                 drawnHeightPx: 443
+            },
+            patagotitan: {
+                image: '/images/cyber/patagotitan_battle.webp',
+                // Colossal Patagonian titanosaur (AMNH/Field Museum proportions: long neck ~36%, compact torso ~19%, whip tail ~43%, ~13.8m tall), realHeight 18.0m, Length 37.0m (18.0 * 980 / 37.0 = 477px)
+                contentHeightPx: 477,
+                bottomGap: 330,
+                drawnHeightPx: 365
+            },
+            dimetrodon: {
+                image: '/images/cyber/dimetrodon_battle.webp',
+                // Iconic Permian sail-backed synapsid (Dimetrodon grandis), realHeight 1.9m, Length 3.5m (1.9 * 980 / 3.5 = 532px)
+                contentHeightPx: 532,
+                bottomGap: 285,
+                drawnHeightPx: 454
+            },
+            deinosuchus: {
+                image: '/images/cyber/deinosuchus_battle.webp',
+                // Colossal dinosaur-hunting Late Cretaceous crocodile (Deinosuchus riograndensis), realHeight 1.5m, Length 10.6m (1.5 * 980 / 10.6 = 139px)
+                contentHeightPx: 139,
+                bottomGap: 411,
+                drawnHeightPx: 203
+            },
+            titanoboa: {
+                image: '/images/cyber/titanoboa_battle.webp',
+                // Largest snake ever (Titanoboa cerrejonensis), coiled & reared to 3.0m height (realHeight 3.0m, Length 12.8m)
+                contentHeightPx: 474,
+                bottomGap: 275,
+                drawnHeightPx: 474
             },
             human: {
                 image: '/images/cyber/dino_papa_real.webp',

@@ -2848,5 +2848,29 @@
     "drawnWidth": 980,
     "bottomGap": 321,
     "topGap": 321
+  },
+  "deinosuchus_battle": {
+    "drawnHeight": 203,
+    "drawnWidth": 980,
+    "bottomGap": 411,
+    "topGap": 410
+  },
+  "dimetrodon_battle": {
+    "drawnHeight": 454,
+    "drawnWidth": 980,
+    "bottomGap": 285,
+    "topGap": 285
+  },
+  "patagotitan_battle": {
+    "drawnHeight": 365,
+    "drawnWidth": 980,
+    "bottomGap": 330,
+    "topGap": 329
+  },
+  "titanoboa_battle": {
+    "drawnHeight": 474,
+    "drawnWidth": 980,
+    "bottomGap": 275,
+    "topGap": 275
   }
 }

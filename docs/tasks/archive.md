@@ -8,6 +8,12 @@
 
 > **画像生成クオータ配分方針（2026/12/07 確定）**: 図鑑アーカイブ400種達成を受け、当面は画像生成クオータを**サイズ比較シミュレータのリアル対決版アセット拡充および高付加価値ビジュアル制作へ優先配分**する（新種恐竜の発見・有名恐竜の登録漏れは随時追加）。
 
+- [x] **【リアル対決モード拡充バッチ第8弾（古生物オールスター4種）】パタゴティタン・ディメトロドン・デイノスクス・ティタノボア（計64種達成）** (2026/12/19 完了)
+  - [x] **パタゴティタン (`patagotitan_battle.webp`)**（全長37.0m / AMNH・フィールド博物館標本準拠の超パノラマ比率：首約36%・胴体約19%・ムチ尾約43% / `contentHeightPx: 477`, `bottomGap: 330`, `drawnHeightPx: 365` / 実体高13.77m）
+  - [x] **ディメトロドン (`dimetrodon_battle.webp`)**（全長3.5m / `contentHeightPx: 532`, `bottomGap: 285`, `drawnHeightPx: 454` / 実体高1.62m）
+  - [x] **デイノスクス (`deinosuchus_battle.webp`)**（全長10.6m / `contentHeightPx: 139`, `bottomGap: 411`, `drawnHeightPx: 203` / 実体高2.19m）
+  - [x] **ティタノボア (`titanoboa_battle.webp`)**（全長12.8m・とぐろ鎌首3.0m / `contentHeightPx: 474`, `bottomGap: 275`, `drawnHeightPx: 474` / 尾ループ内白ポケット除去済み）
+  - [x] `size-comparison.astro`（`BATTLE_ASSETS` ＆ `BONE_CALIBRATED_ASSETS` ＆ 1タップ対決プリセット `🐊 デイノスクス vs ティタノボア 🐍`）登録、`cyberDrawnBounds.json` 同期・全502ページビルド検証完了。
 - [x] **【リアル対決モード拡充バッチ第7弾（古代海の覇者）】メガロドン・アーケロン（2種）** (2026/12/19 完了)
   - [x] **メガロドン (`megalodon_battle.webp`)**（全長16.0m / `contentHeightPx: 276`, `bottomGap: 321`, `drawnHeightPx: 382` / 実体高6.23m・4ch完全透過・白残り0px）
   - [x] **アーケロン (`archelon_battle.webp`)**（全長4.5m / `contentHeightPx: 327`, `bottomGap: 291`, `drawnHeightPx: 443` / 実体高2.03m・4ch完全透過・白残り0px）
