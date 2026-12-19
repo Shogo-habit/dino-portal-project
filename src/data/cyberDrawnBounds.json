@@ -2836,5 +2836,17 @@
     "drawnWidth": 980,
     "bottomGap": 172,
     "topGap": 171
+  },
+  "archelon_battle": {
+    "drawnHeight": 443,
+    "drawnWidth": 980,
+    "bottomGap": 291,
+    "topGap": 290
+  },
+  "megalodon_battle": {
+    "drawnHeight": 382,
+    "drawnWidth": 980,
+    "bottomGap": 321,
+    "topGap": 321
   }
 }

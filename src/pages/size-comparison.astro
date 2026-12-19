@@ -360,6 +360,9 @@ const schema = {
                         <button type="button" class="preset-btn matchup-btn" data-dino-id="bruhathkayosaurus" data-vs-id="argentinosaurus">
                             👑 ブルハトカヨサウルス vs アルゼンチノサウルス 🦕
                         </button>
+                        <button type="button" class="preset-btn matchup-btn" data-dino-id="megalodon" data-vs-id="mosasaurus">
+                            🦈 メガロドン vs モササウルス 🌊
+                        </button>
                     </div>
                 </div>
 
@@ -540,7 +543,9 @@ const schema = {
             lambeosaurus: { contentHeightPx: 435, bottomGap: 87, drawnHeightPx: 840 },
             mamenchisaurus: { contentHeightPx: 690, bottomGap: 168, drawnHeightPx: 680 },
             dreadnoughtus: { contentHeightPx: 308, bottomGap: 375, drawnHeightPx: 274 },
-            bruhathkayosaurus: { contentHeightPx: 283, bottomGap: 369, drawnHeightPx: 284 }
+            bruhathkayosaurus: { contentHeightPx: 283, bottomGap: 369, drawnHeightPx: 284 },
+            megalodon: { contentHeightPx: 264, bottomGap: 255, drawnHeightPx: 527 },
+            archelon: { contentHeightPx: 300, bottomGap: 156, drawnHeightPx: 577 }
         };
 
         // Battle Assets Registry (Calibrated for strict length & posture proportion)
@@ -931,6 +936,20 @@ const schema = {
                 contentHeightPx: 284,
                 bottomGap: 369,
                 drawnHeightPx: 287
+            },
+            megalodon: {
+                image: '/images/cyber/megalodon_battle.webp',
+                // Colossal prehistoric apex shark (Otodus megalodon), realHeight 4.5m, Length 16.0m (4.5 * 980 / 16.0 = 276px)
+                contentHeightPx: 276,
+                bottomGap: 321,
+                drawnHeightPx: 382
+            },
+            archelon: {
+                image: '/images/cyber/archelon_battle.webp',
+                // Largest sea turtle ever (Archelon ischyros), realHeight 1.5m, Length 4.5m (1.5 * 980 / 4.5 = 327px)
+                contentHeightPx: 327,
+                bottomGap: 291,
+                drawnHeightPx: 443
             },
             human: {
                 image: '/images/cyber/dino_papa_real.webp',
