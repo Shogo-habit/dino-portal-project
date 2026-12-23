@@ -1,0 +1,139 @@
+---
+import LearnLayout from '../../../layouts/LearnLayout.astro';
+
+const PRINTABLES = [
+  {
+    id: 'abc',
+    title: '恐竜ABC アルファベット表（A4ヨコ）',
+    desc: 'A〜Z全26頭の恐竜イラスト＋大文字・小文字＋英語つづり＋カタカナ読み。',
+    preview: '/images/learn/dino-abc-poster-preview.webp',
+    pdf: '/downloads/learn/dino-abc-poster-a4.pdf',
+    filename: 'dino-portal-abc-poster-a4.pdf',
+    learnUrl: '/learn/abc/',
+    age: '3〜8さい',
+  },
+  {
+    id: 'kana',
+    title: '恐竜あいうえお表（A4ヨコ）',
+    desc: 'あ〜ん全46文字をひらがな・カタカナ両対応で色分け収録。',
+    preview: '/images/learn/dino-kana-poster-preview.webp',
+    pdf: '/downloads/learn/dino-kana-poster-a4.pdf',
+    filename: 'dino-portal-kana-poster-a4.pdf',
+    learnUrl: '/learn/kana/',
+    age: '3〜6さい',
+  },
+  {
+    id: 'clock',
+    title: '恐竜とけい れんしゅうプリント（A4ヨコ・8問＋こたえ付き）',
+    desc: '赤い短い針・青い長い針で「ちょうど・はん・5分きざみ」をえんぴつ練習。',
+    preview: '/images/learn/dino-clock-worksheet-preview.webp',
+    pdf: '/downloads/learn/dino-clock-worksheet-a4.pdf',
+    filename: 'dino-portal-clock-worksheet-a4.pdf',
+    learnUrl: '/learn/clock/',
+    age: '4〜8さい',
+  },
+  {
+    id: 'time',
+    title: '恐竜 ようび＆じかん表（A4ヨコ）',
+    desc: '7つの曜日（日英＋恐竜）と「おおむかし〜きのう・きょう・あした〜みらい」を図解。',
+    preview: '/images/learn/dino-time-poster-preview.webp',
+    pdf: '/downloads/learn/dino-time-poster-a4.pdf',
+    filename: 'dino-portal-time-poster-a4.pdf',
+    learnUrl: '/learn/time/',
+    age: '4〜8さい',
+  },
+  {
+    id: 'numbers',
+    title: '恐竜かず表 1〜100（日英ガイド付き・A4ヨコ）',
+    desc: '10のまとまりごとに色分けした1〜100グリッド＋英語の数ガイド付き。',
+    preview: '/images/learn/dino-numbers-poster-preview.webp',
+    pdf: '/downloads/learn/dino-numbers-poster-a4.pdf',
+    filename: 'dino-portal-numbers-poster-a4.pdf',
+    learnUrl: '/learn/numbers/',
+    age: '3〜7さい',
+  },
+  {
+    id: 'counters',
+    title: '恐竜 かぞえかた表（匹・頭・個・枚・本・人 / A4ヨコ）',
+    desc: 'よく使う6つの単位の1〜10を一覧化。読み方が変わるポイントを黄色枠で強調。',
+    preview: '/images/learn/dino-counters-poster-preview.webp',
+    pdf: '/downloads/learn/dino-counters-poster-a4.pdf',
+    filename: 'dino-portal-counters-poster-a4.pdf',
+    learnUrl: '/learn/counters/',
+    age: '4〜8さい',
+  },
+  {
+    id: 'world',
+    title: 'せかいの国×代表恐竜ポスター（7大陸12か国・A4ヨコ）',
+    desc: '世界7大陸12か国の国名（日英）と代表恐竜イラストを1枚に収録。',
+    preview: '/images/learn/dino-world-poster-preview.webp',
+    pdf: '/downloads/learn/dino-world-poster-a4.pdf',
+    filename: 'dino-portal-world-poster-a4.pdf',
+    learnUrl: '/learn/world/',
+    age: '5〜8さい',
+  },
+];
+---
+
+<LearnLayout
+  title="無料プリント・ポスターPDFまとめ（A4印刷対応・全7種）｜親子でまなぶ恐竜ラボ"
+  description="おうちのプリンターでA4印刷できる無料知育ポスター＆プリント全7種（恐竜ABC表・あいうえお表・とけい練習プリント・ようび表・1〜100かず表・かぞえかた表・せかいの国ポスター）を登録不要でダウンロード！"
+  currentSection="print"
+  breadcrumbTitle="無料プリント・ポスターまとめ"
+>
+  <div class="learn-container">
+    <section class="pr-hero">
+      <div class="pr-badges">
+        <span class="badge-amber"><img src="/images/learn/icons/print.webp" alt="" width="18" height="18" class="learn-ico" /> かみでまなぶ</span>
+        <span class="badge-green">全7種・登録不要で完全無料</span>
+      </div>
+      <h1 class="pr-title">無料A4プリント・ポスターPDFまとめ</h1>
+      <p class="pr-lead">
+        ご家庭のプリンターやコンビニでそのままA4印刷OK！壁・トイレ・おふろ（ラミネート）に貼って毎日楽しく学べます。
+      </p>
+      <a href="/posters/" class="pr-main-link"><img src="/images/learn/icons/size.webp" alt="" width="20" height="20" class="learn-ico" /> 本館の「1:1実寸サイズ比較ポスターPDF（3種）」も見る →</a>
+    </section>
+
+    <div class="pr-grid">
+      {PRINTABLES.map((p) => (
+        <article class="pr-card">
+          <div class="pr-img-wrap">
+            <img src={p.preview} alt={p.title} width="600" height="424" loading="lazy" decoding="async" />
+          </div>
+          <div class="pr-body">
+            <span class="pr-age">{p.age}</span>
+            <h2>{p.title}</h2>
+            <p>{p.desc}</p>
+            <div class="pr-actions">
+              <a href={p.pdf} download={p.filename} class="pr-dl-btn"><img src="/images/learn/icons/print.webp" alt="" width="20" height="20" class="learn-ico" /> PDFをダウンロード</a>
+              <a href={p.learnUrl} class="pr-web-link">Web教材へ →</a>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</LearnLayout>
+
+<style>
+  .pr-hero { background: linear-gradient(135deg, #ffffff 0%, #fffbeb 60%, #ecfdf5 100%); border: 2px solid #fde68a; border-radius: 24px; padding: 28px; box-shadow: var(--learn-shadow); margin-bottom: 28px; }
+  .pr-badges { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+  .badge-amber, .badge-green { font-size: 12px; font-weight: 800; padding: 4px 12px; border-radius: 999px; }
+  .badge-amber { background: var(--learn-amber-soft); color: #92400e; }
+  .badge-green { background: var(--learn-green-soft); color: var(--learn-green-dark); }
+  .pr-title { font-size: clamp(24px, 3.6vw, 34px); font-weight: 900; margin: 0 0 8px; }
+  .pr-lead { font-size: 15px; color: var(--learn-text-muted); margin: 0 0 16px; }
+  .pr-main-link { display: inline-flex; text-decoration: none; background: #0284c7; color: #ffffff; font-size: 13.5px; font-weight: 800; padding: 9px 18px; border-radius: 999px; }
+
+  .pr-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 20px; }
+  .pr-card { background: #ffffff; border: 2px solid var(--learn-border); border-radius: 22px; overflow: hidden; box-shadow: var(--learn-shadow); display: flex; flex-direction: column; }
+  .pr-img-wrap { background: #f8fafc; padding: 12px; border-bottom: 1.5px solid var(--learn-border); }
+  .pr-img-wrap img { width: 100%; height: auto; display: block; border-radius: 10px; }
+  .pr-body { padding: 18px; display: flex; flex-direction: column; flex: 1; }
+  .pr-age { align-self: flex-start; font-size: 11px; font-weight: 800; background: var(--learn-surface-soft); color: #92400e; padding: 2px 10px; border-radius: 999px; margin-bottom: 8px; }
+  .pr-body h2 { font-size: 17px; font-weight: 900; margin: 0 0 6px; line-height: 1.4; }
+  .pr-body p { font-size: 13.5px; color: var(--learn-text-muted); margin: 0 0 16px; line-height: 1.6; flex: 1; }
+  .pr-actions { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  .pr-dl-btn { text-decoration: none; background: linear-gradient(135deg, #f59e0b, #d97706); color: #ffffff; font-size: 13.5px; font-weight: 900; padding: 10px 16px; border-radius: 999px; }
+  .pr-web-link { text-decoration: none; font-size: 13px; font-weight: 800; color: var(--learn-green-dark); }
+</style>

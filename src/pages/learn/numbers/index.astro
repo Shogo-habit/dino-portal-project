@@ -1,0 +1,690 @@
+---
+import LearnLayout from '../../../layouts/LearnLayout.astro';
+import { NUMBERS_1_TO_20, NUMBERS_TENS } from '../../../data/learn/numbers';
+
+const numbersSchema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'LearningResource',
+    name: 'かずと桁（日英 1〜100・恐竜のたまご10個パック＆無料A4かず表）',
+    description:
+      '恐竜のたまご10個パックで「10のまとまり（桁）」と1〜100の日本語・英語の数を親子で楽しく学べる無料教材。4択クイズ＆無料A4かず表ポスターPDF付き。',
+    url: 'https://dino-portal.com/learn/numbers/',
+    inLanguage: ['ja', 'en'],
+    educationalLevel: '幼児〜小学校低学年',
+    learningResourceType: 'Interactive Resource',
+    isAccessibleForFree: true,
+    provider: {
+      '@type': 'Organization',
+      name: '恐竜図鑑 DINO-PORTAL',
+      url: 'https://dino-portal.com/',
+    },
+  },
+];
+---
+
+<LearnLayout
+  title="かずと桁（1〜100 日英・恐竜のたまご10個パック＆無料A4かず表）｜親子でまなぶ恐竜ラボ"
+  description="3〜7歳向け！恐竜のたまご10個パックで「10のくらい・1のくらい」のしくみと、1〜100の日本語・英語の数え方を楽しく学べる無料教材。4択ミニクイズ＆無料A4かず表PDF付き。"
+  ogImage="/images/learn/dino-numbers-poster-preview.webp"
+  currentSection="numbers"
+  breadcrumbTitle="かずと桁（1〜100）"
+  schema={numbersSchema}
+>
+  <div class="learn-container">
+    <!-- Hero -->
+    <section class="num-hero">
+      <div class="num-hero-badges">
+        <span class="badge-math"><img src="/images/learn/icons/numbers.webp" alt="" width="18" height="18" class="learn-ico" /> かず・さんすう</span>
+        <span class="badge-age">対象めやす：3〜7さい</span>
+        <span class="badge-free">日英音声＆A4かず表無料</span>
+      </div>
+      <h1 class="num-title">恐竜のたまごで まなぶ「かずと桁（1〜100）」</h1>
+      <p class="num-lead">
+        たまごが<strong>10こ あつまると「1パック（10のくらい）」</strong>になるよ！
+        日本語と英語の両方で、1から100まで楽しくかぞえよう。
+      </p>
+      <div class="num-hero-links">
+        <a href="#numbers-quiz" class="num-jump-btn is-orange"><img src="/images/learn/icons/quiz.webp" alt="" width="20" height="20" class="learn-ico" /> たまご＆えいごクイズ</a>
+        <a href="#numbers-poster" class="num-jump-btn is-amber"><img src="/images/learn/icons/print.webp" alt="" width="20" height="20" class="learn-ico" /> 無料A4かず表(1〜100)PDF</a>
+      </div>
+    </section>
+
+    <!-- Step 1: Interactive 10-Pack Egg Counter -->
+    <section class="num-section num-card-box" aria-labelledby="heading-egg-counter">
+      <div class="num-sec-head">
+        <span class="step-pill">ステップ 1</span>
+        <h2 id="heading-egg-counter">たまご10こパックで「桁（くらい）」をたいけん！</h2>
+        <p>ボタンで数をふやしたりへらしたりして、10のまとまりを見てみよう。</p>
+      </div>
+
+      <div class="counter-board">
+        <!-- Number & Place Value Display -->
+        <div class="counter-top">
+          <div class="counter-big-wrap">
+            <div id="counter-big-num" class="counter-big-num">14</div>
+            <div class="counter-readings">
+              <div id="counter-ja" class="counter-ja">じゅうよん</div>
+              <div id="counter-en" class="counter-en">Fourteen</div>
+              <div class="counter-voice-row">
+                <button type="button" id="btn-num-ja" class="num-voice-btn is-ja">🔊 にほんご</button>
+                <button type="button" id="btn-num-en" class="num-voice-btn is-en">🔊 えいご</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="place-value-boxes">
+            <div class="pv-box is-tens">
+              <span class="pv-label">10のくらい（10こパック）</span>
+              <strong id="pv-tens">1</strong>
+            </div>
+            <div class="pv-box is-ones">
+              <span class="pv-label">1のくらい（バラのたまご）</span>
+              <strong id="pv-ones">4</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- Visual Egg Packs Stage -->
+        <div class="egg-stage" id="egg-stage" aria-live="polite">
+          <!-- JS renders 10-packs and single eggs -->
+        </div>
+
+        <!-- Controls -->
+        <div class="counter-controls">
+          <button type="button" class="cnt-btn" data-delta="-10">-10</button>
+          <button type="button" class="cnt-btn" data-delta="-1">-1</button>
+          <button type="button" class="cnt-btn is-plus" data-delta="1">+1</button>
+          <button type="button" class="cnt-btn is-plus" data-delta="10">+10</button>
+          <button type="button" class="cnt-btn is-reset" id="btn-cnt-reset">0にもどす</button>
+          <button type="button" class="cnt-btn is-rand" id="btn-cnt-rand">🎲 ランダム</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Step 2: 1-20 & Tens Cards -->
+    <section class="num-section num-card-box" aria-labelledby="heading-num-cards">
+      <div class="num-sec-head">
+        <span class="step-pill is-green">ステップ 2</span>
+        <h2 id="heading-num-cards">1〜20 ＆ 10とび（10〜100）かずカード</h2>
+        <p>カードをタップすると、上のたまごカウンターが動いて英語でよみあげるよ！</p>
+      </div>
+
+      <h3 class="sub-grid-title">1から 20まで</h3>
+      <div class="num-cards-grid">
+        {NUMBERS_1_TO_20.map((item) => (
+          <button type="button" class="num-mini-card" data-set-num={item.num}>
+            <span class="mini-num">{item.num}</span>
+            <span class="mini-ja">{item.ja}</span>
+            <span class="mini-en">{item.en}</span>
+          </button>
+        ))}
+      </div>
+
+      <h3 class="sub-grid-title" style="margin-top: 22px;">10とび（10〜100）</h3>
+      <div class="num-cards-grid is-tens">
+        {NUMBERS_TENS.map((item) => (
+          <button type="button" class="num-mini-card is-tens" data-set-num={item.num}>
+            <span class="mini-num">{item.num}</span>
+            <span class="mini-ja">{item.ja}</span>
+            <span class="mini-en">{item.en}</span>
+          </button>
+        ))}
+      </div>
+    </section>
+
+    <!-- Step 3: 4-Choice Quiz -->
+    <section id="numbers-quiz" class="num-section num-card-box" aria-labelledby="heading-num-quiz">
+      <div class="num-sec-head">
+        <span class="step-pill is-orange">ステップ 3</span>
+        <h2 id="heading-num-quiz">あそぶ（かずと桁 4たくミニクイズ）</h2>
+        <p>全5もん！たまごの数をあてるクイズと、英語のかずクイズの2モードであそべるよ！</p>
+      </div>
+
+      <div class="quiz-mode-bar">
+        <button type="button" class="nquiz-mode-btn is-active" data-nquiz-mode="eggs">
+          🥚 たまごは いくつ？
+        </button>
+        <button type="button" class="nquiz-mode-btn" data-nquiz-mode="english">
+          🔤 えいごのかずをあてよう！
+        </button>
+      </div>
+
+      <div class="quiz-stage">
+        <div class="quiz-status-bar">
+          <span id="nquiz-progress">だい 1 もん / 5 もん</span>
+          <span id="nquiz-stars" aria-label="獲得スタンプ">☆☆☆☆☆</span>
+        </div>
+
+        <div id="nquiz-prompt" class="nquiz-prompt"></div>
+        <div id="nquiz-choices" class="nquiz-choices"></div>
+        <div id="nquiz-feedback" class="nquiz-feedback" hidden></div>
+        <div id="nquiz-next-wrap" class="nquiz-next-wrap" hidden>
+          <button type="button" id="btn-nquiz-next" class="num-primary-btn">つぎのもんだいへ →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Step 4: Printable Poster PDF -->
+    <section id="numbers-poster" class="num-section num-poster-box" aria-labelledby="heading-num-poster">
+      <div class="num-sec-head">
+        <span class="step-pill is-amber">ステップ 4</span>
+        <h2 id="heading-num-poster">かみでまなぶ（無料A4 恐竜かず表 1〜100 PDF）</h2>
+        <p>おふろやリビングに貼って、1〜100まで指さしながら楽しくかぞえられるよ！</p>
+      </div>
+
+      <div class="poster-grid">
+        <div class="poster-preview-wrap">
+          <img
+            src="/images/learn/dino-numbers-poster-preview.webp"
+            alt="恐竜かず表 1〜100 A4無料ポスター プレビュー"
+            width="800"
+            height="566"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+        <div class="poster-info">
+          <h3>恐竜かず表 1〜100（A4ヨコ・日英ガイド付き）</h3>
+          <ul class="poster-features">
+            <li>10のまとまりがひと目でわかる色分け10×10グリッド</li>
+            <li>右側に「1〜20」と「10とび」の英語よみガイドも収録</li>
+            <li>ご家庭のプリンターでA4サイズそのまま無料印刷OK</li>
+          </ul>
+          <a
+            href="/downloads/learn/dino-numbers-poster-a4.pdf"
+            download="dino-portal-numbers-poster-a4.pdf"
+            class="poster-dl-btn"
+            id="btn-download-numbers-pdf"
+          >
+            <img src="/images/learn/icons/print.webp" alt="" width="24" height="24" class="learn-ico" /> 無料A4かず表PDFをダウンロード
+          </a>
+          <p class="poster-note">※ ご家庭・保育園・幼稚園・学校での無料印刷OKです。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Parents Guide -->
+    <section class="parents-guide-box">
+      <h2><img src="/images/learn/icons/parents.webp" alt="" width="28" height="28" class="learn-ico" /> おうちの方へ（かずと桁の教え方のコツ）</h2>
+      <div class="parents-guide-grid">
+        <div>
+          <h3>1. 「9のつぎは10こパック！」を一緒に見る</h3>
+          <p>
+            たまごカウンターで「9」から「+1」を押すと、バラのたまごがパッと「10こパック」にまとまります。この瞬間を見ることで「10のくらい」の意味が直感的にわかります。
+          </p>
+        </div>
+        <div>
+          <h3>2. 英語は「11〜19」をリズムで楽しむ</h3>
+          <p>
+            英語の11(Eleven)・12(Twelve)や、13〜19(-teen)は最初は少し難しく感じますが、カードをタップして声に出すことで耳から自然に覚えられます。
+          </p>
+        </div>
+        <div>
+          <h3>3. 100まで数えたら「10とび」に挑戦</h3>
+          <p>
+            「10・20・30…100！」と10とびで数えられるようになると、時計の読み方やお金の計算にもスムーズにつながります。
+          </p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    function initDinoNumbers() {
+      const stage = document.getElementById('egg-stage');
+      if (!stage || stage.dataset.bound === '1') return;
+      stage.dataset.bound = '1';
+
+      let currentNum = 14;
+
+      const JA_ONES = ['ぜろ', 'いち', 'に', 'さん', 'よん', 'ご', 'ろく', 'なな', 'はち', 'きゅう'];
+      const EN_ONES = [
+        'Zero', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine',
+        'Ten', 'Eleven', 'Twelve', 'Thirteen', 'Fourteen', 'Fifteen', 'Sixteen', 'Seventeen', 'Eighteen', 'Nineteen',
+      ];
+      const EN_TENS = ['', '', 'Twenty', 'Thirty', 'Forty', 'Fifty', 'Sixty', 'Seventy', 'Eighty', 'Ninety'];
+
+      function toJapanese(n: number): string {
+        if (n === 0) return 'ぜろ';
+        if (n === 100) return 'ひゃく';
+        const t = Math.floor(n / 10);
+        const o = n % 10;
+        const tStr = t === 0 ? '' : t === 1 ? 'じゅう' : `${JA_ONES[t]}じゅう`;
+        const oStr = o === 0 ? '' : JA_ONES[o];
+        return tStr + oStr;
+      }
+
+      function toEnglish(n: number): string {
+        if (n === 100) return 'One hundred';
+        if (n < 20) return EN_ONES[n];
+        const t = Math.floor(n / 10);
+        const o = n % 10;
+        return o === 0 ? EN_TENS[t] : `${EN_TENS[t]}-${EN_ONES[o].toLowerCase()}`;
+      }
+
+      function speak(text: string, lang: string) {
+        if (!('speechSynthesis' in window)) return;
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = lang;
+        u.rate = 0.92;
+        window.speechSynthesis.speak(u);
+      }
+
+      function renderEggVisual(n: number): string {
+        const tens = Math.floor(n / 10);
+        const ones = n % 10;
+        let html = '';
+        if (n === 0) {
+          return '<div class="egg-empty">たまごは 0こ だよ！「+1」や「+10」をおしてみよう！</div>';
+        }
+        if (tens > 0) {
+          html += '<div class="egg-packs-group">';
+          for (let i = 0; i < tens; i++) {
+            html += `
+              <div class="egg-pack">
+                <div class="egg-pack-badge">10こ</div>
+                <div class="egg-pack-dots">🥚🥚🥚🥚🥚<br/>🥚🥚🥚🥚🥚</div>
+              </div>
+            `;
+          }
+          html += '</div>';
+        }
+        if (ones > 0) {
+          html += '<div class="egg-ones-group">';
+          for (let i = 0; i < ones; i++) {
+            html += '<span class="egg-single">🥚</span>';
+          }
+          html += '</div>';
+        }
+        return html;
+      }
+
+      function updateCounter() {
+        currentNum = Math.max(0, Math.min(100, currentNum));
+        const bigEl = document.getElementById('counter-big-num');
+        const jaEl = document.getElementById('counter-ja');
+        const enEl = document.getElementById('counter-en');
+        const tensEl = document.getElementById('pv-tens');
+        const onesEl = document.getElementById('pv-ones');
+
+        if (bigEl) bigEl.textContent = String(currentNum);
+        if (jaEl) jaEl.textContent = toJapanese(currentNum);
+        if (enEl) enEl.textContent = toEnglish(currentNum);
+        if (tensEl) tensEl.textContent = String(Math.floor(currentNum / 10));
+        if (onesEl) onesEl.textContent = String(currentNum % 10);
+        if (stage) stage.innerHTML = renderEggVisual(currentNum);
+      }
+
+      document.querySelectorAll<HTMLButtonElement>('.cnt-btn[data-delta]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          currentNum += Number(btn.dataset.delta || 0);
+          updateCounter();
+        });
+      });
+
+      document.getElementById('btn-cnt-reset')?.addEventListener('click', () => {
+        currentNum = 0;
+        updateCounter();
+      });
+
+      document.getElementById('btn-cnt-rand')?.addEventListener('click', () => {
+        currentNum = Math.floor(Math.random() * 99) + 1;
+        updateCounter();
+      });
+
+      document.getElementById('btn-num-ja')?.addEventListener('click', () => {
+        speak(String(currentNum), 'ja-JP');
+      });
+
+      let activeNumAudio: HTMLAudioElement | null = null;
+      function speakEnNumber(n: number) {
+        if (activeNumAudio) {
+          activeNumAudio.pause();
+          activeNumAudio.currentTime = 0;
+        }
+        const audio = new Audio(`/audio/learn/numbers/${n}.mp3`);
+        activeNumAudio = audio;
+        audio.play().catch(() => speak(toEnglish(n), 'en-US'));
+      }
+
+      document.getElementById('btn-num-en')?.addEventListener('click', () => {
+        speakEnNumber(currentNum);
+      });
+
+      document.querySelectorAll<HTMLButtonElement>('[data-set-num]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          currentNum = Number(btn.dataset.setNum || 0);
+          updateCounter();
+          speakEnNumber(currentNum);
+        });
+      });
+
+      updateCounter();
+
+      // --- Step 3: 4-Choice Quiz ---
+      const QUIZ_TOTAL = 5;
+      let qMode = 'eggs';
+      let qIdx = 0;
+      let qScore = 0;
+      let qLocked = false;
+      let qAnswer = 0;
+
+      const progEl = document.getElementById('nquiz-progress');
+      const starEl = document.getElementById('nquiz-stars');
+      const promptEl = document.getElementById('nquiz-prompt');
+      const choicesEl = document.getElementById('nquiz-choices');
+      const fbEl = document.getElementById('nquiz-feedback');
+      const nextWrap = document.getElementById('nquiz-next-wrap');
+      const nextBtn = document.getElementById('btn-nquiz-next');
+
+      function startQuiz() {
+        qIdx = 0;
+        qScore = 0;
+        renderQuestion();
+      }
+
+      function renderQuestion() {
+        if (!promptEl || !choicesEl || !fbEl || !nextWrap) return;
+        qLocked = false;
+        fbEl.hidden = true;
+        nextWrap.hidden = true;
+        if (starEl) starEl.textContent = '⭐'.repeat(qScore) + '☆'.repeat(QUIZ_TOTAL - qScore);
+
+        if (qIdx >= QUIZ_TOTAL) {
+          if (progEl) progEl.textContent = 'クイズ かんりょう！';
+          const msg =
+            qScore === QUIZ_TOTAL
+              ? 'パーフェクト！きみは かずマスター だね！🎉'
+              : qScore >= 3
+              ? 'とっても じょうず！あとすこしで パーフェクトだよ！✨'
+              : 'がんばったね！たまごカウンターで あそんで もういちど チャレンジしよう！🥚';
+          promptEl.innerHTML = `
+            <div style="text-align:center; padding: 12px 0;">
+              <div style="font-size:34px; margin-bottom:8px;">${'⭐'.repeat(qScore)}${'☆'.repeat(QUIZ_TOTAL - qScore)}</div>
+              <h3>${QUIZ_TOTAL}もんちゅう ${qScore}もん せいかい！</h3>
+              <p>${msg}</p>
+              <button type="button" id="btn-nquiz-restart" class="num-primary-btn">もういちど あそぶ 🔁</button>
+            </div>
+          `;
+          choicesEl.innerHTML = '';
+          document.getElementById('btn-nquiz-restart')?.addEventListener('click', startQuiz);
+          return;
+        }
+
+        if (progEl) progEl.textContent = `だい ${qIdx + 1} もん / ${QUIZ_TOTAL} もん`;
+        const ans = qMode === 'eggs'
+          ? Math.floor(Math.random() * 48) + 11 // 11..58 (clear visual packs)
+          : Math.floor(Math.random() * 20) + 1; // 1..20 for English
+        qAnswer = ans;
+
+        const used = new Set([ans]);
+        const opts = [ans];
+        while (opts.length < 4) {
+          const cand = qMode === 'eggs'
+            ? Math.max(1, Math.min(99, ans + (Math.floor(Math.random() * 21) - 10)))
+            : Math.floor(Math.random() * 20) + 1;
+          if (!used.has(cand)) {
+            used.add(cand);
+            opts.push(cand);
+          }
+        }
+        for (let i = opts.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [opts[i], opts[j]] = [opts[j], opts[i]];
+        }
+
+        if (qMode === 'eggs') {
+          promptEl.innerHTML = `
+            <div class="nquiz-ask">たまごは ぜんぶで いくつ あるかな？</div>
+            <div class="egg-stage is-quiz">${renderEggVisual(ans)}</div>
+          `;
+        } else {
+          const enWord = toEnglish(ans);
+          promptEl.innerHTML = `
+            <div class="nquiz-ask">えいごの「${enWord}」は どの すうじ？</div>
+            <button type="button" id="btn-nquiz-speak" class="num-voice-btn is-en" style="margin-top:8px;">
+              🔊 えいごをきく
+            </button>
+          `;
+          document.getElementById('btn-nquiz-speak')?.addEventListener('click', () => speakEnNumber(ans));
+          speakEnNumber(ans);
+        }
+
+        choicesEl.innerHTML = opts
+          .map((n) => `<button type="button" class="nquiz-choice-btn" data-val="${n}">${n}</button>`)
+          .join('');
+
+        choicesEl.querySelectorAll<HTMLButtonElement>('.nquiz-choice-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            if (qLocked) return;
+            qLocked = true;
+            const picked = Number(btn.dataset.val);
+            if (picked === qAnswer) {
+              qScore++;
+              btn.classList.add('is-correct');
+              fbEl.className = 'nquiz-feedback is-correct';
+              fbEl.innerHTML = `⭕ <strong>せいかい！</strong> ${qAnswer}（${toJapanese(qAnswer)} / ${toEnglish(qAnswer)}）だよ！`;
+            } else {
+              btn.classList.add('is-wrong');
+              choicesEl.querySelector(`[data-val="${qAnswer}"]`)?.classList.add('is-correct');
+              fbEl.className = 'nquiz-feedback is-wrong';
+              fbEl.innerHTML = `おしい！こたえは <strong>${qAnswer}</strong>（${toJapanese(qAnswer)} / ${toEnglish(qAnswer)}）だよ！`;
+            }
+            if (starEl) starEl.textContent = '⭐'.repeat(qScore) + '☆'.repeat(QUIZ_TOTAL - qScore);
+            fbEl.hidden = false;
+            nextWrap.hidden = false;
+            if (nextBtn) nextBtn.textContent = qIdx + 1 >= QUIZ_TOTAL ? 'けっかを見る 🎉' : 'つぎのもんだいへ →';
+          });
+        });
+      }
+
+      nextBtn?.addEventListener('click', () => {
+        qIdx++;
+        renderQuestion();
+      });
+
+      document.querySelectorAll<HTMLButtonElement>('.nquiz-mode-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.nquiz-mode-btn').forEach((b) => b.classList.remove('is-active'));
+          btn.classList.add('is-active');
+          qMode = btn.dataset.nquizMode || 'eggs';
+          startQuiz();
+        });
+      });
+
+      startQuiz();
+
+      document.getElementById('btn-download-numbers-pdf')?.addEventListener('click', () => {
+        if (typeof (window as any).gtag === 'function') {
+          (window as any).gtag('event', 'poster_pdf_download', {
+            poster_id: 'learn-numbers-a4',
+            poster_title: '恐竜かず表1〜100A4',
+          });
+        }
+      });
+    }
+
+    initDinoNumbers();
+    document.addEventListener('astro:page-load', initDinoNumbers);
+  </script>
+</LearnLayout>
+
+<style>
+  .num-hero {
+    background: linear-gradient(135deg, #ffffff 0%, #fff7ed 55%, #fefce8 100%);
+    border: 2px solid var(--learn-border);
+    border-radius: 24px;
+    padding: 28px;
+    box-shadow: var(--learn-shadow);
+    margin-bottom: 28px;
+  }
+
+  .num-hero-badges { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+  .badge-math, .badge-age, .badge-free { font-size: 12px; font-weight: 800; padding: 4px 12px; border-radius: 999px; }
+  .badge-math { background: var(--learn-coral-soft); color: #9a3412; }
+  .badge-age { background: var(--learn-amber-soft); color: #92400e; }
+  .badge-free { background: var(--learn-green-soft); color: var(--learn-green-dark); }
+
+  .num-title { font-size: clamp(24px, 3.6vw, 34px); font-weight: 900; margin: 0 0 8px; }
+  .num-lead { font-size: 15px; color: var(--learn-text-muted); margin: 0 0 18px; }
+  .num-hero-links { display: flex; gap: 10px; flex-wrap: wrap; }
+  .num-jump-btn { text-decoration: none; font-size: 14px; font-weight: 800; padding: 10px 18px; border-radius: 999px; border: 2px solid transparent; }
+  .num-jump-btn.is-orange { background: var(--learn-coral-soft); color: #9a3412; border-color: #fb923c; }
+  .num-jump-btn.is-amber { background: var(--learn-amber-soft); color: #92400e; border-color: #f59e0b; }
+
+  .num-section { margin-bottom: 32px; }
+  .num-card-box {
+    background: #ffffff;
+    border: 2px solid var(--learn-border);
+    border-radius: 24px;
+    padding: 28px;
+    box-shadow: var(--learn-shadow);
+    scroll-margin-top: 90px;
+  }
+
+  .num-sec-head { margin-bottom: 18px; }
+  .step-pill { display: inline-block; font-size: 12px; font-weight: 800; color: #ffffff; background: var(--learn-coral); padding: 3px 12px; border-radius: 999px; margin-bottom: 6px; }
+  .step-pill.is-green { background: var(--learn-green); }
+  .step-pill.is-orange { background: #ea580c; }
+  .step-pill.is-amber { background: #d97706; }
+  .num-sec-head h2 { font-size: 22px; font-weight: 900; margin: 0 0 4px; }
+  .num-sec-head p { font-size: 14px; color: var(--learn-text-muted); margin: 0; }
+
+  /* Counter */
+  .counter-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    background: var(--learn-bg);
+    border: 2px solid var(--learn-border);
+    border-radius: 20px;
+    padding: 18px 22px;
+    margin-bottom: 16px;
+  }
+
+  .counter-big-wrap { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+  .counter-big-num { font-size: 64px; font-weight: 900; color: #ea580c; line-height: 1; min-width: 96px; text-align: center; }
+  .counter-ja { font-size: 22px; font-weight: 900; }
+  .counter-en { font-size: 15px; font-weight: 800; color: #0284c7; margin-bottom: 8px; }
+  .counter-voice-row { display: flex; gap: 8px; }
+  .num-voice-btn { font-family: inherit; font-size: 13px; font-weight: 800; padding: 7px 14px; border-radius: 999px; border: none; color: #ffffff; cursor: pointer; }
+  .num-voice-btn.is-ja { background: #16a34a; }
+  .num-voice-btn.is-en { background: #0284c7; }
+
+  .place-value-boxes { display: flex; gap: 10px; flex-wrap: wrap; }
+  .pv-box { background: #ffffff; border: 2px solid var(--learn-border); border-radius: 16px; padding: 10px 16px; text-align: center; min-width: 120px; }
+  .pv-box.is-tens { border-color: #fb923c; background: #fff7ed; }
+  .pv-box.is-ones { border-color: #4ade80; background: #f0fdf4; }
+  .pv-label { display: block; font-size: 11px; font-weight: 800; color: var(--learn-text-muted); }
+  .pv-box strong { font-size: 32px; font-weight: 900; }
+  .pv-box.is-tens strong { color: #c2410c; }
+  .pv-box.is-ones strong { color: #15803d; }
+
+  .egg-stage {
+    min-height: 120px;
+    background: #f8fafc;
+    border: 2px dashed #cbd5e1;
+    border-radius: 18px;
+    padding: 16px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 16px;
+  }
+
+  :global(.egg-empty) { width: 100%; text-align: center; font-size: 15px; font-weight: 800; color: var(--learn-text-muted); }
+  :global(.egg-packs-group) { display: flex; flex-wrap: wrap; gap: 10px; }
+  :global(.egg-pack) {
+    background: #fff7ed;
+    border: 2.5px solid #fb923c;
+    border-radius: 14px;
+    padding: 8px 10px;
+    text-align: center;
+    position: relative;
+  }
+  :global(.egg-pack-badge) {
+    display: inline-block;
+    font-size: 10.5px;
+    font-weight: 900;
+    background: #ea580c;
+    color: #ffffff;
+    padding: 1px 8px;
+    border-radius: 999px;
+    margin-bottom: 4px;
+  }
+  :global(.egg-pack-dots) { font-size: 16px; line-height: 1.3; letter-spacing: 1px; }
+  :global(.egg-ones-group) { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; background: #f0fdf4; border: 2px solid #86efac; border-radius: 14px; padding: 10px 12px; }
+  :global(.egg-single) { font-size: 24px; }
+
+  .counter-controls { display: flex; gap: 8px; flex-wrap: wrap; }
+  .cnt-btn { font-family: inherit; font-size: 16px; font-weight: 900; padding: 10px 18px; border-radius: 14px; border: 2px solid var(--learn-border); background: #ffffff; cursor: pointer; }
+  .cnt-btn.is-plus { background: #fff7ed; border-color: #fb923c; color: #c2410c; }
+  .cnt-btn.is-reset { font-size: 13.5px; background: #f1f5f9; }
+  .cnt-btn.is-rand { font-size: 13.5px; background: #e0f2fe; border-color: #7dd3fc; color: #0369a1; }
+
+  /* Number Cards */
+  .sub-grid-title { font-size: 16px; font-weight: 900; margin: 0 0 10px; }
+  .num-cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 8px; }
+  .num-mini-card {
+    font-family: inherit;
+    background: #ffffff;
+    border: 2px solid var(--learn-border);
+    border-radius: 14px;
+    padding: 10px 6px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    transition: transform 0.15s ease, border-color 0.15s ease;
+  }
+  .num-mini-card:hover { transform: translateY(-2px); border-color: #ea580c; }
+  .num-mini-card.is-tens { background: #fff7ed; border-color: #fed7aa; }
+  .mini-num { font-size: 24px; font-weight: 900; color: #ea580c; line-height: 1.1; }
+  .mini-ja { font-size: 11.5px; font-weight: 800; color: var(--learn-text); }
+  .mini-en { font-size: 11.5px; font-weight: 800; color: #0284c7; }
+
+  /* Quiz */
+  .quiz-mode-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+  .nquiz-mode-btn { font-family: inherit; font-size: 14px; font-weight: 800; padding: 9px 16px; border-radius: 999px; border: 2px solid var(--learn-border); background: #ffffff; cursor: pointer; }
+  .nquiz-mode-btn.is-active { background: var(--learn-coral); border-color: var(--learn-coral); color: #ffffff; }
+  .quiz-stage { background: var(--learn-bg); border: 2px solid var(--learn-border); border-radius: 20px; padding: 22px; }
+  .quiz-status-bar { display: flex; justify-content: space-between; font-size: 15px; font-weight: 800; margin-bottom: 14px; }
+  :global(.nquiz-ask) { font-size: 19px; font-weight: 900; text-align: center; margin-bottom: 12px; }
+  .nquiz-choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 10px; }
+  :global(.nquiz-choice-btn) { font-family: inherit; font-size: 28px; font-weight: 900; background: #ffffff; border: 2.5px solid var(--learn-border); border-radius: 16px; padding: 14px 10px; cursor: pointer; }
+  :global(.nquiz-choice-btn.is-correct) { background: #dcfce7; border-color: #16a34a; }
+  :global(.nquiz-choice-btn.is-wrong) { background: #fee2e2; border-color: #ef4444; }
+  .nquiz-feedback { margin-top: 14px; padding: 12px 16px; border-radius: 14px; font-size: 15px; }
+  .nquiz-feedback.is-correct { background: #dcfce7; color: #14532d; }
+  .nquiz-feedback.is-wrong { background: #ffedd5; color: #7c2d12; }
+  .nquiz-next-wrap { margin-top: 14px; text-align: right; }
+  :global(.num-primary-btn) { font-family: inherit; font-size: 15px; font-weight: 800; background: linear-gradient(135deg, #22c55e, #16a34a); color: #ffffff; border: none; padding: 12px 24px; border-radius: 999px; cursor: pointer; }
+
+  /* Poster */
+  .num-poster-box { background: linear-gradient(135deg, #ffffff 0%, #fffbeb 100%); border: 2px solid #fde68a; border-radius: 24px; padding: 28px; box-shadow: var(--learn-shadow); scroll-margin-top: 90px; }
+  .poster-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 24px; align-items: center; }
+  .poster-preview-wrap { background: #ffffff; border: 2px solid var(--learn-border); border-radius: 16px; padding: 8px; }
+  .poster-preview-wrap img { width: 100%; height: auto; display: block; border-radius: 10px; }
+  .poster-info h3 { font-size: 19px; font-weight: 900; margin: 0 0 12px; }
+  .poster-features { margin: 0 0 18px; padding-left: 20px; font-size: 14px; color: var(--learn-text-muted); line-height: 1.7; }
+  .poster-dl-btn { display: inline-flex; align-items: center; gap: 8px; background: linear-gradient(135deg, #f59e0b, #d97706); color: #ffffff; font-size: 15px; font-weight: 900; text-decoration: none; padding: 14px 24px; border-radius: 999px; box-shadow: 0 6px 16px rgba(217, 119, 6, 0.3); }
+  .poster-note { font-size: 12px; color: var(--learn-text-muted); margin: 10px 0 0; }
+
+  /* Parents Guide */
+  .parents-guide-box { background: #ffffff; border: 2px solid var(--learn-border); border-radius: 22px; padding: 26px 28px; box-shadow: var(--learn-shadow); }
+  .parents-guide-box h2 { font-size: 19px; font-weight: 900; margin: 0 0 16px; }
+  .parents-guide-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
+  .parents-guide-grid h3 { font-size: 15px; font-weight: 800; color: #c2410c; margin: 0 0 6px; }
+  .parents-guide-grid p { font-size: 13.5px; color: var(--learn-text-muted); margin: 0; line-height: 1.7; }
+
+  @media (max-width: 800px) {
+    .poster-grid { grid-template-columns: 1fr; }
+    .num-card-box, .num-poster-box { padding: 20px 16px; }
+  }
+</style>

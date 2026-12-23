@@ -1,0 +1,367 @@
+---
+import LearnLayout from '../../../layouts/LearnLayout.astro';
+import { getCollection } from 'astro:content';
+import { JAPAN_DINO_PREFECTURES } from '../../../data/learn/japan';
+
+const allDinos = await getCollection('dinosaurs');
+const imageById = new Map(allDinos.map((d) => [d.data.id, `/${d.data.image}`]));
+const prefs = JAPAN_DINO_PREFECTURES.map((p) => ({
+  ...p,
+  image: imageById.get(p.dinoId) || `/images/dinosaurs/${p.dinoId}/main.webp`,
+}));
+
+const japanSchema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'LearningResource',
+    name: '恐竜で覚える日本の都道府県（発掘県×恐竜＆博物館ガイド・4択クイズ）',
+    description:
+      '福井県（フクイラプトル）、北海道（カムイサウルス）、兵庫県（タンバティタニス）、福島県（フタバサウルス）など、日本で恐竜化石が見つかった都道府県を楽しく学べる親子向け無料教材。',
+    url: 'https://dino-portal.com/learn/japan/',
+    inLanguage: 'ja',
+    educationalLevel: '幼児〜小学校低学年',
+    learningResourceType: 'Interactive Resource',
+    isAccessibleForFree: true,
+    provider: {
+      '@type': 'Organization',
+      name: '恐竜図鑑 DINO-PORTAL',
+      url: 'https://dino-portal.com/',
+    },
+  },
+];
+---
+
+<LearnLayout
+  title="恐竜で覚える日本の都道府県（発掘県クイズ＆博物館ガイド）｜親子でまなぶ恐竜ラボ"
+  description="5〜8歳向け！フクイラプトル＝福井県、カムイサウルス＝北海道、丹波竜＝兵庫県…日本で恐竜化石が見つかった都道府県とおすすめ恐竜博物館をクイズで楽しく学べる無料教材。"
+  ogImage="/images/learn/dino-world-poster-preview.webp"
+  currentSection="japan"
+  breadcrumbTitle="にほんの都道府県"
+  schema={japanSchema}
+>
+  <div class="learn-container">
+    <!-- Hero -->
+    <section class="jp-hero">
+      <div class="jp-hero-badges">
+        <span class="badge-map"><img src="/images/learn/icons/japan.webp" alt="" width="18" height="18" class="learn-ico" /> ちず・せかい</span>
+        <span class="badge-age">対象めやす：5〜8さい</span>
+        <span class="badge-free">発掘県クイズ＆博物館ガイド連動</span>
+      </div>
+      <h1 class="jp-title">恐竜で覚える にほんの都道府県</h1>
+      <p class="jp-lead">
+        <strong>「フクイラプトル＝福井県」「カムイサウルス＝北海道」「丹波竜＝兵庫県」</strong>！
+        わたしたちの日本で見つかった恐竜たちといっしょに、都道府県と地方を楽しく覚えよう！
+      </p>
+      <div class="jp-hero-links">
+        <a href="#japan-quiz" class="jp-jump-btn is-orange"><img src="/images/learn/icons/quiz.webp" alt="" width="20" height="20" class="learn-ico" /> 都道府県 4たくクイズ</a>
+        <a href="/japan-map/" class="jp-jump-btn is-sky"><img src="/images/learn/icons/japan.webp" alt="" width="20" height="20" class="learn-ico" /> 本館の日本恐竜発掘マップへ →</a>
+        <a href="/japan-dinosaurs/" class="jp-jump-btn is-green"><img src="/images/learn/icons/lab-logo.webp" alt="" width="20" height="20" class="learn-ico" /> 日本の恐竜完全名鑑へ →</a>
+      </div>
+    </section>
+
+    <!-- Step 1: Prefecture Cards -->
+    <section class="jp-section jp-card-box" aria-labelledby="heading-jp-cards">
+      <div class="jp-sec-head">
+        <span class="step-pill">ステップ 1</span>
+        <h2 id="heading-jp-cards">みる（日本の恐竜×都道府県カード）</h2>
+        <p>どこで見つかったか、どこの博物館で会えるかもチェックしてみよう！</p>
+      </div>
+
+      <div class="pref-grid">
+        {prefs.map((p) => (
+          <article class="pref-card" style={`--p-color: ${p.color};`}>
+            <div class="pref-top">
+              <div>
+                <div class="pref-name">{p.prefecture}</div>
+                <div class="pref-hira">{p.hiragana}</div>
+              </div>
+              <span class="region-pill">{p.region}地方</span>
+            </div>
+
+            <div class="pref-dino-row">
+              <img src={p.image} alt={p.dinoName} width="96" height="96" loading="lazy" decoding="async" />
+              <div>
+                <div class="pref-dino-label">見つかった古生物</div>
+                <div class="pref-dino-name">{p.dinoName}</div>
+                <div class="pref-museum">🏛️ {p.museum}</div>
+              </div>
+            </div>
+
+            <p class="pref-fact">{p.fact}</p>
+
+            <a href={`/dictionary/${p.dinoId}/`} class="pref-dict-link">
+              📖 図鑑本館でくわしく見る →
+            </a>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <!-- Step 2: 4-Choice Prefecture Quiz -->
+    <section id="japan-quiz" class="jp-section jp-card-box" aria-labelledby="heading-jp-quiz">
+      <div class="jp-sec-head">
+        <span class="step-pill is-orange">ステップ 2</span>
+        <h2 id="heading-jp-quiz">あそぶ（日本の恐竜×都道府県 4たくクイズ）</h2>
+        <p>全5もん！この恐竜は 日本のどの都道府県で 見つかったかな？</p>
+      </div>
+
+      <div class="quiz-stage">
+        <div class="quiz-status-bar">
+          <span id="jquiz-progress">だい 1 もん / 5 もん</span>
+          <span id="jquiz-stars" aria-label="獲得スタンプ">☆☆☆☆☆</span>
+        </div>
+        <div id="jquiz-prompt" class="jquiz-prompt"></div>
+        <div id="jquiz-choices" class="jquiz-choices"></div>
+        <div id="jquiz-feedback" class="jquiz-feedback" hidden></div>
+        <div id="jquiz-next-wrap" class="jquiz-next-wrap" hidden>
+          <button type="button" id="btn-jquiz-next" class="jp-primary-btn">つぎのもんだいへ →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Link to Posters & Outing Guides -->
+    <section class="jp-outing-box">
+      <h2>🚗 おでかけ・自由研究にもおすすめ！</h2>
+      <p>
+        本館では「日本の恐竜8種 1:1サイズ比較ポスターPDF（無料）」や、福井県立恐竜博物館・かつやまディノパーク・全国の恐竜スポット徹底ガイドも公開中です。
+      </p>
+      <div class="jp-outing-links">
+        <a href="/posters/" class="jp-outing-btn"><img src="/images/learn/icons/print.webp" alt="" width="20" height="20" class="learn-ico" /> 日本の恐竜1:1サイズ比較ポスターPDFへ</a>
+        <a href="/topics/japan-dinosaur-spots/" class="jp-outing-btn is-soft"><img src="/images/learn/icons/japan.webp" alt="" width="20" height="20" class="learn-ico" /> 全国の恐竜博物館・スポットガイド</a>
+      </div>
+    </section>
+  </div>
+
+  <script define:vars={{ prefList: prefs }}>
+    function initDinoJapan() {
+      const promptEl = document.getElementById('jquiz-prompt');
+      if (!promptEl || promptEl.dataset.bound === '1') return;
+      promptEl.dataset.bound = '1';
+
+      // Unique prefecture quiz pool
+      const uniquePrefs = [
+        prefList[0], // 福井県
+        prefList[1], // 北海道
+        prefList[2], // 兵庫県
+        prefList[3], // 福島県
+        prefList[4], // 和歌山県
+      ];
+
+      function shuffle(arr) {
+        const a = [...arr];
+        for (let i = a.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [a[i], a[j]] = [a[j], a[i]];
+        }
+        return a;
+      }
+
+      const QUIZ_TOTAL = 5;
+      let qList = [];
+      let qIdx = 0;
+      let qScore = 0;
+      let qLocked = false;
+
+      const progEl = document.getElementById('jquiz-progress');
+      const starEl = document.getElementById('jquiz-stars');
+      const choicesEl = document.getElementById('jquiz-choices');
+      const fbEl = document.getElementById('jquiz-feedback');
+      const nextWrap = document.getElementById('jquiz-next-wrap');
+      const nextBtn = document.getElementById('btn-jquiz-next');
+
+      function startQuiz() {
+        qList = shuffle(uniquePrefs);
+        qIdx = 0;
+        qScore = 0;
+        renderQuestion();
+      }
+
+      function renderQuestion() {
+        if (!promptEl || !choicesEl || !fbEl || !nextWrap) return;
+        qLocked = false;
+        fbEl.hidden = true;
+        nextWrap.hidden = true;
+        if (starEl) starEl.textContent = '⭐'.repeat(qScore) + '☆'.repeat(QUIZ_TOTAL - qScore);
+
+        if (qIdx >= QUIZ_TOTAL) {
+          if (progEl) progEl.textContent = 'クイズ かんりょう！';
+          const msg =
+            qScore === QUIZ_TOTAL
+              ? 'パーフェクト！きみは 日本の恐竜はかせ だね！🎉'
+              : qScore >= 3
+              ? 'とっても じょうず！あとすこしで パーフェクトだよ！✨'
+              : 'がんばったね！カードを見て もういちど チャレンジしよう！🗾';
+          promptEl.innerHTML = `
+            <div style="text-align:center; padding: 12px 0;">
+              <div style="font-size:34px; margin-bottom:8px;">${'⭐'.repeat(qScore)}${'☆'.repeat(QUIZ_TOTAL - qScore)}</div>
+              <h3>${QUIZ_TOTAL}もんちゅう ${qScore}もん せいかい！</h3>
+              <p>${msg}</p>
+              <button type="button" id="btn-jquiz-restart" class="jp-primary-btn">もういちど あそぶ 🔁</button>
+            </div>
+          `;
+          choicesEl.innerHTML = '';
+          document.getElementById('btn-jquiz-restart')?.addEventListener('click', startQuiz);
+          return;
+        }
+
+        const target = qList[qIdx];
+        const distractors = shuffle(uniquePrefs.filter((p) => p.id !== target.id)).slice(0, 3);
+        const options = shuffle([target, ...distractors]);
+
+        if (progEl) progEl.textContent = `だい ${qIdx + 1} もん / ${QUIZ_TOTAL} もん`;
+        promptEl.innerHTML = `
+          <div class="jquiz-card">
+            <img src="${target.image}" alt="${target.dinoName}" width="120" height="120" />
+            <div>
+              <div class="jquiz-ask">この恐竜（古生物）が見つかった都道府県は どこかな？</div>
+              <div class="jquiz-dino">${target.dinoName}</div>
+              <div class="jquiz-hint">ヒント：${target.region}地方 にあるよ！</div>
+            </div>
+          </div>
+        `;
+
+        choicesEl.innerHTML = options
+          .map((o) => `<button type="button" class="jquiz-choice-btn" data-val="${o.id}">${o.prefecture}</button>`)
+          .join('');
+
+        choicesEl.querySelectorAll('.jquiz-choice-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            if (qLocked) return;
+            qLocked = true;
+            const picked = btn.dataset.val;
+            if (picked === target.id) {
+              qScore++;
+              btn.classList.add('is-correct');
+              fbEl.className = 'jquiz-feedback is-correct';
+              fbEl.innerHTML = `⭕ <strong>せいかい！</strong> <strong>${target.prefecture}</strong>（${target.region}地方）だよ！`;
+            } else {
+              btn.classList.add('is-wrong');
+              choicesEl.querySelector(`[data-val="${target.id}"]`)?.classList.add('is-correct');
+              fbEl.className = 'jquiz-feedback is-wrong';
+              fbEl.innerHTML = `おしい！こたえは <strong>${target.prefecture}</strong>（${target.region}地方）だよ！`;
+            }
+            if (starEl) starEl.textContent = '⭐'.repeat(qScore) + '☆'.repeat(QUIZ_TOTAL - qScore);
+            fbEl.hidden = false;
+            nextWrap.hidden = false;
+            if (nextBtn) nextBtn.textContent = qIdx + 1 >= QUIZ_TOTAL ? 'けっかを見る 🎉' : 'つぎのもんだいへ →';
+          });
+        });
+      }
+
+      nextBtn?.addEventListener('click', () => {
+        qIdx++;
+        renderQuestion();
+      });
+
+      startQuiz();
+    }
+
+    initDinoJapan();
+    document.addEventListener('astro:page-load', initDinoJapan);
+  </script>
+</LearnLayout>
+
+<style>
+  .jp-hero {
+    background: linear-gradient(135deg, #ffffff 0%, #f0fdf4 55%, #eff6ff 100%);
+    border: 2px solid var(--learn-border);
+    border-radius: 24px;
+    padding: 28px;
+    box-shadow: var(--learn-shadow);
+    margin-bottom: 28px;
+  }
+
+  .jp-hero-badges { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+  .badge-map, .badge-age, .badge-free { font-size: 12px; font-weight: 800; padding: 4px 12px; border-radius: 999px; }
+  .badge-map { background: var(--learn-purple-soft); color: #6d28d9; }
+  .badge-age { background: var(--learn-amber-soft); color: #92400e; }
+  .badge-free { background: var(--learn-green-soft); color: var(--learn-green-dark); }
+
+  .jp-title { font-size: clamp(24px, 3.6vw, 34px); font-weight: 900; margin: 0 0 8px; }
+  .jp-lead { font-size: 15px; color: var(--learn-text-muted); margin: 0 0 18px; }
+  .jp-hero-links { display: flex; gap: 10px; flex-wrap: wrap; }
+  .jp-jump-btn { text-decoration: none; font-size: 13.5px; font-weight: 800; padding: 9px 16px; border-radius: 999px; border: 2px solid transparent; }
+  .jp-jump-btn.is-orange { background: var(--learn-coral-soft); color: #9a3412; border-color: #fb923c; }
+  .jp-jump-btn.is-sky { background: var(--learn-sky-soft); color: #0369a1; border-color: #38bdf8; }
+  .jp-jump-btn.is-green { background: var(--learn-green-soft); color: var(--learn-green-dark); border-color: #4ade80; }
+
+  .jp-section { margin-bottom: 32px; }
+  .jp-card-box { background: #ffffff; border: 2px solid var(--learn-border); border-radius: 24px; padding: 28px; box-shadow: var(--learn-shadow); scroll-margin-top: 90px; }
+  .jp-sec-head { margin-bottom: 18px; }
+  .step-pill { display: inline-block; font-size: 12px; font-weight: 800; color: #ffffff; background: #16a34a; padding: 3px 12px; border-radius: 999px; margin-bottom: 6px; }
+  .step-pill.is-orange { background: var(--learn-coral); }
+  .jp-sec-head h2 { font-size: 22px; font-weight: 900; margin: 0 0 4px; }
+  .jp-sec-head p { font-size: 14px; color: var(--learn-text-muted); margin: 0; }
+
+  .pref-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 16px; }
+  .pref-card {
+    background: #ffffff;
+    border: 2px solid var(--learn-border);
+    border-top: 6px solid var(--p-color);
+    border-radius: 20px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .pref-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+  .pref-name { font-size: 20px; font-weight: 900; line-height: 1.2; }
+  .pref-hira { font-size: 11.5px; color: var(--learn-text-muted); }
+  .region-pill { font-size: 11px; font-weight: 800; background: #f1f5f9; color: #475569; padding: 3px 9px; border-radius: 999px; }
+
+  .pref-dino-row { display: flex; align-items: center; gap: 12px; background: #f8fafc; border-radius: 14px; padding: 10px; }
+  .pref-dino-row img { border-radius: 12px; object-fit: cover; flex-shrink: 0; }
+  .pref-dino-label { font-size: 11px; font-weight: 800; color: var(--p-color); }
+  .pref-dino-name { font-size: 15px; font-weight: 900; margin-bottom: 3px; }
+  .pref-museum { font-size: 11.5px; font-weight: 700; color: var(--learn-text-muted); }
+  .pref-fact { font-size: 13px; color: var(--learn-text-muted); margin: 0; line-height: 1.6; flex: 1; }
+  .pref-dict-link { font-size: 13px; font-weight: 800; color: var(--p-color); text-decoration: none; padding-top: 6px; border-top: 1px solid #f1f5f9; }
+
+  /* Quiz */
+  .quiz-stage { background: var(--learn-bg); border: 2px solid var(--learn-border); border-radius: 20px; padding: 22px; }
+  .quiz-status-bar { display: flex; justify-content: space-between; font-size: 15px; font-weight: 800; margin-bottom: 14px; }
+  :global(.jquiz-card) { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; background: #ffffff; border: 1.5px solid var(--learn-border); border-radius: 16px; padding: 16px; margin-bottom: 14px; }
+  :global(.jquiz-card img) { border-radius: 14px; object-fit: cover; }
+  :global(.jquiz-ask) { font-size: 14px; font-weight: 800; color: var(--learn-coral); margin-bottom: 4px; }
+  :global(.jquiz-dino) { font-size: 21px; font-weight: 900; }
+  :global(.jquiz-hint) { font-size: 13px; color: var(--learn-text-muted); margin-top: 2px; }
+  .jquiz-choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+  :global(.jquiz-choice-btn) { font-family: inherit; font-size: 17px; font-weight: 900; background: #ffffff; border: 2.5px solid var(--learn-border); border-radius: 14px; padding: 14px 10px; cursor: pointer; }
+  :global(.jquiz-choice-btn.is-correct) { background: #dcfce7; border-color: #16a34a; }
+  :global(.jquiz-choice-btn.is-wrong) { background: #fee2e2; border-color: #ef4444; }
+  .jquiz-feedback { margin-top: 14px; padding: 12px 16px; border-radius: 14px; font-size: 15px; }
+  .jquiz-feedback.is-correct { background: #dcfce7; color: #14532d; }
+  .jquiz-feedback.is-wrong { background: #ffedd5; color: #7c2d12; }
+  .jquiz-next-wrap { margin-top: 14px; text-align: right; }
+  :global(.jp-primary-btn) { font-family: inherit; font-size: 15px; font-weight: 800; background: linear-gradient(135deg, #22c55e, #16a34a); color: #ffffff; border: none; padding: 12px 24px; border-radius: 999px; cursor: pointer; }
+
+  .jp-outing-box {
+    background: linear-gradient(135deg, #ffffff 0%, #fffbeb 100%);
+    border: 2px solid #fde68a;
+    border-radius: 22px;
+    padding: 26px 28px;
+    box-shadow: var(--learn-shadow);
+  }
+  .jp-outing-box h2 { font-size: 19px; font-weight: 900; margin: 0 0 8px; }
+  .jp-outing-box p { font-size: 14px; color: var(--learn-text-muted); margin: 0 0 16px; }
+  .jp-outing-links { display: flex; gap: 10px; flex-wrap: wrap; }
+  .jp-outing-btn {
+    text-decoration: none;
+    background: linear-gradient(135deg, #f59e0b, #d97706);
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 900;
+    padding: 12px 20px;
+    border-radius: 999px;
+  }
+  .jp-outing-btn.is-soft {
+    background: #ffffff;
+    color: #92400e;
+    border: 2px solid #fcd34d;
+  }
+
+  @media (max-width: 800px) {
+    .jp-card-box { padding: 20px 16px; }
+  }
+</style>

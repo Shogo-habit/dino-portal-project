@@ -1,0 +1,1354 @@
+---
+import LearnLayout from '../../../layouts/LearnLayout.astro';
+import { DINO_DAILY_SCHEDULE } from '../../../data/learn/clock';
+
+const clockSchema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'LearningResource',
+    name: '恐竜とけいのよみかた（動かせる時計・クイズ・無料A4練習プリント）',
+    description:
+      '短い針と長い針を色分けした動かせるアナログ時計で「○じ」「○じはん」「5分きざみ」を親子で楽しく学べる無料教材。4択クイズとA4印刷練習プリントPDF付き。',
+    url: 'https://dino-portal.com/learn/clock/',
+    inLanguage: ['ja', 'en'],
+    educationalLevel: '幼児〜小学校低学年',
+    learningResourceType: 'Interactive Resource',
+    isAccessibleForFree: true,
+    provider: {
+      '@type': 'Organization',
+      name: '恐竜図鑑 DINO-PORTAL',
+      url: 'https://dino-portal.com/',
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: [
+      {
+        '@type': 'Question',
+        name: '時計の読み方は何歳ごろから練習できますか？',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: '4〜5歳ごろから「ちょうど（○じ）」や「はん（○じ30ぷん）」に親しみ、小学校1年生の算数で「なんじ なんぷん」を本格的に学びます。本ページではレベル1〜3まで段階的に練習できます。',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: '時計の練習プリントは無料で印刷できますか？',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'はい、ページ下部のダウンロードボタンからA4サイズの「恐竜とけい れんしゅうプリントPDF」を無料でダウンロード・印刷いただけます。',
+        },
+      },
+    ],
+  },
+];
+---
+
+<LearnLayout
+  title="とけいのよみかた（動かせる恐竜時計・クイズ・無料A4プリント）｜親子でまなぶ恐竜ラボ"
+  description="4〜8歳向け！赤い短い針と青い長い針を動かして「なんじ なんぷん」を直感的に学べるインタラクティブ時計。ティラノサウルスの1日、レベル別4択クイズ、無料A4練習プリントPDF付き。"
+  ogImage="/images/learn/dino-clock-worksheet-preview.webp"
+  currentSection="clock"
+  breadcrumbTitle="とけいのよみかた"
+  schema={clockSchema}
+>
+  <div class="learn-container">
+    <!-- Hero -->
+    <section class="clk-hero">
+      <div class="clk-hero-badges">
+        <span class="badge-time"><img src="/images/learn/icons/clock.webp" alt="" width="18" height="18" class="learn-ico" /> じかん・くらし</span>
+        <span class="badge-age">対象めやす：4〜8さい</span>
+        <span class="badge-free">動かせる時計＆A4プリント無料</span>
+      </div>
+      <h1 class="clk-title">恐竜とけいの よみかた</h1>
+      <p class="clk-lead">
+        <strong style="color: #dc2626;">赤い みじかいはり（じ）</strong>と
+        <strong style="color: #0284c7;">青い ながいはり（ふん）</strong>をうごかして、
+        「いま なんじ？」を たのしく おぼえよう！
+      </p>
+      <div class="clk-hero-links">
+        <a href="#clock-quiz" class="clk-jump-btn is-orange"><img src="/images/learn/icons/quiz.webp" alt="" width="20" height="20" class="learn-ico" /> とけいクイズであそぶ</a>
+        <a href="#clock-poster" class="clk-jump-btn is-amber"><img src="/images/learn/icons/print.webp" alt="" width="20" height="20" class="learn-ico" /> 無料A4れんしゅうプリント</a>
+      </div>
+    </section>
+
+    <!-- Step 1: Interactive Clock -->
+    <section class="clk-section clk-playground" aria-labelledby="heading-interactive-clock">
+      <div class="clk-sec-head">
+        <span class="step-pill">ステップ 1</span>
+        <h2 id="heading-interactive-clock">うごかしてまなぶ（さわれる恐竜とけい）</h2>
+        <p>とけいの ばんめんを 指でなぞるか、ボタンを おして はりを うごかしてみよう！</p>
+      </div>
+
+      <div class="clk-board">
+        <!-- Left: Interactive SVG Clock -->
+        <div class="clk-svg-col">
+          <div class="clk-svg-wrap">
+            <svg
+              id="interactive-clock-svg"
+              viewBox="0 0 320 320"
+              class="clk-svg"
+              role="img"
+              aria-label="動かせるアナログ時計"
+            >
+              <!-- Outer Bezel -->
+              <circle cx="160" cy="160" r="152" fill="#ffffff" stroke="#0ea5e9" stroke-width="8" />
+              <circle cx="160" cy="160" r="142" fill="#fffdf7" stroke="#e2e8f0" stroke-width="2" />
+
+              <!-- 60 Minute Ticks -->
+              <g id="clock-ticks">
+                {Array.from({ length: 60 }).map((_, i) => {
+                  const angle = (i * 6 * Math.PI) / 180;
+                  const isHour = i % 5 === 0;
+                  const r1 = isHour ? 116 : 124;
+                  const r2 = 132;
+                  const x1 = 160 + r1 * Math.sin(angle);
+                  const y1 = 160 - r1 * Math.cos(angle);
+                  const x2 = 160 + r2 * Math.sin(angle);
+                  const y2 = 160 - r2 * Math.cos(angle);
+                  return (
+                    <line
+                      x1={x1}
+                      y1={y1}
+                      x2={x2}
+                      y2={y2}
+                      stroke={isHour ? '#334155' : '#cbd5e1'}
+                      stroke-width={isHour ? '3.5' : '1.5'}
+                      stroke-linecap="round"
+                    />
+                  );
+                })}
+              </g>
+
+              <!-- Minute Hint Numbers (00, 05, 10...) -->
+              <g id="clock-minute-hints">
+                {Array.from({ length: 12 }).map((_, i) => {
+                  const min = i * 5;
+                  const angle = (i * 30 * Math.PI) / 180;
+                  const r = 140;
+                  const x = 160 + r * Math.sin(angle);
+                  const y = 160 - r * Math.cos(angle);
+                  return (
+                    <text
+                      x={x}
+                      y={y + 4}
+                      text-anchor="middle"
+                      font-size="11"
+                      font-weight="800"
+                      fill="#0284c7"
+                    >
+                      {min === 0 ? '00' : String(min).padStart(2, '0')}
+                    </text>
+                  );
+                })}
+              </g>
+
+              <!-- Hour Numbers 1-12 -->
+              <g id="clock-hour-numbers">
+                {Array.from({ length: 12 }).map((_, i) => {
+                  const num = i === 0 ? 12 : i;
+                  const angle = (i * 30 * Math.PI) / 180;
+                  const r = 97;
+                  const x = 160 + r * Math.sin(angle);
+                  const y = 160 - r * Math.cos(angle);
+                  return (
+                    <text
+                      x={x}
+                      y={y + 8}
+                      text-anchor="middle"
+                      font-size="24"
+                      font-weight="900"
+                      fill="#1e293b"
+                    >
+                      {num}
+                    </text>
+                  );
+                })}
+              </g>
+
+              <!-- Hour Hand (Red, short) -->
+              <line
+                id="hand-hour"
+                x1="160"
+                y1="160"
+                x2="160"
+                y2="92"
+                stroke="#ef4444"
+                stroke-width="10"
+                stroke-linecap="round"
+              />
+
+              <!-- Minute Hand (Blue, long) -->
+              <line
+                id="hand-minute"
+                x1="160"
+                y1="160"
+                x2="160"
+                y2="52"
+                stroke="#0284c7"
+                stroke-width="6.5"
+                stroke-linecap="round"
+              />
+
+              <!-- Center Pin -->
+              <circle cx="160" cy="160" r="10" fill="#1e293b" stroke="#ffffff" stroke-width="3" />
+            </svg>
+          </div>
+
+          <div class="clk-legend">
+            <span class="legend-item"><i class="dot-red"></i> みじかいはり＝<strong>じ</strong></span>
+            <span class="legend-item"><i class="dot-blue"></i> ながいはり＝<strong>ふん</strong></span>
+          </div>
+        </div>
+
+        <!-- Right: Digital Readout & Controls -->
+        <div class="clk-ctrl-col">
+          <div class="clk-readout-card">
+            <div class="clk-digital-row">
+              <span id="readout-digital" class="clk-digital">07:00</span>
+              <button type="button" id="btn-toggle-hints" class="clk-hint-toggle is-on" aria-pressed="true">
+                ふんの数字：ON
+              </button>
+            </div>
+            <div id="readout-ja" class="clk-ja">7じ ちょうど</div>
+            <div id="readout-en" class="clk-en">Seven o'clock</div>
+
+            <div class="clk-voice-row">
+              <button type="button" id="btn-speak-ja" class="clk-voice-btn is-ja">
+                🔊 にほんごできく
+              </button>
+              <button type="button" id="btn-speak-en" class="clk-voice-btn is-en">
+                🔊 えいごできく
+              </button>
+            </div>
+          </div>
+
+          <div class="clk-step-buttons">
+            <button type="button" class="clk-step-btn" data-delta="-60">-1じかん</button>
+            <button type="button" class="clk-step-btn" data-delta="-15">-15ふん</button>
+            <button type="button" class="clk-step-btn" data-delta="-5">-5ふん</button>
+            <button type="button" class="clk-step-btn is-plus" data-delta="5">+5ふん</button>
+            <button type="button" class="clk-step-btn is-plus" data-delta="15">+15ふん</button>
+            <button type="button" class="clk-step-btn is-plus" data-delta="60">+1じかん</button>
+          </div>
+
+          <div class="clk-quick-row">
+            <button type="button" id="btn-now-time" class="clk-quick-btn">🕒 いまのじかんにあわせる</button>
+            <button type="button" id="btn-random-time" class="clk-quick-btn">🎲 ランダム</button>
+          </div>
+
+          <!-- Active Daily Story Banner -->
+          <div id="daily-story-banner" class="daily-story-banner">
+            <img id="story-dino-img" src={DINO_DAILY_SCHEDULE[0].dinoImage} alt="" width="64" height="64" />
+            <div>
+              <div id="story-title" class="story-title">{DINO_DAILY_SCHEDULE[0].title}</div>
+              <div id="story-desc" class="story-desc">{DINO_DAILY_SCHEDULE[0].description}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dino Daily Schedule Strip -->
+      <div class="daily-strip-wrap">
+        <h3 class="daily-strip-title">🦕 恐竜たちの1日（タップすると時計がうごくよ！）</h3>
+        <div class="daily-strip">
+          {DINO_DAILY_SCHEDULE.map((ev, idx) => (
+            <button
+              type="button"
+              class={`daily-pill ${idx === 0 ? 'is-active' : ''}`}
+              data-schedule-idx={idx}
+              style={`--ev-color: ${ev.accent};`}
+            >
+              <span class="daily-period">{ev.period}</span>
+              <span class="daily-time">{ev.hour}:{String(ev.minute).padStart(2, '0')}</span>
+              <span class="daily-name">{ev.title}</span>
+            </button>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Step 2: 4-Choice Clock Quiz -->
+    <section id="clock-quiz" class="clk-section clk-quiz-box" aria-labelledby="heading-clock-quiz">
+      <div class="clk-sec-head">
+        <span class="step-pill is-orange">ステップ 2</span>
+        <h2 id="heading-clock-quiz">あそぶ（いま なんじ？ 4たくミニクイズ）</h2>
+        <p>レベルをえらんで5もんチャレンジ！せいかいすると星スタンプがたまるよ！</p>
+      </div>
+
+      <div class="quiz-level-bar">
+        <button type="button" class="quiz-level-btn is-active" data-level="1">
+          🌱 レベル1：ちょうど（○じ）
+        </button>
+        <button type="button" class="quiz-level-btn" data-level="2">
+          🌿 レベル2：はん（○じ30ぷん）
+        </button>
+        <button type="button" class="quiz-level-btn" data-level="3">
+          🌳 レベル3：5ふんきざみ
+        </button>
+      </div>
+
+      <div class="quiz-stage">
+        <div class="quiz-status-bar">
+          <span id="cquiz-progress">だい 1 もん / 5 もん</span>
+          <span id="cquiz-stars" aria-label="獲得スタンプ">☆☆☆☆☆</span>
+        </div>
+
+        <div id="cquiz-prompt" class="cquiz-prompt">
+          <!-- JS renders quiz SVG clock here -->
+        </div>
+
+        <div id="cquiz-choices" class="cquiz-choices"></div>
+        <div id="cquiz-feedback" class="cquiz-feedback" hidden></div>
+        <div id="cquiz-next-wrap" class="cquiz-next-wrap" hidden>
+          <button type="button" id="btn-cquiz-next" class="clk-primary-btn">つぎのもんだいへ →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Step 3: Free A4 Practice Worksheet PDF -->
+    <section id="clock-poster" class="clk-section clk-poster-box" aria-labelledby="heading-clock-poster">
+      <div class="clk-sec-head">
+        <span class="step-pill is-amber">ステップ 3</span>
+        <h2 id="heading-clock-poster">かみでまなぶ（無料A4とけい練習プリントPDF）</h2>
+        <p>おうちでえんぴつを使って書ける！よみかたガイド＆8問の練習プリントです。</p>
+      </div>
+
+      <div class="poster-grid">
+        <div class="poster-preview-wrap">
+          <img
+            src="/images/learn/dino-clock-worksheet-preview.webp"
+            alt="恐竜とけい れんしゅうプリント A4無料PDF プレビュー"
+            width="800"
+            height="566"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+        <div class="poster-info">
+          <h3>恐竜とけい れんしゅうプリント（A4ヨコ・こたえ付き）</h3>
+          <ul class="poster-features">
+            <li>赤い短い針（じ）と青い長い針（ふん）のカラー印刷対応</li>
+            <li>「ちょうど」「はん」「5分きざみ」の8問を1枚でステップ練習</li>
+            <li>右下に小さく答え付きなので、おうちの方の丸つけもかんたんです</li>
+          </ul>
+          <a
+            href="/downloads/learn/dino-clock-worksheet-a4.pdf"
+            download="dino-portal-clock-worksheet-a4.pdf"
+            class="poster-dl-btn"
+            id="btn-download-clock-pdf"
+          >
+            <img src="/images/learn/icons/print.webp" alt="" width="24" height="24" class="learn-ico" /> 無料A4練習プリントPDFをダウンロード
+          </a>
+          <p class="poster-note">※ ご家庭・保育園・幼稚園・学校での無料印刷OKです。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Parents Guide -->
+    <section class="parents-guide-box">
+      <h2><img src="/images/learn/icons/parents.webp" alt="" width="28" height="28" class="learn-ico" /> おうちの方へ（時計の教え方のコツ）</h2>
+      <div class="parents-guide-grid">
+        <div>
+          <h3>1. まずは「赤い短い針」だけに注目</h3>
+          <p>
+            最初は長い針を気にせず、「赤い針が7にあるから7じ！」と<strong>ちょうど（レベル1）</strong>だけを楽しむのがおすすめです。
+          </p>
+        </div>
+        <div>
+          <h3>2. 「30ぷん＝はん」を生活と結びつける</h3>
+          <p>
+            「ながい青い針が真下の6に来たら『はん』だよ」と伝え、おやつやテレビ、おふろの時間と結びつけると一気に定着します。
+          </p>
+        </div>
+        <div>
+          <h3>3. 「ふんの数字：OFF」でステップアップ</h3>
+          <p>
+            5分きざみに慣れてきたら、時計横の「ふんの数字：OFF」ボタンを押して、5・10・15…と5とびで数える練習にチャレンジしてみてください。
+          </p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script define:vars={{ dailySchedule: DINO_DAILY_SCHEDULE }}>
+    function initDinoClock() {
+      const svg = document.getElementById('interactive-clock-svg');
+      if (!svg || svg.dataset.bound === '1') return;
+      svg.dataset.bound = '1';
+
+      // State: total minutes from 0 to 719 (12-hour cycle)
+      let totalMinutes = 7 * 60; // 7:00
+      let showHints = true;
+
+      const handHour = document.getElementById('hand-hour');
+      const handMinute = document.getElementById('hand-minute');
+      const minuteHints = document.getElementById('clock-minute-hints');
+      const readoutDigital = document.getElementById('readout-digital');
+      const readoutJa = document.getElementById('readout-ja');
+      const readoutEn = document.getElementById('readout-en');
+      const hintToggleBtn = document.getElementById('btn-toggle-hints');
+
+      const EN_HOURS = [
+        'Twelve', 'One', 'Two', 'Three', 'Four', 'Five',
+        'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven',
+      ];
+
+      function formatJapaneseTime(h, m) {
+        const displayH = h === 0 ? 12 : h;
+        if (m === 0) return `${displayH}じ ちょうど`;
+        if (m === 30) return `${displayH}じ 30ぷん（${displayH}じはん）`;
+        const suffix = [1, 3, 4, 6, 8, 0].includes(m % 10) ? 'ぷん' : 'ふん';
+        return `${displayH}じ ${m}${suffix}`;
+      }
+
+      function formatEnglishTime(h, m) {
+        const hWord = EN_HOURS[h % 12];
+        if (m === 0) return `${hWord} o'clock`;
+        if (m < 10) return `${hWord} oh ${m}`;
+        return `${hWord} ${m}`;
+      }
+
+      function updateClockUI() {
+        totalMinutes = ((totalMinutes % 720) + 720) % 720;
+        const h = Math.floor(totalMinutes / 60);
+        const m = totalMinutes % 60;
+        const displayH = h === 0 ? 12 : h;
+
+        const minAngle = m * 6;
+        const hourAngle = (h + m / 60) * 30;
+
+        handMinute?.setAttribute('transform', `rotate(${minAngle} 160 160)`);
+        handHour?.setAttribute('transform', `rotate(${hourAngle} 160 160)`);
+
+        if (readoutDigital) {
+          readoutDigital.textContent = `${String(displayH).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
+        }
+        if (readoutJa) readoutJa.textContent = formatJapaneseTime(h, m);
+        if (readoutEn) readoutEn.textContent = formatEnglishTime(h, m);
+      }
+
+      // Pointer drag on clock face to set minute hand smoothly
+      let dragging = false;
+      function updateFromPointer(e) {
+        const rect = svg.getBoundingClientRect();
+        const cx = rect.left + rect.width / 2;
+        const cy = rect.top + rect.height / 2;
+        const dx = e.clientX - cx;
+        const dy = e.clientY - cy;
+        let deg = (Math.atan2(dy, dx) * 180) / Math.PI + 90;
+        if (deg < 0) deg += 360;
+        const newMin = Math.round(deg / 6) % 60;
+        const curH = Math.floor(totalMinutes / 60);
+        const curM = totalMinutes % 60;
+        let nextH = curH;
+        if (curM > 45 && newMin < 15) nextH = (curH + 1) % 12;
+        else if (curM < 15 && newMin > 45) nextH = (curH + 11) % 12;
+        totalMinutes = nextH * 60 + newMin;
+        updateClockUI();
+      }
+
+      svg.addEventListener('pointerdown', (e) => {
+        dragging = true;
+        svg.setPointerCapture(e.pointerId);
+        updateFromPointer(e);
+      });
+      svg.addEventListener('pointermove', (e) => {
+        if (dragging) updateFromPointer(e);
+      });
+      svg.addEventListener('pointerup', () => { dragging = false; });
+      svg.addEventListener('pointercancel', () => { dragging = false; });
+
+      // Step buttons
+      document.querySelectorAll('.clk-step-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const delta = Number(btn.dataset.delta || 0);
+          totalMinutes += delta;
+          updateClockUI();
+        });
+      });
+
+      // Hint toggle
+      hintToggleBtn?.addEventListener('click', () => {
+        showHints = !showHints;
+        if (minuteHints) minuteHints.style.display = showHints ? 'block' : 'none';
+        hintToggleBtn.textContent = `ふんの数字：${showHints ? 'ON' : 'OFF'}`;
+        hintToggleBtn.classList.toggle('is-on', showHints);
+        hintToggleBtn.setAttribute('aria-pressed', showHints ? 'true' : 'false');
+      });
+
+      // Now & Random
+      document.getElementById('btn-now-time')?.addEventListener('click', () => {
+        const now = new Date();
+        totalMinutes = (now.getHours() % 12) * 60 + now.getMinutes();
+        updateClockUI();
+      });
+
+      document.getElementById('btn-random-time')?.addEventListener('click', () => {
+        const rh = Math.floor(Math.random() * 12);
+        const rm = Math.floor(Math.random() * 12) * 5;
+        totalMinutes = rh * 60 + rm;
+        updateClockUI();
+      });
+
+      // Voice readout
+      function speak(text, lang) {
+        if (!('speechSynthesis' in window)) return;
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = lang;
+        u.rate = lang === 'en-US' ? 0.9 : 0.95;
+        window.speechSynthesis.speak(u);
+      }
+
+      document.getElementById('btn-speak-ja')?.addEventListener('click', () => {
+        const h = Math.floor(totalMinutes / 60);
+        const m = totalMinutes % 60;
+        const displayH = h === 0 ? 12 : h;
+        const text = m === 0 ? `${displayH}時ちょうど` : m === 30 ? `${displayH}時30分、${displayH}時半` : `${displayH}時${m}分`;
+        speak(text, 'ja-JP');
+      });
+
+      let activeClkAudio = null;
+      document.getElementById('btn-speak-en')?.addEventListener('click', () => {
+        const h = Math.floor(totalMinutes / 60);
+        const m = totalMinutes % 60;
+        const displayH = h === 0 ? 12 : h;
+        if (activeClkAudio) {
+          activeClkAudio.pause();
+          activeClkAudio.currentTime = 0;
+        }
+        if (m % 5 === 0) {
+          const fname = `${displayH}-${String(m).padStart(2, '0')}.mp3`;
+          const audio = new Audio(`/audio/learn/clock/${fname}`);
+          activeClkAudio = audio;
+          audio.play().catch(() => speak(`It is ${formatEnglishTime(h, m)}.`, 'en-US'));
+        } else {
+          speak(`It is ${formatEnglishTime(h, m)}.`, 'en-US');
+        }
+      });
+
+      // Daily Schedule pills
+      const storyImg = document.getElementById('story-dino-img');
+      const storyTitle = document.getElementById('story-title');
+      const storyDesc = document.getElementById('story-desc');
+
+      document.querySelectorAll('.daily-pill').forEach((pill) => {
+        pill.addEventListener('click', () => {
+          const idx = Number(pill.dataset.scheduleIdx || 0);
+          const ev = dailySchedule[idx];
+          if (!ev) return;
+          document.querySelectorAll('.daily-pill').forEach((p) => p.classList.remove('is-active'));
+          pill.classList.add('is-active');
+          totalMinutes = (ev.hour % 12) * 60 + ev.minute;
+          updateClockUI();
+          if (storyImg) storyImg.src = ev.dinoImage;
+          if (storyTitle) storyTitle.textContent = `${ev.timeLabel}：${ev.title}`;
+          if (storyDesc) storyDesc.textContent = ev.description;
+        });
+      });
+
+      updateClockUI();
+
+      // --- Step 2: 4-Choice Clock Quiz ---
+      const QUIZ_TOTAL = 5;
+      let quizLevel = 1;
+      let quizIdx = 0;
+      let quizScore = 0;
+      let quizLocked = false;
+      let currentAnswer = null;
+
+      const progressEl = document.getElementById('cquiz-progress');
+      const starsEl = document.getElementById('cquiz-stars');
+      const promptEl = document.getElementById('cquiz-prompt');
+      const choicesEl = document.getElementById('cquiz-choices');
+      const feedbackEl = document.getElementById('cquiz-feedback');
+      const nextWrap = document.getElementById('cquiz-next-wrap');
+      const nextBtn = document.getElementById('btn-cquiz-next');
+
+      function buildMiniClockSvg(h, m) {
+        const minAngle = m * 6;
+        const hourAngle = ((h % 12) + m / 60) * 30;
+        let ticks = '';
+        let nums = '';
+        for (let i = 0; i < 12; i++) {
+          const ang = (i * 30 * Math.PI) / 180;
+          const x1 = 100 + 78 * Math.sin(ang);
+          const y1 = 100 - 78 * Math.cos(ang);
+          const x2 = 100 + 88 * Math.sin(ang);
+          const y2 = 100 - 88 * Math.cos(ang);
+          ticks += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="#334155" stroke-width="2.5" stroke-linecap="round" />`;
+          const nx = 100 + 64 * Math.sin(ang);
+          const ny = 100 - 64 * Math.cos(ang) + 6;
+          nums += `<text x="${nx.toFixed(1)}" y="${ny.toFixed(1)}" text-anchor="middle" font-size="16" font-weight="900" fill="#1e293b">${i === 0 ? 12 : i}</text>`;
+        }
+        return `
+          <svg viewBox="0 0 200 200" width="190" height="190" role="img" aria-label="クイズの時計">
+            <circle cx="100" cy="100" r="94" fill="#ffffff" stroke="#f97316" stroke-width="6" />
+            ${ticks}
+            ${nums}
+            <line x1="100" y1="100" x2="100" y2="56" stroke="#ef4444" stroke-width="7" stroke-linecap="round" transform="rotate(${hourAngle} 100 100)" />
+            <line x1="100" y1="100" x2="100" y2="30" stroke="#0284c7" stroke-width="4.5" stroke-linecap="round" transform="rotate(${minAngle} 100 100)" />
+            <circle cx="100" cy="100" r="6.5" fill="#1e293b" stroke="#ffffff" stroke-width="2" />
+          </svg>
+        `;
+      }
+
+      function generateTimeForLevel(level) {
+        const h = Math.floor(Math.random() * 12) + 1;
+        if (level === 1) return { h, m: 0 };
+        if (level === 2) return { h, m: Math.random() < 0.7 ? 30 : 0 };
+        const m = Math.floor(Math.random() * 12) * 5;
+        return { h, m };
+      }
+
+      function timeKey(t) {
+        return `${t.h}:${String(t.m).padStart(2, '0')}`;
+      }
+
+      function startClockQuiz() {
+        quizIdx = 0;
+        quizScore = 0;
+        renderClockQuestion();
+      }
+
+      function renderClockQuestion() {
+        if (!promptEl || !choicesEl || !feedbackEl || !nextWrap) return;
+        quizLocked = false;
+        feedbackEl.hidden = true;
+        nextWrap.hidden = true;
+        if (starsEl) starsEl.textContent = '⭐'.repeat(quizScore) + '☆'.repeat(QUIZ_TOTAL - quizScore);
+
+        if (quizIdx >= QUIZ_TOTAL) {
+          if (progressEl) progressEl.textContent = 'クイズ かんりょう！';
+          const msg =
+            quizScore === QUIZ_TOTAL
+              ? 'パーフェクト！きみは とけいマスター だね！🎉'
+              : quizScore >= 3
+              ? 'とっても じょうず！つぎのレベルにも ちょうせんしてみよう！✨'
+              : 'がんばったね！とけいを うごかして もういちど チャレンジしよう！⏰';
+          promptEl.innerHTML = `
+            <div class="cquiz-result">
+              <div style="font-size: 34px; margin-bottom: 8px;">${'⭐'.repeat(quizScore)}${'☆'.repeat(QUIZ_TOTAL - quizScore)}</div>
+              <h3>${QUIZ_TOTAL}もんちゅう ${quizScore}もん せいかい！</h3>
+              <p>${msg}</p>
+              <button type="button" id="btn-cquiz-restart" class="clk-primary-btn">もういちど あそぶ 🔁</button>
+            </div>
+          `;
+          choicesEl.innerHTML = '';
+          document.getElementById('btn-cquiz-restart')?.addEventListener('click', startClockQuiz);
+          return;
+        }
+
+        if (progressEl) progressEl.textContent = `だい ${quizIdx + 1} もん / ${QUIZ_TOTAL} もん`;
+        const ans = generateTimeForLevel(quizLevel);
+        currentAnswer = ans;
+        const used = new Set([timeKey(ans)]);
+        const opts = [ans];
+        while (opts.length < 4) {
+          const cand = generateTimeForLevel(quizLevel);
+          if (!used.has(timeKey(cand))) {
+            used.add(timeKey(cand));
+            opts.push(cand);
+          }
+        }
+        // Shuffle
+        for (let i = opts.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [opts[i], opts[j]] = [opts[j], opts[i]];
+        }
+
+        promptEl.innerHTML = `
+          <div class="cquiz-clock-card">
+            ${buildMiniClockSvg(ans.h, ans.m)}
+            <div class="cquiz-ask">いま なんじ なんぷん？</div>
+          </div>
+        `;
+
+        choicesEl.innerHTML = opts
+          .map((o) => {
+            const label = o.m === 0 ? `${o.h}じ` : o.m === 30 ? `${o.h}じ 30ぷん` : `${o.h}じ ${o.m}ふん`;
+            const digital = `${o.h}:${String(o.m).padStart(2, '0')}`;
+            return `
+              <button type="button" class="cquiz-choice-btn" data-key="${timeKey(o)}">
+                <span class="cquiz-choice-ja">${label}</span>
+                <span class="cquiz-choice-dig">${digital}</span>
+              </button>
+            `;
+          })
+          .join('');
+
+        choicesEl.querySelectorAll('.cquiz-choice-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            if (quizLocked) return;
+            quizLocked = true;
+            const picked = btn.dataset.key;
+            const ansKey = timeKey(currentAnswer);
+            const ansText = formatJapaneseTime(currentAnswer.h % 12, currentAnswer.m);
+            if (picked === ansKey) {
+              quizScore++;
+              btn.classList.add('is-correct');
+              feedbackEl.className = 'cquiz-feedback is-correct';
+              feedbackEl.innerHTML = `⭕ <strong>せいかい！</strong> こたえは <strong>${ansText}</strong> だよ！`;
+            } else {
+              btn.classList.add('is-wrong');
+              choicesEl.querySelector(`[data-key="${ansKey}"]`)?.classList.add('is-correct');
+              feedbackEl.className = 'cquiz-feedback is-wrong';
+              feedbackEl.innerHTML = `おしい！ こたえは <strong>${ansText}</strong> だよ！`;
+            }
+            if (starsEl) starsEl.textContent = '⭐'.repeat(quizScore) + '☆'.repeat(QUIZ_TOTAL - quizScore);
+            feedbackEl.hidden = false;
+            nextWrap.hidden = false;
+            if (nextBtn) {
+              nextBtn.textContent = quizIdx + 1 >= QUIZ_TOTAL ? 'けっかを見る 🎉' : 'つぎのもんだいへ →';
+            }
+          });
+        });
+      }
+
+      nextBtn?.addEventListener('click', () => {
+        quizIdx++;
+        renderClockQuestion();
+      });
+
+      document.querySelectorAll('.quiz-level-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.quiz-level-btn').forEach((b) => b.classList.remove('is-active'));
+          btn.classList.add('is-active');
+          quizLevel = Number(btn.dataset.level || 1);
+          startClockQuiz();
+        });
+      });
+
+      startClockQuiz();
+
+      document.getElementById('btn-download-clock-pdf')?.addEventListener('click', () => {
+        if (typeof window.gtag === 'function') {
+          window.gtag('event', 'poster_pdf_download', {
+            poster_id: 'learn-clock-a4',
+            poster_title: '恐竜とけい練習プリントA4',
+          });
+        }
+      });
+    }
+
+    initDinoClock();
+    document.addEventListener('astro:page-load', initDinoClock);
+  </script>
+</LearnLayout>
+
+<style>
+  .clk-hero {
+    background: linear-gradient(135deg, #ffffff 0%, #f0f9ff 55%, #fefce8 100%);
+    border: 2px solid var(--learn-border);
+    border-radius: 24px;
+    padding: 28px;
+    box-shadow: var(--learn-shadow);
+    margin-bottom: 28px;
+  }
+
+  .clk-hero-badges {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+
+  .badge-time,
+  .badge-age,
+  .badge-free {
+    font-size: 12px;
+    font-weight: 800;
+    padding: 4px 12px;
+    border-radius: 999px;
+  }
+
+  .badge-time { background: var(--learn-sky-soft); color: #0369a1; }
+  .badge-age { background: var(--learn-amber-soft); color: #92400e; }
+  .badge-free { background: var(--learn-green-soft); color: var(--learn-green-dark); }
+
+  .clk-title {
+    font-size: clamp(24px, 3.6vw, 34px);
+    font-weight: 900;
+    margin: 0 0 8px;
+  }
+
+  .clk-lead {
+    font-size: 15px;
+    color: var(--learn-text-muted);
+    margin: 0 0 18px;
+  }
+
+  .clk-hero-links {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .clk-jump-btn {
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 800;
+    padding: 10px 18px;
+    border-radius: 999px;
+    border: 2px solid transparent;
+  }
+
+  .clk-jump-btn.is-orange {
+    background: var(--learn-coral-soft);
+    color: #9a3412;
+    border-color: #fb923c;
+  }
+
+  .clk-jump-btn.is-amber {
+    background: var(--learn-amber-soft);
+    color: #92400e;
+    border-color: #f59e0b;
+  }
+
+  .clk-section {
+    margin-bottom: 36px;
+  }
+
+  .clk-sec-head {
+    margin-bottom: 18px;
+  }
+
+  .step-pill {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 800;
+    color: #ffffff;
+    background: var(--learn-sky);
+    padding: 3px 12px;
+    border-radius: 999px;
+    margin-bottom: 6px;
+  }
+
+  .step-pill.is-orange { background: var(--learn-coral); }
+  .step-pill.is-amber { background: #d97706; }
+
+  .clk-sec-head h2 {
+    font-size: 22px;
+    font-weight: 900;
+    margin: 0 0 4px;
+  }
+
+  .clk-sec-head p {
+    font-size: 14px;
+    color: var(--learn-text-muted);
+    margin: 0;
+  }
+
+  .clk-playground {
+    background: #ffffff;
+    border: 2px solid var(--learn-border);
+    border-radius: 24px;
+    padding: 28px;
+    box-shadow: var(--learn-shadow);
+  }
+
+  .clk-board {
+    display: grid;
+    grid-template-columns: 340px 1fr;
+    gap: 28px;
+    align-items: center;
+    margin-bottom: 26px;
+  }
+
+  .clk-svg-wrap {
+    width: 100%;
+    max-width: 320px;
+    margin: 0 auto;
+    touch-action: none;
+    user-select: none;
+  }
+
+  .clk-svg {
+    width: 100%;
+    height: auto;
+    cursor: grab;
+    filter: drop-shadow(0 8px 18px rgba(2, 132, 199, 0.14));
+  }
+
+  .clk-svg:active {
+    cursor: grabbing;
+  }
+
+  .clk-legend {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 10px;
+    font-size: 13px;
+  }
+
+  .legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .dot-red,
+  .dot-blue {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    display: inline-block;
+  }
+
+  .dot-red { background: #ef4444; }
+  .dot-blue { background: #0284c7; }
+
+  .clk-readout-card {
+    background: var(--learn-bg);
+    border: 2px solid var(--learn-border);
+    border-radius: 20px;
+    padding: 18px 20px;
+    margin-bottom: 14px;
+  }
+
+  .clk-digital-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 6px;
+  }
+
+  .clk-digital {
+    font-size: 38px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    color: var(--learn-text);
+    line-height: 1.1;
+  }
+
+  .clk-hint-toggle {
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 800;
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: 2px solid var(--learn-border);
+    background: #ffffff;
+    color: var(--learn-text-muted);
+    cursor: pointer;
+  }
+
+  .clk-hint-toggle.is-on {
+    background: var(--learn-sky-soft);
+    border-color: var(--learn-sky);
+    color: #0369a1;
+  }
+
+  .clk-ja {
+    font-size: 24px;
+    font-weight: 900;
+    color: #0369a1;
+    margin-bottom: 2px;
+  }
+
+  .clk-en {
+    font-size: 14.5px;
+    font-weight: 700;
+    color: var(--learn-text-muted);
+    margin-bottom: 12px;
+  }
+
+  .clk-voice-row {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .clk-voice-btn {
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 800;
+    padding: 8px 16px;
+    border-radius: 999px;
+    border: none;
+    cursor: pointer;
+    color: #ffffff;
+  }
+
+  .clk-voice-btn.is-ja { background: #16a34a; }
+  .clk-voice-btn.is-en { background: #0284c7; }
+
+  .clk-step-buttons {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .clk-step-btn {
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 800;
+    padding: 10px 4px;
+    border-radius: 12px;
+    border: 2px solid var(--learn-border);
+    background: #ffffff;
+    color: var(--learn-text);
+    cursor: pointer;
+  }
+
+  .clk-step-btn.is-plus {
+    background: #f0f9ff;
+    border-color: #bae6fd;
+    color: #0369a1;
+  }
+
+  .clk-quick-row {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+
+  .clk-quick-btn {
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 800;
+    padding: 8px 14px;
+    border-radius: 999px;
+    border: 1.5px solid var(--learn-border);
+    background: #ffffff;
+    cursor: pointer;
+  }
+
+  .daily-story-banner {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: #f8fafc;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 12px 14px;
+  }
+
+  .daily-story-banner img {
+    border-radius: 12px;
+    object-fit: cover;
+    flex-shrink: 0;
+  }
+
+  .story-title {
+    font-size: 15px;
+    font-weight: 900;
+    margin-bottom: 2px;
+  }
+
+  .story-desc {
+    font-size: 13px;
+    color: var(--learn-text-muted);
+    line-height: 1.55;
+  }
+
+  .daily-strip-wrap {
+    border-top: 2px dashed var(--learn-border);
+    padding-top: 18px;
+  }
+
+  .daily-strip-title {
+    font-size: 15.5px;
+    font-weight: 900;
+    margin: 0 0 12px;
+  }
+
+  .daily-strip {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 8px;
+  }
+
+  .daily-pill {
+    font-family: inherit;
+    text-align: left;
+    background: #ffffff;
+    border: 2px solid var(--learn-border);
+    border-top: 4px solid var(--ev-color);
+    border-radius: 14px;
+    padding: 9px 10px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .daily-pill.is-active {
+    background: #fefce8;
+    border-color: var(--ev-color);
+  }
+
+  .daily-period {
+    font-size: 10.5px;
+    font-weight: 800;
+    color: var(--learn-text-muted);
+  }
+
+  .daily-time {
+    font-size: 16px;
+    font-weight: 900;
+    color: var(--learn-text);
+  }
+
+  .daily-name {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--learn-text-muted);
+  }
+
+  /* Quiz */
+  .clk-quiz-box {
+    background: #ffffff;
+    border: 2px solid var(--learn-border);
+    border-radius: 24px;
+    padding: 28px;
+    box-shadow: var(--learn-shadow);
+    scroll-margin-top: 90px;
+  }
+
+  .quiz-level-bar {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+  }
+
+  .quiz-level-btn {
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 800;
+    padding: 9px 16px;
+    border-radius: 999px;
+    border: 2px solid var(--learn-border);
+    background: #ffffff;
+    cursor: pointer;
+  }
+
+  .quiz-level-btn.is-active {
+    background: var(--learn-coral);
+    border-color: var(--learn-coral);
+    color: #ffffff;
+  }
+
+  .quiz-stage {
+    background: var(--learn-bg);
+    border: 2px solid var(--learn-border);
+    border-radius: 20px;
+    padding: 22px;
+  }
+
+  .quiz-status-bar {
+    display: flex;
+    justify-content: space-between;
+    font-size: 15px;
+    font-weight: 800;
+    margin-bottom: 16px;
+  }
+
+  :global(.cquiz-clock-card) {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    background: #ffffff;
+    border-radius: 18px;
+    padding: 18px;
+    margin-bottom: 16px;
+    border: 1.5px solid var(--learn-border);
+  }
+
+  :global(.cquiz-ask) {
+    font-size: 18px;
+    font-weight: 900;
+    color: var(--learn-coral);
+  }
+
+  .cquiz-choices {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 12px;
+  }
+
+  :global(.cquiz-choice-btn) {
+    font-family: inherit;
+    background: #ffffff;
+    border: 2.5px solid var(--learn-border);
+    border-radius: 16px;
+    padding: 14px 10px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+  }
+
+  :global(.cquiz-choice-ja) {
+    font-size: 19px;
+    font-weight: 900;
+    color: var(--learn-text);
+  }
+
+  :global(.cquiz-choice-dig) {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--learn-text-muted);
+  }
+
+  :global(.cquiz-choice-btn.is-correct) {
+    background: #dcfce7;
+    border-color: #16a34a;
+  }
+
+  :global(.cquiz-choice-btn.is-wrong) {
+    background: #fee2e2;
+    border-color: #ef4444;
+  }
+
+  .cquiz-feedback {
+    margin-top: 14px;
+    padding: 12px 16px;
+    border-radius: 14px;
+    font-size: 15px;
+  }
+
+  .cquiz-feedback.is-correct { background: #dcfce7; color: #14532d; }
+  .cquiz-feedback.is-wrong { background: #ffedd5; color: #7c2d12; }
+
+  .cquiz-next-wrap {
+    margin-top: 14px;
+    text-align: right;
+  }
+
+  :global(.cquiz-result) {
+    text-align: center;
+    padding: 16px 10px;
+  }
+
+  :global(.clk-primary-btn) {
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 800;
+    background: linear-gradient(135deg, #22c55e, #16a34a);
+    color: #ffffff;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+
+  /* Poster */
+  .clk-poster-box {
+    background: linear-gradient(135deg, #ffffff 0%, #fffbeb 100%);
+    border: 2px solid #fde68a;
+    border-radius: 24px;
+    padding: 28px;
+    box-shadow: var(--learn-shadow);
+    scroll-margin-top: 90px;
+  }
+
+  .poster-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 24px;
+    align-items: center;
+  }
+
+  .poster-preview-wrap {
+    background: #ffffff;
+    border: 2px solid var(--learn-border);
+    border-radius: 16px;
+    padding: 8px;
+  }
+
+  .poster-preview-wrap img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 10px;
+  }
+
+  .poster-info h3 {
+    font-size: 19px;
+    font-weight: 900;
+    margin: 0 0 12px;
+  }
+
+  .poster-features {
+    margin: 0 0 18px;
+    padding-left: 20px;
+    font-size: 14px;
+    color: var(--learn-text-muted);
+    line-height: 1.7;
+  }
+
+  .poster-dl-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: linear-gradient(135deg, #f59e0b, #d97706);
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 900;
+    text-decoration: none;
+    padding: 14px 24px;
+    border-radius: 999px;
+    box-shadow: 0 6px 16px rgba(217, 119, 6, 0.3);
+  }
+
+  .poster-note {
+    font-size: 12px;
+    color: var(--learn-text-muted);
+    margin: 10px 0 0;
+  }
+
+  /* Parents Guide */
+  .parents-guide-box {
+    background: #ffffff;
+    border: 2px solid var(--learn-border);
+    border-radius: 22px;
+    padding: 26px 28px;
+    box-shadow: var(--learn-shadow);
+  }
+
+  .parents-guide-box h2 {
+    font-size: 19px;
+    font-weight: 900;
+    margin: 0 0 16px;
+  }
+
+  .parents-guide-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 18px;
+  }
+
+  .parents-guide-grid h3 {
+    font-size: 15px;
+    font-weight: 800;
+    color: #0369a1;
+    margin: 0 0 6px;
+  }
+
+  .parents-guide-grid p {
+    font-size: 13.5px;
+    color: var(--learn-text-muted);
+    margin: 0;
+    line-height: 1.7;
+  }
+
+  @media (max-width: 860px) {
+    .clk-board,
+    .poster-grid {
+      grid-template-columns: 1fr;
+    }
+    .clk-step-buttons {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+</style>

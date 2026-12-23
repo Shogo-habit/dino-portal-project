@@ -1,0 +1,1138 @@
+---
+import LearnLayout from '../../../layouts/LearnLayout.astro';
+import { TIME_AXIS_NODES, WEEKDAY_DINOS, WEATHER_ITEMS } from '../../../data/learn/time';
+
+const timeSchema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'LearningResource',
+    name: 'じかんの感覚・ようび・カレンダー（きのう/きょう/あした・むかし/みらい）',
+    description:
+      '恐竜をきっかけに「おおむかし・むかし・きのう・きょう・あした・みらい」の時間の流れと、日英の曜日・カレンダー・天気を親子で楽しく学べる無料教材。4択クイズ＆無料A4ポスターPDF付き。',
+    url: 'https://dino-portal.com/learn/time/',
+    inLanguage: ['ja', 'en'],
+    educationalLevel: '幼児〜小学校低学年',
+    learningResourceType: 'Interactive Resource',
+    isAccessibleForFree: true,
+    provider: {
+      '@type': 'Organization',
+      name: '恐竜図鑑 DINO-PORTAL',
+      url: 'https://dino-portal.com/',
+    },
+  },
+];
+---
+
+<LearnLayout
+  title="じかんの感覚・ようび・カレンダー（きのう・きょう・あした・むかし・みらい）｜親子でまなぶ恐竜ラボ"
+  description="4〜8歳向け！恐竜のいた「おおむかし」から「きのう・きょう・あした・みらい」までの時間の流れ、日英の曜日（月〜日 / Sunday〜Saturday）、カレンダーと天気を親子で楽しく学べる無料教材。"
+  ogImage="/images/learn/dino-time-poster-preview.webp"
+  currentSection="time"
+  breadcrumbTitle="じかん・ようび・カレンダー"
+  schema={timeSchema}
+>
+  <div class="learn-container">
+    <!-- Hero -->
+    <section class="tm-hero">
+      <div class="tm-hero-badges">
+        <span class="badge-time"><img src="/images/learn/icons/calendar.webp" alt="" width="18" height="18" class="learn-ico" /> じかん・くらし</span>
+        <span class="badge-age">対象めやす：4〜8さい</span>
+        <span class="badge-free">毎日つかえるボード＆A4ポスター無料</span>
+      </div>
+      <h1 class="tm-title">じかんの感覚・ようび・カレンダー</h1>
+      <p class="tm-lead">
+        恐竜がいた<strong>「おおむかし」</strong>から、<strong>「きのう・きょう・あした・みらい」</strong>、
+        そして<strong>7つの曜日（にほんご・えいご）</strong>をたのしくマスターしよう！
+      </p>
+      <div class="tm-hero-links">
+        <a href="#time-quiz" class="tm-jump-btn is-orange"><img src="/images/learn/icons/quiz.webp" alt="" width="20" height="20" class="learn-ico" /> じかん・ようびクイズ</a>
+        <a href="#time-poster" class="tm-jump-btn is-amber"><img src="/images/learn/icons/print.webp" alt="" width="20" height="20" class="learn-ico" /> 無料A4ようび＆じかん表PDF</a>
+      </div>
+    </section>
+
+    <!-- Morning Daily Board -->
+    <section class="tm-section tm-today-board" aria-labelledby="heading-today-board">
+      <div class="today-board-top">
+        <div>
+          <div class="today-tag">☀️ まいあさチェック！きょうの恐竜ボード</div>
+          <h2 id="heading-today-board" class="today-date-big">きょうは <span id="board-today-date">--がつ --にち</span>（<span id="board-today-day">-ようび</span>）</h2>
+          <div class="today-neighbors">
+            <span>◀️ きのう：<strong id="board-yesterday">--</strong></span>
+            <span>▶️ あした：<strong id="board-tomorrow">--</strong></span>
+          </div>
+        </div>
+        <div class="today-dino-card">
+          <img id="board-dino-img" src={WEEKDAY_DINOS[0].dinoImage} alt="" width="88" height="88" />
+          <div>
+            <div class="today-dino-label">きょうの担当恐竜</div>
+            <div id="board-dino-name" class="today-dino-name">ティラノサウルス</div>
+            <div id="board-day-en" class="today-day-en">Sunday（サンデー）</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="weather-bar">
+        <span class="weather-ask">きょうの てんきは どれかな？</span>
+        <div class="weather-btns">
+          {WEATHER_ITEMS.map((w, i) => (
+            <button
+              type="button"
+              class={`weather-btn ${i === 0 ? 'is-active' : ''}`}
+              data-weather-id={w.id}
+            >
+              <span aria-hidden="true">{w.icon}</span> {w.ja}
+            </button>
+          ))}
+        </div>
+        <div id="weather-result" class="weather-result">
+          <strong>☀️ はれ（Sunny）</strong>：{WEATHER_ITEMS[0].dinoMessage}
+        </div>
+      </div>
+    </section>
+
+    <!-- Step 1: Time Axis (Ancient -> Yesterday/Today/Tomorrow -> Future) -->
+    <section class="tm-section tm-card-box" aria-labelledby="heading-time-axis">
+      <div class="tm-sec-head">
+        <span class="step-pill">ステップ 1</span>
+        <h2 id="heading-time-axis">じかんのながれ（おおむかし 〜 きょう 〜 みらい）</h2>
+        <p>カードをタップすると、それぞれの時間のいみがわかるよ！</p>
+      </div>
+
+      <div class="axis-strip" role="tablist" aria-label="時間の流れ">
+        {TIME_AXIS_NODES.map((node) => (
+          <button
+            type="button"
+            class={`axis-node ${node.id === 'today' ? 'is-active' : ''}`}
+            data-axis-id={node.id}
+            style={`--node-color: ${node.color}; --node-bg: ${node.bg};`}
+          >
+            <span class="axis-icon" aria-hidden="true">{node.icon}</span>
+            <span class="axis-label">{node.label}</span>
+            <span class="axis-sub">{node.sublabel}</span>
+          </button>
+        ))}
+      </div>
+
+      <div id="axis-detail-card" class="axis-detail-card">
+        <div class="axis-detail-head">
+          <span id="axis-detail-icon" class="axis-detail-icon">⭐</span>
+          <div>
+            <h3 id="axis-detail-title">きょう（いま）</h3>
+            <div id="axis-detail-sub" class="axis-detail-sub">この1日</div>
+          </div>
+        </div>
+        <p id="axis-detail-desc" class="axis-detail-desc">
+          まさに「いま」すごしている、この1日のことだよ！
+        </p>
+        <div id="axis-detail-example" class="axis-detail-example">
+          💬 「きょうは 恐竜ラボで べんきょうしているよ！」
+        </div>
+      </div>
+    </section>
+
+    <!-- Step 2: 7 Days of the Week & Mini Calendar -->
+    <section class="tm-section tm-card-box" aria-labelledby="heading-weekdays">
+      <div class="tm-sec-head">
+        <span class="step-pill is-sky">ステップ 2</span>
+        <h2 id="heading-weekdays">7つのようび（にほんご・えいご・恐竜キャラ）</h2>
+        <p>スピーカーボタンを押すと英語の曜日がきけるよ！1週間は7日間でくりかえすんだ。</p>
+      </div>
+
+      <div class="weekday-grid">
+        {WEEKDAY_DINOS.map((d) => (
+          <div class="weekday-card" style={`--day-color: ${d.color};`} data-weekday-card={d.index}>
+            <div class="weekday-top">
+              <span class="weekday-badge">{d.shortJa}</span>
+              <button
+                type="button"
+                class="weekday-speak-btn"
+                data-speak-day={d.en}
+                aria-label={`${d.en} の英語音声を聞く`}
+              >
+                🔊 {d.en}
+              </button>
+            </div>
+            <div class="weekday-img-wrap">
+              <img src={d.dinoImage} alt={d.dinoName} width="120" height="120" loading="lazy" decoding="async" />
+            </div>
+            <div class="weekday-ja">{d.ja}</div>
+            <div class="weekday-hira">{d.hiragana}</div>
+            <div class="weekday-en-kana">{d.enKana}</div>
+            <div class="weekday-hint">{d.kanjiHint}</div>
+          </div>
+        ))}
+      </div>
+
+      <!-- Real Mini Calendar -->
+      <div class="mini-cal-box">
+        <div class="mini-cal-head">
+          <h3 id="mini-cal-title">今月のカレンダー</h3>
+          <div class="mini-cal-legend">
+            <span class="cal-dot is-ototoi">おととい</span>
+            <span class="cal-dot is-yest">きのう</span>
+            <span class="cal-dot is-today">きょう</span>
+            <span class="cal-dot is-tomo">あした</span>
+            <span class="cal-dot is-asatte">あさって</span>
+          </div>
+        </div>
+        <div class="mini-cal-grid" id="mini-cal-grid">
+          <!-- JS fills current month calendar -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Step 3: 4-Choice Mini Quiz -->
+    <section id="time-quiz" class="tm-section tm-quiz-box" aria-labelledby="heading-time-quiz">
+      <div class="tm-sec-head">
+        <span class="step-pill is-orange">ステップ 3</span>
+        <h2 id="heading-time-quiz">あそぶ（じかん・ようび 4たくミニクイズ）</h2>
+        <p>全5もん！きのう・あした・ようび・おおむかしの問題にチャレンジしよう！</p>
+      </div>
+
+      <div class="quiz-stage">
+        <div class="quiz-status-bar">
+          <span id="tquiz-progress">だい 1 もん / 5 もん</span>
+          <span id="tquiz-stars" aria-label="獲得スタンプ">☆☆☆☆☆</span>
+        </div>
+
+        <div id="tquiz-question" class="tquiz-question"></div>
+        <div id="tquiz-choices" class="tquiz-choices"></div>
+        <div id="tquiz-feedback" class="tquiz-feedback" hidden></div>
+        <div id="tquiz-next-wrap" class="tquiz-next-wrap" hidden>
+          <button type="button" id="btn-tquiz-next" class="tm-primary-btn">つぎのもんだいへ →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Step 4: Printable Poster PDF -->
+    <section id="time-poster" class="tm-section tm-poster-box" aria-labelledby="heading-time-poster">
+      <div class="tm-sec-head">
+        <span class="step-pill is-amber">ステップ 4</span>
+        <h2 id="heading-time-poster">かみでまなぶ（無料A4 ようび＆じかん表PDF）</h2>
+        <p>リビングや子ども部屋に貼って、毎朝「きょうは なんようび？」と確認できるよ！</p>
+      </div>
+
+      <div class="poster-grid">
+        <div class="poster-preview-wrap">
+          <img
+            src="/images/learn/dino-time-poster-preview.webp"
+            alt="恐竜ようび＆じかん表 A4無料ポスター プレビュー"
+            width="800"
+            height="566"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+        <div class="poster-info">
+          <h3>恐竜 ようび＆じかん表（A4ヨコ・フルカラー）</h3>
+          <ul class="poster-features">
+            <li>日曜日〜土曜日（Sunday〜Saturday）を7頭の恐竜イラスト付きで一覧化</li>
+            <li>下段に「おおむかし → きのう → きょう → あした → みらい」の時間の流れを図解</li>
+            <li>ご家庭のプリンターでA4サイズそのまま無料印刷OK</li>
+          </ul>
+          <a
+            href="/downloads/learn/dino-time-poster-a4.pdf"
+            download="dino-portal-time-poster-a4.pdf"
+            class="poster-dl-btn"
+            id="btn-download-time-pdf"
+          >
+            <img src="/images/learn/icons/print.webp" alt="" width="24" height="24" class="learn-ico" /> 無料A4ポスターPDFをダウンロード
+          </a>
+          <p class="poster-note">※ ご家庭・保育園・幼稚園・学校での無料印刷OKです。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Parents Guide -->
+    <section class="parents-guide-box">
+      <h2><img src="/images/learn/icons/parents.webp" alt="" width="28" height="28" class="learn-ico" /> おうちの方へ（時間の感覚を育てる声かけ）</h2>
+      <div class="parents-guide-grid">
+        <div>
+          <h3>1. 毎朝の「きょうは なんようび？」を習慣に</h3>
+          <p>
+            朝の身支度のときに「きょうは水曜日、スピノサウルスの日だね！あしたは木曜日だよ」と声をかけるだけで、1週間のリズムが自然に身につきます。
+          </p>
+        </div>
+        <div>
+          <h3>2. 「きのう・きょう・あした」は出来事とセットで</h3>
+          <p>
+            抽象的な言葉だけではわかりにくいので、「きのう公園に行ったね」「あしたは幼稚園だね」と具体的な予定と結びつけるのが効果的です。
+          </p>
+        </div>
+        <div>
+          <h3>3. 「おおむかし」と「みらい」で想像力を広げる</h3>
+          <p>
+            恐竜のいた「おおむかし」と、自分が大人になる「みらい」を1本の線でつなぐと、歴史や将来へのワクワク感が育ちます。
+          </p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script define:vars={{ axisNodes: TIME_AXIS_NODES, weekdays: WEEKDAY_DINOS, weathers: WEATHER_ITEMS }}>
+    function initDinoTime() {
+      const calGrid = document.getElementById('mini-cal-grid');
+      if (!calGrid || calGrid.dataset.bound === '1') return;
+      calGrid.dataset.bound = '1';
+
+      // 1. Populate Today Board & Mini Calendar
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = now.getMonth(); // 0-indexed
+      const d = now.getDate();
+      const dow = now.getDay();
+
+      const ototoi = new Date(y, m, d - 2);
+      const yest = new Date(y, m, d - 1);
+      const tomo = new Date(y, m, d + 1);
+      const asatte = new Date(y, m, d + 2);
+
+      const todayDayInfo = weekdays[dow];
+      const yestDayInfo = weekdays[yest.getDay()];
+      const tomoDayInfo = weekdays[tomo.getDay()];
+
+      const elDate = document.getElementById('board-today-date');
+      const elDay = document.getElementById('board-today-day');
+      const elYest = document.getElementById('board-yesterday');
+      const elTomo = document.getElementById('board-tomorrow');
+      const elDinoImg = document.getElementById('board-dino-img');
+      const elDinoName = document.getElementById('board-dino-name');
+      const elDayEn = document.getElementById('board-day-en');
+
+      if (elDate) elDate.textContent = `${m + 1}がつ ${d}にち`;
+      if (elDay) elDay.textContent = todayDayInfo.hiragana;
+      if (elYest) elYest.textContent = `${yest.getMonth() + 1}がつ${yest.getDate()}にち（${yestDayInfo.shortJa}）`;
+      if (elTomo) elTomo.textContent = `${tomo.getMonth() + 1}がつ${tomo.getDate()}にち（${tomoDayInfo.shortJa}）`;
+      if (elDinoImg) elDinoImg.src = todayDayInfo.dinoImage;
+      if (elDinoName) elDinoName.textContent = todayDayInfo.dinoName;
+      if (elDayEn) elDayEn.textContent = `${todayDayInfo.en}（${todayDayInfo.enKana}）`;
+
+      // Highlight today's weekday card
+      document.querySelector(`[data-weekday-card="${dow}"]`)?.classList.add('is-today-card');
+
+      // Render Mini Calendar
+      const calTitle = document.getElementById('mini-cal-title');
+      if (calTitle) calTitle.textContent = `${y}ねん ${m + 1}がつの カレンダー`;
+
+      const headers = ['日', '月', '火', '水', '木', '金', '土'];
+      let calHtml = headers
+        .map((h, i) => `<div class="cal-head ${i === 0 ? 'is-sun' : i === 6 ? 'is-sat' : ''}">${h}</div>`)
+        .join('');
+
+      const firstDow = new Date(y, m, 1).getDay();
+      const daysInMonth = new Date(y, m + 1, 0).getDate();
+
+      for (let i = 0; i < firstDow; i++) {
+        calHtml += '<div class="cal-cell is-empty"></div>';
+      }
+      for (let day = 1; day <= daysInMonth; day++) {
+        const isToday = day === d;
+        const isOtotoi = ototoi.getMonth() === m && ototoi.getDate() === day;
+        const isYest = yest.getMonth() === m && yest.getDate() === day;
+        const isTomo = tomo.getMonth() === m && tomo.getDate() === day;
+        const isAsatte = asatte.getMonth() === m && asatte.getDate() === day;
+        const cls = isToday
+          ? 'is-today'
+          : isYest
+          ? 'is-yest'
+          : isTomo
+          ? 'is-tomo'
+          : isOtotoi
+          ? 'is-ototoi'
+          : isAsatte
+          ? 'is-asatte'
+          : '';
+        const tag = isToday
+          ? '<span>きょう</span>'
+          : isYest
+          ? '<span>きのう</span>'
+          : isTomo
+          ? '<span>あした</span>'
+          : isOtotoi
+          ? '<span>おととい</span>'
+          : isAsatte
+          ? '<span>あさって</span>'
+          : '';
+        calHtml += `<div class="cal-cell ${cls}"><strong>${day}</strong>${tag}</div>`;
+      }
+      calGrid.innerHTML = calHtml;
+
+      // 2. Weather interactive buttons
+      const weatherRes = document.getElementById('weather-result');
+      document.querySelectorAll('.weather-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.weatherId;
+          const item = weathers.find((w) => w.id === id);
+          if (!item) return;
+          document.querySelectorAll('.weather-btn').forEach((b) => b.classList.remove('is-active'));
+          btn.classList.add('is-active');
+          if (weatherRes) {
+            weatherRes.innerHTML = `<strong>${item.icon} ${item.ja}（${item.en}）</strong>：${item.dinoMessage}`;
+          }
+        });
+      });
+
+      // 3. Time Axis interactive nodes
+      const axIcon = document.getElementById('axis-detail-icon');
+      const axTitle = document.getElementById('axis-detail-title');
+      const axSub = document.getElementById('axis-detail-sub');
+      const axDesc = document.getElementById('axis-detail-desc');
+      const axEx = document.getElementById('axis-detail-example');
+
+      document.querySelectorAll('.axis-node').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.axisId;
+          const node = axisNodes.find((n) => n.id === id);
+          if (!node) return;
+          document.querySelectorAll('.axis-node').forEach((b) => b.classList.remove('is-active'));
+          btn.classList.add('is-active');
+          if (axIcon) axIcon.textContent = node.icon;
+          if (axTitle) axTitle.textContent = node.label;
+          if (axSub) axSub.textContent = node.sublabel;
+          if (axDesc) axDesc.textContent = node.explanation;
+          if (axEx) axEx.textContent = `💬 ${node.example}`;
+        });
+      });
+
+      // 4. Weekday English speech (Native Neural TTS MP3)
+      let activeDayAudio = null;
+      document.querySelectorAll('.weekday-speak-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const word = btn.dataset.speakDay;
+          if (!word) return;
+          if (activeDayAudio) {
+            activeDayAudio.pause();
+            activeDayAudio.currentTime = 0;
+          }
+          const audio = new Audio(`/audio/learn/days/${word.toLowerCase()}.mp3`);
+          activeDayAudio = audio;
+          audio.play().catch(() => {
+            if (!('speechSynthesis' in window)) return;
+            window.speechSynthesis.cancel();
+            const u = new SpeechSynthesisUtterance(word);
+            u.lang = 'en-US';
+            u.rate = 0.9;
+            window.speechSynthesis.speak(u);
+          });
+        });
+      });
+
+      // 5. 4-Choice Time & Weekday Quiz
+      const QUIZ_BANK = [
+        {
+          q: 'きょうが「げつようび」なら、あしたは なんようび？',
+          choices: ['かようび', 'にちようび', 'すいようび', 'きんようび'],
+          ans: 'かようび',
+          explain: 'げつようびの つぎの日は「かようび」だよ！',
+        },
+        {
+          q: 'きょうが「すいようび」なら、きのうは なんようび？',
+          choices: ['かようび', 'もくようび', 'どようび', 'にちようび'],
+          ans: 'かようび',
+          explain: 'すいようびの 1日まえ（きのう）は「かようび」だよ！',
+        },
+        {
+          q: 'ティラノサウルスなどの 恐竜が いきていたのは いつ？',
+          choices: ['おおむかし', 'きのう', 'あした', 'みらい'],
+          ans: 'おおむかし',
+          explain: '恐竜は 約6,600万年以上まえの「おおむかし」に いきていたよ！',
+        },
+        {
+          q: '「きのう」の もうひとつまえの 日を なんていう？',
+          choices: ['おととい', 'あさって', 'みらい', 'あした'],
+          ans: 'おととい',
+          explain: '2日まえのことを「おととい」っていうよ！',
+        },
+        {
+          q: '「あした」の もうひとつさきの 日を なんていう？',
+          choices: ['あさって', 'おととい', 'きのう', 'むかし'],
+          ans: 'あさって',
+          explain: '2日あとのことを「あさって」っていうよ！',
+        },
+        {
+          q: 'えいごの「Sunday（サンデー）」は なんようび？',
+          choices: ['にちようび', 'げつようび', 'きんようび', 'どようび'],
+          ans: 'にちようび',
+          explain: 'Sun（おひさま）の日だから「にちようび」だよ！',
+        },
+        {
+          q: 'えいごの「Friday（フライデー）」は なんようび？',
+          choices: ['きんようび', 'かようび', 'もくようび', 'すいようび'],
+          ans: 'きんようび',
+          explain: 'Friday は「きんようび」だよ！',
+        },
+        {
+          q: '1しゅうかん（1週間）は ぜんぶで なんにち あるかな？',
+          choices: ['7にち', '5にち', '10にち', '12にち'],
+          ans: '7にち',
+          explain: '日・月・火・水・木・金・土の 7にちかんだよ！',
+        },
+      ];
+
+      function shuffle(arr) {
+        const a = [...arr];
+        for (let i = a.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [a[i], a[j]] = [a[j], a[i]];
+        }
+        return a;
+      }
+
+      const QUIZ_TOTAL = 5;
+      let qList = [];
+      let qIdx = 0;
+      let qScore = 0;
+      let qLocked = false;
+
+      const progEl = document.getElementById('tquiz-progress');
+      const starEl = document.getElementById('tquiz-stars');
+      const qEl = document.getElementById('tquiz-question');
+      const cEl = document.getElementById('tquiz-choices');
+      const fbEl = document.getElementById('tquiz-feedback');
+      const nextWrap = document.getElementById('tquiz-next-wrap');
+      const nextBtn = document.getElementById('btn-tquiz-next');
+
+      function startTimeQuiz() {
+        qList = shuffle(QUIZ_BANK).slice(0, QUIZ_TOTAL);
+        qIdx = 0;
+        qScore = 0;
+        renderTimeQuestion();
+      }
+
+      function renderTimeQuestion() {
+        if (!qEl || !cEl || !fbEl || !nextWrap) return;
+        qLocked = false;
+        fbEl.hidden = true;
+        nextWrap.hidden = true;
+        if (starEl) starEl.textContent = '⭐'.repeat(qScore) + '☆'.repeat(QUIZ_TOTAL - qScore);
+
+        if (qIdx >= QUIZ_TOTAL) {
+          if (progEl) progEl.textContent = 'クイズ かんりょう！';
+          const msg =
+            qScore === QUIZ_TOTAL
+              ? 'パーフェクト！きみは じかん・ようびマスター だね！🎉'
+              : qScore >= 3
+              ? 'すごいね！あとすこしで パーフェクトだよ！✨'
+              : 'がんばったね！もういちど あそんでみよう！🦕';
+          qEl.innerHTML = `
+            <div style="text-align:center; padding: 12px 0;">
+              <div style="font-size:34px; margin-bottom:8px;">${'⭐'.repeat(qScore)}${'☆'.repeat(QUIZ_TOTAL - qScore)}</div>
+              <h3>${QUIZ_TOTAL}もんちゅう ${qScore}もん せいかい！</h3>
+              <p>${msg}</p>
+              <button type="button" id="btn-tquiz-restart" class="tm-primary-btn">もういちど あそぶ 🔁</button>
+            </div>
+          `;
+          cEl.innerHTML = '';
+          document.getElementById('btn-tquiz-restart')?.addEventListener('click', startTimeQuiz);
+          return;
+        }
+
+        const item = qList[qIdx];
+        if (progEl) progEl.textContent = `だい ${qIdx + 1} もん / ${QUIZ_TOTAL} もん`;
+        qEl.innerHTML = `<div class="tquiz-q-text">${item.q}</div>`;
+
+        cEl.innerHTML = shuffle(item.choices)
+          .map((ch) => `<button type="button" class="tquiz-choice-btn" data-val="${ch}">${ch}</button>`)
+          .join('');
+
+        cEl.querySelectorAll('.tquiz-choice-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            if (qLocked) return;
+            qLocked = true;
+            const picked = btn.dataset.val;
+            if (picked === item.ans) {
+              qScore++;
+              btn.classList.add('is-correct');
+              fbEl.className = 'tquiz-feedback is-correct';
+              fbEl.innerHTML = `⭕ <strong>せいかい！</strong> ${item.explain}`;
+            } else {
+              btn.classList.add('is-wrong');
+              cEl.querySelector(`[data-val="${item.ans}"]`)?.classList.add('is-correct');
+              fbEl.className = 'tquiz-feedback is-wrong';
+              fbEl.innerHTML = `おしい！こたえは <strong>${item.ans}</strong>。${item.explain}`;
+            }
+            if (starEl) starEl.textContent = '⭐'.repeat(qScore) + '☆'.repeat(QUIZ_TOTAL - qScore);
+            fbEl.hidden = false;
+            nextWrap.hidden = false;
+            if (nextBtn) nextBtn.textContent = qIdx + 1 >= QUIZ_TOTAL ? 'けっかを見る 🎉' : 'つぎのもんだいへ →';
+          });
+        });
+      }
+
+      nextBtn?.addEventListener('click', () => {
+        qIdx++;
+        renderTimeQuestion();
+      });
+
+      startTimeQuiz();
+
+      document.getElementById('btn-download-time-pdf')?.addEventListener('click', () => {
+        if (typeof window.gtag === 'function') {
+          window.gtag('event', 'poster_pdf_download', {
+            poster_id: 'learn-time-a4',
+            poster_title: '恐竜ようび＆じかん表A4',
+          });
+        }
+      });
+    }
+
+    initDinoTime();
+    document.addEventListener('astro:page-load', initDinoTime);
+  </script>
+</LearnLayout>
+
+<style>
+  .tm-hero {
+    background: linear-gradient(135deg, #ffffff 0%, #eff6ff 55%, #fefce8 100%);
+    border: 2px solid var(--learn-border);
+    border-radius: 24px;
+    padding: 28px;
+    box-shadow: var(--learn-shadow);
+    margin-bottom: 28px;
+  }
+
+  .tm-hero-badges {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+
+  .badge-time,
+  .badge-age,
+  .badge-free {
+    font-size: 12px;
+    font-weight: 800;
+    padding: 4px 12px;
+    border-radius: 999px;
+  }
+
+  .badge-time { background: var(--learn-sky-soft); color: #0369a1; }
+  .badge-age { background: var(--learn-amber-soft); color: #92400e; }
+  .badge-free { background: var(--learn-green-soft); color: var(--learn-green-dark); }
+
+  .tm-title {
+    font-size: clamp(24px, 3.6vw, 34px);
+    font-weight: 900;
+    margin: 0 0 8px;
+  }
+
+  .tm-lead {
+    font-size: 15px;
+    color: var(--learn-text-muted);
+    margin: 0 0 18px;
+  }
+
+  .tm-hero-links {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .tm-jump-btn {
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 800;
+    padding: 10px 18px;
+    border-radius: 999px;
+    border: 2px solid transparent;
+  }
+
+  .tm-jump-btn.is-orange { background: var(--learn-coral-soft); color: #9a3412; border-color: #fb923c; }
+  .tm-jump-btn.is-amber { background: var(--learn-amber-soft); color: #92400e; border-color: #f59e0b; }
+
+  .tm-section {
+    margin-bottom: 32px;
+  }
+
+  /* Today Board */
+  .tm-today-board {
+    background: linear-gradient(135deg, #fffbeb 0%, #ffffff 60%, #f0f9ff 100%);
+    border: 2.5px solid #fcd34d;
+    border-radius: 24px;
+    padding: 24px 26px;
+    box-shadow: var(--learn-shadow);
+  }
+
+  .today-board-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+  }
+
+  .today-tag {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 800;
+    background: #fef3c7;
+    color: #b45309;
+    padding: 4px 12px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+  }
+
+  .today-date-big {
+    font-size: clamp(22px, 3.2vw, 30px);
+    font-weight: 900;
+    margin: 0 0 8px;
+  }
+
+  .today-neighbors {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    font-size: 14px;
+    color: var(--learn-text-muted);
+  }
+
+  .today-dino-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #ffffff;
+    border: 2px solid var(--learn-border);
+    border-radius: 18px;
+    padding: 10px 14px;
+  }
+
+  .today-dino-card img {
+    border-radius: 12px;
+    object-fit: cover;
+  }
+
+  .today-dino-label {
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--learn-green-dark);
+  }
+
+  .today-dino-name {
+    font-size: 16px;
+    font-weight: 900;
+  }
+
+  .today-day-en {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--learn-text-muted);
+  }
+
+  .weather-bar {
+    border-top: 1.5px dashed #fde68a;
+    padding-top: 14px;
+  }
+
+  .weather-ask {
+    display: block;
+    font-size: 13.5px;
+    font-weight: 800;
+    margin-bottom: 8px;
+  }
+
+  .weather-btns {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+
+  .weather-btn {
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 800;
+    padding: 7px 14px;
+    border-radius: 999px;
+    border: 2px solid var(--learn-border);
+    background: #ffffff;
+    cursor: pointer;
+  }
+
+  .weather-btn.is-active {
+    background: #0284c7;
+    border-color: #0284c7;
+    color: #ffffff;
+  }
+
+  .weather-result {
+    font-size: 14px;
+    background: #ffffff;
+    border: 1.5px solid var(--learn-border);
+    border-radius: 12px;
+    padding: 10px 14px;
+  }
+
+  /* Common Card Box */
+  .tm-card-box,
+  .tm-quiz-box {
+    background: #ffffff;
+    border: 2px solid var(--learn-border);
+    border-radius: 24px;
+    padding: 28px;
+    box-shadow: var(--learn-shadow);
+    scroll-margin-top: 90px;
+  }
+
+  .tm-sec-head {
+    margin-bottom: 18px;
+  }
+
+  .step-pill {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 800;
+    color: #ffffff;
+    background: var(--learn-green);
+    padding: 3px 12px;
+    border-radius: 999px;
+    margin-bottom: 6px;
+  }
+
+  .step-pill.is-sky { background: var(--learn-sky); }
+  .step-pill.is-orange { background: var(--learn-coral); }
+  .step-pill.is-amber { background: #d97706; }
+
+  .tm-sec-head h2 {
+    font-size: 22px;
+    font-weight: 900;
+    margin: 0 0 4px;
+  }
+
+  .tm-sec-head p {
+    font-size: 14px;
+    color: var(--learn-text-muted);
+    margin: 0;
+  }
+
+  /* Time Axis */
+  .axis-strip {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+
+  .axis-node {
+    font-family: inherit;
+    background: var(--node-bg);
+    border: 2.5px solid transparent;
+    border-radius: 16px;
+    padding: 12px 6px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 3px;
+    transition: transform 0.15s ease, border-color 0.15s ease;
+  }
+
+  .axis-node.is-active {
+    border-color: var(--node-color);
+    transform: translateY(-3px);
+    box-shadow: 0 6px 14px rgba(30, 41, 59, 0.1);
+  }
+
+  .axis-icon { font-size: 24px; }
+  .axis-label { font-size: 13.5px; font-weight: 900; color: var(--node-color); }
+  .axis-sub { font-size: 10.5px; font-weight: 700; color: var(--learn-text-muted); }
+
+  .axis-detail-card {
+    background: var(--learn-bg);
+    border: 2px solid var(--learn-border);
+    border-radius: 18px;
+    padding: 18px 20px;
+  }
+
+  .axis-detail-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 8px;
+  }
+
+  .axis-detail-icon { font-size: 32px; }
+  .axis-detail-head h3 { font-size: 20px; font-weight: 900; margin: 0; }
+  .axis-detail-sub { font-size: 12.5px; font-weight: 700; color: var(--learn-text-muted); }
+  .axis-detail-desc { font-size: 15px; margin: 0 0 10px; line-height: 1.7; }
+  .axis-detail-example {
+    font-size: 14px;
+    font-weight: 800;
+    background: #ffffff;
+    border: 1.5px solid var(--learn-border);
+    border-radius: 12px;
+    padding: 10px 14px;
+    color: var(--learn-green-dark);
+  }
+
+  /* Weekdays */
+  .weekday-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+
+  .weekday-card {
+    background: #ffffff;
+    border: 2px solid var(--learn-border);
+    border-top: 5px solid var(--day-color);
+    border-radius: 18px;
+    padding: 12px;
+    text-align: center;
+  }
+
+  .weekday-card.is-today-card {
+    background: #fefce8;
+    border-color: var(--day-color);
+    box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.25);
+  }
+
+  .weekday-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 4px;
+    margin-bottom: 8px;
+  }
+
+  .weekday-badge {
+    width: 30px;
+    height: 30px;
+    border-radius: 10px;
+    background: var(--day-color);
+    color: #ffffff;
+    font-weight: 900;
+    font-size: 15px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .weekday-speak-btn {
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 800;
+    background: #f8fafc;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 999px;
+    padding: 4px 8px;
+    cursor: pointer;
+  }
+
+  .weekday-img-wrap {
+    width: 96px;
+    height: 96px;
+    margin: 0 auto 8px;
+    border-radius: 14px;
+    overflow: hidden;
+  }
+
+  .weekday-img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .weekday-ja { font-size: 16px; font-weight: 900; }
+  .weekday-hira { font-size: 11.5px; color: var(--learn-text-muted); }
+  .weekday-en-kana { font-size: 12px; font-weight: 800; color: var(--day-color); margin-top: 2px; }
+  .weekday-hint { font-size: 11px; color: var(--learn-text-muted); margin-top: 4px; }
+
+  /* Mini Calendar */
+  .mini-cal-box {
+    background: var(--learn-bg);
+    border: 2px solid var(--learn-border);
+    border-radius: 18px;
+    padding: 18px;
+  }
+
+  .mini-cal-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  .mini-cal-head h3 { font-size: 16.5px; font-weight: 900; margin: 0; }
+
+  .mini-cal-legend { display: flex; gap: 8px; font-size: 12px; font-weight: 800; }
+  .cal-dot { padding: 2px 10px; border-radius: 999px; }
+  .cal-dot.is-ototoi { background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; }
+  .cal-dot.is-yest { background: #e0f2fe; color: #0369a1; }
+  .cal-dot.is-today { background: #fee2e2; color: #dc2626; }
+  .cal-dot.is-tomo { background: #ffedd5; color: #c2410c; }
+  .cal-dot.is-asatte { background: #ede9fe; color: #6d28d9; }
+
+  .mini-cal-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 6px;
+  }
+
+  :global(.cal-head) {
+    text-align: center;
+    font-size: 12.5px;
+    font-weight: 900;
+    padding: 4px 0;
+    color: var(--learn-text-muted);
+  }
+  :global(.cal-head.is-sun) { color: #ef4444; }
+  :global(.cal-head.is-sat) { color: #3b82f6; }
+
+  :global(.cal-cell) {
+    background: #ffffff;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 10px;
+    min-height: 48px;
+    padding: 4px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+  }
+  :global(.cal-cell.is-empty) { background: transparent; border-color: transparent; }
+  :global(.cal-cell span) { font-size: 10px; font-weight: 800; }
+  :global(.cal-cell.is-ototoi) { background: #f1f5f9; border-color: #94a3b8; color: #334155; }
+  :global(.cal-cell.is-yest) { background: #e0f2fe; border-color: #38bdf8; color: #0369a1; }
+  :global(.cal-cell.is-today) { background: #fee2e2; border-color: #ef4444; color: #b91c1c; }
+  :global(.cal-cell.is-tomo) { background: #ffedd5; border-color: #fb923c; color: #c2410c; }
+  :global(.cal-cell.is-asatte) { background: #ede9fe; border-color: #a78bfa; color: #6d28d9; }
+
+  /* Quiz */
+  .quiz-stage {
+    background: var(--learn-bg);
+    border: 2px solid var(--learn-border);
+    border-radius: 20px;
+    padding: 22px;
+  }
+
+  .quiz-status-bar {
+    display: flex;
+    justify-content: space-between;
+    font-size: 15px;
+    font-weight: 800;
+    margin-bottom: 14px;
+  }
+
+  :global(.tquiz-q-text) {
+    font-size: 19px;
+    font-weight: 900;
+    background: #ffffff;
+    border: 1.5px solid var(--learn-border);
+    border-radius: 16px;
+    padding: 18px;
+    margin-bottom: 14px;
+    text-align: center;
+  }
+
+  .tquiz-choices {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 10px;
+  }
+
+  :global(.tquiz-choice-btn) {
+    font-family: inherit;
+    font-size: 17px;
+    font-weight: 900;
+    background: #ffffff;
+    border: 2.5px solid var(--learn-border);
+    border-radius: 14px;
+    padding: 14px 10px;
+    cursor: pointer;
+  }
+
+  :global(.tquiz-choice-btn.is-correct) { background: #dcfce7; border-color: #16a34a; }
+  :global(.tquiz-choice-btn.is-wrong) { background: #fee2e2; border-color: #ef4444; }
+
+  .tquiz-feedback {
+    margin-top: 14px;
+    padding: 12px 16px;
+    border-radius: 14px;
+    font-size: 15px;
+  }
+
+  .tquiz-feedback.is-correct { background: #dcfce7; color: #14532d; }
+  .tquiz-feedback.is-wrong { background: #ffedd5; color: #7c2d12; }
+
+  .tquiz-next-wrap { margin-top: 14px; text-align: right; }
+
+  :global(.tm-primary-btn) {
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 800;
+    background: linear-gradient(135deg, #22c55e, #16a34a);
+    color: #ffffff;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+
+  /* Poster */
+  .tm-poster-box {
+    background: linear-gradient(135deg, #ffffff 0%, #fffbeb 100%);
+    border: 2px solid #fde68a;
+    border-radius: 24px;
+    padding: 28px;
+    box-shadow: var(--learn-shadow);
+    scroll-margin-top: 90px;
+  }
+
+  .poster-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 24px;
+    align-items: center;
+  }
+
+  .poster-preview-wrap {
+    background: #ffffff;
+    border: 2px solid var(--learn-border);
+    border-radius: 16px;
+    padding: 8px;
+  }
+
+  .poster-preview-wrap img { width: 100%; height: auto; display: block; border-radius: 10px; }
+  .poster-info h3 { font-size: 19px; font-weight: 900; margin: 0 0 12px; }
+  .poster-features { margin: 0 0 18px; padding-left: 20px; font-size: 14px; color: var(--learn-text-muted); line-height: 1.7; }
+  .poster-dl-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: linear-gradient(135deg, #f59e0b, #d97706);
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 900;
+    text-decoration: none;
+    padding: 14px 24px;
+    border-radius: 999px;
+    box-shadow: 0 6px 16px rgba(217, 119, 6, 0.3);
+  }
+  .poster-note { font-size: 12px; color: var(--learn-text-muted); margin: 10px 0 0; }
+
+  /* Parents Guide */
+  .parents-guide-box {
+    background: #ffffff;
+    border: 2px solid var(--learn-border);
+    border-radius: 22px;
+    padding: 26px 28px;
+    box-shadow: var(--learn-shadow);
+  }
+
+  .parents-guide-box h2 { font-size: 19px; font-weight: 900; margin: 0 0 16px; }
+  .parents-guide-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
+  .parents-guide-grid h3 { font-size: 15px; font-weight: 800; color: #0369a1; margin: 0 0 6px; }
+  .parents-guide-grid p { font-size: 13.5px; color: var(--learn-text-muted); margin: 0; line-height: 1.7; }
+
+  @media (max-width: 800px) {
+    .poster-grid { grid-template-columns: 1fr; }
+    .tm-card-box, .tm-quiz-box, .tm-poster-box { padding: 20px 16px; }
+  }
+</style>

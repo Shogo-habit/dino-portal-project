@@ -1,0 +1,1519 @@
+---
+import LearnLayout from '../../../layouts/LearnLayout.astro';
+import { getCollection } from 'astro:content';
+import { ABC_DINOSAURS } from '../../../data/learn/abc';
+
+const allDinos = await getCollection('dinosaurs');
+const imageById = new Map(allDinos.map((d) => [d.data.id, `/${d.data.image}`]));
+const abcItems = ABC_DINOSAURS.map((item) => ({
+  ...item,
+  image: imageById.get(item.id) || `/images/dinosaurs/${item.id}/main.webp`,
+}));
+
+const abcSchema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'LearningResource',
+    name: '恐竜ABC（アルファベット図鑑＆無料A4ポスター）',
+    description:
+      'AからZまで26頭の恐竜でアルファベットと英語の発音を楽しく学べる親子向け無料教材。音声読み上げ・4択クイズ・A4印刷ポスターPDF付き。',
+    url: 'https://dino-portal.com/learn/abc/',
+    inLanguage: ['ja', 'en'],
+    educationalLevel: '幼児〜小学校低学年',
+    learningResourceType: 'Interactive Resource',
+    isAccessibleForFree: true,
+    provider: {
+      '@type': 'Organization',
+      name: '恐竜図鑑 DINO-PORTAL',
+      url: 'https://dino-portal.com/',
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: [
+      {
+        '@type': 'Question',
+        name: '恐竜ABCの英語音声は無料で聞けますか？',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'はい、登録不要・完全無料でAからZまで26頭の英語発音を何度でも聞けます。小さなお子さま向けに「ゆっくり再生」にも対応しています。',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: '恐竜アルファベット表は自宅で印刷できますか？',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'はい、ページ下部の「無料A4ポスターPDFをダウンロード」ボタンから、A〜Z全26頭を収録したフルカラーA4ポスターを無料でダウンロード・印刷いただけます。',
+        },
+      },
+    ],
+  },
+];
+---
+
+<LearnLayout
+  title="恐竜ABC（アルファベット図鑑＆英語音声・無料A4ポスター）｜親子でまなぶ恐竜ラボ"
+  description="AからZまで26頭の恐竜でアルファベットを楽しく覚えよう！タップで英語音声が鳴るインタラクティブ図鑑、4択ミニクイズ、おうちで貼れる無料A4アルファベット表PDF付き。"
+  ogImage="/images/learn/dino-abc-poster-preview.webp"
+  currentSection="abc"
+  breadcrumbTitle="恐竜ABC"
+  schema={abcSchema}
+>
+  <div class="learn-container">
+    <!-- Hero -->
+    <section class="abc-hero">
+      <div class="abc-hero-badges">
+        <span class="badge-cat"><img src="/images/learn/icons/abc.webp" alt="" width="18" height="18" class="learn-ico" /> ことば・えいご</span>
+        <span class="badge-age">対象めやす：3〜8さい</span>
+        <span class="badge-free">英語音声＆A4ポスター無料</span>
+      </div>
+      <h1 class="abc-title">恐竜ABC（アルファベット図鑑）</h1>
+      <p class="abc-lead">
+        AからZまで<strong>26頭の恐竜</strong>がせいぞろい！
+        カードをタップすると、<strong>えいごの はつおん</strong>が きこえるよ。
+      </p>
+
+      <!-- Toolbar -->
+      <div class="abc-toolbar">
+        <button type="button" id="btn-play-all" class="abc-tool-btn is-primary">
+          <img src="/images/learn/icons/sound.webp" alt="" width="20" height="20" class="learn-ico" /> AからZまで ぜんぶきく
+        </button>
+        <button type="button" id="btn-slow-mode" class="abc-tool-btn" aria-pressed="false">
+          <span aria-hidden="true">🐢</span> ゆっくりよむ：OFF
+        </button>
+        <button type="button" id="btn-case-mode" class="abc-tool-btn" data-mode="both">
+          <span aria-hidden="true">Aa</span> 表示：おおもじ＋こもじ
+        </button>
+        <a href="#abc-quiz" class="abc-tool-link"><img src="/images/learn/icons/quiz.webp" alt="" width="20" height="20" class="learn-ico" /> クイズであそぶ</a>
+        <a href="#poster-download" class="abc-tool-link is-amber"><img src="/images/learn/icons/print.webp" alt="" width="20" height="20" class="learn-ico" /> 無料A4ポスター</a>
+      </div>
+
+      <!-- Quick A-Z Jump Strip -->
+      <div class="abc-jump-strip" aria-label="アルファベット ジャンプ">
+        {ABC_DINOSAURS.map((item) => (
+          <a
+            href={`#letter-${item.letter}`}
+            class="abc-jump-pill"
+            style={`--pill-color: ${item.color};`}
+            data-jump-letter={item.letter}
+          >
+            {item.letter}
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <!-- Step 1: A-Z Cards -->
+    <section class="abc-section" aria-labelledby="heading-cards">
+      <div class="abc-sec-head">
+        <span class="step-pill">ステップ 1</span>
+        <h2 id="heading-cards">みる・きく（A〜Z 恐竜カード）</h2>
+        <p>スピーカーボタンを押すと英語でよみあげるよ。カードを押すと大きく見られるよ！</p>
+      </div>
+
+      <div class="abc-grid" id="abc-card-grid">
+        {abcItems.map((item, idx) => (
+          <article
+            id={`letter-${item.letter}`}
+            class="abc-card"
+            data-index={idx}
+            data-letter={item.letter}
+            data-english={item.englishName}
+            style={`--card-accent: ${item.color};`}
+          >
+            <div class="abc-card-head">
+              <div class="abc-letter-badge" aria-label={`アルファベット ${item.letter}`}>
+                <span class="letter-upper">{item.letter}</span>
+                <span class="letter-lower">{item.letter.toLowerCase()}</span>
+              </div>
+              <button
+                type="button"
+                class="abc-speak-btn"
+                data-speak-letter={item.letter}
+                data-speak-word={item.englishName}
+                aria-label={`${item.letter} ${item.englishName} の英語音声を聞く`}
+              >
+                <span aria-hidden="true">🔊</span> きく
+              </button>
+            </div>
+
+            <button
+              type="button"
+              class="abc-card-body-btn"
+              data-open-modal={idx}
+              aria-label={`${item.japaneseName} のくわしいカードを開く`}
+            >
+              <div class="abc-img-wrap">
+                <img
+                  src={item.image}
+                  alt={`${item.letter} ${item.englishName}（${item.japaneseName}）`}
+                  width="240"
+                  height="240"
+                  loading={idx < 8 ? 'eager' : 'lazy'}
+                  decoding="async"
+                />
+              </div>
+
+              <div class="abc-word-en">
+                <span class="abc-first-char">{item.englishName[0]}</span>{item.englishName.slice(1)}
+              </div>
+              <div class="abc-word-ja">{item.japaneseName}</div>
+              <div class="abc-word-hira">{item.hiraganaName}</div>
+              <p class="abc-hint">{item.kidsHint}</p>
+            </button>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <!-- Step 2: Interactive 4-Choice Mini Quiz -->
+    <section id="abc-quiz" class="abc-section abc-quiz-box" aria-labelledby="heading-quiz">
+      <div class="abc-sec-head">
+        <span class="step-pill is-orange">ステップ 2</span>
+        <h2 id="heading-quiz">あそぶ（恐竜ABC 4たくミニクイズ）</h2>
+        <p>全5もん！せいかいすると星スタンプがもらえるよ！</p>
+      </div>
+
+      <div class="quiz-mode-bar">
+        <button type="button" class="quiz-mode-btn is-active" data-quiz-mode="initial">
+          🔤 はじめのモジをあてよう！
+        </button>
+        <button type="button" class="quiz-mode-btn" data-quiz-mode="listening">
+          👂 えいごをきいてあてよう！
+        </button>
+      </div>
+
+      <div id="quiz-stage" class="quiz-stage">
+        <div class="quiz-status-bar">
+          <span id="quiz-progress">だい 1 もん / 5 もん</span>
+          <span id="quiz-stars" aria-label="獲得スタンプ">☆☆☆☆☆</span>
+        </div>
+
+        <div id="quiz-question-area" class="quiz-question-area">
+          <!-- JS renders question here -->
+        </div>
+
+        <div id="quiz-choices" class="quiz-choices">
+          <!-- JS renders 4 choices here -->
+        </div>
+
+        <div id="quiz-feedback" class="quiz-feedback" hidden></div>
+
+        <div id="quiz-next-wrap" class="quiz-next-wrap" hidden>
+          <button type="button" id="btn-quiz-next" class="hub-btn-primary">
+            つぎのもんだいへ →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Step 3: Free A4 Printable Poster PDF -->
+    <section id="poster-download" class="abc-section abc-poster-box" aria-labelledby="heading-poster">
+      <div class="abc-sec-head">
+        <span class="step-pill is-amber">ステップ 3</span>
+        <h2 id="heading-poster">かみでまなぶ（無料A4アルファベット表PDF）</h2>
+        <p>おうちの壁やトイレに貼って、毎日1文字ずつゆびさし遊びができるよ！</p>
+      </div>
+
+      <div class="poster-grid">
+        <div class="poster-preview-wrap">
+          <img
+            src="/images/learn/dino-abc-poster-preview.webp"
+            alt="恐竜ABCアルファベット表 A4無料ポスター プレビュー"
+            width="800"
+            height="566"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+        <div class="poster-info">
+          <h3>恐竜ABC アルファベット表（A4ヨコ・フルカラー）</h3>
+          <ul class="poster-features">
+            <li>A〜Z 全26頭の恐竜イラスト＋大文字・小文字＋英語つづり＋カタカナ読みを1枚に凝縮</li>
+            <li>ご家庭のプリンターやコンビニプリントでそのままA4印刷OK</li>
+            <li>ラミネートしてお風呂に貼るのもおすすめです</li>
+          </ul>
+          <a
+            href="/downloads/learn/dino-abc-poster-a4.pdf"
+            download="dino-portal-abc-poster-a4.pdf"
+            class="poster-dl-btn"
+            id="btn-download-abc-pdf"
+          >
+            <img src="/images/learn/icons/print.webp" alt="" width="24" height="24" class="learn-ico" /> 無料A4ポスターPDFをダウンロード
+          </a>
+          <p class="poster-note">※ 個人・ご家庭・保育園・幼稚園・学校での学習利用は完全無料です。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Parents Guide -->
+    <section class="parents-guide-box">
+      <h2><img src="/images/learn/icons/parents.webp" alt="" width="28" height="28" class="learn-ico" /> おうちの方へ（学びのねらい・声かけのヒント）</h2>
+      <div class="parents-guide-grid">
+        <div>
+          <h3>1. 最初は「好きな恐竜の3文字」だけでOK</h3>
+          <p>
+            一気に26文字すべてを覚えようとせず、まずは「Tはティラノサウルス！」「Bはブラキオサウルス！」など、
+            お子さまが好きな恐竜の頭文字から楽しむのがコツです。
+          </p>
+        </div>
+        <div>
+          <h3>2. 音声のあとに親子で声に出してみよう</h3>
+          <p>
+            スピーカーボタンを押して英語の発音を聞いたら、「ティラノサウルスって英語だとタイラノソーラスみたいに聞こえるね！」と
+            音の違いを面白がることで、英語への抵抗感がなくなります。
+          </p>
+        </div>
+        <div>
+          <h3>3. 興味がわいたら400種の図鑑本館へ</h3>
+          <p>
+            各恐竜の詳細カードから、DINO-PORTAL 本館の本格的な図鑑ページへすぐ移動できます。
+            「どれくらい大きいんだろう？」と気になったらサイズ比較もぜひ一緒にご覧ください。
+          </p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Detail Modal -->
+  <div id="abc-modal" class="abc-modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-dino-en">
+    <div class="abc-modal-backdrop" data-close-modal></div>
+    <div class="abc-modal-dialog">
+      <button type="button" class="abc-modal-close" data-close-modal aria-label="とじる">✕</button>
+      <div class="modal-top-row">
+        <div id="modal-letter-badge" class="modal-letter-badge">Aa</div>
+        <button type="button" id="modal-speak-btn" class="abc-speak-btn is-large">
+          <span aria-hidden="true">🔊</span> えいごをきく
+        </button>
+      </div>
+      <div class="modal-img-wrap">
+        <img id="modal-img" src="" alt="" width="360" height="360" />
+      </div>
+      <h3 id="modal-dino-en" class="modal-dino-en"></h3>
+      <div id="modal-dino-ja" class="modal-dino-ja"></div>
+      <div class="modal-meta-row">
+        <span id="modal-diet" class="modal-meta-pill"></span>
+        <span id="modal-length" class="modal-meta-pill"></span>
+      </div>
+      <p id="modal-hint" class="modal-hint"></p>
+
+      <div class="modal-actions">
+        <button type="button" id="modal-prev" class="modal-nav-btn">← まえ</button>
+        <a id="modal-dict-link" href="/dictionary/" class="modal-dict-btn">📖 図鑑本館でくわしく見る</a>
+        <button type="button" id="modal-next" class="modal-nav-btn">つぎ →</button>
+      </div>
+    </div>
+  </div>
+
+  <script define:vars={{ abcData: abcItems }}>
+    function initDinoAbc() {
+      const grid = document.getElementById('abc-card-grid');
+      if (!grid || grid.dataset.bound === '1') return;
+      grid.dataset.bound = '1';
+
+      let slowMode = false;
+      let isPlayingAll = false;
+      let playAllTimer = null;
+      let currentModalIdx = 0;
+      let activeAudio = null;
+
+      function stopAudio() {
+        if (activeAudio) {
+          activeAudio.pause();
+          activeAudio.currentTime = 0;
+          activeAudio = null;
+        }
+        if ('speechSynthesis' in window) {
+          window.speechSynthesis.cancel();
+        }
+      }
+
+      // Native Neural TTS MP3 player (with graceful Web Speech API fallback)
+      function playDinoAudio(letter, word, wordOnly, onEnd) {
+        stopAudio();
+        const key = String(letter || '').toLowerCase();
+        const src = wordOnly
+          ? `/audio/learn/abc/word-${key}.mp3`
+          : `/audio/learn/abc/${key}.mp3`;
+
+        const audio = new Audio(src);
+        audio.playbackRate = slowMode ? 0.78 : 1.0;
+        activeAudio = audio;
+
+        let finished = false;
+        const done = () => {
+          if (finished) return;
+          finished = true;
+          if (activeAudio === audio) activeAudio = null;
+          if (onEnd) onEnd();
+        };
+
+        audio.addEventListener('ended', done);
+        audio.addEventListener('error', () => {
+          // Fallback to browser TTS if MP3 fails
+          if (!('speechSynthesis' in window)) {
+            done();
+            return;
+          }
+          const utter = new SpeechSynthesisUtterance(wordOnly ? word : `${letter}. ${word}`);
+          utter.lang = 'en-US';
+          utter.rate = slowMode ? 0.75 : 0.95;
+          utter.onend = done;
+          utter.onerror = done;
+          window.speechSynthesis.speak(utter);
+        });
+
+        audio.play().catch(() => {
+          done();
+        });
+      }
+
+      // Slow mode toggle
+      const slowBtn = document.getElementById('btn-slow-mode');
+      slowBtn?.addEventListener('click', () => {
+        slowMode = !slowMode;
+        slowBtn.setAttribute('aria-pressed', slowMode ? 'true' : 'false');
+        slowBtn.classList.toggle('is-active', slowMode);
+        slowBtn.innerHTML = `<span aria-hidden="true">🐢</span> ゆっくりよむ：${slowMode ? 'ON' : 'OFF'}`;
+      });
+
+      // Case mode toggle (both -> upper -> lower)
+      const caseBtn = document.getElementById('btn-case-mode');
+      caseBtn?.addEventListener('click', () => {
+        const mode = caseBtn.dataset.mode || 'both';
+        const next = mode === 'both' ? 'upper' : mode === 'upper' ? 'lower' : 'both';
+        caseBtn.dataset.mode = next;
+        grid.dataset.caseMode = next;
+        const label = next === 'both' ? 'おおもじ＋こもじ' : next === 'upper' ? 'おおもじだけ' : 'こもじだけ';
+        caseBtn.innerHTML = `<span aria-hidden="true">Aa</span> 表示：${label}`;
+      });
+
+      // Individual speak buttons
+      grid.querySelectorAll('.abc-speak-btn').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          stopPlayAll();
+          const letter = btn.dataset.speakLetter;
+          const word = btn.dataset.speakWord;
+          const card = btn.closest('.abc-card');
+          card?.classList.add('is-speaking');
+          playDinoAudio(letter, word, false, () => {
+            card?.classList.remove('is-speaking');
+          });
+        });
+      });
+
+      // Play All A-Z
+      const playAllBtn = document.getElementById('btn-play-all');
+      function stopPlayAll() {
+        isPlayingAll = false;
+        if (playAllTimer) clearTimeout(playAllTimer);
+        stopAudio();
+        document.querySelectorAll('.abc-card.is-speaking').forEach((el) => el.classList.remove('is-speaking'));
+        if (playAllBtn) {
+          playAllBtn.innerHTML = '<span aria-hidden="true">🔊</span> AからZまで ぜんぶきく';
+          playAllBtn.classList.remove('is-playing');
+        }
+      }
+
+      function playStep(idx) {
+        if (!isPlayingAll || idx >= abcData.length) {
+          stopPlayAll();
+          return;
+        }
+        const item = abcData[idx];
+        const card = document.getElementById(`letter-${item.letter}`);
+        document.querySelectorAll('.abc-card.is-speaking').forEach((el) => el.classList.remove('is-speaking'));
+        if (card) {
+          card.classList.add('is-speaking');
+          card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+        playDinoAudio(item.letter, item.englishName, false, () => {
+          if (!isPlayingAll) return;
+          playAllTimer = setTimeout(() => playStep(idx + 1), 350);
+        });
+      }
+
+      playAllBtn?.addEventListener('click', () => {
+        if (isPlayingAll) {
+          stopPlayAll();
+        } else {
+          isPlayingAll = true;
+          playAllBtn.innerHTML = '<span aria-hidden="true">⏹</span> とめる';
+          playAllBtn.classList.add('is-playing');
+          playStep(0);
+        }
+      });
+
+      // Modal logic
+      const modal = document.getElementById('abc-modal');
+      const modalLetter = document.getElementById('modal-letter-badge');
+      const modalImg = document.getElementById('modal-img');
+      const modalEn = document.getElementById('modal-dino-en');
+      const modalJa = document.getElementById('modal-dino-ja');
+      const modalDiet = document.getElementById('modal-diet');
+      const modalLength = document.getElementById('modal-length');
+      const modalHint = document.getElementById('modal-hint');
+      const modalDictLink = document.getElementById('modal-dict-link');
+      const modalSpeakBtn = document.getElementById('modal-speak-btn');
+
+      function renderModal(idx) {
+        currentModalIdx = (idx + abcData.length) % abcData.length;
+        const item = abcData[currentModalIdx];
+        if (modalLetter) {
+          modalLetter.textContent = `${item.letter} ${item.letter.toLowerCase()}`;
+          modalLetter.style.background = item.color;
+        }
+        if (modalImg) {
+          modalImg.src = item.image;
+          modalImg.alt = `${item.englishName}（${item.japaneseName}）`;
+        }
+        if (modalEn) modalEn.textContent = item.englishName;
+        if (modalJa) modalJa.textContent = `${item.japaneseName}（${item.hiraganaName}）`;
+        if (modalDiet) modalDiet.textContent = `たべもの：${item.diet}`;
+        if (modalLength) modalLength.textContent = `おおきさ：${item.length}`;
+        if (modalHint) modalHint.textContent = item.kidsHint;
+        if (modalDictLink) modalDictLink.href = `/dictionary/${item.id}/`;
+        playDinoAudio(item.letter, item.englishName, false);
+      }
+
+      grid.querySelectorAll('[data-open-modal]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          stopPlayAll();
+          const idx = Number(btn.dataset.openModal || 0);
+          renderModal(idx);
+          if (modal) modal.hidden = false;
+        });
+      });
+
+      modalSpeakBtn?.addEventListener('click', () => {
+        const item = abcData[currentModalIdx];
+        playDinoAudio(item.letter, item.englishName, false);
+      });
+
+      document.getElementById('modal-prev')?.addEventListener('click', () => renderModal(currentModalIdx - 1));
+      document.getElementById('modal-next')?.addEventListener('click', () => renderModal(currentModalIdx + 1));
+
+      modal?.querySelectorAll('[data-close-modal]').forEach((el) => {
+        el.addEventListener('click', () => {
+          modal.hidden = true;
+          stopAudio();
+        });
+      });
+
+      // --- Step 2: 4-Choice Mini Quiz ---
+      const QUIZ_TOTAL = 5;
+      let quizMode = 'initial';
+      let quizQuestions = [];
+      let quizIdx = 0;
+      let quizScore = 0;
+      let quizLocked = false;
+
+      const progressEl = document.getElementById('quiz-progress');
+      const starsEl = document.getElementById('quiz-stars');
+      const questionArea = document.getElementById('quiz-question-area');
+      const choicesEl = document.getElementById('quiz-choices');
+      const feedbackEl = document.getElementById('quiz-feedback');
+      const nextWrap = document.getElementById('quiz-next-wrap');
+      const nextBtn = document.getElementById('btn-quiz-next');
+
+      function shuffle(arr) {
+        const copy = [...arr];
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        return copy;
+      }
+
+      function startQuiz() {
+        quizQuestions = shuffle(abcData).slice(0, QUIZ_TOTAL);
+        quizIdx = 0;
+        quizScore = 0;
+        renderQuizQuestion();
+      }
+
+      function renderStars() {
+        if (!starsEl) return;
+        starsEl.textContent = '⭐'.repeat(quizScore) + '☆'.repeat(QUIZ_TOTAL - quizScore);
+      }
+
+      function renderQuizQuestion() {
+        if (!questionArea || !choicesEl || !feedbackEl || !nextWrap) return;
+        quizLocked = false;
+        feedbackEl.hidden = true;
+        nextWrap.hidden = true;
+        renderStars();
+
+        if (quizIdx >= QUIZ_TOTAL) {
+          if (progressEl) progressEl.textContent = 'クイズ かんりょう！';
+          const msg =
+            quizScore === QUIZ_TOTAL
+              ? 'パーフェクト！きみは 恐竜ABCはかせ だね！🎉'
+              : quizScore >= 3
+              ? 'とっても じょうず！あとすこしで パーフェクトだよ！✨'
+              : 'がんばったね！カードをきいて もういちど ちょうせんしよう！🦕';
+          questionArea.innerHTML = `
+            <div class="quiz-result">
+              <div class="quiz-result-stars">${'⭐'.repeat(quizScore)}${'☆'.repeat(QUIZ_TOTAL - quizScore)}</div>
+              <h3>${QUIZ_TOTAL}もんちゅう ${quizScore}もん せいかい！</h3>
+              <p>${msg}</p>
+              <button type="button" id="btn-quiz-restart" class="hub-btn-primary">もういちど あそぶ 🔁</button>
+            </div>
+          `;
+          choicesEl.innerHTML = '';
+          document.getElementById('btn-quiz-restart')?.addEventListener('click', startQuiz);
+          return;
+        }
+
+        const target = quizQuestions[quizIdx];
+        const distractors = shuffle(abcData.filter((d) => d.letter !== target.letter)).slice(0, 3);
+        const options = shuffle([target, ...distractors]);
+
+        if (progressEl) progressEl.textContent = `だい ${quizIdx + 1} もん / ${QUIZ_TOTAL} もん`;
+
+        if (quizMode === 'initial') {
+          questionArea.innerHTML = `
+            <div class="quiz-prompt-card">
+              <img src="${target.image}" alt="${target.japaneseName}" width="160" height="160" />
+              <div>
+                <div class="quiz-prompt-label">この恐竜の はじめのアルファベットは どれ？</div>
+                <div class="quiz-prompt-name">${target.japaneseName}</div>
+                <div class="quiz-prompt-hira">${target.hiraganaName}</div>
+                <button type="button" id="btn-quiz-hint-voice" class="abc-speak-btn" style="margin-top: 8px;">
+                  🔊 えいごのヒントをきく
+                </button>
+              </div>
+            </div>
+          `;
+          document.getElementById('btn-quiz-hint-voice')?.addEventListener('click', () => {
+            playDinoAudio(target.letter, target.englishName, true);
+          });
+
+          choicesEl.innerHTML = options
+            .map(
+              (opt) => `
+              <button type="button" class="quiz-choice-btn is-letter" data-choice="${opt.letter}">
+                <span class="choice-big">${opt.letter}</span>
+                <span class="choice-small">${opt.letter.toLowerCase()}</span>
+              </button>
+            `
+            )
+            .join('');
+        } else {
+          questionArea.innerHTML = `
+            <div class="quiz-listening-prompt">
+              <div class="quiz-prompt-label">えいごを きいて、どの恐竜か えらんでね！</div>
+              <button type="button" id="btn-quiz-listen" class="quiz-listen-big-btn">
+                🔊 えいごを きく
+              </button>
+            </div>
+          `;
+          document.getElementById('btn-quiz-listen')?.addEventListener('click', () => {
+            playDinoAudio(target.letter, target.englishName, false);
+          });
+          playDinoAudio(target.letter, target.englishName, false);
+
+          choicesEl.innerHTML = options
+            .map(
+              (opt) => `
+              <button type="button" class="quiz-choice-btn is-dino" data-choice="${opt.letter}">
+                <img src="${opt.image}" alt="${opt.japaneseName}" width="96" height="96" />
+                <span class="choice-dino-name">${opt.japaneseName}</span>
+              </button>
+            `
+            )
+            .join('');
+        }
+
+        choicesEl.querySelectorAll('.quiz-choice-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            if (quizLocked) return;
+            quizLocked = true;
+            const picked = btn.dataset.choice;
+            const correct = picked === target.letter;
+            if (correct) {
+              quizScore++;
+              btn.classList.add('is-correct');
+              feedbackEl.className = 'quiz-feedback is-correct';
+              feedbackEl.innerHTML = `⭕ <strong>せいかい！</strong> ${target.letter} は <strong>${target.englishName}</strong>（${target.japaneseName}）だよ！`;
+            } else {
+              btn.classList.add('is-wrong');
+              choicesEl.querySelector(`[data-choice="${target.letter}"]`)?.classList.add('is-correct');
+              feedbackEl.className = 'quiz-feedback is-wrong';
+              feedbackEl.innerHTML = `おしい！ こたえは <strong>${target.letter}</strong> の <strong>${target.englishName}</strong>（${target.japaneseName}）だよ！`;
+            }
+            renderStars();
+            playDinoAudio(target.letter, target.englishName, false);
+            feedbackEl.hidden = false;
+            nextWrap.hidden = false;
+            if (nextBtn) {
+              nextBtn.textContent = quizIdx + 1 >= QUIZ_TOTAL ? 'けっかを見る 🎉' : 'つぎのもんだいへ →';
+            }
+          });
+        });
+      }
+
+      nextBtn?.addEventListener('click', () => {
+        quizIdx++;
+        renderQuizQuestion();
+      });
+
+      document.querySelectorAll('.quiz-mode-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.quiz-mode-btn').forEach((b) => b.classList.remove('is-active'));
+          btn.classList.add('is-active');
+          quizMode = btn.dataset.quizMode || 'initial';
+          startQuiz();
+        });
+      });
+
+      startQuiz();
+
+      // GA4 tracking for PDF download
+      document.getElementById('btn-download-abc-pdf')?.addEventListener('click', () => {
+        if (typeof window.gtag === 'function') {
+          window.gtag('event', 'poster_pdf_download', {
+            poster_id: 'learn-abc-a4',
+            poster_title: '恐竜ABCアルファベット表A4',
+          });
+        }
+      });
+    }
+
+    initDinoAbc();
+    document.addEventListener('astro:page-load', initDinoAbc);
+  </script>
+</LearnLayout>
+
+<style>
+  .abc-hero {
+    background: linear-gradient(135deg, #ffffff 0%, #fefce8 50%, #ecfdf5 100%);
+    border: 2px solid var(--learn-border);
+    border-radius: 24px;
+    padding: 28px 28px 24px;
+    box-shadow: var(--learn-shadow);
+    margin-bottom: 32px;
+  }
+
+  .abc-hero-badges {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+
+  .badge-cat,
+  .badge-age,
+  .badge-free {
+    font-size: 12px;
+    font-weight: 800;
+    padding: 4px 12px;
+    border-radius: 999px;
+  }
+
+  .badge-cat {
+    background: var(--learn-green-soft);
+    color: var(--learn-green-dark);
+  }
+
+  .badge-age {
+    background: var(--learn-amber-soft);
+    color: #92400e;
+  }
+
+  .badge-free {
+    background: var(--learn-sky-soft);
+    color: #0369a1;
+  }
+
+  .abc-title {
+    font-size: clamp(24px, 3.6vw, 34px);
+    font-weight: 900;
+    margin: 0 0 8px;
+    line-height: 1.3;
+  }
+
+  .abc-lead {
+    font-size: 15px;
+    color: var(--learn-text-muted);
+    margin: 0 0 18px;
+  }
+
+  .abc-toolbar {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+  }
+
+  .abc-tool-btn,
+  .abc-tool-link {
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 800;
+    padding: 10px 16px;
+    border-radius: 999px;
+    border: 2px solid var(--learn-border);
+    background: #ffffff;
+    color: var(--learn-text);
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.2s ease;
+  }
+
+  .abc-tool-btn.is-primary {
+    background: linear-gradient(135deg, #22c55e, #16a34a);
+    border-color: #16a34a;
+    color: #ffffff;
+    box-shadow: 0 4px 12px rgba(22, 163, 74, 0.25);
+  }
+
+  .abc-tool-btn.is-playing {
+    background: #ef4444;
+    border-color: #dc2626;
+  }
+
+  .abc-tool-btn.is-active {
+    background: var(--learn-sky-soft);
+    border-color: var(--learn-sky);
+    color: #0369a1;
+  }
+
+  .abc-tool-link:hover,
+  .abc-tool-btn:hover {
+    transform: translateY(-1px);
+  }
+
+  .abc-tool-link.is-amber {
+    background: var(--learn-amber-soft);
+    border-color: #f59e0b;
+    color: #92400e;
+  }
+
+  .abc-jump-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding-top: 14px;
+    border-top: 1px dashed var(--learn-border);
+  }
+
+  .abc-jump-pill {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: #ffffff;
+    border: 2px solid var(--learn-border);
+    color: var(--learn-text);
+    font-weight: 900;
+    font-size: 15px;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.15s ease;
+  }
+
+  .abc-jump-pill:hover {
+    background: var(--pill-color);
+    border-color: var(--pill-color);
+    color: #ffffff;
+    transform: translateY(-2px);
+  }
+
+  /* Section heads */
+  .abc-section {
+    margin-bottom: 42px;
+  }
+
+  .abc-sec-head {
+    margin-bottom: 20px;
+  }
+
+  .step-pill {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 800;
+    color: #ffffff;
+    background: var(--learn-green);
+    padding: 3px 12px;
+    border-radius: 999px;
+    margin-bottom: 6px;
+  }
+
+  .step-pill.is-orange {
+    background: var(--learn-coral);
+  }
+
+  .step-pill.is-amber {
+    background: #d97706;
+  }
+
+  .abc-sec-head h2 {
+    font-size: 22px;
+    font-weight: 900;
+    margin: 0 0 4px;
+  }
+
+  .abc-sec-head p {
+    font-size: 14px;
+    color: var(--learn-text-muted);
+    margin: 0;
+  }
+
+  /* A-Z Grid */
+  .abc-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+    gap: 16px;
+  }
+
+  .abc-grid[data-case-mode='upper'] .letter-lower {
+    display: none;
+  }
+
+  .abc-grid[data-case-mode='lower'] .letter-upper {
+    display: none;
+  }
+
+  .abc-card {
+    background: #ffffff;
+    border: 2px solid var(--learn-border);
+    border-top: 6px solid var(--card-accent);
+    border-radius: 20px;
+    padding: 14px;
+    box-shadow: var(--learn-shadow);
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    scroll-margin-top: 90px;
+  }
+
+  .abc-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 26px rgba(30, 41, 59, 0.11);
+  }
+
+  .abc-card.is-speaking {
+    border-color: var(--card-accent);
+    box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.28), 0 12px 28px rgba(30, 41, 59, 0.15);
+    transform: scale(1.02);
+  }
+
+  .abc-card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+  }
+
+  .abc-letter-badge {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 4px;
+    background: var(--card-accent);
+    color: #ffffff;
+    padding: 3px 12px;
+    border-radius: 12px;
+    line-height: 1.15;
+  }
+
+  .letter-upper {
+    font-size: 26px;
+    font-weight: 900;
+  }
+
+  .letter-lower {
+    font-size: 20px;
+    font-weight: 700;
+    opacity: 0.92;
+  }
+
+  .abc-speak-btn {
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 800;
+    background: var(--learn-surface-soft);
+    color: var(--learn-text);
+    border: 1.5px solid #e2d5bc;
+    padding: 6px 12px;
+    border-radius: 999px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    transition: all 0.15s ease;
+  }
+
+  .abc-speak-btn:hover {
+    background: var(--learn-green);
+    border-color: var(--learn-green);
+    color: #ffffff;
+  }
+
+  .abc-speak-btn.is-large {
+    font-size: 15px;
+    padding: 9px 18px;
+  }
+
+  .abc-card-body-btn {
+    all: unset;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+
+  .abc-img-wrap {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    border-radius: 14px;
+    overflow: hidden;
+    background: #f8fafc;
+    margin-bottom: 10px;
+  }
+
+  .abc-img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .abc-word-en {
+    font-size: 19px;
+    font-weight: 900;
+    color: var(--learn-text);
+    line-height: 1.25;
+    margin-bottom: 2px;
+  }
+
+  .abc-first-char {
+    color: var(--card-accent);
+    font-size: 22px;
+  }
+
+  .abc-word-ja {
+    font-size: 14.5px;
+    font-weight: 800;
+    color: #334155;
+  }
+
+  .abc-word-hira {
+    font-size: 12px;
+    color: #64748b;
+    margin-bottom: 6px;
+  }
+
+  .abc-hint {
+    font-size: 12.5px;
+    color: var(--learn-text-muted);
+    margin: 0;
+    line-height: 1.55;
+    background: #f8fafc;
+    padding: 8px 10px;
+    border-radius: 10px;
+  }
+
+  /* Quiz */
+  .abc-quiz-box {
+    background: #ffffff;
+    border: 2px solid var(--learn-border);
+    border-radius: 24px;
+    padding: 28px;
+    box-shadow: var(--learn-shadow);
+    scroll-margin-top: 90px;
+  }
+
+  .quiz-mode-bar {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+  }
+
+  .quiz-mode-btn {
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 800;
+    padding: 10px 18px;
+    border-radius: 999px;
+    border: 2px solid var(--learn-border);
+    background: #ffffff;
+    color: var(--learn-text);
+    cursor: pointer;
+  }
+
+  .quiz-mode-btn.is-active {
+    background: var(--learn-coral);
+    border-color: var(--learn-coral);
+    color: #ffffff;
+  }
+
+  .quiz-stage {
+    background: var(--learn-bg);
+    border: 2px solid var(--learn-border);
+    border-radius: 20px;
+    padding: 22px;
+  }
+
+  .quiz-status-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 15px;
+    font-weight: 800;
+    margin-bottom: 16px;
+  }
+
+  .quiz-prompt-card {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    background: #ffffff;
+    border-radius: 18px;
+    padding: 16px;
+    margin-bottom: 18px;
+    border: 1.5px solid var(--learn-border);
+  }
+
+  .quiz-prompt-card img {
+    border-radius: 14px;
+    object-fit: cover;
+  }
+
+  .quiz-prompt-label {
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--learn-coral);
+    margin-bottom: 4px;
+  }
+
+  .quiz-prompt-name {
+    font-size: 22px;
+    font-weight: 900;
+  }
+
+  .quiz-prompt-hira {
+    font-size: 13.5px;
+    color: var(--learn-text-muted);
+  }
+
+  .quiz-listening-prompt {
+    text-align: center;
+    background: #ffffff;
+    border-radius: 18px;
+    padding: 24px;
+    margin-bottom: 18px;
+    border: 1.5px solid var(--learn-border);
+  }
+
+  .quiz-listen-big-btn {
+    margin-top: 10px;
+    font-family: inherit;
+    font-size: 18px;
+    font-weight: 900;
+    background: linear-gradient(135deg, #0ea5e9, #0284c7);
+    color: #ffffff;
+    border: none;
+    padding: 14px 28px;
+    border-radius: 999px;
+    cursor: pointer;
+    box-shadow: 0 6px 16px rgba(2, 132, 199, 0.28);
+  }
+
+  .quiz-choices {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 12px;
+  }
+
+  :global(.quiz-choice-btn) {
+    font-family: inherit;
+    background: #ffffff;
+    border: 2.5px solid var(--learn-border);
+    border-radius: 18px;
+    padding: 16px 12px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: all 0.15s ease;
+  }
+
+  :global(.quiz-choice-btn:hover) {
+    border-color: var(--learn-sky);
+    transform: translateY(-2px);
+  }
+
+  :global(.quiz-choice-btn.is-letter) {
+    flex-direction: row;
+    align-items: baseline;
+    gap: 6px;
+  }
+
+  :global(.choice-big) {
+    font-size: 34px;
+    font-weight: 900;
+    color: var(--learn-text);
+  }
+
+  :global(.choice-small) {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--learn-text-muted);
+  }
+
+  :global(.quiz-choice-btn.is-dino img) {
+    border-radius: 12px;
+    object-fit: cover;
+  }
+
+  :global(.choice-dino-name) {
+    font-size: 13.5px;
+    font-weight: 800;
+    color: var(--learn-text);
+  }
+
+  :global(.quiz-choice-btn.is-correct) {
+    background: #dcfce7;
+    border-color: #16a34a;
+  }
+
+  :global(.quiz-choice-btn.is-wrong) {
+    background: #fee2e2;
+    border-color: #ef4444;
+  }
+
+  .quiz-feedback {
+    margin-top: 16px;
+    padding: 14px 18px;
+    border-radius: 14px;
+    font-size: 15px;
+  }
+
+  .quiz-feedback.is-correct {
+    background: #dcfce7;
+    color: #14532d;
+  }
+
+  .quiz-feedback.is-wrong {
+    background: #ffedd5;
+    color: #7c2d12;
+  }
+
+  .quiz-next-wrap {
+    margin-top: 16px;
+    text-align: right;
+  }
+
+  :global(.quiz-result) {
+    text-align: center;
+    padding: 20px 10px;
+  }
+
+  :global(.quiz-result-stars) {
+    font-size: 34px;
+    margin-bottom: 8px;
+  }
+
+  :global(.hub-btn-primary) {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: linear-gradient(135deg, #22c55e, #16a34a);
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 800;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+
+  /* Poster Download */
+  .abc-poster-box {
+    background: linear-gradient(135deg, #ffffff 0%, #fffbeb 100%);
+    border: 2px solid #fde68a;
+    border-radius: 24px;
+    padding: 28px;
+    box-shadow: var(--learn-shadow);
+    scroll-margin-top: 90px;
+  }
+
+  .poster-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 24px;
+    align-items: center;
+  }
+
+  .poster-preview-wrap {
+    background: #ffffff;
+    border: 2px solid var(--learn-border);
+    border-radius: 16px;
+    padding: 8px;
+    box-shadow: 0 8px 20px rgba(30, 41, 59, 0.08);
+  }
+
+  .poster-preview-wrap img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 10px;
+  }
+
+  .poster-info h3 {
+    font-size: 19px;
+    font-weight: 900;
+    margin: 0 0 12px;
+  }
+
+  .poster-features {
+    margin: 0 0 18px;
+    padding-left: 20px;
+    font-size: 14px;
+    color: var(--learn-text-muted);
+    line-height: 1.7;
+  }
+
+  .poster-dl-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: linear-gradient(135deg, #f59e0b, #d97706);
+    color: #ffffff;
+    font-size: 15.5px;
+    font-weight: 900;
+    text-decoration: none;
+    padding: 14px 24px;
+    border-radius: 999px;
+    box-shadow: 0 6px 16px rgba(217, 119, 6, 0.3);
+    transition: transform 0.2s ease;
+  }
+
+  .poster-dl-btn:hover {
+    transform: translateY(-2px);
+  }
+
+  .poster-note {
+    font-size: 12px;
+    color: var(--learn-text-muted);
+    margin: 10px 0 0;
+  }
+
+  /* Parents Guide */
+  .parents-guide-box {
+    background: #ffffff;
+    border: 2px solid var(--learn-border);
+    border-radius: 22px;
+    padding: 26px 28px;
+    box-shadow: var(--learn-shadow);
+  }
+
+  .parents-guide-box h2 {
+    font-size: 19px;
+    font-weight: 900;
+    margin: 0 0 16px;
+  }
+
+  .parents-guide-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 18px;
+  }
+
+  .parents-guide-grid h3 {
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--learn-green-dark);
+    margin: 0 0 6px;
+  }
+
+  .parents-guide-grid p {
+    font-size: 13.5px;
+    color: var(--learn-text-muted);
+    margin: 0;
+    line-height: 1.7;
+  }
+
+  /* Modal */
+  .abc-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+
+  .abc-modal[hidden] {
+    display: none;
+  }
+
+  .abc-modal-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.65);
+    backdrop-filter: blur(4px);
+  }
+
+  .abc-modal-dialog {
+    position: relative;
+    background: #ffffff;
+    border-radius: 26px;
+    width: 100%;
+    max-width: 460px;
+    max-height: 92vh;
+    overflow-y: auto;
+    padding: 24px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+    text-align: center;
+  }
+
+  .abc-modal-close {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: none;
+    background: #f1f5f9;
+    font-size: 18px;
+    font-weight: 900;
+    cursor: pointer;
+  }
+
+  .modal-top-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+
+  .modal-letter-badge {
+    font-size: 28px;
+    font-weight: 900;
+    color: #ffffff;
+    padding: 4px 16px;
+    border-radius: 14px;
+  }
+
+  .modal-img-wrap {
+    width: 240px;
+    height: 240px;
+    margin: 0 auto 14px;
+    border-radius: 20px;
+    overflow: hidden;
+    background: #f8fafc;
+    border: 2px solid var(--learn-border);
+  }
+
+  .modal-img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .modal-dino-en {
+    font-size: 26px;
+    font-weight: 900;
+    margin: 0 0 4px;
+  }
+
+  .modal-dino-ja {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--learn-text-muted);
+    margin-bottom: 10px;
+  }
+
+  .modal-meta-row {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+
+  .modal-meta-pill {
+    font-size: 12.5px;
+    font-weight: 800;
+    background: var(--learn-surface-soft);
+    color: #92400e;
+    padding: 4px 12px;
+    border-radius: 999px;
+  }
+
+  .modal-hint {
+    font-size: 14.5px;
+    background: #f8fafc;
+    border-radius: 14px;
+    padding: 12px 14px;
+    margin: 0 0 18px;
+    line-height: 1.65;
+  }
+
+  .modal-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .modal-nav-btn {
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 800;
+    background: #f1f5f9;
+    border: none;
+    padding: 10px 14px;
+    border-radius: 12px;
+    cursor: pointer;
+  }
+
+  .modal-dict-btn {
+    flex: 1;
+    text-decoration: none;
+    background: var(--learn-green);
+    color: #ffffff;
+    font-size: 13.5px;
+    font-weight: 800;
+    padding: 10px 12px;
+    border-radius: 12px;
+  }
+
+  @media (max-width: 768px) {
+    .abc-hero,
+    .abc-quiz-box,
+    .abc-poster-box {
+      padding: 20px 16px;
+    }
+    .poster-grid {
+      grid-template-columns: 1fr;
+    }
+    .abc-grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    .abc-word-en {
+      font-size: 15.5px;
+    }
+    .abc-first-char {
+      font-size: 18px;
+    }
+  }
+</style>

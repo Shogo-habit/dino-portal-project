@@ -1,0 +1,364 @@
+---
+import LearnLayout from '../../../layouts/LearnLayout.astro';
+import { getCollection } from 'astro:content';
+import { KANA_ITEMS } from '../../../data/learn/kana';
+
+const allDinos = await getCollection('dinosaurs');
+const imageById = new Map(allDinos.map((d) => [d.data.id, `/${d.data.image}`]));
+const kanaCards = KANA_ITEMS.map((item) => ({
+  ...item,
+  image: item.dinoId ? imageById.get(item.dinoId) || `/images/dinosaurs/${item.dinoId}/main.webp` : '/images/dinosaurs/tyrannosaurus/main.webp',
+}));
+
+const kanaSchema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'LearningResource',
+    name: '恐竜あいうえお表（ひらがな・カタカナ＆音声・無料A4ポスター）',
+    description:
+      'あ〜ん全46文字を恐竜イラストといっしょに覚えられる親子向け無料教材。ひらがな・カタカナ切替、音声読み上げ、4択クイズ、無料A4あいうえお表PDF付き。',
+    url: 'https://dino-portal.com/learn/kana/',
+    inLanguage: 'ja',
+    educationalLevel: '幼児〜小学校低学年',
+    learningResourceType: 'Interactive Resource',
+    isAccessibleForFree: true,
+    provider: {
+      '@type': 'Organization',
+      name: '恐竜図鑑 DINO-PORTAL',
+      url: 'https://dino-portal.com/',
+    },
+  },
+];
+---
+
+<LearnLayout
+  title="恐竜あいうえお表（ひらがな・カタカナ＆音声・無料A4ポスター）｜親子でまなぶ恐竜ラボ"
+  description="3〜6歳向け！あ〜ん全46文字を大好きな恐竜イラストで楽しく覚えられる「恐竜あいうえお表」。ひらがな/カタカナ表示切替、音声読み上げ、4択ミニクイズ、無料A4印刷PDF付き。"
+  ogImage="/images/learn/dino-kana-poster-preview.webp"
+  currentSection="kana"
+  breadcrumbTitle="恐竜あいうえお表"
+  schema={kanaSchema}
+>
+  <div class="learn-container">
+    <!-- Hero -->
+    <section class="kn-hero">
+      <div class="kn-hero-badges">
+        <span class="badge-words"><img src="/images/learn/icons/kana.webp" alt="" width="18" height="18" class="learn-ico" /> ことば・えいご</span>
+        <span class="badge-age">対象めやす：3〜6さい</span>
+        <span class="badge-free">ひらがな・カタカナ＆A4表無料</span>
+      </div>
+      <h1 class="kn-title">恐竜あいうえお表（ひらがな・カタカナ）</h1>
+      <p class="kn-lead">
+        「あ」から「ん」まで<strong>全46もじ</strong>を恐竜といっしょにおぼえよう！
+        カードをタップすると、やさしい音声でよみあげるよ。
+      </p>
+
+      <div class="kn-toolbar">
+        <button type="button" id="btn-kana-mode" class="kn-tool-btn is-primary" data-mode="both">
+          あ/ア 表示：ひらがな＋カタカナ
+        </button>
+        <a href="#kana-quiz" class="kn-tool-link"><img src="/images/learn/icons/quiz.webp" alt="" width="20" height="20" class="learn-ico" /> あいうえお4たくクイズ</a>
+        <a href="#kana-poster" class="kn-tool-link is-amber"><img src="/images/learn/icons/print.webp" alt="" width="20" height="20" class="learn-ico" /> 無料A4あいうえお表PDF</a>
+      </div>
+    </section>
+
+    <!-- Step 1: 46 Kana Grid -->
+    <section class="kn-section" aria-labelledby="heading-kana-grid">
+      <div class="kn-sec-head">
+        <span class="step-pill">ステップ 1</span>
+        <h2 id="heading-kana-grid">みる・きく（あ〜ん 46もじカード）</h2>
+        <p>タップすると「あ、アンキロサウルス！」のように声でよみあげるよ。</p>
+      </div>
+
+      <div class="kana-grid" id="kana-grid">
+        {kanaCards.map((item, idx) => (
+          <button
+            type="button"
+            class="kana-card"
+            data-speak={`${item.hira}、${item.word}`}
+            style={`--k-color: ${item.color};`}
+          >
+            <div class="kana-char-row">
+              <span class="char-hira">{item.hira}</span>
+              <span class="char-kata">{item.kata}</span>
+              <span class="char-speaker" aria-hidden="true">🔊</span>
+            </div>
+            <div class="kana-img-wrap">
+              <img src={item.image} alt={item.word} width="140" height="140" loading={idx < 10 ? 'eager' : 'lazy'} decoding="async" />
+            </div>
+            <div class="kana-word">{item.word}</div>
+          </button>
+        ))}
+      </div>
+    </section>
+
+    <!-- Step 2: 4-Choice Quiz -->
+    <section id="kana-quiz" class="kn-section kn-card-box" aria-labelledby="heading-kana-quiz">
+      <div class="kn-sec-head">
+        <span class="step-pill is-orange">ステップ 2</span>
+        <h2 id="heading-kana-quiz">あそぶ（あいうえお 4たくミニクイズ）</h2>
+        <p>全5もん！この恐竜の はじめの もじは どれかな？</p>
+      </div>
+
+      <div class="quiz-stage">
+        <div class="quiz-status-bar">
+          <span id="knquiz-progress">だい 1 もん / 5 もん</span>
+          <span id="knquiz-stars" aria-label="獲得スタンプ">☆☆☆☆☆</span>
+        </div>
+        <div id="knquiz-prompt"></div>
+        <div id="knquiz-choices" class="knquiz-choices"></div>
+        <div id="knquiz-feedback" class="knquiz-feedback" hidden></div>
+        <div id="knquiz-next-wrap" class="knquiz-next-wrap" hidden>
+          <button type="button" id="btn-knquiz-next" class="kn-primary-btn">つぎのもんだいへ →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Step 3: Printable A4 Poster -->
+    <section id="kana-poster" class="kn-section kn-poster-box" aria-labelledby="heading-kana-poster">
+      <div class="kn-sec-head">
+        <span class="step-pill is-amber">ステップ 3</span>
+        <h2 id="heading-kana-poster">かみでまなぶ（無料A4 恐竜あいうえお表PDF）</h2>
+        <p>おふろやリビングに貼って、毎日ゆびさしながら楽しくひらがな・カタカナを覚えよう！</p>
+      </div>
+
+      <div class="poster-grid">
+        <div class="poster-preview-wrap">
+          <img src="/images/learn/dino-kana-poster-preview.webp" alt="恐竜あいうえお表 A4無料PDF プレビュー" width="800" height="566" loading="lazy" decoding="async" />
+        </div>
+        <div class="poster-info">
+          <h3>恐竜あいうえお表（A4ヨコ・ひらがな＆カタカナ両対応）</h3>
+          <ul class="poster-features">
+            <li>あ〜ん全46文字を、あ行〜わ行の色分けでひと目でわかりやすく整理</li>
+            <li>ひらがなとカタカナを並べて記載しているので長く使えます</li>
+            <li>ご家庭のプリンターでA4サイズそのまま無料印刷OK</li>
+          </ul>
+          <a href="/downloads/learn/dino-kana-poster-a4.pdf" download="dino-portal-kana-poster-a4.pdf" class="poster-dl-btn" id="btn-download-kana-pdf">
+            <img src="/images/learn/icons/print.webp" alt="" width="24" height="24" class="learn-ico" /> 無料A4あいうえお表PDFをダウンロード
+          </a>
+          <p class="poster-note">※ ご家庭・保育園・幼稚園・学校での無料印刷OKです。</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script define:vars={{ kanaData: kanaCards }}>
+    function initDinoKana() {
+      const grid = document.getElementById('kana-grid');
+      if (!grid || grid.dataset.bound === '1') return;
+      grid.dataset.bound = '1';
+
+      function speakJa(text) {
+        if (!('speechSynthesis' in window)) return;
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = 'ja-JP';
+        u.rate = 0.92;
+        window.speechSynthesis.speak(u);
+      }
+
+      grid.querySelectorAll('.kana-card').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          speakJa(btn.dataset.speak || '');
+        });
+      });
+
+      const modeBtn = document.getElementById('btn-kana-mode');
+      modeBtn?.addEventListener('click', () => {
+        const cur = modeBtn.dataset.mode || 'both';
+        const next = cur === 'both' ? 'hira' : cur === 'hira' ? 'kata' : 'both';
+        modeBtn.dataset.mode = next;
+        grid.dataset.kanaMode = next;
+        const label = next === 'both' ? 'ひらがな＋カタカナ' : next === 'hira' ? 'ひらがなだけ' : 'カタカナだけ';
+        modeBtn.textContent = `あ/ア 表示：${label}`;
+      });
+
+      // Quiz (exclude を・ん from initial-letter quiz)
+      const quizPool = kanaData.filter((k) => !['を', 'ん'].includes(k.hira));
+      function shuffle(arr) {
+        const a = [...arr];
+        for (let i = a.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [a[i], a[j]] = [a[j], a[i]];
+        }
+        return a;
+      }
+
+      const QUIZ_TOTAL = 5;
+      let qList = [];
+      let qIdx = 0;
+      let qScore = 0;
+      let qLocked = false;
+
+      const progEl = document.getElementById('knquiz-progress');
+      const starEl = document.getElementById('knquiz-stars');
+      const promptEl = document.getElementById('knquiz-prompt');
+      const choicesEl = document.getElementById('knquiz-choices');
+      const fbEl = document.getElementById('knquiz-feedback');
+      const nextWrap = document.getElementById('knquiz-next-wrap');
+      const nextBtn = document.getElementById('btn-knquiz-next');
+
+      function startQuiz() {
+        qList = shuffle(quizPool).slice(0, QUIZ_TOTAL);
+        qIdx = 0;
+        qScore = 0;
+        renderQuestion();
+      }
+
+      function renderQuestion() {
+        if (!promptEl || !choicesEl || !fbEl || !nextWrap) return;
+        qLocked = false;
+        fbEl.hidden = true;
+        nextWrap.hidden = true;
+        if (starEl) starEl.textContent = '⭐'.repeat(qScore) + '☆'.repeat(QUIZ_TOTAL - qScore);
+
+        if (qIdx >= QUIZ_TOTAL) {
+          if (progEl) progEl.textContent = 'クイズ かんりょう！';
+          promptEl.innerHTML = `
+            <div style="text-align:center; padding: 12px 0;">
+              <div style="font-size:34px; margin-bottom:8px;">${'⭐'.repeat(qScore)}${'☆'.repeat(QUIZ_TOTAL - qScore)}</div>
+              <h3>${QUIZ_TOTAL}もんちゅう ${qScore}もん せいかい！</h3>
+              <button type="button" id="btn-knquiz-restart" class="kn-primary-btn">もういちど あそぶ 🔁</button>
+            </div>
+          `;
+          choicesEl.innerHTML = '';
+          document.getElementById('btn-knquiz-restart')?.addEventListener('click', startQuiz);
+          return;
+        }
+
+        const target = qList[qIdx];
+        const distractors = shuffle(quizPool.filter((k) => k.hira !== target.hira)).slice(0, 3);
+        const options = shuffle([target, ...distractors]);
+
+        if (progEl) progEl.textContent = `だい ${qIdx + 1} もん / ${QUIZ_TOTAL} もん`;
+        promptEl.innerHTML = `
+          <div class="knquiz-card">
+            <img src="${target.image}" alt="${target.word}" width="120" height="120" />
+            <div>
+              <div class="knquiz-ask">この恐竜の はじめの もじは どれかな？</div>
+              <div class="knquiz-word">${target.word}</div>
+            </div>
+          </div>
+        `;
+
+        choicesEl.innerHTML = options
+          .map((o) => `<button type="button" class="knquiz-choice-btn" data-val="${o.hira}">${o.hira} / ${o.kata}</button>`)
+          .join('');
+
+        choicesEl.querySelectorAll('.knquiz-choice-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            if (qLocked) return;
+            qLocked = true;
+            const picked = btn.dataset.val;
+            if (picked === target.hira) {
+              qScore++;
+              btn.classList.add('is-correct');
+              fbEl.className = 'knquiz-feedback is-correct';
+              fbEl.innerHTML = `⭕ <strong>せいかい！</strong> 「${target.hira}（${target.kata}）」の ${target.word} だよ！`;
+            } else {
+              btn.classList.add('is-wrong');
+              choicesEl.querySelector(`[data-val="${target.hira}"]`)?.classList.add('is-correct');
+              fbEl.className = 'knquiz-feedback is-wrong';
+              fbEl.innerHTML = `おしい！こたえは「${target.hira}（${target.kata}）」の ${target.word} だよ！`;
+            }
+            if (starEl) starEl.textContent = '⭐'.repeat(qScore) + '☆'.repeat(QUIZ_TOTAL - qScore);
+            fbEl.hidden = false;
+            nextWrap.hidden = false;
+            if (nextBtn) nextBtn.textContent = qIdx + 1 >= QUIZ_TOTAL ? 'けっかを見る 🎉' : 'つぎのもんだいへ →';
+          });
+        });
+      }
+
+      nextBtn?.addEventListener('click', () => {
+        qIdx++;
+        renderQuestion();
+      });
+
+      startQuiz();
+    }
+
+    initDinoKana();
+    document.addEventListener('astro:page-load', initDinoKana);
+  </script>
+</LearnLayout>
+
+<style>
+  .kn-hero { background: linear-gradient(135deg, #ffffff 0%, #fef2f2 55%, #fefce8 100%); border: 2px solid var(--learn-border); border-radius: 24px; padding: 28px; box-shadow: var(--learn-shadow); margin-bottom: 28px; }
+  .kn-hero-badges { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+  .badge-words, .badge-age, .badge-free { font-size: 12px; font-weight: 800; padding: 4px 12px; border-radius: 999px; }
+  .badge-words { background: var(--learn-green-soft); color: var(--learn-green-dark); }
+  .badge-age { background: var(--learn-amber-soft); color: #92400e; }
+  .badge-free { background: var(--learn-sky-soft); color: #0369a1; }
+  .kn-title { font-size: clamp(24px, 3.6vw, 34px); font-weight: 900; margin: 0 0 8px; }
+  .kn-lead { font-size: 15px; color: var(--learn-text-muted); margin: 0 0 18px; }
+  .kn-toolbar { display: flex; gap: 10px; flex-wrap: wrap; }
+  .kn-tool-btn, .kn-tool-link { font-family: inherit; font-size: 13.5px; font-weight: 800; padding: 10px 16px; border-radius: 999px; border: 2px solid var(--learn-border); background: #ffffff; color: var(--learn-text); cursor: pointer; text-decoration: none; }
+  .kn-tool-btn.is-primary { background: #16a34a; border-color: #16a34a; color: #ffffff; }
+  .kn-tool-link.is-amber { background: var(--learn-amber-soft); border-color: #f59e0b; color: #92400e; }
+
+  .kn-section { margin-bottom: 36px; }
+  .kn-sec-head { margin-bottom: 18px; }
+  .step-pill { display: inline-block; font-size: 12px; font-weight: 800; color: #ffffff; background: #16a34a; padding: 3px 12px; border-radius: 999px; margin-bottom: 6px; }
+  .step-pill.is-orange { background: var(--learn-coral); }
+  .step-pill.is-amber { background: #d97706; }
+  .kn-sec-head h2 { font-size: 22px; font-weight: 900; margin: 0 0 4px; }
+  .kn-sec-head p { font-size: 14px; color: var(--learn-text-muted); margin: 0; }
+
+  .kana-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(156px, 1fr)); gap: 12px; }
+  .kana-grid[data-kana-mode='hira'] .char-kata { display: none; }
+  .kana-grid[data-kana-mode='kata'] .char-hira { display: none; }
+
+  .kana-card {
+    font-family: inherit;
+    background: #ffffff;
+    border: 2px solid var(--learn-border);
+    border-top: 5px solid var(--k-color);
+    border-radius: 18px;
+    padding: 12px;
+    cursor: pointer;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    transition: transform 0.15s ease;
+  }
+  .kana-card:hover { transform: translateY(-2px); border-color: var(--k-color); }
+  .kana-char-row { display: flex; align-items: baseline; justify-content: center; gap: 6px; }
+  .char-hira { font-size: 28px; font-weight: 900; color: var(--k-color); line-height: 1; }
+  .char-kata { font-size: 20px; font-weight: 800; color: #64748b; }
+  .char-speaker { font-size: 14px; margin-left: auto; }
+  .kana-img-wrap { width: 100%; aspect-ratio: 1 / 1; border-radius: 12px; overflow: hidden; background: #f8fafc; }
+  .kana-img-wrap img { width: 100%; height: 100%; object-fit: cover; }
+  .kana-word { font-size: 12.5px; font-weight: 800; color: var(--learn-text); line-height: 1.35; }
+
+  .kn-card-box { background: #ffffff; border: 2px solid var(--learn-border); border-radius: 24px; padding: 28px; box-shadow: var(--learn-shadow); scroll-margin-top: 90px; }
+  .quiz-stage { background: var(--learn-bg); border: 2px solid var(--learn-border); border-radius: 20px; padding: 22px; }
+  .quiz-status-bar { display: flex; justify-content: space-between; font-size: 15px; font-weight: 800; margin-bottom: 14px; }
+  :global(.knquiz-card) { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; background: #ffffff; border: 1.5px solid var(--learn-border); border-radius: 16px; padding: 16px; margin-bottom: 14px; }
+  :global(.knquiz-card img) { border-radius: 14px; object-fit: cover; }
+  :global(.knquiz-ask) { font-size: 14px; font-weight: 800; color: var(--learn-coral); margin-bottom: 4px; }
+  :global(.knquiz-word) { font-size: 20px; font-weight: 900; }
+  .knquiz-choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; }
+  :global(.knquiz-choice-btn) { font-family: inherit; font-size: 22px; font-weight: 900; background: #ffffff; border: 2.5px solid var(--learn-border); border-radius: 14px; padding: 14px 10px; cursor: pointer; }
+  :global(.knquiz-choice-btn.is-correct) { background: #dcfce7; border-color: #16a34a; }
+  :global(.knquiz-choice-btn.is-wrong) { background: #fee2e2; border-color: #ef4444; }
+  .knquiz-feedback { margin-top: 14px; padding: 12px 16px; border-radius: 14px; font-size: 15px; }
+  .knquiz-feedback.is-correct { background: #dcfce7; color: #14532d; }
+  .knquiz-feedback.is-wrong { background: #ffedd5; color: #7c2d12; }
+  .knquiz-next-wrap { margin-top: 14px; text-align: right; }
+  :global(.kn-primary-btn) { font-family: inherit; font-size: 15px; font-weight: 800; background: linear-gradient(135deg, #22c55e, #16a34a); color: #ffffff; border: none; padding: 12px 24px; border-radius: 999px; cursor: pointer; }
+
+  .kn-poster-box { background: linear-gradient(135deg, #ffffff 0%, #fffbeb 100%); border: 2px solid #fde68a; border-radius: 24px; padding: 28px; box-shadow: var(--learn-shadow); scroll-margin-top: 90px; }
+  .poster-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 24px; align-items: center; }
+  .poster-preview-wrap { background: #ffffff; border: 2px solid var(--learn-border); border-radius: 16px; padding: 8px; }
+  .poster-preview-wrap img { width: 100%; height: auto; display: block; border-radius: 10px; }
+  .poster-info h3 { font-size: 19px; font-weight: 900; margin: 0 0 12px; }
+  .poster-features { margin: 0 0 18px; padding-left: 20px; font-size: 14px; color: var(--learn-text-muted); line-height: 1.7; }
+  .poster-dl-btn { display: inline-flex; align-items: center; gap: 8px; background: linear-gradient(135deg, #f59e0b, #d97706); color: #ffffff; font-size: 15px; font-weight: 900; text-decoration: none; padding: 14px 24px; border-radius: 999px; box-shadow: 0 6px 16px rgba(217, 119, 6, 0.3); }
+  .poster-note { font-size: 12px; color: var(--learn-text-muted); margin: 10px 0 0; }
+
+  @media (max-width: 800px) {
+    .poster-grid { grid-template-columns: 1fr; }
+    .kana-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>

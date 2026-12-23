@@ -1,0 +1,323 @@
+---
+import LearnLayout from '../../../layouts/LearnLayout.astro';
+
+const mathSchema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'LearningResource',
+    name: '恐竜けいさん（たしざん・ひきざん・かけざん・おかねごっこ）',
+    description:
+      '恐竜のストーリー問題や恐竜ショップのおかいものごっこで、たしざん・ひきざん・かけざん・お金の計算を親子で楽しく練習できる無料算数教材。',
+    url: 'https://dino-portal.com/learn/math/',
+    inLanguage: 'ja',
+    educationalLevel: '幼児〜小学校低学年',
+    learningResourceType: 'Interactive Resource',
+    isAccessibleForFree: true,
+    provider: {
+      '@type': 'Organization',
+      name: '恐竜図鑑 DINO-PORTAL',
+      url: 'https://dino-portal.com/',
+    },
+  },
+];
+---
+
+<LearnLayout
+  title="恐竜けいさん（たしざん・ひきざん・かけざん・おかねごっこ）｜親子でまなぶ恐竜ラボ"
+  description="5〜8歳向け！恐竜のたまごや恐竜ショップのおかいものごっこで、たしざん・ひきざん・かけざん入門・お金の計算をゲーム感覚で練習できる無料算数コーナー。"
+  currentSection="math"
+  breadcrumbTitle="恐竜けいさん"
+  schema={mathSchema}
+>
+  <div class="learn-container">
+    <section class="mth-hero">
+      <div class="mth-hero-badges">
+        <span class="badge-math"><img src="/images/learn/icons/math.webp" alt="" width="18" height="18" class="learn-ico" /> かず・さんすう</span>
+        <span class="badge-age">対象めやす：5〜8さい</span>
+        <span class="badge-free">4モード・くりかえし練習無料</span>
+      </div>
+      <h1 class="mth-title">恐竜けいさん（たしざん・ひきざん・かけざん・おかね）</h1>
+      <p class="mth-lead">
+        モードをえらんで5もんチャレンジ！恐竜のたまごやショップごっこで楽しくさんすうマスターになろう！
+      </p>
+    </section>
+
+    <section class="mth-card-box">
+      <div class="mth-mode-bar">
+        <button type="button" class="mth-mode-btn is-active" data-mode="add">➕ たしざん</button>
+        <button type="button" class="mth-mode-btn" data-mode="sub">➖ ひきざん</button>
+        <button type="button" class="mth-mode-btn" data-mode="mul">✖️ かけざん入門</button>
+        <button type="button" class="mth-mode-btn" data-mode="money">🪙 おかねごっこ</button>
+      </div>
+
+      <div class="mth-stage">
+        <div class="mth-status">
+          <span id="mquiz-progress">だい 1 もん / 5 もん</span>
+          <span id="mquiz-stars">☆☆☆☆☆</span>
+        </div>
+
+        <div id="mquiz-prompt" class="mquiz-prompt"></div>
+        <div id="mquiz-choices" class="mquiz-choices"></div>
+        <div id="mquiz-feedback" class="mquiz-feedback" hidden></div>
+        <div id="mquiz-next-wrap" class="mquiz-next-wrap" hidden>
+          <button type="button" id="btn-mquiz-next" class="mth-primary-btn">つぎのもんだいへ →</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="parents-guide-box">
+      <h2><img src="/images/learn/icons/parents.webp" alt="" width="28" height="28" class="learn-ico" /> おうちの方へ（けいさんの楽しみ方）</h2>
+      <div class="parents-guide-grid">
+        <div>
+          <h3>1. まずは「たしざん・ひきざん」で数える楽しさを</h3>
+          <p>
+            恐竜の絵やたまごの数を指で数えながら解くことで、数字と実物の量がしっかり結びつきます。
+          </p>
+        </div>
+        <div>
+          <h3>2. 「おかねごっこ」で実用的な計算力を</h3>
+          <p>
+            100円・50円・10円などの硬貨を組み合わせた恐竜ショップの問題は、実生活のお買い物体験とつながって子どもが夢中になります。
+          </p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    function initDinoMath() {
+      const promptEl = document.getElementById('mquiz-prompt');
+      if (!promptEl || promptEl.dataset.bound === '1') return;
+      promptEl.dataset.bound = '1';
+
+      const QUIZ_TOTAL = 5;
+      let mode = 'add';
+      let qIdx = 0;
+      let qScore = 0;
+      let qLocked = false;
+      let currentQ: any = null;
+
+      const progEl = document.getElementById('mquiz-progress');
+      const starEl = document.getElementById('mquiz-stars');
+      const choicesEl = document.getElementById('mquiz-choices');
+      const fbEl = document.getElementById('mquiz-feedback');
+      const nextWrap = document.getElementById('mquiz-next-wrap');
+      const nextBtn = document.getElementById('btn-mquiz-next');
+
+      const SHOP_ITEMS = [
+        { name: '恐竜シール', icon: '🏷️', price: 50 },
+        { name: 'たまご消しゴム', icon: '🥚', price: 100 },
+        { name: '恐竜えんぴつ', icon: '✏️', price: 80 },
+        { name: 'ミニフィギュア', icon: '🦖', price: 200 },
+        { name: '恐竜ノート', icon: '📓', price: 150 },
+        { name: 'キーホルダー', icon: '🔑', price: 300 },
+      ];
+
+      function rand(min: number, max: number) {
+        return Math.floor(Math.random() * (max - min + 1)) + min;
+      }
+
+      function shuffle<T>(arr: T[]): T[] {
+        const a = [...arr];
+        for (let i = a.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [a[i], a[j]] = [a[j], a[i]];
+        }
+        return a;
+      }
+
+      function makeQuestion() {
+        if (mode === 'add') {
+          const a = rand(1, 9);
+          const b = rand(1, 9);
+          const ans = a + b;
+          return {
+            story: `恐竜のたまごが ${a}こ あります。あとから ${b}こ みつけました。あわせて いくつ？`,
+            formula: `${a} + ${b} = ?`,
+            visual: `${'🥚'.repeat(a)}  ＋  ${'🥚'.repeat(b)}`,
+            ans,
+            unit: 'こ',
+            explain: `${a} + ${b} = ${ans} だよ！`,
+          };
+        }
+        if (mode === 'sub') {
+          const a = rand(4, 15);
+          const b = rand(1, a - 1);
+          const ans = a - b;
+          return {
+            story: `恐竜が ${a}ひき あそんでいました。${b}ひき が おうちへ かえりました。のこりは なんびき？`,
+            formula: `${a} - ${b} = ?`,
+            visual: `${'🦖'.repeat(a)}`,
+            ans,
+            unit: 'ひき',
+            explain: `${a} - ${b} = ${ans} だよ！`,
+          };
+        }
+        if (mode === 'mul') {
+          const a = rand(2, 5);
+          const b = rand(2, 9);
+          const ans = a * b;
+          return {
+            story: `1つの すに たまごが ${a}こ ずつ はいっています。すが ${b}こ あると、たまごは ぜんぶで いくつ？`,
+            formula: `${a} × ${b} = ?`,
+            visual: `🪹(${a}こ) × ${b}`,
+            ans,
+            unit: 'こ',
+            explain: `${a} × ${b} = ${ans} だよ！`,
+          };
+        }
+        // money
+        const shuffled = shuffle(SHOP_ITEMS);
+        const item1 = shuffled[0];
+        const item2 = shuffled[1];
+        const ans = item1.price + item2.price;
+        return {
+          story: `恐竜ショップで ${item1.icon}${item1.name}（${item1.price}円）と ${item2.icon}${item2.name}（${item2.price}円）を かうと、ぜんぶで いくら？`,
+          formula: `${item1.price}円 + ${item2.price}円 = ?`,
+          visual: `${item1.icon} ${item1.price}円 ＋ ${item2.icon} ${item2.price}円`,
+          ans,
+          unit: '円',
+          explain: `${item1.price} + ${item2.price} = ${ans}円 だよ！`,
+        };
+      }
+
+      function startQuiz() {
+        qIdx = 0;
+        qScore = 0;
+        renderQuestion();
+      }
+
+      function renderQuestion() {
+        if (!promptEl || !choicesEl || !fbEl || !nextWrap) return;
+        qLocked = false;
+        fbEl.hidden = true;
+        nextWrap.hidden = true;
+        if (starEl) starEl.textContent = '⭐'.repeat(qScore) + '☆'.repeat(QUIZ_TOTAL - qScore);
+
+        if (qIdx >= QUIZ_TOTAL) {
+          if (progEl) progEl.textContent = 'チャレンジ かんりょう！';
+          promptEl.innerHTML = `
+            <div style="text-align:center; padding: 14px 0;">
+              <div style="font-size:34px; margin-bottom:8px;">${'⭐'.repeat(qScore)}${'☆'.repeat(QUIZ_TOTAL - qScore)}</div>
+              <h3>${QUIZ_TOTAL}もんちゅう ${qScore}もん せいかい！</h3>
+              <button type="button" id="btn-mquiz-restart" class="mth-primary-btn">もういちど ちょうせん 🔁</button>
+            </div>
+          `;
+          choicesEl.innerHTML = '';
+          document.getElementById('btn-mquiz-restart')?.addEventListener('click', startQuiz);
+          return;
+        }
+
+        if (progEl) progEl.textContent = `だい ${qIdx + 1} もん / ${QUIZ_TOTAL} もん`;
+        const q = makeQuestion();
+        currentQ = q;
+
+        const step = mode === 'money' ? 10 : 1;
+        const used = new Set([q.ans]);
+        const opts = [q.ans];
+        while (opts.length < 4) {
+          const delta = rand(-4, 4) * step;
+          const cand = Math.max(step, q.ans + delta);
+          if (!used.has(cand)) {
+            used.add(cand);
+            opts.push(cand);
+          }
+        }
+
+        promptEl.innerHTML = `
+          <div class="mquiz-card">
+            <div class="mquiz-story">${q.story}</div>
+            <div class="mquiz-visual">${q.visual}</div>
+            <div class="mquiz-formula">${q.formula}</div>
+          </div>
+        `;
+
+        choicesEl.innerHTML = shuffle(opts)
+          .map((n) => `<button type="button" class="mquiz-choice-btn" data-val="${n}">${n}${q.unit}</button>`)
+          .join('');
+
+        choicesEl.querySelectorAll<HTMLButtonElement>('.mquiz-choice-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            if (qLocked) return;
+            qLocked = true;
+            const picked = Number(btn.dataset.val);
+            if (picked === currentQ.ans) {
+              qScore++;
+              btn.classList.add('is-correct');
+              fbEl.className = 'mquiz-feedback is-correct';
+              fbEl.innerHTML = `⭕ <strong>せいかい！</strong> ${currentQ.explain}`;
+            } else {
+              btn.classList.add('is-wrong');
+              choicesEl.querySelector(`[data-val="${currentQ.ans}"]`)?.classList.add('is-correct');
+              fbEl.className = 'mquiz-feedback is-wrong';
+              fbEl.innerHTML = `おしい！こたえは <strong>${currentQ.ans}${currentQ.unit}</strong>。${currentQ.explain}`;
+            }
+            if (starEl) starEl.textContent = '⭐'.repeat(qScore) + '☆'.repeat(QUIZ_TOTAL - qScore);
+            fbEl.hidden = false;
+            nextWrap.hidden = false;
+            if (nextBtn) nextBtn.textContent = qIdx + 1 >= QUIZ_TOTAL ? 'けっかを見る 🎉' : 'つぎのもんだいへ →';
+          });
+        });
+      }
+
+      nextBtn?.addEventListener('click', () => {
+        qIdx++;
+        renderQuestion();
+      });
+
+      document.querySelectorAll<HTMLButtonElement>('.mth-mode-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.mth-mode-btn').forEach((b) => b.classList.remove('is-active'));
+          btn.classList.add('is-active');
+          mode = btn.dataset.mode || 'add';
+          startQuiz();
+        });
+      });
+
+      startQuiz();
+    }
+
+    initDinoMath();
+    document.addEventListener('astro:page-load', initDinoMath);
+  </script>
+</LearnLayout>
+
+<style>
+  .mth-hero { background: linear-gradient(135deg, #ffffff 0%, #fff7ed 55%, #fefce8 100%); border: 2px solid var(--learn-border); border-radius: 24px; padding: 28px; box-shadow: var(--learn-shadow); margin-bottom: 28px; }
+  .mth-hero-badges { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+  .badge-math, .badge-age, .badge-free { font-size: 12px; font-weight: 800; padding: 4px 12px; border-radius: 999px; }
+  .badge-math { background: var(--learn-coral-soft); color: #9a3412; }
+  .badge-age { background: var(--learn-amber-soft); color: #92400e; }
+  .badge-free { background: var(--learn-green-soft); color: var(--learn-green-dark); }
+  .mth-title { font-size: clamp(24px, 3.6vw, 34px); font-weight: 900; margin: 0 0 8px; }
+  .mth-lead { font-size: 15px; color: var(--learn-text-muted); margin: 0; }
+
+  .mth-card-box { background: #ffffff; border: 2px solid var(--learn-border); border-radius: 24px; padding: 28px; box-shadow: var(--learn-shadow); margin-bottom: 28px; }
+  .mth-mode-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+  .mth-mode-btn { font-family: inherit; font-size: 14px; font-weight: 800; padding: 10px 18px; border-radius: 999px; border: 2px solid var(--learn-border); background: #ffffff; cursor: pointer; }
+  .mth-mode-btn.is-active { background: #ea580c; border-color: #ea580c; color: #ffffff; }
+
+  .mth-stage { background: var(--learn-bg); border: 2px solid var(--learn-border); border-radius: 20px; padding: 22px; }
+  .mth-status { display: flex; justify-content: space-between; font-size: 15px; font-weight: 800; margin-bottom: 14px; }
+
+  :global(.mquiz-card) { background: #ffffff; border: 1.5px solid var(--learn-border); border-radius: 18px; padding: 20px; text-align: center; margin-bottom: 16px; }
+  :global(.mquiz-story) { font-size: 17px; font-weight: 800; margin-bottom: 10px; line-height: 1.6; }
+  :global(.mquiz-visual) { font-size: 26px; margin-bottom: 10px; line-height: 1.5; }
+  :global(.mquiz-formula) { font-size: 32px; font-weight: 900; color: #ea580c; }
+
+  .mquiz-choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; }
+  :global(.mquiz-choice-btn) { font-family: inherit; font-size: 24px; font-weight: 900; background: #ffffff; border: 2.5px solid var(--learn-border); border-radius: 16px; padding: 16px 10px; cursor: pointer; }
+  :global(.mquiz-choice-btn.is-correct) { background: #dcfce7; border-color: #16a34a; }
+  :global(.mquiz-choice-btn.is-wrong) { background: #fee2e2; border-color: #ef4444; }
+  .mquiz-feedback { margin-top: 14px; padding: 12px 16px; border-radius: 14px; font-size: 15px; }
+  .mquiz-feedback.is-correct { background: #dcfce7; color: #14532d; }
+  .mquiz-feedback.is-wrong { background: #ffedd5; color: #7c2d12; }
+  .mquiz-next-wrap { margin-top: 14px; text-align: right; }
+  :global(.mth-primary-btn) { font-family: inherit; font-size: 15px; font-weight: 800; background: linear-gradient(135deg, #22c55e, #16a34a); color: #ffffff; border: none; padding: 12px 24px; border-radius: 999px; cursor: pointer; }
+
+  .parents-guide-box { background: #ffffff; border: 2px solid var(--learn-border); border-radius: 22px; padding: 26px 28px; box-shadow: var(--learn-shadow); }
+  .parents-guide-box h2 { font-size: 19px; font-weight: 900; margin: 0 0 16px; }
+  .parents-guide-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
+  .parents-guide-grid h3 { font-size: 15px; font-weight: 800; color: #c2410c; margin: 0 0 6px; }
+  .parents-guide-grid p { font-size: 13.5px; color: var(--learn-text-muted); margin: 0; line-height: 1.7; }
+</style>

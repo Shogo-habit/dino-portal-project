@@ -1,0 +1,190 @@
+---
+import LearnLayout from '../../../layouts/LearnLayout.astro';
+
+const COLORS_SHAPES = [
+  { ja: 'あか', en: 'Red', kana: 'レッド', sample: '#ef4444', type: 'color' },
+  { ja: 'あお', en: 'Blue', kana: 'ブルー', sample: '#3b82f6', type: 'color' },
+  { ja: 'みどり', en: 'Green', kana: 'グリーン', sample: '#22c55e', type: 'color' },
+  { ja: 'きいろ', en: 'Yellow', kana: 'イエロー', sample: '#eab308', type: 'color' },
+  { ja: 'オレンジ', en: 'Orange', kana: 'オレンジ', sample: '#f97316', type: 'color' },
+  { ja: 'むらさき', en: 'Purple', kana: 'パープル', sample: '#8b5cf6', type: 'color' },
+  { ja: 'まる', en: 'Circle', kana: 'サークル', sample: '⭕', type: 'shape' },
+  { ja: 'さんかく', en: 'Triangle', kana: 'トライアングル', sample: '🔺', type: 'shape' },
+  { ja: 'しかく', en: 'Square', kana: 'スクエア', sample: '🟦', type: 'shape' },
+  { ja: 'ほし', en: 'Star', kana: 'スター', sample: '⭐', type: 'shape' },
+];
+
+const OPPOSITES = [
+  { aJa: 'おおきい', aEn: 'Big', bJa: 'ちいさい', bEn: 'Small', hint: 'ブラキオサウルス ⇔ コンプソグナトゥス' },
+  { aJa: 'ながい', aEn: 'Long', bJa: 'みじかい', bEn: 'Short', hint: 'ディプロドクスのしっぽ ⇔ ティラノサウルスのうで' },
+  { aJa: 'はやい', aEn: 'Fast', bJa: 'おそい', bEn: 'Slow', hint: 'ガリミムス ⇔ アンキロサウルス' },
+  { aJa: 'おもい', aEn: 'Heavy', bJa: 'かるい', bEn: 'Light', hint: 'アルゼンチノサウルス ⇔ ミクロラプトル' },
+  { aJa: 'たかい', aEn: 'Tall', bJa: 'ひくい', bEn: 'Low', hint: 'ブラキオサウルスのくび ⇔ ステゴサウルス' },
+  { aJa: 'かたい', aEn: 'Hard', bJa: 'やわらかい', bEn: 'Soft', hint: 'アンキロサウルスのよろい ⇔ ユティラヌスのうもう' },
+];
+
+const BODY_PARTS = [
+  { ja: 'あたま', en: 'Head', kana: 'ヘッド', icon: '🦖' },
+  { ja: 'め', en: 'Eye', kana: 'アイ', icon: '👀' },
+  { ja: 'は', en: 'Tooth', kana: 'トゥース', icon: '🦷' },
+  { ja: 'くび', en: 'Neck', kana: 'ネック', icon: '🦕' },
+  { ja: 'せなか', en: 'Back', kana: 'バック', icon: '🛡️' },
+  { ja: 'しっぽ', en: 'Tail', kana: 'テイル', icon: '〰️' },
+  { ja: 'あし', en: 'Foot', kana: 'フット', icon: '🐾' },
+  { ja: 'つめ', en: 'Claw', kana: 'クロー', icon: '⚡' },
+];
+---
+
+<LearnLayout
+  title="いろ・かたち・はんたいことば・からだのパーツ（日英）｜親子でまなぶ恐竜ラボ"
+  description="2〜6歳向け！色・形・反対ことば（おおきい⇔ちいさい等）・恐竜の体のパーツを日本語と英語の音声付きで楽しく学べる無料知育コーナー。"
+  currentSection="words"
+  breadcrumbTitle="いろ・かたち・はんたいことば"
+>
+  <div class="learn-container">
+    <section class="wd-hero">
+      <div class="wd-hero-badges">
+        <span class="badge-words"><img src="/images/learn/icons/words.webp" alt="" width="18" height="18" class="learn-ico" /> ことば・えいご</span>
+        <span class="badge-age">対象めやす：2〜6さい</span>
+        <span class="badge-free">日英音声よみあげ無料</span>
+      </div>
+      <h1 class="wd-title">いろ・かたち・はんたいことば・からだのパーツ</h1>
+      <p class="wd-lead">
+        カードをタップすると<strong>えいごの はつおん</strong>が きこえるよ！ちいさなお子さまの はじめての英語にもぴったり。
+      </p>
+    </section>
+
+    <!-- 1. Colors & Shapes -->
+    <section class="wd-card-box">
+      <h2><img src="/images/learn/icons/words.webp" alt="" width="26" height="26" class="learn-ico" /> いろ・かたち（タップで英語がきけるよ！）</h2>
+      <div class="wd-grid">
+        {COLORS_SHAPES.map((item) => (
+          <button type="button" class="wd-tile" data-speak-en={item.en}>
+            {item.type === 'color' ? (
+              <span class="wd-swatch" style={`background: ${item.sample};`}></span>
+            ) : (
+              <span class="wd-emoji">{item.sample}</span>
+            )}
+            <span class="wd-ja">{item.ja}</span>
+            <span class="wd-en">🔊 {item.en}</span>
+            <span class="wd-kana">{item.kana}</span>
+          </button>
+        ))}
+      </div>
+    </section>
+
+    <!-- 2. Opposites -->
+    <section class="wd-card-box">
+      <h2>↔️ はんたいことば（恐竜でくらべてみよう！）</h2>
+      <div class="opp-grid">
+        {OPPOSITES.map((o) => (
+          <div class="opp-card">
+            <div class="opp-pair">
+              <button type="button" class="opp-btn" data-speak-en={o.aEn}>
+                <strong>{o.aJa}</strong>
+                <span>🔊 {o.aEn}</span>
+              </button>
+              <span class="opp-arrow" aria-hidden="true">⇔</span>
+              <button type="button" class="opp-btn is-b" data-speak-en={o.bEn}>
+                <strong>{o.bJa}</strong>
+                <span>🔊 {o.bEn}</span>
+              </button>
+            </div>
+            <div class="opp-hint">🦕 {o.hint}</div>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- 3. Body Parts -->
+    <section class="wd-card-box">
+      <h2><img src="/images/learn/icons/lab-logo.webp" alt="" width="26" height="26" class="learn-ico" /> からだのパーツ（日英）</h2>
+      <div class="wd-grid">
+        {BODY_PARTS.map((p) => (
+          <button type="button" class="wd-tile" data-speak-en={p.en}>
+            <span class="wd-emoji">{p.icon}</span>
+            <span class="wd-ja">{p.ja}</span>
+            <span class="wd-en">🔊 {p.en}</span>
+            <span class="wd-kana">{p.kana}</span>
+          </button>
+        ))}
+      </div>
+    </section>
+  </div>
+
+  <script>
+    function initWordsPage() {
+      let activeWordAudio: HTMLAudioElement | null = null;
+      document.querySelectorAll<HTMLButtonElement>('[data-speak-en]').forEach((btn) => {
+        if (btn.dataset.bound === '1') return;
+        btn.dataset.bound = '1';
+        btn.addEventListener('click', () => {
+          const word = btn.dataset.speakEn;
+          if (!word) return;
+          if (activeWordAudio) {
+            activeWordAudio.pause();
+            activeWordAudio.currentTime = 0;
+          }
+          const slug = word.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+          const audio = new Audio(`/audio/learn/words/${slug}.mp3`);
+          activeWordAudio = audio;
+          audio.play().catch(() => {
+            if (!('speechSynthesis' in window)) return;
+            window.speechSynthesis.cancel();
+            const u = new SpeechSynthesisUtterance(word);
+            u.lang = 'en-US';
+            u.rate = 0.9;
+            window.speechSynthesis.speak(u);
+          });
+        });
+      });
+    }
+    initWordsPage();
+    document.addEventListener('astro:page-load', initWordsPage);
+  </script>
+</LearnLayout>
+
+<style>
+  .wd-hero { background: linear-gradient(135deg, #ffffff 0%, #fdf2f8 55%, #ecfdf5 100%); border: 2px solid var(--learn-border); border-radius: 24px; padding: 28px; box-shadow: var(--learn-shadow); margin-bottom: 28px; }
+  .wd-hero-badges { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+  .badge-words, .badge-age, .badge-free { font-size: 12px; font-weight: 800; padding: 4px 12px; border-radius: 999px; }
+  .badge-words { background: var(--learn-green-soft); color: var(--learn-green-dark); }
+  .badge-age { background: var(--learn-amber-soft); color: #92400e; }
+  .badge-free { background: var(--learn-sky-soft); color: #0369a1; }
+  .wd-title { font-size: clamp(22px, 3.5vw, 32px); font-weight: 900; margin: 0 0 8px; }
+  .wd-lead { font-size: 15px; color: var(--learn-text-muted); margin: 0; }
+
+  .wd-card-box { background: #ffffff; border: 2px solid var(--learn-border); border-radius: 24px; padding: 28px; box-shadow: var(--learn-shadow); margin-bottom: 28px; }
+  .wd-card-box h2 { font-size: 20px; font-weight: 900; margin: 0 0 18px; }
+
+  .wd-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 12px; }
+  .wd-tile {
+    font-family: inherit;
+    background: var(--learn-bg);
+    border: 2px solid var(--learn-border);
+    border-radius: 18px;
+    padding: 16px 10px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    transition: transform 0.15s ease;
+  }
+  .wd-tile:hover { transform: translateY(-2px); border-color: #16a34a; }
+  .wd-swatch { width: 46px; height: 46px; border-radius: 50%; border: 3px solid #ffffff; box-shadow: 0 3px 8px rgba(0,0,0,0.15); }
+  .wd-emoji { font-size: 36px; line-height: 1.1; }
+  .wd-ja { font-size: 17px; font-weight: 900; }
+  .wd-en { font-size: 13.5px; font-weight: 800; color: #0284c7; }
+  .wd-kana { font-size: 11px; color: var(--learn-text-muted); }
+
+  .opp-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
+  .opp-card { background: var(--learn-bg); border: 2px solid var(--learn-border); border-radius: 18px; padding: 14px; }
+  .opp-pair { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+  .opp-btn { flex: 1; font-family: inherit; background: #ffffff; border: 2px solid #86efac; border-radius: 14px; padding: 10px 8px; cursor: pointer; display: flex; flex-direction: column; align-items: center; }
+  .opp-btn.is-b { border-color: #93c5fd; }
+  .opp-btn strong { font-size: 17px; font-weight: 900; }
+  .opp-btn span { font-size: 12.5px; font-weight: 800; color: #0284c7; }
+  .opp-arrow { font-size: 20px; font-weight: 900; color: #64748b; }
+  .opp-hint { font-size: 12.5px; color: var(--learn-text-muted); font-weight: 700; text-align: center; }
+</style>

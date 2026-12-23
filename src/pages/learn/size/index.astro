@@ -1,0 +1,279 @@
+---
+import LearnLayout from '../../../layouts/LearnLayout.astro';
+import { getCollection } from 'astro:content';
+
+const allDinos = await getCollection('dinosaurs');
+const byId = new Map(allDinos.map((d) => [d.data.id, d.data]));
+
+const SIZE_ITEMS = [
+  { id: 'compsognathus', name: 'コンプソグナトゥス', meters: 1.0, note: 'ニワトリくらいの小ささ！' },
+  { id: 'velociraptor', name: 'ヴェロキラプトル', meters: 2.0, note: 'おとなの人間とだいたい同じながさ！' },
+  { id: 'fukuiraptor', name: 'フクイラプトル', meters: 4.2, note: 'ふつうの車とだいたい同じ！' },
+  { id: 'ankylosaurus', name: 'アンキロサウルス', meters: 7.0, note: 'マイクロバスくらいの大きさ！' },
+  { id: 'triceratops', name: 'トリケラトプス', meters: 9.0, note: '大きなトラックくらい！' },
+  { id: 'tyrannosaurus', name: 'ティラノサウルス', meters: 12.3, note: '大型バス1台分より長いよ！' },
+  { id: 'spinosaurus', name: 'スピノサウルス', meters: 15.0, note: 'ティラノサウルスよりさらに長い！' },
+  { id: 'brachiosaurus', name: 'ブラキオサウルス', meters: 25.0, note: '25mプールとおなじながさ！' },
+  { id: 'argentinosaurus', name: 'アルゼンチノサウルス', meters: 35.0, note: '大型バス3台分もの超巨大サイズ！' },
+].map((item) => {
+  const d = byId.get(item.id);
+  return {
+    ...item,
+    image: d ? `/${d.image}` : `/images/dinosaurs/${item.id}/main.webp`,
+  };
+});
+
+const sizeSchema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'LearningResource',
+    name: 'どっちがおおきい？（キッズ版 恐竜サイズ比較＆クイズ）',
+    description:
+      'ティラノサウルス・ブラキオサウルス・アルゼンチノサウルスなどの大きさを2択クイズと長さグラフで直感的に学べる親子向け無料教材。',
+    url: 'https://dino-portal.com/learn/size/',
+    inLanguage: 'ja',
+    educationalLevel: '幼児〜小学校低学年',
+    learningResourceType: 'Interactive Resource',
+    isAccessibleForFree: true,
+    provider: {
+      '@type': 'Organization',
+      name: '恐竜図鑑 DINO-PORTAL',
+      url: 'https://dino-portal.com/',
+    },
+  },
+];
+---
+
+<LearnLayout
+  title="どっちがおおきい？（キッズ版 恐竜おおきさくらべ＆クイズ）｜親子でまなぶ恐竜ラボ"
+  description="3〜7歳向け！2頭の恐竜を見比べて「どっちが大きい・長い？」を当てる直感クイズと、車やバス・25mプールと比べる長さグラフで楽しく大きさの感覚を育てよう。"
+  currentSection="size"
+  breadcrumbTitle="おおきさくらべ"
+  schema={sizeSchema}
+>
+  <div class="learn-container">
+    <section class="sz-hero">
+      <div class="sz-hero-badges">
+        <span class="badge-math"><img src="/images/learn/icons/size.webp" alt="" width="18" height="18" class="learn-ico" /> かず・さんすう</span>
+        <span class="badge-age">対象めやす：3〜7さい</span>
+        <span class="badge-free">本館400種データ連動</span>
+      </div>
+      <h1 class="sz-title">どっちが おおきい？（キッズ版 おおきさくらべ）</h1>
+      <p class="sz-lead">
+        2頭の恐竜をくらべて<strong>「どっちが ながい・おおきい？」</strong>をあててみよう！
+        車や大型バス、25mプールともくらべられるよ。
+      </p>
+      <a href="/size-comparison/" class="sz-sim-btn"><img src="/images/learn/icons/size.webp" alt="" width="20" height="20" class="learn-ico" /> 本館の1:1実寸サイズ比較シミュレータへ →</a>
+    </section>
+
+    <!-- Step 1: 2-Choice Bigger Quiz -->
+    <section class="sz-card-box">
+      <div class="sz-sec-head">
+        <span class="step-pill">ステップ 1</span>
+        <h2>どっちが おおきい？ 2たくバトル（全5もん）</h2>
+        <p>おおきい（ながい）と思う 恐竜をタップしてね！</p>
+      </div>
+
+      <div class="sz-stage">
+        <div class="sz-status">
+          <span id="sz-progress">だい 1 もん / 5 もん</span>
+          <span id="sz-stars">☆☆☆☆☆</span>
+        </div>
+        <div id="sz-versus" class="sz-versus"></div>
+        <div id="sz-feedback" class="sz-feedback" hidden></div>
+        <div id="sz-next-wrap" class="sz-next-wrap" hidden>
+          <button type="button" id="btn-sz-next" class="sz-primary-btn">つぎのもんだいへ →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Step 2: Length Bar Chart -->
+    <section class="sz-card-box">
+      <div class="sz-sec-head">
+        <span class="step-pill is-green">ステップ 2</span>
+        <h2>ながさグラフで くらべてみよう！（メートル入門）</h2>
+        <p>小学生（約1.2m）や くるま（約4.5m）・大型バス（約11m）と くらべると びっくりするよ！</p>
+      </div>
+
+      <div class="sz-bars">
+        <div class="sz-bar-row is-ref">
+          <div class="sz-bar-label">🧒 小学生（1年生）</div>
+          <div class="sz-bar-track"><div class="sz-bar-fill is-ref" style="width: 3.4%;"></div></div>
+          <div class="sz-bar-val">1.2m</div>
+        </div>
+        <div class="sz-bar-row is-ref">
+          <div class="sz-bar-label">🚌 大型バス</div>
+          <div class="sz-bar-track"><div class="sz-bar-fill is-ref" style="width: 31.4%;"></div></div>
+          <div class="sz-bar-val">11.0m</div>
+        </div>
+        {SIZE_ITEMS.map((item) => (
+          <a href={`/dictionary/${item.id}/`} class="sz-bar-row">
+            <div class="sz-bar-label">
+              <img src={item.image} alt="" width="34" height="34" loading="lazy" />
+              <span>{item.name}</span>
+            </div>
+            <div class="sz-bar-track">
+              <div class="sz-bar-fill" style={`width: ${Math.max(4, (item.meters / 35) * 100)}%;`}></div>
+            </div>
+            <div class="sz-bar-val">{item.meters}m</div>
+          </a>
+        ))}
+      </div>
+    </section>
+  </div>
+
+  <script define:vars={{ sizeItems: SIZE_ITEMS }}>
+    function initDinoSize() {
+      const vsEl = document.getElementById('sz-versus');
+      if (!vsEl || vsEl.dataset.bound === '1') return;
+      vsEl.dataset.bound = '1';
+
+      const QUIZ_TOTAL = 5;
+      let qIdx = 0;
+      let qScore = 0;
+      let qLocked = false;
+      let pair = [];
+
+      const progEl = document.getElementById('sz-progress');
+      const starEl = document.getElementById('sz-stars');
+      const fbEl = document.getElementById('sz-feedback');
+      const nextWrap = document.getElementById('sz-next-wrap');
+      const nextBtn = document.getElementById('btn-sz-next');
+
+      function pickPair() {
+        const aIdx = Math.floor(Math.random() * sizeItems.length);
+        let bIdx = Math.floor(Math.random() * sizeItems.length);
+        while (bIdx === aIdx || sizeItems[aIdx].meters === sizeItems[bIdx].meters) {
+          bIdx = Math.floor(Math.random() * sizeItems.length);
+        }
+        return [sizeItems[aIdx], sizeItems[bIdx]];
+      }
+
+      function startQuiz() {
+        qIdx = 0;
+        qScore = 0;
+        renderQuestion();
+      }
+
+      function renderQuestion() {
+        if (!vsEl || !fbEl || !nextWrap) return;
+        qLocked = false;
+        fbEl.hidden = true;
+        nextWrap.hidden = true;
+        if (starEl) starEl.textContent = '⭐'.repeat(qScore) + '☆'.repeat(QUIZ_TOTAL - qScore);
+
+        if (qIdx >= QUIZ_TOTAL) {
+          if (progEl) progEl.textContent = 'バトル かんりょう！';
+          vsEl.innerHTML = `
+            <div style="grid-column: 1 / -1; text-align:center; padding: 14px 0;">
+              <div style="font-size:34px; margin-bottom:8px;">${'⭐'.repeat(qScore)}${'☆'.repeat(QUIZ_TOTAL - qScore)}</div>
+              <h3>${QUIZ_TOTAL}もんちゅう ${qScore}もん せいかい！</h3>
+              <button type="button" id="btn-sz-restart" class="sz-primary-btn">もういちど あそぶ 🔁</button>
+            </div>
+          `;
+          document.getElementById('btn-sz-restart')?.addEventListener('click', startQuiz);
+          return;
+        }
+
+        if (progEl) progEl.textContent = `だい ${qIdx + 1} もん / ${QUIZ_TOTAL} もん`;
+        pair = pickPair();
+        const winner = pair[0].meters > pair[1].meters ? pair[0] : pair[1];
+
+        vsEl.innerHTML = pair
+          .map(
+            (d, i) => `
+            <button type="button" class="sz-pick-card" data-pick="${i}">
+              <img src="${d.image}" alt="${d.name}" width="160" height="160" />
+              <div class="sz-pick-name">${d.name}</div>
+              <div class="sz-pick-meters" hidden>ぜんちょう 約${d.meters}m</div>
+            </button>
+          `
+          )
+          .join('');
+
+        vsEl.querySelectorAll('.sz-pick-card').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            if (qLocked) return;
+            qLocked = true;
+            const picked = pair[Number(btn.dataset.pick)];
+            vsEl.querySelectorAll('.sz-pick-meters').forEach((el) => (el.hidden = false));
+            if (picked.id === winner.id) {
+              qScore++;
+              btn.classList.add('is-correct');
+              fbEl.className = 'sz-feedback is-correct';
+              fbEl.innerHTML = `⭕ <strong>せいかい！</strong> ${winner.name}（約${winner.meters}m）のほうが 大きいよ！ ${winner.note}`;
+            } else {
+              btn.classList.add('is-wrong');
+              fbEl.className = 'sz-feedback is-wrong';
+              fbEl.innerHTML = `おしい！${winner.name}（約${winner.meters}m）のほうが 大きいよ！ ${winner.note}`;
+            }
+            if (starEl) starEl.textContent = '⭐'.repeat(qScore) + '☆'.repeat(QUIZ_TOTAL - qScore);
+            fbEl.hidden = false;
+            nextWrap.hidden = false;
+            if (nextBtn) nextBtn.textContent = qIdx + 1 >= QUIZ_TOTAL ? 'けっかを見る 🎉' : 'つぎのもんだいへ →';
+          });
+        });
+      }
+
+      nextBtn?.addEventListener('click', () => {
+        qIdx++;
+        renderQuestion();
+      });
+
+      startQuiz();
+    }
+
+    initDinoSize();
+    document.addEventListener('astro:page-load', initDinoSize);
+  </script>
+</LearnLayout>
+
+<style>
+  .sz-hero { background: linear-gradient(135deg, #ffffff 0%, #fff7ed 55%, #ecfdf5 100%); border: 2px solid var(--learn-border); border-radius: 24px; padding: 28px; box-shadow: var(--learn-shadow); margin-bottom: 28px; }
+  .sz-hero-badges { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+  .badge-math, .badge-age, .badge-free { font-size: 12px; font-weight: 800; padding: 4px 12px; border-radius: 999px; }
+  .badge-math { background: var(--learn-coral-soft); color: #9a3412; }
+  .badge-age { background: var(--learn-amber-soft); color: #92400e; }
+  .badge-free { background: var(--learn-green-soft); color: var(--learn-green-dark); }
+  .sz-title { font-size: clamp(24px, 3.6vw, 34px); font-weight: 900; margin: 0 0 8px; }
+  .sz-lead { font-size: 15px; color: var(--learn-text-muted); margin: 0 0 16px; }
+  .sz-sim-btn { display: inline-flex; text-decoration: none; background: #0284c7; color: #ffffff; font-size: 14px; font-weight: 800; padding: 10px 18px; border-radius: 999px; }
+
+  .sz-card-box { background: #ffffff; border: 2px solid var(--learn-border); border-radius: 24px; padding: 28px; box-shadow: var(--learn-shadow); margin-bottom: 28px; }
+  .sz-sec-head { margin-bottom: 18px; }
+  .step-pill { display: inline-block; font-size: 12px; font-weight: 800; color: #ffffff; background: #ea580c; padding: 3px 12px; border-radius: 999px; margin-bottom: 6px; }
+  .step-pill.is-green { background: #16a34a; }
+  .sz-sec-head h2 { font-size: 22px; font-weight: 900; margin: 0 0 4px; }
+  .sz-sec-head p { font-size: 14px; color: var(--learn-text-muted); margin: 0; }
+
+  .sz-stage { background: var(--learn-bg); border: 2px solid var(--learn-border); border-radius: 20px; padding: 22px; }
+  .sz-status { display: flex; justify-content: space-between; font-size: 15px; font-weight: 800; margin-bottom: 14px; }
+  .sz-versus { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  :global(.sz-pick-card) { font-family: inherit; background: #ffffff; border: 3px solid var(--learn-border); border-radius: 20px; padding: 18px; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 10px; transition: transform 0.15s ease; }
+  :global(.sz-pick-card:hover) { transform: translateY(-3px); border-color: #ea580c; }
+  :global(.sz-pick-card img) { border-radius: 14px; object-fit: cover; }
+  :global(.sz-pick-name) { font-size: 19px; font-weight: 900; }
+  :global(.sz-pick-meters) { font-size: 16px; font-weight: 900; color: #0284c7; background: #e0f2fe; padding: 4px 12px; border-radius: 999px; }
+  :global(.sz-pick-card.is-correct) { background: #dcfce7; border-color: #16a34a; }
+  :global(.sz-pick-card.is-wrong) { background: #fee2e2; border-color: #ef4444; }
+  .sz-feedback { margin-top: 14px; padding: 12px 16px; border-radius: 14px; font-size: 15px; }
+  .sz-feedback.is-correct { background: #dcfce7; color: #14532d; }
+  .sz-feedback.is-wrong { background: #ffedd5; color: #7c2d12; }
+  .sz-next-wrap { margin-top: 14px; text-align: right; }
+  :global(.sz-primary-btn) { font-family: inherit; font-size: 15px; font-weight: 800; background: linear-gradient(135deg, #22c55e, #16a34a); color: #ffffff; border: none; padding: 12px 24px; border-radius: 999px; cursor: pointer; }
+
+  .sz-bars { display: flex; flex-direction: column; gap: 10px; }
+  .sz-bar-row { display: grid; grid-template-columns: 200px 1fr 64px; gap: 12px; align-items: center; text-decoration: none; color: inherit; padding: 6px 10px; border-radius: 12px; background: #f8fafc; }
+  .sz-bar-row.is-ref { background: #fefce8; }
+  .sz-bar-label { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 800; }
+  .sz-bar-label img { border-radius: 8px; object-fit: cover; }
+  .sz-bar-track { height: 22px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+  .sz-bar-fill { height: 100%; background: linear-gradient(90deg, #22c55e, #16a34a); border-radius: 999px; }
+  .sz-bar-fill.is-ref { background: linear-gradient(90deg, #f59e0b, #d97706); }
+  .sz-bar-val { font-size: 14px; font-weight: 900; text-align: right; color: #0f172a; }
+
+  @media (max-width: 700px) {
+    .sz-versus { grid-template-columns: 1fr; }
+    .sz-bar-row { grid-template-columns: 140px 1fr 52px; }
+  }
+</style>

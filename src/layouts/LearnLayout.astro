@@ -1,0 +1,508 @@
+---
+import '@fontsource-variable/inter';
+import { ClientRouter } from 'astro:transitions';
+
+interface Props {
+  title: string;
+  description?: string;
+  ogImage?: string;
+  schema?: object | object[];
+  currentSection?: string;
+  breadcrumbTitle?: string;
+}
+
+const {
+  title,
+  description = '恐竜といっしょにABC・かず・とけい・世界の国を楽しく学べる、親子向け無料教育コーナー「親子でまなぶ恐竜ラボ」。音声読み上げ＆無料A4印刷ポスター付き。',
+  ogImage = '/images/learn/dino-abc-poster-preview.webp',
+  schema,
+  currentSection = 'hub',
+  breadcrumbTitle,
+} = Astro.props;
+
+const canonicalURL = new URL(Astro.url.pathname, 'https://dino-portal.com/');
+const fullOgImageUrl = new URL(ogImage, 'https://dino-portal.com/');
+---
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <meta name="robots" content="max-image-preview:large" />
+  <link rel="canonical" href={canonicalURL.href} />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="恐竜図鑑 DINO-PORTAL" />
+  <meta property="og:locale" content="ja_JP" />
+  <meta property="og:url" content={canonicalURL.href} />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:image" content={fullOgImageUrl.href} />
+
+  <meta property="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@DinoPortalLab" />
+  <meta property="twitter:url" content={canonicalURL.href} />
+  <meta property="twitter:title" content={title} />
+  <meta property="twitter:description" content={description} />
+  <meta property="twitter:image" content={fullOgImageUrl.href} />
+
+  {import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION && (
+    <meta name="google-site-verification" content={import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION} />
+  )}
+  <meta name="p:domain_verify" content="724d6b48efcba3162cfc31676209a50f" />
+
+  {import.meta.env.PUBLIC_GA_TRACKING_ID && (
+    <>
+      <script is:inline type="text/javascript" src={`https://www.googletagmanager.com/gtag/js?id=${import.meta.env.PUBLIC_GA_TRACKING_ID}`} defer></script>
+      <script is:inline type="text/javascript" define:vars={{ gaId: import.meta.env.PUBLIC_GA_TRACKING_ID }}>
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function gtag(){window.dataLayer.push(arguments);};
+        window.gtag('js', new Date());
+        window.gtag('config', gaId);
+      </script>
+    </>
+  )}
+
+  <script is:inline type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+      c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+      t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+      y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zuenruk5em");
+  </script>
+
+  {schema && (
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(schema)} />
+  )}
+
+  <ClientRouter />
+</head>
+<body class="learn-body">
+  <header class="learn-header">
+    <div class="learn-header-inner">
+      <a href="/learn/" class="learn-brand">
+        <span class="learn-brand-icon" aria-hidden="true">
+          <img src="/images/learn/icons/lab-logo.webp" alt="" width="36" height="36" />
+        </span>
+        <span class="learn-brand-text">
+          <span class="learn-brand-sub">DINO-PORTAL キッズ館</span>
+          <span class="learn-brand-title">親子でまなぶ恐竜ラボ</span>
+        </span>
+      </a>
+
+      <nav class="learn-nav" aria-label="教育コーナーナビゲーション">
+        <a href="/learn/" class={`learn-nav-link ${currentSection === 'hub' ? 'is-active' : ''}`}>
+          トップ
+        </a>
+        <a href="/learn/abc/" class={`learn-nav-link ${currentSection === 'abc' ? 'is-active' : ''}`}>
+          恐竜ABC
+        </a>
+        <a href="/learn/clock/" class={`learn-nav-link ${currentSection === 'clock' ? 'is-active' : ''}`}>
+          とけい
+        </a>
+        <a href="/learn/time/" class={`learn-nav-link ${currentSection === 'time' ? 'is-active' : ''}`}>
+          ようび・じかん
+        </a>
+        <a href="/learn/numbers/" class={`learn-nav-link ${currentSection === 'numbers' ? 'is-active' : ''}`}>
+          かずと桁
+        </a>
+        <a href="/learn/counters/" class={`learn-nav-link ${currentSection === 'counters' ? 'is-active' : ''}`}>
+          かぞえかた
+        </a>
+        <a href="/learn/world/" class={`learn-nav-link ${currentSection === 'world' ? 'is-active' : ''}`}>
+          せかい
+        </a>
+        <a href="/learn/japan/" class={`learn-nav-link ${currentSection === 'japan' ? 'is-active' : ''}`}>
+          にほん
+        </a>
+        <a href="/learn/print/" class={`learn-nav-link ${currentSection === 'print' ? 'is-active' : ''}`}>
+          無料PDF
+        </a>
+        <a href="/" class="learn-back-portal">
+          <span aria-hidden="true">←</span> 図鑑本館へ
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  {breadcrumbTitle && (
+    <nav class="learn-breadcrumb" aria-label="パンくずリスト">
+      <div class="learn-container">
+        <ol>
+          <li><a href="/">DINO-PORTAL</a></li>
+          <li><a href="/learn/">親子でまなぶ恐竜ラボ</a></li>
+          <li aria-current="page">{breadcrumbTitle}</li>
+        </ol>
+      </div>
+    </nav>
+  )}
+
+  <main class="learn-main">
+    <slot />
+  </main>
+
+  <footer class="learn-footer">
+    <div class="learn-container">
+      <div class="learn-footer-grid">
+        <div>
+          <div class="learn-footer-brand">
+            <img src="/images/learn/icons/lab-logo.webp" alt="" width="26" height="26" class="learn-ico" />
+            親子でまなぶ恐竜ラボ
+          </div>
+          <p class="learn-footer-desc">
+            大好きな恐竜をきっかけに、えいご・かず・とけい・せかいを親子でたのしく学べる無料コンテンツです。
+          </p>
+        </div>
+        <div>
+          <div class="learn-footer-heading">まなぶコーナー</div>
+          <ul class="learn-footer-list">
+            <li><a href="/learn/">まなぶトップ（5つのジャンル）</a></li>
+            <li><a href="/learn/abc/">恐竜ABC（アルファベット図鑑＆ポスター）</a></li>
+            <li><a href="/learn/clock/">とけいのよみかた（動かせる時計＆練習プリント）</a></li>
+            <li><a href="/learn/time/">じかんの感覚・ようび・カレンダー（無料A4ポスター）</a></li>
+            <li><a href="/learn/numbers/">かずと桁（日英1〜100・たまご10個パック＆かず表）</a></li>
+            <li><a href="/learn/counters/">恐竜のかぞえかた（匹・頭・個・枚・本・人＆表）</a></li>
+            <li><a href="/learn/world/">恐竜で覚える世界の国・大陸（7大陸12か国＆表）</a></li>
+            <li><a href="/learn/japan/">恐竜で覚える日本の都道府県（発掘県クイズ＆博物館）</a></li>
+            <li><a href="/learn/print/">無料A4プリント・ポスターPDFまとめ（全7種）</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="learn-footer-heading">DINO-PORTAL 本館</div>
+          <ul class="learn-footer-list">
+            <li><a href="/dictionary/">400種の恐竜図鑑</a></li>
+            <li><a href="/size-comparison/">実寸サイズ比較シミュレータ</a></li>
+            <li><a href="/posters/">無料1:1サイズ比較ポスターPDF</a></li>
+            <li><a href="/quiz/">恐竜博士クイズ</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="learn-footer-bottom">
+        <span>© DINO-PORTAL 親子でまなぶ恐竜ラボ</span>
+        <div class="learn-footer-legal">
+          <a href="/about/">運営者・編集方針</a>
+          <a href="/privacy/">プライバシーポリシー</a>
+          <a href="/contact/">お問い合わせ</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
+
+<style is:global>
+  :root {
+    --learn-bg: #fffbf2;
+    --learn-surface: #ffffff;
+    --learn-surface-soft: #fef6e4;
+    --learn-text: #1e293b;
+    --learn-text-muted: #526071;
+    --learn-border: #e7dfd0;
+    --learn-green: #16a34a;
+    --learn-green-dark: #15803d;
+    --learn-green-soft: #dcfce7;
+    --learn-amber: #f59e0b;
+    --learn-amber-soft: #fef3c7;
+    --learn-sky: #0284c7;
+    --learn-sky-soft: #e0f2fe;
+    --learn-coral: #ea580c;
+    --learn-coral-soft: #ffedd5;
+    --learn-purple: #7c3aed;
+    --learn-purple-soft: #ede9fe;
+    --learn-radius: 18px;
+    --learn-shadow: 0 6px 20px rgba(30, 41, 59, 0.06);
+    --learn-font: 'Hiragino Maru Gothic ProN', 'BIZ UDPGothic', 'Yu Gothic', 'Inter Variable', system-ui, -apple-system, sans-serif;
+  }
+
+  .learn-body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--learn-bg);
+    background-image: radial-gradient(#e6dcc8 1px, transparent 1px);
+    background-size: 24px 24px;
+    color: var(--learn-text);
+    font-family: var(--learn-font);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .learn-body * {
+    box-sizing: border-box;
+  }
+
+  .learn-container {
+    width: 100%;
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+
+  /* Header */
+  .learn-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(10px);
+    border-bottom: 2px solid var(--learn-border);
+  }
+
+  .learn-header-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .learn-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: var(--learn-text);
+  }
+
+  .learn-brand-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 14px;
+    background: #ecfdf5;
+    border: 2px solid #bbf7d0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 3px 10px rgba(22, 163, 74, 0.14);
+  }
+
+  .learn-brand-icon img {
+    width: 36px;
+    height: 36px;
+    object-fit: contain;
+    display: block;
+  }
+
+  .learn-ico {
+    display: inline-block;
+    vertical-align: middle;
+    object-fit: contain;
+    flex-shrink: 0;
+  }
+
+  .learn-brand-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.2;
+  }
+
+  .learn-brand-sub {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--learn-green-dark);
+    letter-spacing: 0.4px;
+  }
+
+  .learn-brand-title {
+    font-size: 17px;
+    font-weight: 800;
+    color: var(--learn-text);
+  }
+
+  .learn-nav {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .learn-nav-link {
+    text-decoration: none;
+    color: var(--learn-text);
+    font-size: 14px;
+    font-weight: 700;
+    padding: 8px 14px;
+    border-radius: 999px;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  .learn-nav-link:hover {
+    background: var(--learn-surface-soft);
+  }
+
+  .learn-nav-link.is-active {
+    background: var(--learn-green-soft);
+    color: var(--learn-green-dark);
+  }
+
+  .learn-back-portal {
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+    color: #0f172a;
+    background: #f1f5f9;
+    border: 1.5px solid #cbd5e1;
+    padding: 7px 14px;
+    border-radius: 999px;
+    transition: all 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .learn-back-portal:hover {
+    background: #0f172a;
+    color: #ffffff;
+    border-color: #0f172a;
+  }
+
+  /* Breadcrumb */
+  .learn-breadcrumb {
+    padding: 12px 0 0;
+  }
+
+  .learn-breadcrumb ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    font-size: 12.5px;
+    color: var(--learn-text-muted);
+  }
+
+  .learn-breadcrumb li:not(:last-child)::after {
+    content: '›';
+    margin-left: 8px;
+    color: #94a3b8;
+  }
+
+  .learn-breadcrumb a {
+    color: var(--learn-green-dark);
+    text-decoration: none;
+    font-weight: 600;
+  }
+
+  .learn-breadcrumb a:hover {
+    text-decoration: underline;
+  }
+
+  .learn-main {
+    flex: 1;
+    padding: 24px 0 64px;
+  }
+
+  /* Footer */
+  .learn-footer {
+    background: #ffffff;
+    border-top: 2px solid var(--learn-border);
+    padding: 40px 0 28px;
+    margin-top: auto;
+  }
+
+  .learn-footer-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 28px;
+    margin-bottom: 28px;
+  }
+
+  .learn-footer-brand {
+    font-size: 17px;
+    font-weight: 800;
+    margin-bottom: 8px;
+    color: var(--learn-text);
+  }
+
+  .learn-footer-desc {
+    font-size: 13px;
+    color: var(--learn-text-muted);
+    margin: 0;
+    line-height: 1.7;
+  }
+
+  .learn-footer-heading {
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--learn-green-dark);
+    margin-bottom: 10px;
+  }
+
+  .learn-footer-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 13.5px;
+  }
+
+  .learn-footer-list a {
+    color: var(--learn-text);
+    text-decoration: none;
+    font-weight: 600;
+  }
+
+  .learn-footer-list a:hover {
+    color: var(--learn-green-dark);
+    text-decoration: underline;
+  }
+
+  .learn-footer-bottom {
+    border-top: 1px solid var(--learn-border);
+    padding-top: 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-size: 12.5px;
+    color: var(--learn-text-muted);
+  }
+
+  .learn-footer-legal {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .learn-footer-legal a {
+    color: var(--learn-text-muted);
+    text-decoration: none;
+  }
+
+  .learn-footer-legal a:hover {
+    color: var(--learn-green-dark);
+    text-decoration: underline;
+  }
+
+  @media (max-width: 640px) {
+    .learn-header-inner {
+      padding: 10px 14px;
+    }
+    .learn-brand-title {
+      font-size: 15px;
+    }
+    .learn-nav-link,
+    .learn-back-portal {
+      font-size: 12.5px;
+      padding: 6px 11px;
+    }
+  }
+</style>

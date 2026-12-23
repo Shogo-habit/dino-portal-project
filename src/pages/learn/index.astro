@@ -1,0 +1,726 @@
+---
+import LearnLayout from '../../layouts/LearnLayout.astro';
+import { LEARN_CATEGORIES, LEARN_MODULES } from '../../data/learn/catalog';
+
+const liveCount = LEARN_MODULES.filter((m) => m.status === 'live').length;
+
+const hubSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: '親子でまなぶ恐竜ラボ | DINO-PORTAL',
+  description:
+    '大好きな恐竜といっしょに、ABC・あいうえお・かず・かぞえかた・とけい・カレンダー・世界の国・都道府県を親子で楽しく学べる無料教育コーナー。',
+  url: 'https://dino-portal.com/learn/',
+  inLanguage: 'ja',
+  audience: {
+    '@type': 'EducationalAudience',
+    educationalRole: 'student',
+  },
+};
+---
+
+<LearnLayout
+  title="親子でまなぶ恐竜ラボ｜恐竜とABC・かず・とけい・せかいを楽しく学習 | DINO-PORTAL"
+  description="3歳〜小学校低学年向け！大好きな恐竜をきっかけに、アルファベット(ABC)・英語音声・かず・かぞえかた・とけい・カレンダー・世界の国を親子で楽しく学べる無料教育コーナー。A4無料印刷ポスター付き。"
+  currentSection="hub"
+  schema={hubSchema}
+>
+  <div class="learn-container">
+    <!-- Hero -->
+    <section class="hub-hero">
+      <div class="hub-hero-copy">
+        <div class="hub-badge-row">
+          <span class="hub-badge-green">3さい〜小学校低学年向け</span>
+          <span class="hub-badge-amber">すべて無料・登録不要</span>
+        </div>
+        <h1 class="hub-title">
+          だいすきな恐竜といっしょに、<br />
+          <span class="hub-title-accent">ことば・かず・とけい・せかい</span>をまなぼう！
+        </h1>
+        <p class="hub-lead">
+          「みる・きく」「ミニクイズであそぶ」「おうちでA4印刷」の3ステップ。
+          400種の恐竜図鑑 DINO-PORTAL から生まれた、親子でたのしめる知育コーナーです。
+        </p>
+        <div class="hub-hero-actions">
+          <a href="/learn/abc/" class="hub-btn-primary">
+            <img src="/images/learn/icons/abc.webp" alt="" width="28" height="28" class="learn-ico" />
+            まずは「恐竜ABC」であそぶ →
+          </a>
+          <a href="#learn-catalog" class="hub-btn-secondary">
+            5つのジャンルを見る ↓
+          </a>
+        </div>
+      </div>
+
+      <div class="hub-hero-visual" aria-hidden="true">
+        <div class="hub-dino-collage">
+          <div class="hub-dino-bubble bubble-1">
+            <img src="/images/dinosaurs/tyrannosaurus/main.webp" alt="" width="140" height="140" loading="eager" />
+            <span class="bubble-tag">T</span>
+          </div>
+          <div class="hub-dino-bubble bubble-2">
+            <img src="/images/dinosaurs/brachiosaurus/main.webp" alt="" width="120" height="120" loading="eager" />
+            <span class="bubble-tag">B</span>
+          </div>
+          <div class="hub-dino-bubble bubble-3">
+            <img src="/images/dinosaurs/ankylosaurus/main.webp" alt="" width="110" height="110" loading="eager" />
+            <span class="bubble-tag">A</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3-Step Concept -->
+    <section class="hub-steps" aria-label="学びの3ステップ">
+      <div class="hub-step-card">
+        <div class="hub-step-num">ステップ 1</div>
+        <div class="hub-step-icon" aria-hidden="true">
+          <img src="/images/learn/icons/sound.webp" alt="" width="64" height="64" class="learn-ico" />
+        </div>
+        <h2>みる・きく</h2>
+        <p>カードをタップすると恐竜が大きくうつって、やさしい音声よみあげが鳴るよ！</p>
+      </div>
+      <div class="hub-step-card">
+        <div class="hub-step-num">ステップ 2</div>
+        <div class="hub-step-icon" aria-hidden="true">
+          <img src="/images/learn/icons/quiz.webp" alt="" width="64" height="64" class="learn-ico" />
+        </div>
+        <h2>クイズであそぶ</h2>
+        <p>1回5もんのミニクイズ！親子でこえに出しながら楽しく力がつくよ。</p>
+      </div>
+      <div class="hub-step-card">
+        <div class="hub-step-num">ステップ 3</div>
+        <div class="hub-step-icon" aria-hidden="true">
+          <img src="/images/learn/icons/print.webp" alt="" width="64" height="64" class="learn-ico" />
+        </div>
+        <h2>かみでまなぶ</h2>
+        <p>おうちのプリンターでA4印刷できる無料ポスターで、毎日のくらしの中でも学べるよ！</p>
+      </div>
+    </section>
+
+    <!-- 5-Pillar Catalog -->
+    <section id="learn-catalog" class="hub-catalog">
+      <div class="hub-section-head">
+        <div>
+          <h2 class="hub-section-title">まなぶテーマをえらぼう</h2>
+          <p class="hub-section-sub">
+            全5ジャンル・順次追加中（現在 {liveCount} コンテンツ公開中！）
+          </p>
+        </div>
+      </div>
+
+      <!-- Category Filter Tabs -->
+      <div class="hub-filter-tabs" role="tablist" aria-label="教科ジャンル絞り込み">
+        <button type="button" class="hub-tab is-active" data-filter="all" role="tab" aria-selected="true">
+          ✨ すべて
+        </button>
+        {LEARN_CATEGORIES.map((cat) => (
+          <button
+            type="button"
+            class="hub-tab"
+            data-filter={cat.id}
+            role="tab"
+            aria-selected="false"
+            style={`--tab-color: ${cat.color}; --tab-soft: ${cat.softBg};`}
+          >
+            <img src={cat.iconImage} alt="" width="22" height="22" class="learn-ico" /> {cat.label}
+          </button>
+        ))}
+      </div>
+
+      <!-- Category Sections -->
+      <div class="hub-category-groups">
+        {LEARN_CATEGORIES.map((cat) => {
+          const items = LEARN_MODULES.filter((m) => m.category === cat.id);
+          return (
+            <div class="hub-cat-section" data-cat-section={cat.id}>
+              <div class="hub-cat-header" style={`border-left-color: ${cat.color};`}>
+                <span class="hub-cat-icon" style={`background: ${cat.softBg};`} aria-hidden="true">
+                  <img src={cat.iconImage} alt="" width="38" height="38" class="learn-ico" />
+                </span>
+                <div>
+                  <h3 class="hub-cat-title" style={`color: ${cat.color};`}>{cat.label}</h3>
+                  <p class="hub-cat-desc">{cat.description}</p>
+                </div>
+              </div>
+
+              <div class="hub-module-grid">
+                {items.map((item) =>
+                  item.status === 'live' && item.href ? (
+                    <a href={item.href} class="hub-module-card is-live">
+                      <div class="hub-card-top">
+                        <span class="hub-card-icon" style={`background: ${cat.softBg};`} aria-hidden="true">
+                          <img src={item.iconImage} alt="" width="38" height="38" class="learn-ico" />
+                        </span>
+                        <div class="hub-card-badges">
+                          <span class="status-badge is-live">公開中</span>
+                          <span class="age-badge">{item.ageRange}</span>
+                        </div>
+                      </div>
+                      <h4 class="hub-card-title">{item.title}</h4>
+                      <p class="hub-card-subtitle">{item.subtitle}</p>
+                      <div class="hub-card-tags">
+                        {item.highlights.map((h) => (
+                          <span class="hub-card-tag">{h}</span>
+                        ))}
+                      </div>
+                      <div class="hub-card-cta" style={`color: ${cat.color};`}>
+                        あそんでまなぶ →
+                      </div>
+                    </a>
+                  ) : (
+                    <div class="hub-module-card is-soon" aria-disabled="true">
+                      <div class="hub-card-top">
+                        <span class="hub-card-icon is-muted" aria-hidden="true">{item.icon}</span>
+                        <div class="hub-card-badges">
+                          <span class="status-badge is-soon">じゅんびちゅう</span>
+                          <span class="age-badge">{item.ageRange}</span>
+                        </div>
+                      </div>
+                      <h4 class="hub-card-title">{item.title}</h4>
+                      <p class="hub-card-subtitle">{item.subtitle}</p>
+                      <div class="hub-card-tags">
+                        {item.highlights.map((h) => (
+                          <span class="hub-card-tag">{h}</span>
+                        ))}
+                      </div>
+                    </div>
+                  )
+                )}
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </section>
+
+    <!-- Parents Note -->
+    <section class="hub-parents-box">
+      <div class="hub-parents-head">
+        <img src="/images/learn/icons/parents.webp" alt="" width="36" height="36" class="learn-ico" />
+        <h2>おうちの方へ（このコーナーのねらい）</h2>
+      </div>
+      <p>
+        「親子でまなぶ恐竜ラボ」は、恐竜が大好きな子どもたち（主に3歳〜小学校低学年）が、
+        <strong>「好きなもの」を入り口にして自然と英語・算数・時間・地理に親しめる</strong>ように設計した無料学習コーナーです。
+      </p>
+      <ul>
+        <li><strong>開いて3秒で遊べるシンプル設計</strong>：ログイン不要で、スマホやタブレットをそのまま親子で見られます。</li>
+        <li><strong>興味が広がったら図鑑本館へ</strong>：気になる恐竜が出てきたら、ワンタップで400種の本格図鑑や1:1実寸サイズ比較へ進めます。</li>
+      </ul>
+    </section>
+  </div>
+
+  <script>
+    function initHubFilters() {
+      const tabs = document.querySelectorAll<HTMLButtonElement>('.hub-tab');
+      const sections = document.querySelectorAll<HTMLElement>('.hub-cat-section');
+      if (!tabs.length) return;
+
+      tabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          const filter = tab.dataset.filter || 'all';
+          tabs.forEach((t) => {
+            const active = t === tab;
+            t.classList.toggle('is-active', active);
+            t.setAttribute('aria-selected', active ? 'true' : 'false');
+          });
+          sections.forEach((sec) => {
+            const show = filter === 'all' || sec.dataset.catSection === filter;
+            sec.style.display = show ? 'block' : 'none';
+          });
+        });
+      });
+    }
+
+    initHubFilters();
+    document.addEventListener('astro:page-load', initHubFilters);
+  </script>
+</LearnLayout>
+
+<style>
+  .hub-hero {
+    background: linear-gradient(135deg, #ffffff 0%, #fef9ec 55%, #ecfdf5 100%);
+    border: 2px solid var(--learn-border);
+    border-radius: 24px;
+    padding: 36px 32px;
+    box-shadow: var(--learn-shadow);
+    display: grid;
+    grid-template-columns: 1.35fr 0.85fr;
+    gap: 28px;
+    align-items: center;
+    margin-bottom: 28px;
+  }
+
+  .hub-badge-row {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+
+  .hub-badge-green,
+  .hub-badge-amber {
+    font-size: 12.5px;
+    font-weight: 800;
+    padding: 5px 12px;
+    border-radius: 999px;
+  }
+
+  .hub-badge-green {
+    background: var(--learn-green-soft);
+    color: var(--learn-green-dark);
+  }
+
+  .hub-badge-amber {
+    background: var(--learn-amber-soft);
+    color: #b45309;
+  }
+
+  .hub-title {
+    font-size: clamp(24px, 3.6vw, 36px);
+    font-weight: 900;
+    line-height: 1.35;
+    margin: 0 0 14px;
+    color: var(--learn-text);
+  }
+
+  .hub-title-accent {
+    color: var(--learn-green-dark);
+    background: linear-gradient(transparent 68%, #bbf7d0 68%);
+  }
+
+  .hub-lead {
+    font-size: 15px;
+    color: var(--learn-text-muted);
+    margin: 0 0 22px;
+    line-height: 1.75;
+  }
+
+  .hub-hero-actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .hub-btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: linear-gradient(135deg, #22c55e, #16a34a);
+    color: #ffffff;
+    font-size: 15.5px;
+    font-weight: 800;
+    text-decoration: none;
+    padding: 13px 24px;
+    border-radius: 999px;
+    box-shadow: 0 6px 16px rgba(22, 163, 74, 0.28);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .hub-btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 22px rgba(22, 163, 74, 0.36);
+  }
+
+  .hub-btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #ffffff;
+    color: var(--learn-text);
+    border: 2px solid var(--learn-border);
+    font-size: 14.5px;
+    font-weight: 800;
+    text-decoration: none;
+    padding: 11px 20px;
+    border-radius: 999px;
+    transition: border-color 0.2s ease, background 0.2s ease;
+  }
+
+  .hub-btn-secondary:hover {
+    border-color: var(--learn-green);
+    background: var(--learn-green-soft);
+  }
+
+  .hub-hero-visual {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .hub-dino-collage {
+    position: relative;
+    width: 280px;
+    height: 230px;
+  }
+
+  .hub-dino-bubble {
+    position: absolute;
+    border-radius: 24px;
+    background: #ffffff;
+    border: 3px solid #ffffff;
+    box-shadow: 0 10px 24px rgba(30, 41, 59, 0.14);
+    overflow: visible;
+  }
+
+  .hub-dino-bubble img {
+    display: block;
+    border-radius: 20px;
+    object-fit: cover;
+  }
+
+  .hub-dino-bubble.bubble-1 {
+    top: 10px;
+    left: 10px;
+    z-index: 3;
+    transform: rotate(-4deg);
+  }
+
+  .hub-dino-bubble.bubble-2 {
+    top: 0;
+    right: 6px;
+    z-index: 2;
+    transform: rotate(5deg);
+  }
+
+  .hub-dino-bubble.bubble-3 {
+    bottom: 0;
+    right: 40px;
+    z-index: 4;
+    transform: rotate(-2deg);
+  }
+
+  .bubble-tag {
+    position: absolute;
+    top: -10px;
+    left: -10px;
+    width: 34px;
+    height: 34px;
+    border-radius: 12px;
+    background: var(--learn-amber);
+    color: #ffffff;
+    font-weight: 900;
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.18);
+  }
+
+  .bubble-2 .bubble-tag {
+    background: var(--learn-sky);
+  }
+
+  .bubble-3 .bubble-tag {
+    background: var(--learn-green);
+  }
+
+  /* 3 Steps */
+  .hub-steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 40px;
+  }
+
+  .hub-step-card {
+    background: #ffffff;
+    border: 2px solid var(--learn-border);
+    border-radius: 20px;
+    padding: 20px;
+    text-align: center;
+    box-shadow: var(--learn-shadow);
+  }
+
+  .hub-step-num {
+    display: inline-block;
+    font-size: 11.5px;
+    font-weight: 800;
+    color: var(--learn-green-dark);
+    background: var(--learn-green-soft);
+    padding: 3px 10px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+  }
+
+  .hub-step-icon {
+    font-size: 32px;
+    line-height: 1.2;
+    margin-bottom: 6px;
+  }
+
+  .hub-step-card h2 {
+    font-size: 17px;
+    font-weight: 800;
+    margin: 0 0 6px;
+  }
+
+  .hub-step-card p {
+    font-size: 13.5px;
+    color: var(--learn-text-muted);
+    margin: 0;
+  }
+
+  /* Catalog */
+  .hub-section-title {
+    font-size: 24px;
+    font-weight: 900;
+    margin: 0 0 4px;
+  }
+
+  .hub-section-sub {
+    font-size: 14px;
+    color: var(--learn-text-muted);
+    margin: 0 0 18px;
+  }
+
+  .hub-filter-tabs {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 28px;
+  }
+
+  .hub-tab {
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 800;
+    padding: 10px 16px;
+    border-radius: 999px;
+    border: 2px solid var(--learn-border);
+    background: #ffffff;
+    color: var(--learn-text);
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .hub-tab:hover {
+    border-color: var(--tab-color, var(--learn-green));
+  }
+
+  .hub-tab.is-active {
+    background: var(--tab-color, var(--learn-green-dark));
+    border-color: var(--tab-color, var(--learn-green-dark));
+    color: #ffffff;
+    box-shadow: 0 4px 12px rgba(30, 41, 59, 0.14);
+  }
+
+  .hub-cat-section {
+    margin-bottom: 36px;
+  }
+
+  .hub-cat-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding-left: 14px;
+    border-left: 5px solid var(--learn-green);
+    margin-bottom: 16px;
+  }
+
+  .hub-cat-icon {
+    width: 46px;
+    height: 46px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    flex-shrink: 0;
+  }
+
+  .hub-cat-title {
+    font-size: 20px;
+    font-weight: 900;
+    margin: 0 0 2px;
+  }
+
+  .hub-cat-desc {
+    font-size: 13.5px;
+    color: var(--learn-text-muted);
+    margin: 0;
+  }
+
+  .hub-module-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+    gap: 16px;
+  }
+
+  .hub-module-card {
+    background: #ffffff;
+    border: 2px solid var(--learn-border);
+    border-radius: 20px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+    color: inherit;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  }
+
+  .hub-module-card.is-live {
+    box-shadow: var(--learn-shadow);
+    border-color: #cbd5e1;
+  }
+
+  .hub-module-card.is-live:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 28px rgba(30, 41, 59, 0.12);
+    border-color: var(--learn-green);
+  }
+
+  .hub-module-card.is-soon {
+    background: rgba(255, 255, 255, 0.72);
+    border-style: dashed;
+    opacity: 0.85;
+  }
+
+  .hub-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .hub-card-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    font-weight: 900;
+  }
+
+  .hub-card-icon.is-muted {
+    background: #f1f5f9;
+  }
+
+  .hub-card-badges {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+
+  .status-badge {
+    font-size: 11px;
+    font-weight: 800;
+    padding: 3px 9px;
+    border-radius: 999px;
+  }
+
+  .status-badge.is-live {
+    background: #16a34a;
+    color: #ffffff;
+  }
+
+  .status-badge.is-soon {
+    background: #f1f5f9;
+    color: #64748b;
+  }
+
+  .age-badge {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: var(--learn-surface-soft);
+    color: #92400e;
+  }
+
+  .hub-card-title {
+    font-size: 17px;
+    font-weight: 800;
+    margin: 0 0 6px;
+    line-height: 1.4;
+  }
+
+  .hub-card-subtitle {
+    font-size: 13.5px;
+    color: var(--learn-text-muted);
+    margin: 0 0 14px;
+    line-height: 1.6;
+    flex: 1;
+  }
+
+  .hub-card-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+
+  .hub-card-tag {
+    font-size: 11.5px;
+    font-weight: 700;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    color: #475569;
+    padding: 3px 8px;
+    border-radius: 8px;
+  }
+
+  .hub-card-cta {
+    font-size: 14px;
+    font-weight: 900;
+    padding-top: 8px;
+    border-top: 1px solid #f1f5f9;
+  }
+
+  /* Parents Box */
+  .hub-parents-box {
+    background: #ffffff;
+    border: 2px solid var(--learn-border);
+    border-radius: 22px;
+    padding: 26px 28px;
+    margin-top: 20px;
+    box-shadow: var(--learn-shadow);
+  }
+
+  .hub-parents-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+
+  .hub-parents-head span {
+    font-size: 24px;
+  }
+
+  .hub-parents-head h2 {
+    font-size: 19px;
+    font-weight: 800;
+    margin: 0;
+  }
+
+  .hub-parents-box p,
+  .hub-parents-box li {
+    font-size: 14px;
+    color: var(--learn-text-muted);
+    line-height: 1.75;
+  }
+
+  .hub-parents-box ul {
+    margin: 10px 0 0;
+    padding-left: 20px;
+  }
+
+  @media (max-width: 820px) {
+    .hub-hero {
+      grid-template-columns: 1fr;
+      padding: 24px 20px;
+    }
+    .hub-hero-visual {
+      display: none;
+    }
+    .hub-steps {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
