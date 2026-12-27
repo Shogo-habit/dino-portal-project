@@ -133,6 +133,7 @@ Googleカレンダー（`kosako20200405@gmail.com`）と完全に同期してい
 - [x] **【被リンク資産＆UI】1:1サイズ比較ポスターPDF（案A）公開**（予定日: 2026/12/25 ➔ **2026/12/07 大幅前倒し公開完了！**）
   - Googleカレンダー: [イベントリンク](https://www.google.com/calendar/event?eid=bHVmaGhqZWlvODBsdjhycGM3Z20xb2xwOGMga29zYWtvMjAyMDA0MDVAbQ) (ID: `lufhhjeio80lv8rpc7gm1olp8c`)
   - 無料ダウンロード1:1比較ポスターPDF全3種（人気種8種・超巨大種vs現代生物・日本の恐竜8種）と配布ページ（`/posters/`）・引用コピーボックス・導線接続をAIクオータ消費ゼロで実装完了。クオータ回復後はリアル対決アセット（アマルガサウルス・ケラトサウルス等）を優先追加予定。
-- [ ] **【12月総括＆新年準備】SEO・収益化点検 ＆「恐竜博2027」予習ガイド着手**（予定日: 2026/12/28）
+- [x] **【12月総括＆新年準備】SEO・収益化点検 ＆「恐竜博2027」予習ガイド着手**（予定日: 2026/12/28 ➔ **2026/12/27 1日前倒し完遂！**）
   - Googleカレンダー: [イベントリンク](https://www.google.com/calendar/event?eid=MjU5bjdobGZvcWJlYmlxcDkyc240YjJhb2cga29zYWtvMjAyMDA0MDVAbQ) (ID: `259n7hlfoqbebiqp92sn4b2aog`)
-  - 400種達成後のGSC順位・クリスマス商戦アフィリエイト成果総括、2027年1月公開予定「恐竜博2027」予習ガイド構成作成
+  - **12月総括実績**: GSCは12月後半平均 **42.7クリック・4,478表示/日・順位6.65位**（12/18初5,053表示、12/25過去最高56クリック）へ急成長。GA4は **6,046PV / 2,060ユーザー**（AI Assistant流入13セッション・エンゲージメント率76.9%）、`affiliate_click` 27回・`poster_pdf_download` 12回・`simulator_card_export` 6回を計測。もしもアフィリエイトは計150クリックで **Yahoo!ショッピング初成果（1件・13円）発生！**
+  - **即時実施アクション（2026/12/27完了）**: ①主力記事（`trex-feathers`・復元史）の「2027年最新」先回り更新、②ギフト記事＆トップ／シミュレータ誘導バナーの「お年玉・誕生日」通年化、③旧URL 2件（`tambatitanis` / `popular-dinosaur-ranking`）の301リダイレクト追加、④`dino-expo-2027-guide` のカスタム身長比較対応＆最新更新。

@@ -27,6 +27,8 @@ export default defineConfig({
   trailingSlash: 'always',
   redirects: {
     '/dictionary/kamuyasaurus': '/dictionary/kamuysaurus/',
+    '/dictionary/tambatitanis': '/dictionary/tambatitan/',
+    '/topics/popular-dinosaur-ranking': '/topics/popular-dinosaur-ranking-kids/',
   },
   integrations: [sitemap({
     filter: (page) => 

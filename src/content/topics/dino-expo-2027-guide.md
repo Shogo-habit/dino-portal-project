@@ -1,7 +1,7 @@
 ---
 id: "dino-expo-2027-guide"
 date: "2026.12.14"
-updatedDate: "2026.12.14"
+updatedDate: "2026.12.27"
 category: "museum_goods"
 title: "【先回り徹底予習】特別展「恐竜博2027」見どころ＆日本初公開6大標本完全ガイド｜1:1実寸比較・子連れ予習ポイント"
 summary: "特別展「恐竜博2027」の開幕前に知っておきたい日本初公開＆注目6大標本（ポポサウルス・ムニャマワムトゥカ・コステンスクス・ヘレラサウルス・マジュンガサウルス・ティラノサウルス）を一次論文ベースで徹底予習！全標本の1:1実寸比較リンクと子連れ見学のコツをまとめました。"
@@ -120,8 +120,8 @@ faqs:
 <div class="hud-panel" style="margin: 18px 0 26px 0; padding: 18px 20px; border-left: 4px solid var(--secondary-neon); background: rgba(0, 255, 170, 0.04);">
   <ul style="margin: 0; padding-left: 20px; color: #d8edf2; font-size: 13.5px; line-height: 1.85;">
     <li style="margin-bottom: 10px;">
-      <strong style="color: #ffd166;">「自分の身長」と比べて大きさを予習しておく：</strong>
-      「全長7.6m」と数字で聞くより、実寸サイズ比較シミュレータで人間（1.7m）と並べて見ておくと、会場で実物骨格を見上げたときの「わあ、本当にこんなに大きいんだ！」という感動が段違いになります。
+      <strong style="color: #ffd166;">「お子さまの身長」を入力して大きさを予習しておく：</strong>
+      「全長7.6m」と数字で聞くより、実寸サイズ比較シミュレータでお子さまの身長（例：幼児100cm・小学生125cm・大人170cm）を入力して並べて見ておくと、会場で実物骨格を見上げたときの「わあ、本当にこんなに大きいんだ！」という感動が段違いになります。比較カード画像としてスマホに保存して会場へ持っていくのもおすすめです。
     </li>
     <li style="margin-bottom: 10px;">
       <strong style="color: var(--primary-neon);">おうちで「ハート型の骨」や「恐竜とワニの違い」クイズを出す：</strong>
@@ -143,8 +143,8 @@ faqs:
     当ポータルでは、今回紹介した6大標本すべてを含む全400種の古生物を1:1実寸で比較できます。ご家庭の壁に貼って予習できる無料A4・A3ポスターPDF（全3枚セット）もぜひご活用ください。
   </p>
   <div style="display: flex; flex-wrap: wrap; gap: 10px;">
-    <a href="/size-comparison/?dino=mnyamawamtuka&vs=tyrannosaurus" style="display: inline-block; padding: 9px 16px; border-radius: 6px; border: 1px solid var(--primary-neon); background: rgba(0, 242, 255, 0.12); color: #fff; font-size: 13px; font-weight: bold; text-decoration: none;">
-      ムニャマワムトゥカ vs T-REXを実寸比較する ➔
+    <a href="/size-comparison/?dino=mnyamawamtuka&compare=human&height=125" style="display: inline-block; padding: 9px 16px; border-radius: 6px; border: 1px solid var(--primary-neon); background: rgba(0, 242, 255, 0.12); color: #fff; font-size: 13px; font-weight: bold; text-decoration: none;">
+      ムニャマワムトゥカ vs 小学生（125cm）を実寸比較する ➔
     </a>
     <a href="/posters/" style="display: inline-block; padding: 9px 16px; border-radius: 6px; border: 1px solid #00ffaa; background: rgba(0, 255, 170, 0.12); color: #fff; font-size: 13px; font-weight: bold; text-decoration: none;">
       無料1:1サイズ比較ポスターPDFを見る ➔

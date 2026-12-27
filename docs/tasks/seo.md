@@ -6,6 +6,12 @@
 
 ## 📌 現在の進行中・未完了タスク (Todo)
 
+- [x] **【12月総括＆新年先回りSEO点検】GSC/GA4/もしも成果総括・2027年号更新・ギフト通年化・旧URL 301リダイレクト**（2026/12/27 完了）
+  - **GSC（12月後半 12/15〜25）**: 平均 **42.7クリック/日・4,478表示/日・平均順位6.65位**（12/18に初の5,053表示、12/25に過去最高56クリックを記録）。12/8時点からさらに約2倍へ急成長。新設 `/vs/`・`/posters/`・`/topics/dino-expo-2027-guide/` も順調に検索露出＆クリック獲得開始。
+  - **GA4（11/29〜12/26）**: **6,046PV / 2,060ユーザー**（自然検索エンゲージメント率61.2%、AI Assistant 13セッション・76.9%）。計測復旧後のイベント：`affiliate_click` 27回、`poster_pdf_download` 12回、`simulator_card_export` 6回。
+  - **もしもアフィリエイト**: 計150クリック（Amazon 64 / 楽天 64 / Yahoo! 22 / 楽天トラベル 0）で **Yahoo!ショッピングにて初成果（1件・13円）発生**。
+  - **即時対応完了**: ①`trex-feathers.md`・`dinosaur-reconstruction-history-1915-2026.md` の「2027年最新」先回り更新、②`dinosaur-gift-guide-kids.md` およびトップ／シミュレータ誘導バナーの「お年玉・誕生日」通年化、③`astro.config.mjs` へ旧URL 2件（`/dictionary/tambatitanis`、`/topics/popular-dinosaur-ranking`）の301リダイレクト追加、④`dino-expo-2027-guide.md` のカスタム身長比較対応＆最新化。
+
 - [x] **【解析基盤強化】Microsoft Clarity（ヒートマップ＆セッション録画）全ページ導入**（2026/12/17 完了）
   - `src/layouts/Layout.astro` の `<head>` 内に Microsoft Clarity トラッキングコード（ID: `zuenruk5em`）を `<script is:inline>` で全ページ共通実装。
 

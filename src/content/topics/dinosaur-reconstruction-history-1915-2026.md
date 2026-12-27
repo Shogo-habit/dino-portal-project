@@ -1,10 +1,10 @@
 ---
 id: "dinosaur-reconstruction-history-1915-2026"
 date: "2026.12.09"
-updatedDate: "2026.12.09"
+updatedDate: "2026.12.27"
 category: "theory"
-title: "【1915年 vs 2026年】昔の恐竜と今の恐竜はどう変わった？ティラノサウルス・スピノサウルス復元史と最新学説を徹底比較"
-summary: "昔（1915年ごろ）の恐竜図鑑と2026年最新の復元姿はなぜこれほど違うのか？ティラノサウルス・スピノサウルス・モササウルス・ヴェロキラプトル・ブラキオサウルスの5大スター古生物のビフォー・アフターを早見表で徹底比較。話題のプラノサウルス1915シリーズなど復元史を体感できる注目モデルも紹介します。"
+title: "【1915年 vs 2027年最新】昔の恐竜と今の恐竜はどう変わった？ティラノサウルス・スピノサウルス復元史と最新学説を徹底比較"
+summary: "昔（1915年ごろ）の恐竜図鑑と2027年最新の復元姿はなぜこれほど違うのか？ティラノサウルス・スピノサウルス・モササウルス・ヴェロキラプトル・ブラキオサウルスの5大スター古生物のビフォー・アフターを早見表で徹底比較。話題のプラノサウルス1915シリーズなど復元史を体感できる注目モデルも紹介します。"
 image: "images/topics/dinosaur-reconstruction-history-1915-2026.webp"
 securityLevel: "LEVEL 2 (PALEONTOLOGY HISTORY)"
 relatedSpecimens: ["tyrannosaurus", "spinosaurus", "mosasaurus", "velociraptor", "brachiosaurus", "iguanodon", "stegosaurus"]

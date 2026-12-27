@@ -1,10 +1,10 @@
 ---
 id: "trex-feathers"
 date: "2026.05.21"
-updatedDate: "2026.12.02"
+updatedDate: "2026.12.27"
 category: "theory"
-title: "【2026年最新】ティラノサウルスの羽毛論争と本当の姿！モフモフ説は嘘？最新研究が明かす見た目の真実"
-summary: "ティラノサウルス最新の姿はモフモフ？ウロコ？皮膚化石の発見により「大人のT-レックスはウロコで覆われていた」説が確定的に。羽毛論争の変遷と、唇・体色を含めた2026年現在の古生物学が明かす本当の見た目を徹底解説！"
+title: "【2027年最新】ティラノサウルスの羽毛論争と本当の姿！モフモフ説は嘘？最新研究が明かす見た目の真実"
+summary: "ティラノサウルス最新の姿はモフモフ？ウロコ？皮膚化石の発見により「大人のT-レックスはウロコで覆われていた」説が確定的に。羽毛論争の変遷と、唇・体色を含めた2027年最新の古生物学が明かす本当の見た目を徹底解説！"
 image: "images/topics/trex-feathers/trex_feathers.webp"
 securityLevel: "LEVEL 2 (SCIENTIFIC REVISION)"
 relatedSpecimens: ["tyrannosaurus","yutyrannus","nanuqsaurus","tarbosaurus","gorgosaurus"]
@@ -15,7 +15,7 @@ faqs:
     answer: "2012年に中国で発見された近縁種ユティラヌス（全長約9m）が全身に長い羽毛を持っていたため、ティラノサウルスも同じように全身が羽毛に覆われていたのではないかと推測されたことがきっかけです。しかし2017年の皮膚印象化石の包括的分析（Bell et al.）により、大型のティラノサウルス科はウロコ主体であることが実証されました。"
   - question: "大型のティラノサウルスが羽毛を失ったのはなぜですか？"
     answer: "体重7〜9トンに達する巨体では体積に対して表面積が小さくなり、体内の熱が逃げにくくなります（慣性恒温性）。温暖な白亜紀末期の北米で全身が厚い羽毛に覆われているとオーバーヒート（熱中症）の危険が高いため、現生のゾウやサイが体毛をほとんど持たないのと同じ理由で羽毛が退化したと考えられています。"
-  - question: "2026年現在のティラノサウルス最新の見た目は、昔と何が違いますか？"
+  - question: "2027年最新のティラノサウルスの見た目は、昔と何が違いますか？"
     answer: "羽毛の有無だけでなく、2023年のScience誌の論文（Cullen et al.）により、口を閉じた時はトカゲのような「唇（リップ）」が歯を覆っており、ワニのように牙が常時むき出しではなかった可能性が極めて高いとされています。また、尾を地面と水平に保ち、筋肉質でどっしりとした体格が最新の標準復元像です。"
   - question: "羽毛が生えていたことが確定しているティラノサウルスの仲間はいますか？"
     answer: "はい。前期白亜紀の中国に生息した「ユティラヌス（全長約9m）」や「ディロン（全長約1.6m）」は、化石に羽毛の痕跡が直接残っていることが確認されています。これらは寒冷な気候の地域に生息していたため、断熱材として羽毛を維持していたと考えられています。"
@@ -104,7 +104,7 @@ faqs:
   その結果、ティラノサウルスの首、骨盤（腰）、尾の付け根など複数の部位に残っていたのは、羽毛の痕跡ではなく<strong>「直径1ミリ前後の細かいモザイク状のウロコ」</strong>だったのです。近縁の大型ティラノサウルス科でも同様に羽毛は見つからず、腹部から尾にかけてウロコで覆われていたことが裏付けられました。
 </p>
 <p class="article-paragraph">
-  これにより、<strong>「少なくとも成長した大人のティラノサウルスは、全身モフモフではなく、大部分がウロコで覆われていた」</strong>という見解が2026年現在の古生物学の主流となっています。
+  これにより、<strong>「少なくとも成長した大人のティラノサウルスは、全身モフモフではなく、大部分がウロコで覆われていた」</strong>という見解が2027年現在の古生物学の主流となっています。
 </p>
 
 <h2 id="sec-4" class="article-section-title">なぜティラノサウルスは巨大化すると羽毛を失ったのか？</h2>
@@ -133,7 +133,7 @@ faqs:
   さらに有力視されているのが<strong>「幼体羽毛説」</strong>です。卵から孵化したばかりのティラノサウルスの赤ちゃんは全長1メートル足らずと小さく、大人とは逆に体温が奪われやすい状態でした。そのため、幼少期はひよこのような産毛状の羽毛で保温し、体が巨大化する思春期以降にウロコ主体の皮膚へ切り替わっていったというシナリオが、生理学的にも最も自然な復元像として支持されています。
 </p>
 
-<h2 id="sec-6" class="article-section-title">羽毛だけじゃない！2026年現在のティラノサウルス最新復元像</h2>
+<h2 id="sec-6" class="article-section-title">羽毛だけじゃない！2027年最新のティラノサウルス復元像</h2>
 <p class="article-paragraph">
   ティラノサウルスの「本当の姿」は、羽毛論争の決着だけでなく、ここ数年の研究によってさらにリアルにアップデートされています。現在の博物館や最新図鑑で標準となっている特徴は以下の4点です。
 </p>
@@ -165,8 +165,8 @@ faqs:
 
 <a href="/topics/dinosaur-gift-guide-kids/" class="hud-panel" style="display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; margin: 25px 0 10px 0; padding: 16px 20px; text-decoration: none; color: inherit; border: 1px solid rgba(255, 209, 102, 0.5); background: linear-gradient(135deg, rgba(255, 209, 102, 0.09) 0%, rgba(1, 10, 20, 0.85) 100%); border-radius: 6px;">
   <div style="flex: 1; min-width: 220px;">
-    <span style="font-size: 11px; color: #ffd166; font-weight: bold; display: block; margin-bottom: 4px;">🎁 恐竜好きのお子さまへのクリスマス・誕生日プレゼントに！</span>
-    <strong style="font-size: 14.5px; color: #fff; display: block; margin-bottom: 3px;">【2026年最新】恐竜好きの子どもが絶対喜ぶプレゼントおすすめ完全ガイド</strong>
+    <span style="font-size: 11px; color: #ffd166; font-weight: bold; display: block; margin-bottom: 4px;">🎁 恐竜好きのお子さまへのお年玉・誕生日プレゼントに！</span>
+    <strong style="font-size: 14.5px; color: #fff; display: block; margin-bottom: 3px;">【2027年最新】恐竜好きの子どもが絶対喜ぶプレゼントおすすめ完全ガイド</strong>
     <span style="font-size: 12px; color: var(--text-dim); display: block;">ティラノサウルスの最新フィギュア・プラノサウルス・図鑑・LaQ・LEGOを年齢別＆予算別に徹底比較！</span>
   </div>
   <span style="font-size: 12px; font-weight: bold; color: #01060f; background: #ffd166; padding: 8px 14px; border-radius: 4px; white-space: nowrap;">特集を見る &raquo;</span>
