@@ -42,6 +42,17 @@ const dinosaursCollection = defineCollection({
       value: z.string(),
       detail: z.string(),
     })).default([]),
+    quickSpecs: z.object({
+      toothLength: z.string().optional(),
+      toothCount: z.string().optional(),
+      dailyFood: z.string().optional(),
+      speed: z.string().optional(),
+      lifespan: z.string().optional(),
+    }).optional(),
+    customFaqs: z.array(z.object({
+      q: z.string(),
+      a: z.string(),
+    })).default([]),
     cyberMetadata: z.object({
       bottomGap: z.number(),
       realHeight: z.number(),

@@ -141,6 +141,13 @@ function generateDynamicFAQs(dino: any) {
         });
     }
 
+    // 個別カスタムFAQ（素朴な疑問・歯・食事量・寿命など）
+    if (dino.customFaqs && dino.customFaqs.length > 0) {
+        for (const item of dino.customFaqs) {
+            faqs.push(item);
+        }
+    }
+
     // 学術的最新知見・特化型FAQ（該当前提）
     if (dino.id && ACADEMIC_FAQS[dino.id]) {
         for (const item of ACADEMIC_FAQS[dino.id]) {
@@ -995,21 +1002,68 @@ if (hasComparison && h3List.length > 0) {
                         </div>
                     )}
                 </div>
+            </div>
+        </section>
 
+        <!-- 1.5. ヒーロー直下・全幅エリア（生態・身体データ早見表 ＆ 関連アーカイブ・特集バナー群） -->
+        {d.quickSpecs && (
+            <section class="quick-specs-fullwidth hud-panel" aria-label="生態・身体データ早見表" style="padding: 18px 20px; margin-bottom: 20px; border-color: rgba(0, 242, 255, 0.25); background: rgba(0, 242, 255, 0.02); position: relative;">
+                <div class="hud-corner top-left" style="border-top-color: rgba(0, 242, 255, 0.4); border-left-color: rgba(0, 242, 255, 0.4);"></div>
+                <div class="hud-corner bottom-right" style="border-bottom-color: rgba(0, 242, 255, 0.4); border-right-color: rgba(0, 242, 255, 0.4);"></div>
+                <div style="font-family: var(--font-mono); font-size: 12px; color: var(--primary-neon); margin-bottom: 12px; letter-spacing: 0.8px; font-weight: bold;">
+                    [ 生態・身体データ早見表 ]
+                </div>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px;">
+                    {d.quickSpecs.toothLength && (
+                        <div class="spec-item" style="border-color: rgba(0, 242, 255, 0.18); background: rgba(1, 10, 18, 0.65); padding: 10px 12px;">
+                            <span class="spec-label">歯・牙の長さ</span><br>
+                            <span style="font-size: 12.5px; color: #fff; line-height: 1.4; display: inline-block; margin-top: 3px;">{d.quickSpecs.toothLength}</span>
+                        </div>
+                    )}
+                    {d.quickSpecs.toothCount && (
+                        <div class="spec-item" style="border-color: rgba(0, 242, 255, 0.18); background: rgba(1, 10, 18, 0.65); padding: 10px 12px;">
+                            <span class="spec-label">歯の本数</span><br>
+                            <span style="font-size: 12.5px; color: #fff; line-height: 1.4; display: inline-block; margin-top: 3px;">{d.quickSpecs.toothCount}</span>
+                        </div>
+                    )}
+                    {d.quickSpecs.dailyFood && (
+                        <div class="spec-item" style="border-color: rgba(0, 242, 255, 0.18); background: rgba(1, 10, 18, 0.65); padding: 10px 12px;">
+                            <span class="spec-label">1日の推定食事量</span><br>
+                            <span style="font-size: 12.5px; color: #fff; line-height: 1.4; display: inline-block; margin-top: 3px;">{d.quickSpecs.dailyFood}</span>
+                        </div>
+                    )}
+                    {d.quickSpecs.speed && (
+                        <div class="spec-item" style="border-color: rgba(0, 242, 255, 0.18); background: rgba(1, 10, 18, 0.65); padding: 10px 12px;">
+                            <span class="spec-label">推定移動速度</span><br>
+                            <span style="font-size: 12.5px; color: #fff; line-height: 1.4; display: inline-block; margin-top: 3px;">{d.quickSpecs.speed}</span>
+                        </div>
+                    )}
+                    {d.quickSpecs.lifespan && (
+                        <div class="spec-item" style="border-color: rgba(0, 242, 255, 0.18); background: rgba(1, 10, 18, 0.65); padding: 10px 12px;">
+                            <span class="spec-label">推定寿命</span><br>
+                            <span style="font-size: 12.5px; color: #fff; line-height: 1.4; display: inline-block; margin-top: 3px;">{d.quickSpecs.lifespan}</span>
+                        </div>
+                    )}
+                </div>
+            </section>
+        )}
+
+        {(nonDinoNotice || isTriassic || isJurassic || isCretaceous || isHerbivore || isCarnivore || isJurassicRebirthFeatured || isJurassicFeatured) && (
+            <section class="hero-pillars-grid" aria-label="関連アーカイブ・特集ガイド" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 14px; margin-bottom: 28px;">
                 {nonDinoNotice && (
-                    <aside class="non-dino-notice-banner hud-panel" aria-label="生物分類情報" style="margin-bottom: 20px; padding: 14px 18px; border: 1px solid rgba(0, 242, 255, 0.35); background: rgba(0, 242, 255, 0.04); border-radius: 4px; position: relative;">
+                    <aside class="non-dino-notice-banner hud-panel" aria-label="生物分類情報" style="margin-bottom: 0; padding: 14px 16px; border: 1px solid rgba(0, 242, 255, 0.35); background: rgba(0, 242, 255, 0.04); border-radius: 4px; position: relative; display: flex; flex-direction: column;">
                         <div class="hud-corner top-left" style="border-top-color: var(--primary-neon); border-left-color: var(--primary-neon);"></div>
                         <div class="hud-corner bottom-right" style="border-bottom-color: var(--primary-neon); border-right-color: var(--primary-neon);"></div>
-                        <div style="display: flex; gap: 12px; align-items: flex-start;">
-                            <span style="font-size: 20px; line-height: 1.2; flex-shrink: 0;" aria-hidden="true">{nonDinoNotice.icon}</span>
-                            <div style="flex: 1; min-width: 0;">
-                                <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 5px; flex-wrap: wrap;">
+                        <div style="display: flex; gap: 10px; align-items: flex-start; flex: 1;">
+                            <span style="font-size: 18px; line-height: 1.2; flex-shrink: 0;" aria-hidden="true">{nonDinoNotice.icon}</span>
+                            <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; height: 100%;">
+                                <div style="display: flex; align-items: center; gap: 6px; margin-bottom: 5px; flex-wrap: wrap;">
                                     <span style="font-family: var(--font-mono); font-size: 10px; color: var(--primary-neon); background: rgba(0, 242, 255, 0.15); border: 1px solid var(--primary-neon); padding: 1px 6px; border-radius: 2px; font-weight: bold;">
                                         {nonDinoNotice.badge}
                                     </span>
-                                    <strong style="font-size: 13px; color: #fff; letter-spacing: 0.5px;">{nonDinoNotice.title}</strong>
+                                    <strong style="font-size: 12.5px; color: #fff; letter-spacing: 0.3px;">{nonDinoNotice.title}</strong>
                                 </div>
-                                <p style="font-size: 12px; color: var(--text-dim); line-height: 1.6; margin: 0 0 8px 0;">
+                                <p style="font-size: 11.5px; color: var(--text-dim); line-height: 1.55; margin: 0 0 8px 0; flex: 1;">
                                     {nonDinoNotice.desc}
                                 </p>
                                 <div>
@@ -1023,24 +1077,24 @@ if (hasComparison && h3List.length > 0) {
                 )}
 
                 {isTriassic && (
-                    <aside class="triassic-notice-banner hud-panel" aria-label="時代別アーカイブ情報" style="margin-bottom: 20px; padding: 14px 18px; border: 1px solid rgba(255, 183, 0, 0.4); background: rgba(255, 183, 0, 0.05); border-radius: 4px; position: relative;">
+                    <aside class="triassic-notice-banner hud-panel" aria-label="時代別アーカイブ情報" style="margin-bottom: 0; padding: 14px 16px; border: 1px solid rgba(255, 183, 0, 0.4); background: rgba(255, 183, 0, 0.05); border-radius: 4px; position: relative; display: flex; flex-direction: column;">
                         <div class="hud-corner top-left" style="border-top-color: #ffb700; border-left-color: #ffb700;"></div>
                         <div class="hud-corner bottom-right" style="border-bottom-color: #ffb700; border-right-color: #ffb700;"></div>
-                        <div style="display: flex; gap: 12px; align-items: flex-start;">
-                            <span style="font-size: 20px; line-height: 1.2; flex-shrink: 0;" aria-hidden="true">🏜️</span>
-                            <div style="flex: 1; min-width: 0;">
-                                <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 5px; flex-wrap: wrap;">
+                        <div style="display: flex; gap: 10px; align-items: flex-start; flex: 1;">
+                            <span style="font-size: 18px; line-height: 1.2; flex-shrink: 0;" aria-hidden="true">🏜️</span>
+                            <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; height: 100%;">
+                                <div style="display: flex; align-items: center; gap: 6px; margin-bottom: 5px; flex-wrap: wrap;">
                                     <span style="font-family: var(--font-mono); font-size: 10px; color: #ffb700; background: rgba(255, 183, 0, 0.15); border: 1px solid #ffb700; padding: 1px 6px; border-radius: 2px; font-weight: bold;">
                                         三畳紀アーカイブ
                                     </span>
-                                    <strong style="font-size: 13px; color: #fff; letter-spacing: 0.5px;">恐竜誕生前夜：中生代最初の時代（約2億5190万〜2億130万年前）</strong>
+                                    <strong style="font-size: 12.5px; color: #fff; letter-spacing: 0.3px;">恐竜誕生前夜：中生代最初の時代</strong>
                                 </div>
-                                <p style="font-size: 12px; color: var(--text-dim); line-height: 1.6; margin: 0 0 8px 0;">
-                                    {d.name}が生息した三畳紀は、超大陸パンゲアの過酷な乾燥環境で最古の二足歩行恐竜や強力な偽鰐類（クルロタルシ類）が覇権を争った黎明の時代です。
+                                <p style="font-size: 11.5px; color: var(--text-dim); line-height: 1.55; margin: 0 0 8px 0; flex: 1;">
+                                    {d.name}が生息した三畳紀は、超大陸パンゲアの過酷な乾燥環境で最古の二足歩行恐竜や強力な偽鰐類が覇権を争った黎明の時代です。
                                 </p>
                                 <div>
                                     <a href="/period/triassic/" style="font-family: var(--font-mono); font-size: 11px; color: #ffb700; text-decoration: underline; text-underline-offset: 3px; display: inline-flex; align-items: center; gap: 4px; font-weight: bold; transition: opacity 0.2s;">
-                                        <span>【特設ピラー】三畳紀の恐竜・古生物完全ガイドを見る ➔</span>
+                                        <span>【特設ピラー】三畳紀の恐竜・古生物完全ガイド ➔</span>
                                     </a>
                                 </div>
                             </div>
@@ -1049,24 +1103,24 @@ if (hasComparison && h3List.length > 0) {
                 )}
 
                 {isJurassic && (
-                    <aside class="jurassic-period-notice-banner hud-panel" aria-label="時代別アーカイブ情報" style="margin-bottom: 20px; padding: 14px 18px; border: 1px solid rgba(0, 242, 255, 0.4); background: rgba(0, 242, 255, 0.05); border-radius: 4px; position: relative;">
+                    <aside class="jurassic-period-notice-banner hud-panel" aria-label="時代別アーカイブ情報" style="margin-bottom: 0; padding: 14px 16px; border: 1px solid rgba(0, 242, 255, 0.4); background: rgba(0, 242, 255, 0.05); border-radius: 4px; position: relative; display: flex; flex-direction: column;">
                         <div class="hud-corner top-left" style="border-top-color: var(--primary-neon); border-left-color: var(--primary-neon);"></div>
                         <div class="hud-corner bottom-right" style="border-bottom-color: var(--primary-neon); border-right-color: var(--primary-neon);"></div>
-                        <div style="display: flex; gap: 12px; align-items: flex-start;">
-                            <span style="font-size: 20px; line-height: 1.2; flex-shrink: 0;" aria-hidden="true">🦕</span>
-                            <div style="flex: 1; min-width: 0;">
-                                <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 5px; flex-wrap: wrap;">
+                        <div style="display: flex; gap: 10px; align-items: flex-start; flex: 1;">
+                            <span style="font-size: 18px; line-height: 1.2; flex-shrink: 0;" aria-hidden="true">🦕</span>
+                            <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; height: 100%;">
+                                <div style="display: flex; align-items: center; gap: 6px; margin-bottom: 5px; flex-wrap: wrap;">
                                     <span style="font-family: var(--font-mono); font-size: 10px; color: var(--primary-neon); background: rgba(0, 242, 255, 0.15); border: 1px solid var(--primary-neon); padding: 1px 6px; border-radius: 2px; font-weight: bold;">
                                         ジュラ紀アーカイブ
                                     </span>
-                                    <strong style="font-size: 13px; color: #fff; letter-spacing: 0.5px;">巨大竜脚類と剣竜類の黄金時代（約2億100万〜1億4500万年前）</strong>
+                                    <strong style="font-size: 12.5px; color: #fff; letter-spacing: 0.3px;">巨大竜脚類と剣竜類の黄金時代</strong>
                                 </div>
-                                <p style="font-size: 12px; color: var(--text-dim); line-height: 1.6; margin: 0 0 8px 0;">
-                                    {d.name}が生息したジュラ紀は、温暖湿潤な大森林の下でスーパーサウルスやブラキオサウルス等の巨大竜脚類、そしてステゴサウルスやアロサウルスが繁栄を極めた恐竜の黄金時代です。
+                                <p style="font-size: 11.5px; color: var(--text-dim); line-height: 1.55; margin: 0 0 8px 0; flex: 1;">
+                                    {d.name}が生息したジュラ紀は、温暖湿潤な大森林の下でブラキオサウルス等の巨大竜脚類やステゴサウルス、アロサウルスが繁栄した時代です。
                                 </p>
                                 <div>
                                     <a href="/period/jurassic/" style="font-family: var(--font-mono); font-size: 11px; color: var(--primary-neon); text-decoration: underline; text-underline-offset: 3px; display: inline-flex; align-items: center; gap: 4px; font-weight: bold; transition: opacity 0.2s;">
-                                        <span>【特設ピラー】ジュラ紀の恐竜完全ガイドを見る ➔</span>
+                                        <span>【特設ピラー】ジュラ紀の恐竜完全ガイド ➔</span>
                                     </a>
                                 </div>
                             </div>
@@ -1075,24 +1129,24 @@ if (hasComparison && h3List.length > 0) {
                 )}
 
                 {isCretaceous && (
-                    <aside class="cretaceous-period-notice-banner hud-panel" aria-label="時代別アーカイブ情報" style="margin-bottom: 20px; padding: 14px 18px; border: 1px solid rgba(0, 242, 255, 0.4); background: rgba(0, 242, 255, 0.05); border-radius: 4px; position: relative;">
+                    <aside class="cretaceous-period-notice-banner hud-panel" aria-label="時代別アーカイブ情報" style="margin-bottom: 0; padding: 14px 16px; border: 1px solid rgba(0, 242, 255, 0.4); background: rgba(0, 242, 255, 0.05); border-radius: 4px; position: relative; display: flex; flex-direction: column;">
                         <div class="hud-corner top-left" style="border-top-color: var(--primary-neon); border-left-color: var(--primary-neon);"></div>
                         <div class="hud-corner bottom-right" style="border-bottom-color: var(--primary-neon); border-right-color: var(--primary-neon);"></div>
-                        <div style="display: flex; gap: 12px; align-items: flex-start;">
-                            <span style="font-size: 20px; line-height: 1.2; flex-shrink: 0;" aria-hidden="true">🦖</span>
-                            <div style="flex: 1; min-width: 0;">
-                                <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 5px; flex-wrap: wrap;">
+                        <div style="display: flex; gap: 10px; align-items: flex-start; flex: 1;">
+                            <span style="font-size: 18px; line-height: 1.2; flex-shrink: 0;" aria-hidden="true">🦖</span>
+                            <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; height: 100%;">
+                                <div style="display: flex; align-items: center; gap: 6px; margin-bottom: 5px; flex-wrap: wrap;">
                                     <span style="font-family: var(--font-mono); font-size: 10px; color: var(--primary-neon); background: rgba(0, 242, 255, 0.15); border: 1px solid var(--primary-neon); padding: 1px 6px; border-radius: 2px; font-weight: bold;">
                                         白亜紀アーカイブ
                                     </span>
-                                    <strong style="font-size: 13px; color: #fff; letter-spacing: 0.5px;">多様性の頂点とK-Pg大量絶滅（約1億4500万〜6600万年前）</strong>
+                                    <strong style="font-size: 12.5px; color: #fff; letter-spacing: 0.3px;">多様性の頂点とK-Pg大量絶滅</strong>
                                 </div>
-                                <p style="font-size: 12px; color: var(--text-dim); line-height: 1.6; margin: 0 0 8px 0;">
-                                    {d.name}が生息した白亜紀は、大陸分断と被子植物の開花によって恐竜の多様性が頂点に達し、ティラノサウルスやトリケラトプス、羽毛恐竜たちが百花繚乱の進化を遂げた中生代最後の時代です。
+                                <p style="font-size: 11.5px; color: var(--text-dim); line-height: 1.55; margin: 0 0 8px 0; flex: 1;">
+                                    {d.name}が生息した白亜紀は、大陸分断と被子植物の開花によって恐竜の多様性が頂点に達した中生代最後の時代です。
                                 </p>
                                 <div>
                                     <a href="/period/cretaceous/" style="font-family: var(--font-mono); font-size: 11px; color: var(--primary-neon); text-decoration: underline; text-underline-offset: 3px; display: inline-flex; align-items: center; gap: 4px; font-weight: bold; transition: opacity 0.2s;">
-                                        <span>【特設ピラー】白亜紀の恐竜完全ガイドを見る ➔</span>
+                                        <span>【特設ピラー】白亜紀の恐竜完全ガイド ➔</span>
                                     </a>
                                 </div>
                             </div>
@@ -1101,24 +1155,24 @@ if (hasComparison && h3List.length > 0) {
                 )}
 
                 {isHerbivore && (
-                    <aside class="herbivore-notice-banner hud-panel" aria-label="食性・生態アーカイブ情報" style="margin-bottom: 20px; padding: 14px 18px; border: 1px solid rgba(0, 255, 170, 0.4); background: rgba(0, 255, 170, 0.05); border-radius: 4px; position: relative;">
+                    <aside class="herbivore-notice-banner hud-panel" aria-label="食性・生態アーカイブ情報" style="margin-bottom: 0; padding: 14px 16px; border: 1px solid rgba(0, 255, 170, 0.4); background: rgba(0, 255, 170, 0.05); border-radius: 4px; position: relative; display: flex; flex-direction: column;">
                         <div class="hud-corner top-left" style="border-top-color: #00ffaa; border-left-color: #00ffaa;"></div>
                         <div class="hud-corner bottom-right" style="border-bottom-color: #00ffaa; border-right-color: #00ffaa;"></div>
-                        <div style="display: flex; gap: 12px; align-items: flex-start;">
-                            <span style="font-size: 20px; line-height: 1.2; flex-shrink: 0;" aria-hidden="true">🌿</span>
-                            <div style="flex: 1; min-width: 0;">
-                                <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 5px; flex-wrap: wrap;">
+                        <div style="display: flex; gap: 10px; align-items: flex-start; flex: 1;">
+                            <span style="font-size: 18px; line-height: 1.2; flex-shrink: 0;" aria-hidden="true">🌿</span>
+                            <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; height: 100%;">
+                                <div style="display: flex; align-items: center; gap: 6px; margin-bottom: 5px; flex-wrap: wrap;">
                                     <span style="font-family: var(--font-mono); font-size: 10px; color: #00ffaa; background: rgba(0, 255, 170, 0.15); border: 1px solid #00ffaa; padding: 1px 6px; border-radius: 2px; font-weight: bold;">
                                         植物食恐竜アーカイブ
                                     </span>
-                                    <strong style="font-size: 13px; color: #fff; letter-spacing: 0.5px;">巨大化戦略・防衛武装を進化させた草食恐竜</strong>
+                                    <strong style="font-size: 12.5px; color: #fff; letter-spacing: 0.3px;">巨大化戦略・防衛武装の進化史</strong>
                                 </div>
-                                <p style="font-size: 12px; color: var(--text-dim); line-height: 1.6; margin: 0 0 8px 0;">
-                                    {d.name}は中生代の豊かな植物相に適応した植物食（草食）恐竜です。超巨大化を支えた含気骨や強力な防衛武装（角・鎧・骨板・デンタルバッテリー等）の進化史を特設ピラーで詳しく解説しています。
+                                <p style="font-size: 11.5px; color: var(--text-dim); line-height: 1.55; margin: 0 0 8px 0; flex: 1;">
+                                    {d.name}は植物食（草食）恐竜です。超巨大化を支えた含気骨や強力な防衛武装（角・鎧・デンタルバッテリー等）を詳しく解説しています。
                                 </p>
                                 <div>
                                     <a href="/herbivores/" style="font-family: var(--font-mono); font-size: 11px; color: #00ffaa; text-decoration: underline; text-underline-offset: 3px; display: inline-flex; align-items: center; gap: 4px; font-weight: bold; transition: opacity 0.2s;">
-                                        <span>【特設ピラー】巨大草食恐竜図鑑を見る（全177種） ➔</span>
+                                        <span>【特設ピラー】巨大草食恐竜図鑑を見る ➔</span>
                                     </a>
                                 </div>
                             </div>
@@ -1127,20 +1181,20 @@ if (hasComparison && h3List.length > 0) {
                 )}
 
                 {isCarnivore && (
-                    <aside class="carnivore-notice-banner hud-panel" aria-label="食性・生態アーカイブ情報" style="margin-bottom: 20px; padding: 14px 18px; border: 1px solid rgba(255, 0, 85, 0.45); background: rgba(255, 0, 85, 0.05); border-radius: 4px; position: relative;">
+                    <aside class="carnivore-notice-banner hud-panel" aria-label="食性・生態アーカイブ情報" style="margin-bottom: 0; padding: 14px 16px; border: 1px solid rgba(255, 0, 85, 0.45); background: rgba(255, 0, 85, 0.05); border-radius: 4px; position: relative; display: flex; flex-direction: column;">
                         <div class="hud-corner top-left" style="border-top-color: #ff0055; border-left-color: #ff0055;"></div>
                         <div class="hud-corner bottom-right" style="border-bottom-color: #ff0055; border-right-color: #ff0055;"></div>
-                        <div style="display: flex; gap: 12px; align-items: flex-start;">
-                            <span style="font-size: 20px; line-height: 1.2; flex-shrink: 0;" aria-hidden="true">🥩</span>
-                            <div style="flex: 1; min-width: 0;">
-                                <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 5px; flex-wrap: wrap;">
+                        <div style="display: flex; gap: 10px; align-items: flex-start; flex: 1;">
+                            <span style="font-size: 18px; line-height: 1.2; flex-shrink: 0;" aria-hidden="true">🥩</span>
+                            <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; height: 100%;">
+                                <div style="display: flex; align-items: center; gap: 6px; margin-bottom: 5px; flex-wrap: wrap;">
                                     <span style="font-family: var(--font-mono); font-size: 10px; color: #ff0055; background: rgba(255, 0, 85, 0.15); border: 1px solid #ff0055; padding: 1px 6px; border-radius: 2px; font-weight: bold;">
                                         肉食恐竜アーカイブ
                                     </span>
-                                    <strong style="font-size: 13px; color: #fff; letter-spacing: 0.5px;">獣脚類の狩猟生態・噛む力・捕食適応</strong>
+                                    <strong style="font-size: 12.5px; color: #fff; letter-spacing: 0.3px;">獣脚類の狩猟生態・噛む力・捕食適応</strong>
                                 </div>
-                                <p style="font-size: 12px; color: var(--text-dim); line-height: 1.6; margin: 0 0 8px 0;">
-                                    {d.name}は中生代の生態系上位に君臨した肉食恐竜（獣脚類）です。強靭な顎の咬合力や鋭利なカギ爪、卓越した機動力など、頂点捕食者たちの武器と狩猟適応を特設ピラーで詳しく解説しています。
+                                <p style="font-size: 11.5px; color: var(--text-dim); line-height: 1.55; margin: 0 0 8px 0; flex: 1;">
+                                    {d.name}は生態系上位に君臨した肉食恐竜（獣脚類）です。強靭な咬合力や鋭利なカギ爪など、頂点捕食者たちの武器を詳しく解説しています。
                                 </p>
                                 <div>
                                     <a href="/carnivores/" style="font-family: var(--font-mono); font-size: 11px; color: #ff0055; text-decoration: underline; text-underline-offset: 3px; display: inline-flex; align-items: center; gap: 4px; font-weight: bold; transition: opacity 0.2s;">
@@ -1153,28 +1207,28 @@ if (hasComparison && h3List.length > 0) {
                 )}
 
                 {isJurassicRebirthFeatured && (
-                    <aside class="jurassic-notice-banner hud-panel" aria-label="最新映画検証アーカイブ情報" style="margin-bottom: 20px; padding: 14px 18px; border: 1px solid rgba(0, 242, 255, 0.45); background: rgba(0, 242, 255, 0.05); border-radius: 4px; position: relative;">
+                    <aside class="jurassic-notice-banner hud-panel" aria-label="最新映画検証アーカイブ情報" style="margin-bottom: 0; padding: 14px 16px; border: 1px solid rgba(0, 242, 255, 0.45); background: rgba(0, 242, 255, 0.05); border-radius: 4px; position: relative; display: flex; flex-direction: column;">
                         <div class="hud-corner top-left" style="border-top-color: #00f2ff; border-left-color: #00f2ff;"></div>
                         <div class="hud-corner bottom-right" style="border-bottom-color: #00f2ff; border-right-color: #00f2ff;"></div>
-                        <div style="display: flex; gap: 12px; align-items: flex-start;">
-                            <span style="font-size: 20px; line-height: 1.2; flex-shrink: 0;" aria-hidden="true">🎬</span>
-                            <div style="flex: 1; min-width: 0;">
-                                <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 5px; flex-wrap: wrap;">
+                        <div style="display: flex; gap: 10px; align-items: flex-start; flex: 1;">
+                            <span style="font-size: 18px; line-height: 1.2; flex-shrink: 0;" aria-hidden="true">🎬</span>
+                            <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; height: 100%;">
+                                <div style="display: flex; align-items: center; gap: 6px; margin-bottom: 5px; flex-wrap: wrap;">
                                     <span style="font-family: var(--font-mono); font-size: 10px; color: #00f2ff; background: rgba(0, 242, 255, 0.15); border: 1px solid #00f2ff; padding: 1px 6px; border-radius: 2px; font-weight: bold;">
                                         最新映画解剖
                                     </span>
-                                    <strong style="font-size: 13px; color: #fff; letter-spacing: 0.5px;">『ジュラシック・ワールド：リバース』登場生物と2026年最新科学</strong>
+                                    <strong style="font-size: 12.5px; color: #fff; letter-spacing: 0.3px;">『ジュラシック・ワールド：リバース』検証</strong>
                                 </div>
-                                <p style="font-size: 12px; color: var(--text-dim); line-height: 1.6; margin: 0 0 8px 0;">
-                                    映画最新作『ジュラシック・ワールド：リバース』で注目の{d.name}ですが、最新の古生物学研究では劇中のサバイバル演出と異なる驚きの生体真実（実寸・骨格・代謝・生態）が解明されています。
+                                <p style="font-size: 11.5px; color: var(--text-dim); line-height: 1.55; margin: 0 0 8px 0; flex: 1;">
+                                    映画最新作で注目の{d.name}について、劇中の演出と異なる2026年最新古生物学の真実（実寸・骨格・生態）を徹底比較しています。
                                 </p>
-                                <div style="display: flex; flex-wrap: wrap; gap: 12px;">
+                                <div style="display: flex; flex-wrap: wrap; gap: 10px;">
                                     <a href="/topics/jurassic-world-rebirth-science/" style="font-family: var(--font-mono); font-size: 11px; color: #00f2ff; text-decoration: underline; text-underline-offset: 3px; display: inline-flex; align-items: center; gap: 4px; font-weight: bold; transition: opacity 0.2s;">
-                                        <span>【最新特集】映画の描写 vs 2026年最新古生物学の真実を徹底解剖 ➔</span>
+                                        <span>【最新特集】映画 vs 最新科学を徹底解剖 ➔</span>
                                     </a>
                                     {isJurassicFeatured && (
                                         <a href="/topics/jurassic-world-dinosaurs-vs-reality/" style="font-family: var(--font-mono); font-size: 11px; color: #ff99aa; text-decoration: underline; text-underline-offset: 3px; display: inline-flex; align-items: center; gap: 4px; font-weight: normal; transition: opacity 0.2s;">
-                                            <span>前作の8大検証記事も見る ➔</span>
+                                            <span>前作の8大検証も見る ➔</span>
                                         </a>
                                     )}
                                 </div>
@@ -1184,32 +1238,32 @@ if (hasComparison && h3List.length > 0) {
                 )}
 
                 {isJurassicFeatured && !isJurassicRebirthFeatured && (
-                    <aside class="jurassic-notice-banner hud-panel" aria-label="映画検証アーカイブ情報" style="margin-bottom: 20px; padding: 14px 18px; border: 1px solid rgba(255, 0, 85, 0.45); background: rgba(255, 0, 85, 0.05); border-radius: 4px; position: relative;">
+                    <aside class="jurassic-notice-banner hud-panel" aria-label="映画検証アーカイブ情報" style="margin-bottom: 0; padding: 14px 16px; border: 1px solid rgba(255, 0, 85, 0.45); background: rgba(255, 0, 85, 0.05); border-radius: 4px; position: relative; display: flex; flex-direction: column;">
                         <div class="hud-corner top-left" style="border-top-color: #ff0055; border-left-color: #ff0055;"></div>
                         <div class="hud-corner bottom-right" style="border-bottom-color: #ff0055; border-right-color: #ff0055;"></div>
-                        <div style="display: flex; gap: 12px; align-items: flex-start;">
-                            <span style="font-size: 20px; line-height: 1.2; flex-shrink: 0;" aria-hidden="true">🎬</span>
-                            <div style="flex: 1; min-width: 0;">
-                                <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 5px; flex-wrap: wrap;">
+                        <div style="display: flex; gap: 10px; align-items: flex-start; flex: 1;">
+                            <span style="font-size: 18px; line-height: 1.2; flex-shrink: 0;" aria-hidden="true">🎬</span>
+                            <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; height: 100%;">
+                                <div style="display: flex; align-items: center; gap: 6px; margin-bottom: 5px; flex-wrap: wrap;">
                                     <span style="font-family: var(--font-mono); font-size: 10px; color: #ff0055; background: rgba(255, 0, 85, 0.15); border: 1px solid #ff0055; padding: 1px 6px; border-radius: 2px; font-weight: bold;">
                                         映画検証アーカイブ
                                     </span>
-                                    <strong style="font-size: 13px; color: #fff; letter-spacing: 0.5px;">『ジュラシック・ワールド』と本物の恐竜の違い徹底検証</strong>
+                                    <strong style="font-size: 12.5px; color: #fff; letter-spacing: 0.3px;">『ジュラシック・ワールド』と本物の違い</strong>
                                 </div>
-                                <p style="font-size: 12px; color: var(--text-dim); line-height: 1.6; margin: 0 0 8px 0;">
-                                    映画で大活躍する{d.name}ですが、最新の古生物学研究では羽毛・実寸サイズ・骨格構造・生態など、劇中の演出とは全く異なる驚きの真実が明らかになっています。
+                                <p style="font-size: 11.5px; color: var(--text-dim); line-height: 1.55; margin: 0 0 8px 0; flex: 1;">
+                                    映画で大活躍する{d.name}について、羽毛・実寸サイズ・骨格構造など劇中の演出と最新科学の真実を徹底比較しています。
                                 </p>
                                 <div>
                                     <a href="/topics/jurassic-world-dinosaurs-vs-reality/" style="font-family: var(--font-mono); font-size: 11px; color: #ff0055; text-decoration: underline; text-underline-offset: 3px; display: inline-flex; align-items: center; gap: 4px; font-weight: bold; transition: opacity 0.2s;">
-                                        <span>【特集記事】映画の描写と最新科学が暴く8つの真実を徹底比較 ➔</span>
+                                        <span>【特集記事】8つの真実を徹底比較 ➔</span>
                                     </a>
                                 </div>
                             </div>
                         </div>
                     </aside>
                 )}
-            </div>
-        </section>
+            </section>
+        )}
 
         <!-- 2. 詳細解説エリア（中央本文 ＋ 左右HUDサイドレール：実寸比較パネルは「02」直下にインライン配置） -->
         <section class={`opt1-article-section ${h3List.length === 0 ? 'no-toc' : ''}`} id="article-section">
