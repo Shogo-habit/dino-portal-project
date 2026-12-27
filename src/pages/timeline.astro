@@ -125,8 +125,14 @@ const timelineSchema = [
           <span class="timeline-hud-mya-prefix">推定年代</span>
           <strong class="timeline-hud-mya-value" id="hud-current-mya">約 2億5200万年前</strong>
         </div>
-        <div class="timeline-progress-track" aria-hidden="true">
-          <div class="timeline-progress-fill" id="hud-progress-fill"></div>
+        <div class="timeline-era-scrubber" id="hud-era-scrubber" role="slider" tabindex="0" aria-label="中生代タイムラインシークバー（クリック・ドラッグで時代移動）" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" style="position: relative; width: 100%; height: 26px; cursor: ew-resize; touch-action: none; user-select: none; display: flex; align-items: center;">
+          <div style="position: relative; width: 100%; height: 22px; border-radius: 4px; overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.18); display: grid; grid-template-columns: 27fr 30fr 43fr; background: rgba(1, 10, 18, 0.78); pointer-events: none;">
+            <span style="display: flex; align-items: center; justify-content: center; border-right: 1px solid rgba(255,255,255,0.16); background: rgba(255, 183, 0, 0.16); color: #ffcc55; font-size: 10.5px; font-weight: bold;">三畳紀</span>
+            <span style="display: flex; align-items: center; justify-content: center; border-right: 1px solid rgba(255,255,255,0.16); background: rgba(0, 255, 170, 0.13); color: #66ffd0; font-size: 10.5px; font-weight: bold;">ジュラ紀</span>
+            <span style="display: flex; align-items: center; justify-content: center; background: rgba(0, 242, 255, 0.13); color: #66f7ff; font-size: 10.5px; font-weight: bold;">白亜紀</span>
+            <div class="timeline-progress-fill" id="hud-progress-fill" aria-hidden="true" style="position: absolute; top: 0; bottom: 0; left: 0; width: 0%; background: rgba(0, 242, 255, 0.2); pointer-events: none; z-index: 2;"></div>
+          </div>
+          <div id="hud-progress-thumb" aria-hidden="true" style="position: absolute; top: 50%; left: 0%; width: 14px; height: 26px; transform: translate(-50%, -50%); border-radius: 4px; background: #00f2ff; border: 2px solid #ffffff; box-shadow: 0 0 12px rgba(0, 242, 255, 0.95); pointer-events: none; z-index: 4; transition: transform 0.1s ease;"></div>
         </div>
       </div>
 
@@ -376,6 +382,8 @@ const timelineSchema = [
     const hudEra = document.getElementById('hud-current-era');
     const hudMya = document.getElementById('hud-current-mya');
     const progressFill = document.getElementById('hud-progress-fill');
+    const progressThumb = document.getElementById('hud-progress-thumb');
+    const eraScrubber = document.getElementById('hud-era-scrubber');
     const jumpButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('.jump-pill'));
     const btnPrev = document.getElementById('btn-scroll-prev');
     const btnNext = document.getElementById('btn-scroll-next');
@@ -419,6 +427,12 @@ const timelineSchema = [
       if (progressFill) {
         progressFill.style.width = `${(progress * 100).toFixed(2)}%`;
       }
+      if (progressThumb) {
+        progressThumb.style.left = `${(progress * 100).toFixed(2)}%`;
+      }
+      if (eraScrubber) {
+        eraScrubber.setAttribute('aria-valuenow', String(Math.round(progress * 100)));
+      }
 
       // 現在中央（または視線位置）にあるセクションを判定
       const vpRect = viewport.getBoundingClientRect();
@@ -461,15 +475,21 @@ const timelineSchema = [
       const interpolatedMya = myaStart + (myaEnd - myaStart) * localRatio;
 
       if (hudEra) {
-        hudEra.textContent = eraLabel;
+        const cleanEra = eraLabel
+          .replace('（約1億年前）', '')
+          .replace('K-Pg大量絶滅と鳥類への継承', 'K-Pg大量絶滅');
+        hudEra.textContent = cleanEra;
         hudEra.style.color = accent;
       }
       if (hudMya) {
         hudMya.textContent = formatMya(interpolatedMya);
       }
       if (progressFill) {
-        progressFill.style.background = `linear-gradient(90deg, ${accent}, #ffffff)`;
-        progressFill.style.boxShadow = `0 0 12px ${accent}`;
+        progressFill.style.background = `${accent}33`;
+      }
+      if (progressThumb) {
+        progressThumb.style.background = accent;
+        progressThumb.style.boxShadow = `0 0 12px ${accent}`;
       }
       if (ambientBg) {
         ambientBg.style.setProperty('--ambient-primary', glowPrimary);
@@ -645,6 +665,58 @@ const timelineSchema = [
       scrollToEra('triassic-early');
     });
 
+    // タイムラインシークバー（クリック＆ドラッグスライド移動）
+    if (eraScrubber) {
+      let isScrubbing = false;
+
+      const seekToClientX = (clientX: number, smooth = false) => {
+        if (!viewport) return;
+        const rect = eraScrubber.getBoundingClientRect();
+        const ratio = Math.min(1, Math.max(0, (clientX - rect.left) / Math.max(1, rect.width)));
+
+        if (isDesktopHorizontal()) {
+          const maxScroll = Math.max(0, viewport.scrollWidth - viewport.clientWidth);
+          const targetLeft = ratio * maxScroll;
+          if (smooth) {
+            viewport.scrollTo({ left: targetLeft, behavior: 'smooth' });
+          } else {
+            viewport.scrollLeft = targetLeft;
+          }
+        } else {
+          const rootRect = root!.getBoundingClientRect();
+          const rootTop = rootRect.top + window.scrollY;
+          const scrollable = Math.max(0, root!.scrollHeight - window.innerHeight);
+          window.scrollTo({
+            top: rootTop + ratio * scrollable,
+            behavior: smooth ? 'smooth' : 'auto',
+          });
+        }
+        updateHudAndAmbient();
+      };
+
+      eraScrubber.addEventListener('pointerdown', (e) => {
+        isScrubbing = true;
+        eraScrubber.setPointerCapture(e.pointerId);
+        if (progressThumb) progressThumb.style.transform = 'translate(-50%, -50%) scale(1.22)';
+        seekToClientX(e.clientX, false);
+      });
+
+      eraScrubber.addEventListener('pointermove', (e) => {
+        if (!isScrubbing) return;
+        seekToClientX(e.clientX, false);
+      });
+
+      const stopScrub = (e: PointerEvent) => {
+        if (!isScrubbing) return;
+        isScrubbing = false;
+        try { eraScrubber.releasePointerCapture(e.pointerId); } catch {}
+        if (progressThumb) progressThumb.style.transform = 'translate(-50%, -50%) scale(1)';
+      };
+
+      eraScrubber.addEventListener('pointerup', stopScrub);
+      eraScrubber.addEventListener('pointercancel', stopScrub);
+    }
+
     btnBackStart?.addEventListener('click', () => {
       if (isDesktopHorizontal()) {
         viewport.scrollTo({ left: 0, behavior: 'smooth' });
@@ -739,6 +811,10 @@ const timelineSchema = [
     letter-spacing: 0.04em;
     color: #e07a5f;
     transition: color 0.35s ease;
+    width: 145px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
   .timeline-hud-center {

@@ -53,6 +53,14 @@ const dinosaursCollection = defineCollection({
       q: z.string(),
       a: z.string(),
     })).default([]),
+    scienceUpdates: z.array(z.object({
+      topic: z.string(),
+      beforeLabel: z.string(),
+      before: z.string(),
+      afterLabel: z.string().default("最新の科学"),
+      after: z.string(),
+    })).default([]),
+    compareIds: z.array(z.string()).default([]),
     cyberMetadata: z.object({
       bottomGap: z.number(),
       realHeight: z.number(),

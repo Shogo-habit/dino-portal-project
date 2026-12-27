@@ -193,6 +193,68 @@ function generateDynamicFAQs(dino: any) {
 
 const faqs = generateDynamicFAQs(d);
 
+// アイデア1: 中生代タイムラインバー位置計算（三畳紀 0-27%, ジュラ紀 27-57%, 白亜紀 57-100%）
+function getMesozoicSpan(eraStr: string) {
+    const e = eraStr || '';
+    if (e.includes('三畳')) {
+        if (e.includes('前期')) return { left: 1, width: 8, label: e, color: '#ffb700' };
+        if (e.includes('中期')) return { left: 10, width: 8, label: e, color: '#ffb700' };
+        if (e.includes('後期')) return { left: 18, width: 9, label: e, color: '#ffb700' };
+        return { left: 2, width: 24, label: e, color: '#ffb700' };
+    }
+    if (e.includes('ジュラ')) {
+        if (e.includes('前期')) return { left: 27, width: 10, label: e, color: '#00ffaa' };
+        if (e.includes('中期')) return { left: 37, width: 10, label: e, color: '#00ffaa' };
+        if (e.includes('後期')) return { left: 47, width: 10, label: e, color: '#00ffaa' };
+        return { left: 28, width: 28, label: e, color: '#00ffaa' };
+    }
+    if (e.includes('白亜')) {
+        if (e.includes('前期') && !e.includes('後期')) return { left: 57, width: 18, label: e, color: '#ff2a6d' };
+        if (e.includes('中')) return { left: 72, width: 14, label: e, color: '#ff2a6d' };
+        if (e.includes('後期') || e.includes('末')) return { left: 82, width: 17.5, label: e, color: '#ff2a6d' };
+        return { left: 58, width: 41, label: e, color: '#ff2a6d' };
+    }
+    return null;
+}
+const mesozoicSpan = getMesozoicSpan(d.era);
+
+// アイデア5: ライバル・近縁種ミニ比較テーブル選出（手動指定 > 対決相手 > 同グループ近縁種）
+const vsOpponentMap = new Map<string, string>();
+for (const m of relatedVsMatchups) {
+    const oppId = m.leftId === d.id ? m.rightId : m.leftId;
+    if (!vsOpponentMap.has(oppId)) vsOpponentMap.set(oppId, m.slug);
+}
+const compareCandidates: any[] = [];
+const addedCompareIds = new Set<string>([d.id]);
+const pushCandidate = (id: string) => {
+    if (addedCompareIds.has(id) || compareCandidates.length >= 3) return;
+    const item = specimenById.get(id);
+    if (item) {
+        addedCompareIds.add(id);
+        compareCandidates.push({
+            ...item,
+            vsSlug: vsOpponentMap.get(id) || null,
+        });
+    }
+};
+for (const cid of (d.compareIds || [])) pushCandidate(cid);
+for (const oppId of vsOpponentMap.keys()) pushCandidate(oppId);
+if (compareCandidates.length < 3) {
+    const sameGroup = allDinosaurs
+        .filter(item => !addedCompareIds.has(item.id) && item.group === d.group)
+        .sort((a, b) => {
+            const aEra = a.era === d.era ? 1 : 0;
+            const bEra = b.era === d.era ? 1 : 0;
+            const aQuick = a.quickSpecs ? 1 : 0;
+            const bQuick = b.quickSpecs ? 1 : 0;
+            return (bQuick * 2 + bEra) - (aQuick * 2 + aEra);
+        });
+    for (const item of sameGroup) {
+        pushCandidate(item.id);
+        if (compareCandidates.length >= 3) break;
+    }
+}
+
 // 2. Title & Meta Description for SEO
 const primaryAlias = (d.aliases || []).find((a: string) => !a.match(/^[\u3041-\u3096]+$/) && a !== d.name);
 const nameWithAlias = primaryAlias ? `${d.name}（${primaryAlias}）` : d.name;
@@ -1048,6 +1110,45 @@ if (hasComparison && h3List.length > 0) {
             </section>
         )}
 
+        {/* アイデア1: クリック可能な生息時代タイムラインバー（全中生代種自動対応） */}
+        {mesozoicSpan && (
+            <section class="era-timeline-card hud-panel" aria-label="生息時代のタイムライン" style="padding: 16px 20px; margin-bottom: 20px; border-color: rgba(0, 242, 255, 0.22); background: rgba(1, 10, 18, 0.72); position: relative;">
+                <div class="hud-corner top-left" style="border-top-color: rgba(0, 242, 255, 0.35); border-left-color: rgba(0, 242, 255, 0.35);"></div>
+                <div class="hud-corner bottom-right" style="border-bottom-color: rgba(0, 242, 255, 0.35); border-right-color: rgba(0, 242, 255, 0.35);"></div>
+                <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px;">
+                    <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+                        <span style="font-family: var(--font-mono); font-size: 12px; color: var(--primary-neon); font-weight: bold; letter-spacing: 0.6px;">
+                            [ 生息時代のタイムライン ]
+                        </span>
+                        <span style="font-size: 12px; color: #fff; background: rgba(255, 42, 109, 0.16); border: 1px solid rgba(255, 42, 109, 0.55); padding: 1px 8px; border-radius: 3px; font-weight: bold;">
+                            {d.name}：{d.era}
+                        </span>
+                    </div>
+                    <a href="/timeline/" style="font-family: var(--font-mono); font-size: 11px; color: var(--primary-neon); text-decoration: underline; text-underline-offset: 3px;">
+                        進化タイムライン全体を見る ➔
+                    </a>
+                </div>
+                <div class="era-timeline-bar" style="display: grid; grid-template-columns: 27fr 30fr 43fr; height: 34px; border-radius: 4px; overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.14); position: relative;">
+                    <a href="/period/triassic/" class="era-bar-seg" title="三畳紀の恐竜・古生物一覧を見る" style="display: flex; align-items: center; justify-content: center; font-size: 11.5px; font-weight: bold; color: #ffcc55; background: rgba(255, 183, 0, 0.15); border-right: 1px solid rgba(255, 255, 255, 0.15); text-decoration: none; position: relative; z-index: 2;">
+                        三畳紀
+                    </a>
+                    <a href="/period/jurassic/" class="era-bar-seg" title="ジュラ紀の恐竜一覧を見る" style="display: flex; align-items: center; justify-content: center; font-size: 11.5px; font-weight: bold; color: #66ffd0; background: rgba(0, 255, 170, 0.13); border-right: 1px solid rgba(255, 255, 255, 0.15); text-decoration: none; position: relative; z-index: 2;">
+                        ジュラ紀
+                    </a>
+                    <a href="/period/cretaceous/" class="era-bar-seg" title="白亜紀の恐竜一覧を見る" style="display: flex; align-items: center; justify-content: center; font-size: 11.5px; font-weight: bold; color: #66f7ff; background: rgba(0, 242, 255, 0.13); text-decoration: none; position: relative; z-index: 2;">
+                        白亜紀
+                    </a>
+                    <div aria-hidden="true" style={`position: absolute; top: 0; bottom: 0; left: ${mesozoicSpan.left}%; width: ${mesozoicSpan.width}%; background: linear-gradient(180deg, rgba(255, 42, 109, 0.55), rgba(255, 123, 0, 0.55)); border: 1px solid #fff; box-shadow: 0 0 12px rgba(255, 42, 109, 0.85); pointer-events: none; z-index: 3;`}></div>
+                </div>
+                <div style="display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 10.5px; color: var(--text-dim); margin-top: 6px; gap: 8px;">
+                    <span>2億5,200万年前</span>
+                    <span>2億100万年前</span>
+                    <span>1億4,500万年前</span>
+                    <span>6,600万年前（各時代クリックで移動）</span>
+                </div>
+            </section>
+        )}
+
         {(nonDinoNotice || isTriassic || isJurassic || isCretaceous || isHerbivore || isCarnivore || isJurassicRebirthFeatured || isJurassicFeatured) && (
             <section class="hero-pillars-grid" aria-label="関連アーカイブ・特集ガイド" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 14px; margin-bottom: 28px;">
                 {nonDinoNotice && (
@@ -1411,6 +1512,102 @@ if (hasComparison && h3List.length > 0) {
                         </div>
                     )}
                 </div>
+
+                <!-- アイデア4: 昔のイメージ vs 最新科学の真実（左右2列対比レイアウト） -->
+                {d.scienceUpdates && d.scienceUpdates.length > 0 && (
+                    <section class="science-updates-section hud-panel" id="sec-science-updates" style="margin-top: 36px; padding: 22px 24px; border-color: rgba(0, 242, 255, 0.25); background: rgba(0, 242, 255, 0.02); position: relative;">
+                        <div class="hud-corner top-left" style="border-top-color: rgba(0, 242, 255, 0.4); border-left-color: rgba(0, 242, 255, 0.4);"></div>
+                        <div class="hud-corner bottom-right" style="border-bottom-color: rgba(0, 242, 255, 0.4); border-right-color: rgba(0, 242, 255, 0.4);"></div>
+                        <h2 style="color: var(--primary-neon); margin: 0 0 6px 0; font-size: 15px; font-family: var(--font-mono); letter-spacing: 0.8px; font-weight: bold;">
+                            [ 昔のイメージ vs 最新科学の真実 ]
+                        </h2>
+                        <p style="font-size: 12.5px; color: var(--text-dim); margin: 0 0 18px 0;">
+                            化石の発見と最新研究によってアップデートされた、{d.name}の復元と生態の変化を左右で比較できます。
+                        </p>
+                        <div style="display: flex; flex-direction: column; gap: 14px;">
+                            {d.scienceUpdates.map((item) => (
+                                <div class="science-update-row" style="background: rgba(1, 10, 18, 0.72); border: 1px solid rgba(0, 242, 255, 0.18); border-radius: 5px; padding: 14px 16px;">
+                                    <div style="font-size: 13.5px; font-weight: bold; color: #fff; margin-bottom: 10px; border-bottom: 1px dashed rgba(0, 242, 255, 0.16); padding-bottom: 6px;">
+                                        {item.topic}
+                                    </div>
+                                    <div class="science-compare-cols" style="display: grid; grid-template-columns: 1fr auto 1fr; gap: 12px; align-items: stretch;">
+                                        <div style="background: rgba(255, 255, 255, 0.04); border-left: 3px solid #6c7a89; padding: 10px 12px; border-radius: 3px; font-size: 12.5px; line-height: 1.6; color: #b4c5d0;">
+                                            <span style="display: inline-block; font-family: var(--font-mono); font-size: 10px; font-weight: bold; color: #9aaab8; margin-bottom: 4px;">{item.beforeLabel}</span><br />
+                                            <span>{item.before}</span>
+                                        </div>
+                                        <div aria-hidden="true" style="display: flex; align-items: center; justify-content: center; color: var(--primary-neon); font-family: var(--font-mono); font-weight: bold; font-size: 16px;">
+                                            ➔
+                                        </div>
+                                        <div style="background: rgba(0, 242, 255, 0.08); border-left: 3px solid var(--primary-neon); padding: 10px 12px; border-radius: 3px; font-size: 12.5px; line-height: 1.6; color: #fff;">
+                                            <span style="display: inline-block; font-family: var(--font-mono); font-size: 10px; font-weight: bold; color: var(--primary-neon); margin-bottom: 4px;">{item.afterLabel}</span><br />
+                                            <span>{item.after}</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            ))}
+                        </div>
+                    </section>
+                )}
+
+                <!-- アイデア5: よく比べられる恐竜とのミニ比較テーブル（全400種対応） -->
+                {compareCandidates.length > 0 && (
+                    <section class="mini-compare-section hud-panel" id="sec-compare" style="margin-top: 36px; padding: 22px 24px; border-color: rgba(0, 242, 255, 0.22); background: rgba(1, 10, 18, 0.68); position: relative;">
+                        <div class="hud-corner top-left" style="border-top-color: rgba(0, 242, 255, 0.35); border-left-color: rgba(0, 242, 255, 0.35);"></div>
+                        <div class="hud-corner bottom-right" style="border-bottom-color: rgba(0, 242, 255, 0.35); border-right-color: rgba(0, 242, 255, 0.35);"></div>
+                        <h2 style="color: var(--primary-neon); margin: 0 0 6px 0; font-size: 15px; font-family: var(--font-mono); letter-spacing: 0.8px; font-weight: bold;">
+                            [ よく比べられる恐竜・近縁種とのスペック比較 ]
+                        </h2>
+                        <p style="font-size: 12.5px; color: var(--text-dim); margin: 0 0 16px 0;">
+                            {d.name}とよく比較されるライバルや近縁種とのサイズ・生息時代の違いをひと目でチェックできます。
+                        </p>
+                        <div style="overflow-x: auto;">
+                            <table style="width: 100%; border-collapse: collapse; font-size: 12.5px; min-width: 580px;">
+                                <thead>
+                                    <tr>
+                                        <th style="padding: 10px 12px; text-align: left; font-family: var(--font-mono); font-size: 11px; color: var(--primary-neon); background: rgba(0, 242, 255, 0.06); border-bottom: 1px solid rgba(0, 242, 255, 0.16);">古生物名</th>
+                                        <th style="padding: 10px 12px; text-align: left; font-family: var(--font-mono); font-size: 11px; color: var(--primary-neon); background: rgba(0, 242, 255, 0.06); border-bottom: 1px solid rgba(0, 242, 255, 0.16);">全長 / 体重</th>
+                                        <th style="padding: 10px 12px; text-align: left; font-family: var(--font-mono); font-size: 11px; color: var(--primary-neon); background: rgba(0, 242, 255, 0.06); border-bottom: 1px solid rgba(0, 242, 255, 0.16);">生息時代・地域</th>
+                                        <th style="padding: 10px 12px; text-align: left; font-family: var(--font-mono); font-size: 11px; color: var(--primary-neon); background: rgba(0, 242, 255, 0.06); border-bottom: 1px solid rgba(0, 242, 255, 0.16);">対決・比較</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr style="background: rgba(0, 242, 255, 0.09);">
+                                        <td style="padding: 10px 12px; border-bottom: 1px solid rgba(0, 242, 255, 0.12); border-left: 3px solid var(--primary-neon); font-weight: bold; color: #fff;">
+                                            {d.name} <span style="font-size: 10px; font-family: var(--font-mono); padding: 1px 5px; border-radius: 2px; background: var(--primary-neon); color: #021018; margin-left: 4px;">閲覧中</span>
+                                        </td>
+                                        <td style="padding: 10px 12px; border-bottom: 1px solid rgba(0, 242, 255, 0.12); color: #fff; font-weight: bold;">{d.length} / {d.weight}</td>
+                                        <td style="padding: 10px 12px; border-bottom: 1px solid rgba(0, 242, 255, 0.12); color: var(--text-main);">{d.era}・{d.region}</td>
+                                        <td style="padding: 10px 12px; border-bottom: 1px solid rgba(0, 242, 255, 0.12);">
+                                            <a href="/size-comparison/" style="display: inline-block; font-size: 11px; font-family: var(--font-mono); color: #ffcc00; border: 1px solid rgba(255, 204, 0, 0.45); background: rgba(255, 204, 0, 0.08); padding: 3px 8px; border-radius: 3px; text-decoration: none; white-space: nowrap;">
+                                                実寸シミュレータ ➔
+                                            </a>
+                                        </td>
+                                    </tr>
+                                    {compareCandidates.map((opp) => (
+                                        <tr>
+                                            <td style="padding: 10px 12px; border-bottom: 1px solid rgba(0, 242, 255, 0.12);">
+                                                <a href={`/dictionary/${opp.id}/`} style="color: var(--primary-neon); font-weight: bold; text-decoration: underline; text-underline-offset: 3px;">{opp.name}</a>
+                                            </td>
+                                            <td style="padding: 10px 12px; border-bottom: 1px solid rgba(0, 242, 255, 0.12); color: var(--text-main);">{opp.length} / {opp.weight}</td>
+                                            <td style="padding: 10px 12px; border-bottom: 1px solid rgba(0, 242, 255, 0.12); color: var(--text-dim);">{opp.era}・{opp.region}</td>
+                                            <td style="padding: 10px 12px; border-bottom: 1px solid rgba(0, 242, 255, 0.12);">
+                                                {opp.vsSlug ? (
+                                                    <a href={`/vs/${opp.vsSlug}/`} style="display: inline-block; font-size: 11px; font-family: var(--font-mono); color: #ffcc00; border: 1px solid rgba(255, 204, 0, 0.45); background: rgba(255, 204, 0, 0.08); padding: 3px 8px; border-radius: 3px; text-decoration: none; white-space: nowrap;">
+                                                        直接対決を見る ➔
+                                                    </a>
+                                                ) : (
+                                                    <a href={`/dictionary/${opp.id}/`} style="display: inline-block; font-size: 11px; font-family: var(--font-mono); color: var(--primary-neon); border: 1px solid rgba(0, 242, 255, 0.35); background: rgba(0, 242, 255, 0.06); padding: 3px 8px; border-radius: 3px; text-decoration: none; white-space: nowrap;">
+                                                        詳細を見る ➔
+                                                    </a>
+                                                )}
+                                            </td>
+                                        </tr>
+                                    ))}
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+                )}
 
                 <!-- よくある質問（FAQ） -->
                 <div class="geo-faq-section" id="sec-faq" style="margin-top: 40px;">

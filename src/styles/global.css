@@ -2851,3 +2851,20 @@ article h4,
   margin-bottom: 6px;
   line-height: 1.7;
 }
+
+/* Archive Upgrade: Era Timeline Bar & Science Updates Responsive */
+.era-bar-seg {
+  transition: filter 0.2s ease, background-color 0.2s ease;
+}
+.era-bar-seg:hover {
+  filter: brightness(1.35);
+}
+@media (max-width: 680px) {
+  .science-compare-cols {
+    grid-template-columns: 1fr !important;
+  }
+  .science-compare-cols > div[aria-hidden="true"] {
+    transform: rotate(90deg);
+    padding: 2px 0;
+  }
+}
