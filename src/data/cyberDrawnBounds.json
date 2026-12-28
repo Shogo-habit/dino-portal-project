@@ -2872,5 +2872,53 @@
     "drawnWidth": 980,
     "bottomGap": 275,
     "topGap": 275
+  },
+  "mnyamawamtuka_battle": {
+    "drawnHeight": 374,
+    "drawnWidth": 980,
+    "bottomGap": 325,
+    "topGap": 325
+  },
+  "poposaurus_battle": {
+    "drawnHeight": 326,
+    "drawnWidth": 980,
+    "bottomGap": 349,
+    "topGap": 349
+  },
+  "kostensuchus_battle": {
+    "drawnHeight": 241,
+    "drawnWidth": 980,
+    "bottomGap": 392,
+    "topGap": 391
+  },
+  "majungasaurus_battle": {
+    "drawnHeight": 378,
+    "drawnWidth": 980,
+    "bottomGap": 323,
+    "topGap": 323
+  },
+  "acrocanthosaurus_battle": {
+    "drawnHeight": 358,
+    "drawnWidth": 980,
+    "bottomGap": 333,
+    "topGap": 333
+  },
+  "kronosaurus_battle": {
+    "drawnHeight": 288,
+    "drawnWidth": 980,
+    "bottomGap": 368,
+    "topGap": 368
+  },
+  "maiasaura_battle": {
+    "drawnHeight": 351,
+    "drawnWidth": 980,
+    "bottomGap": 337,
+    "topGap": 336
+  },
+  "pachyrhinosaurus_battle": {
+    "drawnHeight": 472,
+    "drawnWidth": 980,
+    "bottomGap": 276,
+    "topGap": 276
   }
 }

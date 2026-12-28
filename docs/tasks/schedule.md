@@ -152,7 +152,7 @@ Googleカレンダー（`kosako20200405@gmail.com`）と完全に同期してい
   - [ ] **後半（2027/01/13頃）**: Microsoft Clarityの初月ヒートマップ・録画診断で主要ページの離脱・UIを改善。
 - [ ] **【2027年1月 第3弾】リアル対決アセット拡充（恐竜博2027注目種）＆高表示図鑑リッチ化**（予定日: 2027/01/20）
   - Googleカレンダー: [イベントリンク](https://www.google.com/calendar/event?eid=OWw4bDBha3VzdWFlYTBqc2dmOGkyZDduOTgga29zYWtvMjAyMDA0MDVAbQ) (ID: `9l8l0akusuaea0jsgf8i2d7n98`)
-  - リアル対決アセットを66→75種へ拡充（恐竜博2027注目種：ポポサウルス・ムニャマワムトゥカ・コステンスクス・マジュンガサウルス等）＆シミュレータに恐竜博2027プリセット追加。GSC高表示図鑑へ `quickSpecs`・`customFaqs`・`scienceUpdates` を横展開。
+  - 進捗（2026/12/28）: リアル対決アセット **8種追加完了（66→74種、本番デプロイ済）**（恐竜博2027注目種4種：ポポサウルス・ムニャマワムトゥカ・コステンスクス・マジュンガサウルス＋定番人気種4種：クロノサウルス・アクロカントサウルス・パキリノサウルス・マイアサウラ）。残り1種（コリトサウルス）追加で75種到達＆恐竜博2027プリセット追加・GSC高表示図鑑リッチ化を実施予定。
 - [ ] **【2027年1月総括】新特集「走る速さランキング」公開＆1月度SEO・収益化・Clarity総括点検**（予定日: 2027/01/28）
   - Googleカレンダー: [イベントリンク](https://www.google.com/calendar/event?eid=dDQwOG9uZjBtanBtaDY4MmhwcjVxcHFpanMga29zYWtvMjAyMDA0MDVAbQ) (ID: `t408onf0mjpmh682hpr5qpqijs`)
   - 新特集「恐竜の走る速さ（スピード）ランキング」公開。月間10,000PV・GSC日次70〜100クリック・Amazon/楽天初成果の達成状況とClarity改善結果を総括点検し、2月計画を策定。

@@ -8,6 +8,12 @@
 
 > **画像生成クオータ配分方針（2026/12/07 確定）**: 図鑑アーカイブ400種達成を受け、当面は画像生成クオータを**サイズ比較シミュレータのリアル対決版アセット拡充および高付加価値ビジュアル制作へ優先配分**する（新種恐竜の発見・有名恐竜の登録漏れは随時追加）。
 
+- [ ] **【リアル対決モード拡充バッチ第9弾（66→75種計画：現在74種達成・残り1種）】恐竜博2027注目種4種＋定番人気種5種** (2026/12/28 進行中)
+  - 正式パイプライン（`scripts/process_battle_asset.cjs`：連続アルファマッティング＋3×3ガウシアン平滑化＋RGBエッジデコンタミネーション＋ロスレスRGBA WebP）にて処理。
+  - [x] **グループA（恐竜博2027注目種・全4種完了）**: ポポサウルス（`poposaurus_battle.webp`）、ムニャマワムトゥカ（`mnyamawamtuka_battle.webp`）、コステンスクス（`kostensuchus_battle.webp`）、マジュンガサウルス（`majungasaurus_battle.webp`）
+  - [x] **グループB（定番人気種・4/5種完了）**: クロノサウルス（`kronosaurus_battle.webp`）、アクロカントサウルス（`acrocanthosaurus_battle.webp`）、パキリノサウルス（`pachyrhinosaurus_battle.webp`）、マイアサウラ（`maiasaura_battle.webp`）
+  - [ ] **グループB 残り1種**: コリトサウルス（`corythosaurus_battle.webp` ※画像生成クォータ回復後に追加予定）
+
 - [x] **【超有名恐竜アーカイブ内容強化・第1弾】素朴な疑問Q&A（`customFaqs`）＆生態・身体データ早見表（`quickSpecs`）実装＋モデルケース3種適用** (2026/12/26 完了)
   - 基盤実装: `src/content.config.ts` に `quickSpecs`（歯の長さ・歯の本数・1日の推定食事量・推定移動速度・推定寿命）および `customFaqs` スキーマを追加。`src/pages/dictionary/[id].astro` に「生態・身体データ早見表」HUDパネルと `customFaqs` のFAQセクション・`FAQPage` 構造化データ自動連動を実装。
   - モデルケース3種適用: ティラノサウルス（5問）、トリケラトプス（4問）、スピノサウルス（4問）に牙・歯の長さ・本数、1日の食事量、移動速度、寿命などの素朴な疑問Q&Aと早見データを実装。
