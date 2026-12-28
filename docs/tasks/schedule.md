@@ -148,7 +148,8 @@ Googleカレンダー（`kosako20200405@gmail.com`）と完全に同期してい
   - 素朴な疑問特集4部作の全4本（①鳴き声・②寿命と成長・③変温・恒温動物・④恐竜のうんち化石）をすべて専用サムネイルWebP・一次論文・`FAQPage`完備で本番公開完了。ギフト記事＆トップ／シミュレータ誘導バナーの「お年玉・誕生日」通年化も2026/12/27に完了済み。
 - [ ] **【2027年1月 第2弾】`/vs/`対決ページ＋16カード追加（計40カード）＆Clarity初月診断**（予定日: 2027/01/13）
   - Googleカレンダー: [イベントリンク](https://www.google.com/calendar/event?eid=NnRjYXZkbWQ4OHYxbnM3N2VpY3Y5ZzYzZDAga29zYWtvMjAyMDA0MDVAbQ) (ID: `6tcavdmd88v1ns77eicv9g63d0`)
-  - 既存リアル対決アセット66種を活かして `/vs/` 対決ページを24→40カードへ倍増（メガロドンvsモササウルス、デイノスクスvsティタノボア等）。Microsoft Clarityの初月ヒートマップ・録画診断で主要ページの離脱・UIを改善。
+  - [x] **前半完了（2026/12/28 前倒し完遂！）**: 既存リアル対決アセット66種を活かし、`src/data/vsMatchups.ts` へ新規16カード（メガロドンvsモササウルス、デイノスクスvsティタノボア、T-REX vs タルボサウルス、ギガノトvsカルカロドント、カムイサウルスvsフクイティタン等）を追加し、24→**40カード**へ拡充・全535ページビルド検証完了。
+  - [ ] **後半（2027/01/13頃）**: Microsoft Clarityの初月ヒートマップ・録画診断で主要ページの離脱・UIを改善。
 - [ ] **【2027年1月 第3弾】リアル対決アセット拡充（恐竜博2027注目種）＆高表示図鑑リッチ化**（予定日: 2027/01/20）
   - Googleカレンダー: [イベントリンク](https://www.google.com/calendar/event?eid=OWw4bDBha3VzdWFlYTBqc2dmOGkyZDduOTgga29zYWtvMjAyMDA0MDVAbQ) (ID: `9l8l0akusuaea0jsgf8i2d7n98`)
   - リアル対決アセットを66→75種へ拡充（恐竜博2027注目種：ポポサウルス・ムニャマワムトゥカ・コステンスクス・マジュンガサウルス等）＆シミュレータに恐竜博2027プリセット追加。GSC高表示図鑑へ `quickSpecs`・`customFaqs`・`scienceUpdates` を横展開。
