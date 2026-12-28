@@ -137,3 +137,21 @@ Googleカレンダー（`kosako20200405@gmail.com`）と完全に同期してい
   - Googleカレンダー: [イベントリンク](https://www.google.com/calendar/event?eid=MjU5bjdobGZvcWJlYmlxcDkyc240YjJhb2cga29zYWtvMjAyMDA0MDVAbQ) (ID: `259n7hlfoqbebiqp92sn4b2aog`)
   - **12月総括実績**: GSCは12月後半平均 **42.7クリック・4,478表示/日・順位6.65位**（12/18初5,053表示、12/25過去最高56クリック）へ急成長。GA4は **6,046PV / 2,060ユーザー**（AI Assistant流入13セッション・エンゲージメント率76.9%）、`affiliate_click` 27回・`poster_pdf_download` 12回・`simulator_card_export` 6回を計測。もしもアフィリエイトは計150クリックで **Yahoo!ショッピング初成果（1件・13円）発生！**
   - **即時実施アクション（2026/12/27完了）**: ①主力記事（`trex-feathers`・復元史）の「2027年最新」先回り更新、②ギフト記事＆トップ／シミュレータ誘導バナーの「お年玉・誕生日」通年化、③旧URL 2件（`tambatitanis` / `popular-dinosaur-ranking`）の301リダイレクト追加、④`dino-expo-2027-guide` のカスタム身長比較対応＆最新更新。
+
+---
+
+### 2027年1月度ロードマップ（2027/01/01 〜 2027/01/31）: 月間1万PV突破 ＆ 収益安定化フェーズ
+> **2027年1月末 KPI目標**: 月間PV **10,000 PV突破**（12月: 6,046 PV） / GSC日次クリック **70〜100回/日**・平均順位 **5位台** / アフィリエイト **250〜300クリック・5〜10件発生（Amazon・楽天初成果突破）**
+
+- [x] **【2027年1月 第1弾】素朴な疑問特集③④公開（4部作完結）＆お年玉CVR強化**（予定日: 2027/01/06 ➔ **2026/12/27 10日前倒し完遂！**）
+  - Googleカレンダー: [イベントリンク](https://www.google.com/calendar/event?eid=N2pmYnQ5NTQwbWszYzhsYmpuM2Y3MmRvcmMga29zYWtvMjAyMDA0MDVAbQ) (ID: `7jfbt9540mk3c8lbjn3f72dorc`)
+  - 素朴な疑問特集4部作の全4本（①鳴き声・②寿命と成長・③変温・恒温動物・④恐竜のうんち化石）をすべて専用サムネイルWebP・一次論文・`FAQPage`完備で本番公開完了。ギフト記事＆トップ／シミュレータ誘導バナーの「お年玉・誕生日」通年化も2026/12/27に完了済み。
+- [ ] **【2027年1月 第2弾】`/vs/`対決ページ＋16カード追加（計40カード）＆Clarity初月診断**（予定日: 2027/01/13）
+  - Googleカレンダー: [イベントリンク](https://www.google.com/calendar/event?eid=NnRjYXZkbWQ4OHYxbnM3N2VpY3Y5ZzYzZDAga29zYWtvMjAyMDA0MDVAbQ) (ID: `6tcavdmd88v1ns77eicv9g63d0`)
+  - 既存リアル対決アセット66種を活かして `/vs/` 対決ページを24→40カードへ倍増（メガロドンvsモササウルス、デイノスクスvsティタノボア等）。Microsoft Clarityの初月ヒートマップ・録画診断で主要ページの離脱・UIを改善。
+- [ ] **【2027年1月 第3弾】リアル対決アセット拡充（恐竜博2027注目種）＆高表示図鑑リッチ化**（予定日: 2027/01/20）
+  - Googleカレンダー: [イベントリンク](https://www.google.com/calendar/event?eid=OWw4bDBha3VzdWFlYTBqc2dmOGkyZDduOTgga29zYWtvMjAyMDA0MDVAbQ) (ID: `9l8l0akusuaea0jsgf8i2d7n98`)
+  - リアル対決アセットを66→75種へ拡充（恐竜博2027注目種：ポポサウルス・ムニャマワムトゥカ・コステンスクス・マジュンガサウルス等）＆シミュレータに恐竜博2027プリセット追加。GSC高表示図鑑へ `quickSpecs`・`customFaqs`・`scienceUpdates` を横展開。
+- [ ] **【2027年1月総括】新特集「走る速さランキング」公開＆1月度SEO・収益化・Clarity総括点検**（予定日: 2027/01/28）
+  - Googleカレンダー: [イベントリンク](https://www.google.com/calendar/event?eid=dDQwOG9uZjBtanBtaDY4MmhwcjVxcHFpanMga29zYWtvMjAyMDA0MDVAbQ) (ID: `t408onf0mjpmh682hpr5qpqijs`)
+  - 新特集「恐竜の走る速さ（スピード）ランキング」公開。月間10,000PV・GSC日次70〜100クリック・Amazon/楽天初成果の達成状況とClarity改善結果を総括点検し、2月計画を策定。

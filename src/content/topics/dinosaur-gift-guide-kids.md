@@ -110,7 +110,7 @@ faqs:
   <li><strong style="color: var(--primary-neon);">1. 誤飲防止と素材の安全性（特に2〜3歳）</strong>：3歳未満のお子さまは、小さなパーツや硬く尖った角・トゲが思わぬケガにつながります。厚紙のしかけ絵本や、柔らかくて軽いソフビ（ソフトビニール）製の大型モデルを優先しましょう。</li>
   <li><strong style="color: var(--primary-neon);">2. 「動かせる」「組み合わせられる」遊びの持続力（4〜5歳）</strong>：4歳を過ぎると、ただ飾るだけでなく「<a href="/dictionary/tyrannosaurus/">ティラノサウルス</a>と<a href="/dictionary/triceratops/">トリケラトプス</a>を対決させる」といったストーリー遊びが爆発的に増えます。口や脚が可動するフィギュアや、手持ちの恐竜と合体して遊べるプレイセットは飽きずに何年も遊べます。</li>
   <li><strong style="color: var(--primary-neon);">3. 知育・空間認識・ものづくりへのステップアップ（5歳〜小学生）</strong>：5歳から小学生になると、立体構造を頭の中で組み立てる力や「なぜこの形なの？」という科学的探究心が急成長します。LaQ（ラキュー）やLEGO、骨格から組むプラノサウルス、削って掘り出す化石発掘キットは、遊びながら理系脳を刺激する最高の知育ギフトになります。</li>
-  <li><strong style="color: var(--primary-neon);">4. 2026年最新の学説・映画トレンドを反映しているか</strong>：近年の古生物学では、<a href="/dictionary/spinosaurus/">スピノサウルス</a>のオール状の尾や、恐竜の羽毛・姿勢の研究が劇的に進化しました。また映画『ジュラシック・ワールド／復活の大地』で注目の<a href="/dictionary/titanosaurus/">ティタノサウルス</a>や<a href="/dictionary/quetzalcoatlus/">ケツァルコアトルス</a>、<a href="/dictionary/mosasaurus/">モササウルス</a>関連の最新モデルは子どもたちの食いつきが段違いです。</li>
+  <li><strong style="color: var(--primary-neon);">4. 2027年最新の学説・映画トレンドを反映しているか</strong>：近年の古生物学では、<a href="/dictionary/spinosaurus/">スピノサウルス</a>のオール状の尾や、恐竜の羽毛・姿勢の研究が劇的に進化しました。また映画『ジュラシック・ワールド／復活の大地』で注目の<a href="/dictionary/titanosaurus/">ティタノサウルス</a>や<a href="/dictionary/quetzalcoatlus/">ケツァルコアトルス</a>、<a href="/dictionary/mosasaurus/">モササウルス</a>関連の最新モデルは子どもたちの食いつきが段違いです。</li>
 </ul>
 
 <h2 id="age-2-3" class="article-section-title">【2〜3歳向け】安全＆五感で夢中になるおすすめ恐竜プレゼント3選</h2>
@@ -748,7 +748,7 @@ faqs:
   <a href="/topics/dinosaur-books-selection/" class="article-link" style="flex: 1; min-width: 240px; text-decoration: none; color: inherit; padding: 14px; border: 1px solid var(--panel-border); border-radius: 4px; background: rgba(255, 255, 255, 0.02); display: flex; flex-direction: column; justify-content: space-between;">
     <div>
       <span style="color: var(--primary-neon); text-decoration: underline; font-weight: bold; font-size: 13px; display: block; margin-bottom: 5px;">
-        【2026年最新】小学生におすすめの恐竜図鑑5選！
+        【2027年最新】小学生におすすめの恐竜図鑑5選！
       </span>
       <span style="font-size: 11.5px; color: var(--text-dim); display: block; line-height: 1.45;">
         図鑑NEO・MOVE・LIVE・WONDA・最強王図鑑を徹底比較。

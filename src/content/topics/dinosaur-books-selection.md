@@ -2,7 +2,7 @@
 id: "dinosaur-books-selection"
 date: "2026.06.03"
 category: "museum_goods"
-title: "【2026年最新】小学生におすすめの恐竜図鑑5選！選び方のコツと年齢別・目的別の徹底比較"
+title: "【2027年最新】小学生におすすめの恐竜図鑑5選！選び方のコツと年齢別・目的別の徹底比較"
 summary: "子どもが恐竜に興味を持ったら、どの図鑑を選ぶべきか？情報の信頼性、映像特典、ビジュアル表現、および2児の父が実際に購入して比較した、おすすめ恐竜図鑑5冊を徹底比較解説。"
 image: "images/topics/dinosaur-books-selection/recommended_books.webp"
 securityLevel: "LEVEL 1 (GENERAL)"
@@ -329,8 +329,8 @@ faqs:
 
 <a href="/topics/dinosaur-gift-guide-kids/" class="hud-panel" style="display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; margin: 25px 0 10px 0; padding: 16px 20px; text-decoration: none; color: inherit; border: 1px solid rgba(255, 209, 102, 0.5); background: linear-gradient(135deg, rgba(255, 209, 102, 0.09) 0%, rgba(1, 10, 20, 0.85) 100%); border-radius: 6px;">
   <div style="flex: 1; min-width: 220px;">
-    <span style="font-size: 11px; color: #ffd166; font-weight: bold; display: block; margin-bottom: 4px;">🎁 図鑑と一緒に贈りたいクリスマス・誕生日ギフト</span>
-    <strong style="font-size: 14.5px; color: #fff; display: block; margin-bottom: 3px;">【2026年最新】恐竜好きの子どもが絶対喜ぶプレゼントおすすめ完全ガイド</strong>
+    <span style="font-size: 11px; color: #ffd166; font-weight: bold; display: block; margin-bottom: 4px;">🎁 図鑑と一緒に贈りたいお年玉・誕生日ギフト</span>
+    <strong style="font-size: 14.5px; color: #fff; display: block; margin-bottom: 3px;">【2027年最新】恐竜好きの子どもが絶対喜ぶプレゼントおすすめ完全ガイド</strong>
     <span style="font-size: 12px; color: var(--text-dim); display: block;">年齢別・予算別ランキング！LaQ・LEGO恐竜の化石・プラノサウルス2026年新作・化石発掘キットを厳選紹介。</span>
   </div>
   <span style="font-size: 12px; font-weight: bold; color: #01060f; background: #ffd166; padding: 8px 14px; border-radius: 4px; white-space: nowrap;">特集を見る &raquo;</span>

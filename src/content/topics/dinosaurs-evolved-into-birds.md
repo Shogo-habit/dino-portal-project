@@ -196,14 +196,14 @@ faqs:
 <p class="article-paragraph" style="margin-top: 24px;">
   ※あわせて読みたい関連特集：<br>
   ・<a href="/topics/extinction-scenario/" class="article-link" style="color: var(--primary-neon); text-decoration: underline;">【最新学説】恐竜絶滅の真実：小惑星衝突の衝撃とK-Pg境界の謎</a><br>
-  ・<a href="/topics/trex-feathers/" class="article-link" style="color: var(--primary-neon); text-decoration: underline;">ティラノサウルスに羽毛はあった？2026年最新の姿と科学論文の結論</a><br>
+  ・<a href="/topics/trex-feathers/" class="article-link" style="color: var(--primary-neon); text-decoration: underline;">ティラノサウルスに羽毛はあった？2027年最新の姿と科学論文の結論</a><br>
   ・<a href="/topics/dinosaur-intelligence-eq-ranking/" class="article-link" style="color: var(--primary-neon); text-decoration: underline;">【最新科学】恐竜の知能ランキングTOP10！脳化指数（EQ）とT-REX論争</a>
 </p>
 
 <a href="/topics/dinosaur-gift-guide-kids/" class="hud-panel" style="display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; margin: 25px 0 10px 0; padding: 16px 20px; text-decoration: none; color: inherit; border: 1px solid rgba(255, 209, 102, 0.5); background: linear-gradient(135deg, rgba(255, 209, 102, 0.09) 0%, rgba(1, 10, 20, 0.85) 100%); border-radius: 6px;">
   <div style="flex: 1; min-width: 220px;">
     <span style="font-size: 11px; color: #ffd166; font-weight: bold; display: block; margin-bottom: 4px;">🎁 恐竜の進化・最新学説がもっと楽しくなる図鑑＆プレゼント！</span>
-    <strong style="font-size: 14.5px; color: #fff; display: block; margin-bottom: 3px;">【2026年最新】恐竜好きの子どもが絶対喜ぶプレゼントおすすめ完全ガイド</strong>
+    <strong style="font-size: 14.5px; color: #fff; display: block; margin-bottom: 3px;">【2027年最新】恐竜好きの子どもが絶対喜ぶプレゼントおすすめ完全ガイド</strong>
     <span style="font-size: 12px; color: var(--text-dim); display: block;">羽毛恐竜の最新復元が学べる図鑑NEO・MOVEやプラノサウルス・アニアを年齢別＆予算別に徹底比較！</span>
   </div>
   <span style="font-size: 12px; font-weight: bold; color: #01060f; background: #ffd166; padding: 8px 14px; border-radius: 4px; white-space: nowrap;">特集を見る &raquo;</span>

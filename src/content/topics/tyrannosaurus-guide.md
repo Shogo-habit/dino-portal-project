@@ -268,6 +268,6 @@ faqs:
 </style>
 <p class="article-paragraph" style="margin-top: 20px;">
   関連するライバル恐竜の徹底解説はこちら：<a href="/topics/triceratops-guide/" class="article-link" style="color: var(--primary-neon); text-decoration: underline;">【盾角竜の代表格】トリケラトプスのすべてを徹底解説！</a><br>
-  小学生におすすめの図鑑情報はこちら：<a href="/topics/dinosaur-books-selection/" class="article-link" style="color: var(--primary-neon); text-decoration: underline;">【2026年最新】小学生におすすめの恐竜図鑑5選！選び方のコツ</a>
+  小学生におすすめの図鑑情報はこちら：<a href="/topics/dinosaur-books-selection/" class="article-link" style="color: var(--primary-neon); text-decoration: underline;">【2027年最新】小学生におすすめの恐竜図鑑5選！選び方のコツ</a>
 </p>
     
