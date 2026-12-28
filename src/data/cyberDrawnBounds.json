@@ -2920,5 +2920,11 @@
     "drawnWidth": 980,
     "bottomGap": 276,
     "topGap": 276
+  },
+  "corythosaurus_battle": {
+    "drawnHeight": 432,
+    "drawnWidth": 980,
+    "bottomGap": 296,
+    "topGap": 296
   }
 }
