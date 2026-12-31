@@ -6,6 +6,9 @@
 
 ## 📌 現在の進行中・未完了タスク (Todo)
 
+- [x] **【2027年1月 第1弾 前倒し完遂！】4大恐竜図鑑 徹底比較 ＆ 噛む力ランキングTOP10 公開** (2026/12/31 完了)
+  - [x] **4大恐竜図鑑 徹底比較（`/topics/four-major-dinosaur-encyclopedias-comparison/`）**: 小学館NEO・講談社MOVE・学研LIVE・角川GET! のタイプ別早見チャート、スペック比較HUD表、もしもアフィリエイト3大モール（Amazon・楽天・Yahoo!）カード、年齢別・2冊目ガイド、専用3:1バナー、`FAQPage` 5問を完備。`dinosaur-books-selection.md` から誘導バナー接続。
+  - [x] **恐竜＆古生物「噛む力（咬合力）」ランキングTOP10（`/topics/dinosaur-bite-force-ranking/`）**: 一次論文（Wroe 2008 / Erickson 2012 / Gignac & Erickson 2017 等）ベースでメガロドン〜スピノサウルスTOP10をニュートン＆トン換算比較。T-REX骨粉砕型 vs ギガノトサウルス肉切り裂き型比較、現代動物比較表、専用3:1バナー、`FAQPage` 5問を完備。`strongest-dinosaur-ranking-kids.md` から誘導バナー接続。
 - [x] **初学者向け「素朴な疑問・お宝テーマ」特集4部作 全完遂！** (2026/12/27 完了)
   - [x] **① 恐竜の鳴き声の科学（`/topics/dinosaur-sounds-science/`）** (2026/12/27 公開完了)
     - 閉口発声（Riede et al. 2016）、パラサウロロフスのCT音響再現、2023年ピナコサウルス喉頭化石（Yoshida et al. 2023）、最古の鳴管化石ベガヴィス、内耳CTスキャン聴覚解析を一次論文6本ベースで徹底解説。専用サムネイルWebP・冒頭早見HUDテーブル・`FAQPage` 5問完備。

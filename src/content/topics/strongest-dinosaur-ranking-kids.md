@@ -706,6 +706,15 @@ faqs:
   </a>
 </div>
 
+<a href="/topics/dinosaur-bite-force-ranking/" class="hud-panel" style="display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; margin: 10px 0 12px 0; padding: 16px 20px; text-decoration: none; color: inherit; border: 1px solid rgba(255, 77, 109, 0.5); background: linear-gradient(135deg, rgba(255, 77, 109, 0.09) 0%, rgba(1, 10, 20, 0.85) 100%); border-radius: 6px;">
+  <div style="flex: 1; min-width: 220px;">
+    <span style="font-size: 11px; color: #ff9f43; font-weight: bold; display: block; margin-bottom: 4px;">🦷 一次論文データで徹底比較！</span>
+    <strong style="font-size: 14.5px; color: #fff; display: block; margin-bottom: 3px;">【最新科学】恐竜＆古生物「噛む力（咬合力）」ランキングTOP10</strong>
+    <span style="font-size: 12px; color: var(--text-dim); display: block;">メガロドン・デイノスクス・ティラノサウルス・ギガノトサウルスの咬合力をトン換算＆現代ワニと比較！</span>
+  </div>
+  <span style="font-size: 12px; font-weight: bold; color: #01060f; background: #ff9f43; padding: 8px 14px; border-radius: 4px; white-space: nowrap;">ランキングを見る &raquo;</span>
+</a>
+
 <a href="/topics/dinosaur-gift-guide-kids/" class="hud-panel" style="display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; margin: 10px 0 30px 0; padding: 16px 20px; text-decoration: none; color: inherit; border: 1px solid rgba(255, 209, 102, 0.5); background: linear-gradient(135deg, rgba(255, 209, 102, 0.09) 0%, rgba(1, 10, 20, 0.85) 100%); border-radius: 6px;">
   <div style="flex: 1; min-width: 220px;">
     <span style="font-size: 11px; color: #ffd166; font-weight: bold; display: block; margin-bottom: 4px;">🎁 お年玉・誕生日プレゼント選びに迷ったら</span>
