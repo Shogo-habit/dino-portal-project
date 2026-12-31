@@ -7,7 +7,7 @@ summary: "長い首と4枚の大きなヒレを持つ、海の優雅な首長竜
 image: "images/topics/plesiosaurus-guide/plesiosaurus_detail.webp"
 securityLevel: "LEVEL 2 (SCIENTIFIC REVISION)"
 relatedSpecimens: ["plesiosaurus", "elasmosaurus", "futabasaurus", "mosasaurus"]
-updatedDate: "2026.12.02"
+updatedDate: "2026.12.31"
 faqs:
   - question: "プレシオサウルス（首長竜）は恐竜ではないのですか？"
     answer: "はい、プレシオサウルスは恐竜ではなく中生代の海に生息した「海生爬虫類（鰭竜類・首長竜目）」です。陸上の恐竜と同じ時代に海で繁栄しましたが、進化の系統が異なります。"
@@ -22,9 +22,38 @@ faqs:
 「首がとっても長い海の生き物はなに？」
 「プレシオサウルスって、<a href="/dictionary/mosasaurus/">モササウルス</a>と何が違うの？」
 
-<p class="article-paragraph" style="margin-bottom: 40px;">
+<p class="article-paragraph" style="margin-bottom: 24px;">
   恐竜時代の海を代表する大スター、首長竜の<strong style="color: var(--primary-neon);">プレシオサウルス</strong>。その優雅で独特な泳ぎ方や、長い首に進化した科学的な理由、モササウルスなどのライバルとの強さの違いについて、子供から大人までわかりやすく解説します！
 </p>
+
+<!-- ファーストビュー：基本スペック早見表 -->
+<section class="hud-panel" style="margin: 0 0 28px 0; padding: 18px 20px; border: 1px solid rgba(0, 242, 255, 0.35); background: rgba(3, 6, 8, 0.65); border-radius: 6px;">
+  <div style="font-size: 14.5px; font-weight: bold; color: #ffffff; margin-bottom: 10px;">
+    ⚡ 30秒でわかる！プレシオサウルス 基本スペック早見表
+  </div>
+  <div style="overflow-x: auto;">
+    <table style="width: 100%; border-collapse: collapse; font-size: 13px; text-align: left;">
+      <tbody>
+        <tr style="border-bottom: 1px solid rgba(0, 242, 255, 0.15);">
+          <th style="padding: 8px 10px; color: var(--primary-neon); width: 32%;">分類</th>
+          <td style="padding: 8px 10px;">恐竜ではなく<strong>「海生爬虫類（首長竜）」</strong></td>
+        </tr>
+        <tr style="border-bottom: 1px solid rgba(0, 242, 255, 0.15);">
+          <th style="padding: 8px 10px; color: var(--primary-neon);">全長 / 生息時代</th>
+          <td style="padding: 8px 10px;">約3〜4m / ジュラ紀前期（約2億〜1億8,000万年前）</td>
+        </tr>
+        <tr style="border-bottom: 1px solid rgba(0, 242, 255, 0.15);">
+          <th style="padding: 8px 10px; color: var(--primary-neon);">泳ぎ方 / 主なエサ</th>
+          <td style="padding: 8px 10px;">4枚のヒレによる「水中飛行」 / 魚・アンモナイト・イカ</td>
+        </tr>
+        <tr>
+          <th style="padding: 8px 10px; color: var(--primary-neon);">最新学説トピック</th>
+          <td style="padding: 8px 10px;">陸に上がらず海で直接出産する<strong>「胎生」</strong>＆高い体温を保つ<strong>「恒温性」</strong>が判明</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
 
 <div style="display: flex; gap: 20px; align-items: flex-start; flex-wrap: wrap; margin-bottom: 25px;">
 <div style="flex: 1; min-width: 280px;">
@@ -33,7 +62,7 @@ faqs:
 恐竜は陸上で暮らす特定の骨格を持った爬虫類のことを指します。プレシオサウルスの仲間は、海で暮らすために手足が大きなヒレになり、首が長く進化した<strong style="color: var(--primary-neon);">「首長竜（くびながりゅう）」</strong>というグループに分類されます。</p>
 <p class="article-paragraph">首長竜は、恐竜と同じ中生代の海で大繁栄した海生爬虫類です。プレシオサウルスはその中でも最初期に発見され、首長竜全体の名前の由来（プレシオサウルス類）にもなった重要な生き物です。</p>
 <h3 style="color: #ffffff; margin-top: 25px; margin-bottom: 10px; font-size: 16px;">いつの時代にどこで生きていた？プレシオサウルスの基本データ</h3>
-<p class="article-paragraph" style="margin-bottom: 0;">プレシオサウルスが生きていたのは、ジュラ紀的の前期（約2億年前〜1億8000万年前）です。主に現在のイギリスやドイツなどのヨーロッパ周辺の海に生息していました。当時は温暖で浅い海が広がっており、たくさんの魚やアンモナイトが暮らす豊かな環境でした。</p>
+<p class="article-paragraph" style="margin-bottom: 0;">プレシオサウルスが生きていたのは、ジュラ紀の前期（約2億年前〜1億8000万年前）です。主に現在のイギリスやドイツなどのヨーロッパ周辺の海に生息していました。近年の化石研究（胎児を抱えた首長竜化石や骨の酸素同位体分析）により、首長竜の仲間はウミガメのように陸に上がって卵を産むのではなく、クジラのように海の中で直接子どもを産む<strong>「胎生」</strong>であり、さらに冷たい海でも活発に泳げる<strong>「恒温動物に近い高い体温（温血性）」</strong>を持っていたことが分かっています。</p>
 </div>
 <div style="width: 220px; flex-shrink: 0; margin: 35px auto 0 auto;">
 <a href="/dictionary/plesiosaurus/" class="article-link" style="display: inline-block; text-decoration: none; color: inherit; padding: 12px; border: 1px solid var(--panel-border); border-radius: 4px; background: rgba(255, 255, 255, 0.02); width: 100%; box-sizing: border-box; transition: border-color 0.2s ease;">

@@ -7,12 +7,12 @@ summary: "子どもが恐竜に興味を持ったら、どの図鑑を選ぶべ�
 image: "images/topics/dinosaur-books-selection/recommended_books.webp"
 securityLevel: "LEVEL 1 (GENERAL)"
 relatedSpecimens: ["tyrannosaurus","triceratops"]
-updatedDate: "2026.12.02"
+updatedDate: "2026.12.31"
 faqs:
   - question: "小学生に一番おすすめの恐竜図鑑はどれですか？"
-    answer: "迷ったら王道の『小学館の図鑑NEO 新版 恐竜』が最もバランスが良くおすすめです。掲載種数400種超・最新学説対応・ドラえもんDVD付きで、低学年から高学年・自由研究まで長く使えます。"
-  - question: "『NEO』『MOVE』『LIVE』の3大図鑑はどう使い分ければいいですか？"
-    answer: "網羅性と調べ学習のしやすさ重視なら『小学館の図鑑NEO』、迫力ある大画面イラストとNHKの映像特典で興味を引き出したいなら『講談社の動く図鑑MOVE』、骨格や最新研究のリアルさ・BBC映像重視なら『学研の図鑑LIVE』が最適です。"
+    answer: "迷ったら王道の『小学館の図鑑NEO 新版 恐竜』が最もバランスが良くおすすめです。掲載種数約400種・最新学説対応・ドラえもんDVD付きで、低学年から高学年・自由研究まで長く使えます。"
+  - question: "『NEO』『MOVE』『LIVE』『角川GET!』の4大図鑑はどう使い分ければいいですか？"
+    answer: "網羅性と調べ学習のしやすさ重視なら『小学館の図鑑NEO』、迫力ある大画面イラストとNHK映像なら『講談社の動く図鑑MOVE』、BBC映像とスマホAR重視なら『学研の図鑑LIVE』、時代別・地域別の冒険ストーリー形式なら『角川の集める図鑑GET!』が最適です。4大シリーズの詳細な直接比較は『4大恐竜図鑑 徹底比較記事』もあわせてご覧ください。"
   - question: "古い恐竜図鑑（中古）を買っても大丈夫ですか？"
     answer: "恐竜学はここ数年でスピノサウルスの尾やティラノサウルスの羽毛・唇、日本の新種など定説が大きく更新されているため、できるだけ「新版」や最新の改訂版を選ぶことを強くおすすめします。"
   - question: "本を読むのが苦手な小学生でも楽しめる恐竜図鑑はありますか？"
@@ -24,8 +24,25 @@ faqs:
   「子どもが恐竜の名前を覚え始めたけれど、どの図鑑を買ってあげるのがベストなのだろう？」——これは多くの親御さんが一度は抱く疑問です。恐竜の世界は、毎年のように新しい化石が発見され、学説が非常にスピーディにアップデートされています。例えば、「<a href="/dictionary/spinosaurus/">スピノサウルス</a>の尾が実はヒレ状で、水中を泳ぎ回る生活をしていた」「<a href="/dictionary/tyrannosaurus/">ティラノサウルス</a>は成体になると羽毛を持たず、ほぼ全身が細かなウロコに覆われていた」といった事実は、近年の図鑑でなければ正しく描かれていません。
 </p>
 <p class="article-paragraph">
-  さらに、現代の児童向け図鑑市場は、単なる知識のカタログから、五感を刺激する「体験型エンターテインメント」へと劇的なパラダイムシフトを遂げています。かつての図鑑は「見る・読む」という受動的な本でしたが、現在は最新テクノロジーや緻密なメディアミックスにより、読者がその世界観に「没入・体験する」プラットフォームへと変容しました。本記事では、30代会社員であり2人の子どもを育てる父である筆者が、実際に購入して子どもたちと夢中になって読み込んだ体験と、最新の知育トレンドや業界動向を踏まえ、小学生におすすめの恐竜図鑑5冊を徹底的に比較・解説します。
+  さらに、現代の児童向け図鑑市場は、単なる知識のカタログから、五感を刺激する「体験型エンターテインメント」へと劇的なパラダイムシフトを遂げています。かつての図鑑は「見る・読む」という受動的な本でしたが、現在は最新テクノロジーや緻密なメディアミックスにより、読者がその世界観に「没入・体験する」プラットフォームへと変容しました。本記事では、30代会社員であり2人の子どもを育てる父である筆者が、実際に購入して子どもたちと夢中になって読み込んだ体験と、最新の知育トレンドや業界動向を踏まえ、<strong>定番の学習図鑑から携帯性重視・読書入門のバトル系まで、小学生におすすめの恐竜図鑑5冊</strong>を徹底的に比較・解説します。
 </p>
+
+<!-- ファーストビュー：30秒結論早見パネル -->
+<section class="hud-panel" style="margin: 22px 0 28px 0; padding: 18px 20px; border: 1px solid var(--primary-neon); background: rgba(0, 242, 255, 0.05); border-radius: 6px;">
+  <div style="font-size: 14.5px; font-weight: bold; color: #ffffff; margin-bottom: 10px;">
+    ⚡ 30秒で決まる！小学生向け恐竜図鑑おすすめ5選 早見まとめ
+  </div>
+  <ul style="list-style-type: none; padding-left: 0; margin: 0 0 12px 0; display: grid; gap: 8px; font-size: 13.5px; line-height: 1.6;">
+    <li><strong style="color: #ffd166;">① 小学館の図鑑NEO 恐竜［新版］</strong>：迷ったらコレ！約400種の圧倒的網羅性＆自由研究の王道</li>
+    <li><strong style="color: var(--primary-neon);">② 講談社の動く図鑑MOVE 恐竜［新訂二版］</strong>：NHK映像＆大迫力CGで一気に引き込む入門の決定版</li>
+    <li><strong style="color: var(--primary-neon);">③ 学研の図鑑LIVE 恐竜 新版</strong>：BBC映像＋スマホ3D ARで体験しながら学べる最新派</li>
+    <li><strong style="color: var(--primary-neon);">④ ポプラディア大図鑑WONDA 恐竜</strong>：軽量・スリムで持ち運びやすく、Q&amp;Aコラムが充実</li>
+    <li><strong style="color: var(--primary-neon);">⑤ 恐竜最強王図鑑</strong>：本が苦手な子も夢中になるバトル形式の読書入り口</li>
+  </ul>
+  <div style="font-size: 12.5px; color: var(--text-dim); border-top: 1px solid rgba(0, 242, 255, 0.18); padding-top: 8px;">
+    ※ 定番4大シリーズ（NEO・MOVE・LIVE・角川GET!）の細かなスペック比較を知りたい方は、<a href="/topics/four-major-dinosaur-encyclopedias-comparison/" style="color: var(--primary-neon); text-decoration: underline;">【2027年最新】4大恐竜図鑑 徹底比較ガイド</a>もあわせてご覧ください。
+  </div>
+</section>
 
 <h2 class="article-section-title">失敗しない！小学生向け恐竜図鑑の選び方 5つの新基準</h2>
 <p class="article-paragraph">
@@ -309,6 +326,10 @@ faqs:
     <li style="margin-bottom: 12px; border-bottom: 1px dashed rgba(0, 242, 255, 0.15); padding-bottom: 8px;">
       <span style="background: var(--primary-neon); color: #000; padding: 2px 8px; border-radius: 3px; font-weight: bold; font-size: 11px; margin-right: 10px;">小学館NEO</span>
       <strong>「アニアなどの玩具が好き」「進化の流れや細かい特徴を自分でじっくり調べたい」</strong>
+    </li>
+    <li style="margin-bottom: 12px; border-bottom: 1px dashed rgba(0, 242, 255, 0.15); padding-bottom: 8px;">
+      <span style="background: var(--primary-neon); color: #000; padding: 2px 8px; border-radius: 3px; font-weight: bold; font-size: 11px; margin-right: 10px;">学研LIVE</span>
+      <strong>「スマホの3D ARで恐竜を部屋に出してみたい」「BBCのリアルなCG映像が好き」</strong>
     </li>
     <li style="margin-bottom: 12px; border-bottom: 1px dashed rgba(0, 242, 255, 0.15); padding-bottom: 8px;">
       <span style="background: var(--primary-neon); color: #000; padding: 2px 8px; border-radius: 3px; font-weight: bold; font-size: 11px; margin-right: 10px;">ポプラWONDA</span>

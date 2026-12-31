@@ -7,7 +7,7 @@ summary: "海の絶対王者モササウルス！その恐るべき強さ、ビ�
 image: "images/topics/mosasaurus-guide/mosasaurus_detail.webp"
 securityLevel: "LEVEL 2 (SCIENTIFIC REVISION)"
 relatedSpecimens: ["mosasaurus", "wakayama-soryu", "plesiosaurus", "ichthyosaurus"]
-updatedDate: "2026.12.02"
+updatedDate: "2026.12.31"
 faqs:
   - question: "モササウルスは恐竜ではないのですか？"
     answer: "はい、モササウルスは恐竜ではなく「海生爬虫類（有鱗目モササウルス科）」に分類されます。現代のコモドドラゴンなどのオオトカゲやヘビに近い仲間で、白亜紀後期に海へ進出して最強の捕食者へと進化しました。"
@@ -22,9 +22,38 @@ faqs:
 「映画で巨大なサメをひと飲みしていた、あの強い生き物はなに？」
 「モササウルスって、恐竜のなかまなの？」
 
-<p class="article-paragraph" style="margin-bottom: 40px;">
+<p class="article-paragraph" style="margin-bottom: 24px;">
   恐竜図鑑や映画でおなじみの<strong style="color: var(--primary-neon);">モササウルス</strong>。その圧倒的な強さや巨大さ、海の絶対王者としての生態を、子供から大人までわかりやすく解説します！
 </p>
+
+<!-- ファーストビュー：基本スペック早見表 -->
+<section class="hud-panel" style="margin: 0 0 28px 0; padding: 18px 20px; border: 1px solid rgba(0, 242, 255, 0.35); background: rgba(3, 6, 8, 0.65); border-radius: 6px;">
+  <div style="font-size: 14.5px; font-weight: bold; color: #ffffff; margin-bottom: 10px;">
+    ⚡ 30秒でわかる！モササウルス 基本スペック早見表
+  </div>
+  <div style="overflow-x: auto;">
+    <table style="width: 100%; border-collapse: collapse; font-size: 13px; text-align: left;">
+      <tbody>
+        <tr style="border-bottom: 1px solid rgba(0, 242, 255, 0.15);">
+          <th style="padding: 8px 10px; color: var(--primary-neon); width: 32%;">分類</th>
+          <td style="padding: 8px 10px;">恐竜ではなく<strong>「海生爬虫類（オオトカゲの近縁）」</strong></td>
+        </tr>
+        <tr style="border-bottom: 1px solid rgba(0, 242, 255, 0.15);">
+          <th style="padding: 8px 10px; color: var(--primary-neon);">実寸全長 / 体重</th>
+          <td style="padding: 8px 10px;">約13〜15m（最大推定17m前後）/ 約10〜15トン</td>
+        </tr>
+        <tr style="border-bottom: 1px solid rgba(0, 242, 255, 0.15);">
+          <th style="padding: 8px 10px; color: var(--primary-neon);">生息時代 / 武器</th>
+          <td style="padding: 8px 10px;">白亜紀後期 / 獲物を逃がさない「第2の歯（翼状骨歯）」</td>
+        </tr>
+        <tr>
+          <th style="padding: 8px 10px; color: var(--primary-neon);">最新学説トピック</th>
+          <td style="padding: 8px 10px;">サメのような三日月型の尾鰭・海中で出産する<strong>「胎生」</strong>＆高い体温（高代謝）</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
 
 <div style="display: flex; gap: 20px; align-items: flex-start; flex-wrap: wrap; margin-bottom: 25px;">
 <div style="flex: 1; min-width: 280px;">

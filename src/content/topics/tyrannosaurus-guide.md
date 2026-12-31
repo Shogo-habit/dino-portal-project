@@ -7,7 +7,7 @@ summary: "史上最強の肉食恐竜ティラノサウルス（T-Rex）。そ�
 image: "images/topics/tyrannosaurus-guide/tyrannosaurus_detail.webp"
 securityLevel: "LEVEL 4 (CLASSIFIED RESEARCH)"
 relatedSpecimens: ["tyrannosaurus","giganotosaurus","carcharodontosaurus"]
-updatedDate: "2026.12.02"
+updatedDate: "2026.12.31"
 faqs:
   - question: "ティラノサウルスの噛む力（咬合力）はどれくらいですか？"
     answer: "最新の生体力学モデルでは約3.5〜6トン（35,000〜60,000ニュートン）と算出されており、陸上動物史上最強クラスです。ライオンの約10〜15倍に匹敵し、獲物の骨ごと噛み砕くことができました。"
@@ -18,6 +18,39 @@ faqs:
   - question: "ティラノサウルスは何歳くらいまで生きたのですか？"
     answer: "骨の年輪（成長停止線）の解析によると、最大級標本「スー」は推定28歳前後で死亡しています。約14〜18歳の思春期に1日2kg以上体重が増える急成長期を経て、寿命は30歳前後だったと考えられています。"
 ---
+
+<!-- ファーストビュー：基本スペック早見表 -->
+<section class="hud-panel" style="margin: 0 0 28px 0; padding: 18px 20px; border: 1px solid rgba(0, 242, 255, 0.35); background: rgba(3, 6, 8, 0.65); border-radius: 6px;">
+  <div style="font-size: 14.5px; font-weight: bold; color: #ffffff; margin-bottom: 10px;">
+    ⚡ 30秒でわかる！ティラノサウルス（T-Rex）基本スペック早見表
+  </div>
+  <div style="overflow-x: auto;">
+    <table style="width: 100%; border-collapse: collapse; font-size: 13px; text-align: left;">
+      <tbody>
+        <tr style="border-bottom: 1px solid rgba(0, 242, 255, 0.15);">
+          <th style="padding: 8px 10px; color: var(--primary-neon); width: 32%;">全長 / 体重</th>
+          <td style="padding: 8px 10px;">約12〜13m / 約8.4〜9トン以上（史上最大級の重量）</td>
+        </tr>
+        <tr style="border-bottom: 1px solid rgba(0, 242, 255, 0.15);">
+          <th style="padding: 8px 10px; color: var(--primary-neon);">生息時代 / 地域</th>
+          <td style="padding: 8px 10px;">白亜紀最末期（約6,800万〜6,600万年前）/ 北アメリカ</td>
+        </tr>
+        <tr style="border-bottom: 1px solid rgba(0, 242, 255, 0.15);">
+          <th style="padding: 8px 10px; color: var(--primary-neon);">噛む力（咬合力）</th>
+          <td style="padding: 8px 10px;">約3.5〜6トン（陸上動物史上最強クラス・骨ごと粉砕）</td>
+        </tr>
+        <tr style="border-bottom: 1px solid rgba(0, 242, 255, 0.15);">
+          <th style="padding: 8px 10px; color: var(--primary-neon);">走る速さ / 寿命</th>
+          <td style="padding: 8px 10px;">成体：時速約20〜27km / 寿命：約30歳前後</td>
+        </tr>
+        <tr>
+          <th style="padding: 8px 10px; color: var(--primary-neon);">最新学説トピック</th>
+          <td style="padding: 8px 10px;">成体はウロコ主体・<strong>ウロコ状の唇（リップ）</strong>で歯を保護していた説が有力</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
 
 <h2 class="article-section-title">地球史上最強の肉食恐竜「ティラノサウルス」の特徴と大きさ</h2>
 <p class="article-paragraph">
@@ -43,6 +76,9 @@ faqs:
 </p>
 <p class="article-paragraph">
   この頑丈な歯のおかげで、T-Rexは獲物の肉を食べるだけでなく、「骨ごと噛み砕いて食べる」という独自の暮らし方をしていました。実際に、<a href="/dictionary/triceratops/">トリケラトプス</a>の化石からは、T-Rexに噛み砕かれた生々しい傷跡が見つかっています。また、T-Rexのウンチの化石を詳しく調べたところ、細かく砕かれた骨の破片がたくさん見つかりました。彼らは獲物を骨ごと飲み込み、強力な胃酸で骨の中の栄養まで余すところなく消化して吸収していたのです。骨まで食べるこの仕組みは、限られた食べ物から効率よくエネルギーを取り出すための、非常に賢い生き残り作戦だったと言えます。
+</p>
+<p class="article-paragraph">
+  さらに2023年、科学誌『Science』に発表された最新研究（Cullenら）では、<strong>「ティラノサウルスの歯は、ワニのように剥き出しではなく、コモドオオトカゲのようなウロコ状の唇（リップ）で覆われていた」</strong>という説が有力視されています。歯のエナメル質の摩耗パターンや顎の神経孔の配置を分析した結果、口を閉じている間は唇で歯を乾燥や損傷から守っていたと考えられており、近年の最新復元図では「唇のあるT-Rex」が主流になりつつあります。
 </p>
 
 <h2 class="article-section-title">なぜ前足（手）があんなに小さかったのか？</h2>
@@ -99,6 +135,9 @@ faqs:
 </p>
 <p class="article-paragraph">
   3つ目は、低い音を聴き取る「耳（聴覚）」です。耳の奥の仕組みを調べたところ、T-Rexはとても低い周波数の音を聴くのが得意だったことが分かっています。これは、巨大な草食恐竜が歩くときの大地のわずかな揺れや、森の中から聞こえる足音、あるいは仲間同士が低い声でうなり合って連絡を取る音を、遠くから完璧にキャッチするためのレーダーのような役割を果たしていました。このように、T-Rexは圧倒的なパワーだけでなく、死角のない優れた五感をフルに使って獲物を追い詰める、とても知性的なハンターだったのです。
+</p>
+<p class="article-paragraph">
+  なお、T-Rexの「頭の良さ」をめぐっては2023〜2024年にかけて大きな学術論争も起きました。2023年に「ヒヒ並みの高い知能と約30億個の脳神経細胞（ニューロン）を持っていた」という説が話題になりましたが、2024年の国際研究チーム（Casparら）による再検証では「脳の大きさを過大評価しており、知能は現代のワニや大型トカゲに近いレベルだった」と修正されています。それでも大型爬虫類としては非常に優れた感覚処理能力を持っていたことは確実です（詳しくは<a href="/topics/dinosaur-intelligence-eq-ranking/">恐竜の知能ランキング・脳化指数（EQ）の科学</a>をご覧ください）。
 </p>
 
 <h2 class="article-section-title">子どもの頃から大人への道：成長と生き残り作戦</h2>

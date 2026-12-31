@@ -7,7 +7,7 @@ summary: "三本の角と巨大なフリルを持つトリケラトプス。そ�
 image: "images/topics/triceratops-guide/triceratops_detail.webp"
 securityLevel: "LEVEL 3 (PUBLIC)"
 relatedSpecimens: ["triceratops"]
-updatedDate: "2026.12.02"
+updatedDate: "2026.12.31"
 faqs:
   - question: "トリケラトプスの大きさや体重はどれくらいですか？"
     answer: "全長は約8〜9m、全高は約3m、体重は6〜12トン（大型アフリカゾウの1.5〜2倍相当）に達する最大級の角竜類です。頭骨だけで長さ2〜2.5mもあり、陸上動物として最大クラスの頭を持っていました。"
@@ -18,6 +18,35 @@ faqs:
   - question: "トリケラトプスは群れで生活していたのですか？"
     answer: "かつては単独行動説もありましたが、米国ワイオミング州などで複数個体（幼体〜成体）がまとまって見つかるボーンベッド（化石密集層）が発見されており、少なくとも一定期間は小規模な群れで行動していたと考えられています。"
 ---
+
+<!-- ファーストビュー：基本スペック早見表 -->
+<section class="hud-panel" style="margin: 0 0 28px 0; padding: 18px 20px; border: 1px solid rgba(0, 242, 255, 0.35); background: rgba(3, 6, 8, 0.65); border-radius: 6px;">
+  <div style="font-size: 14.5px; font-weight: bold; color: #ffffff; margin-bottom: 10px;">
+    ⚡ 30秒でわかる！トリケラトプス 基本スペック早見表
+  </div>
+  <div style="overflow-x: auto;">
+    <table style="width: 100%; border-collapse: collapse; font-size: 13px; text-align: left;">
+      <tbody>
+        <tr style="border-bottom: 1px solid rgba(0, 242, 255, 0.15);">
+          <th style="padding: 8px 10px; color: var(--primary-neon); width: 32%;">分類 / 食性</th>
+          <td style="padding: 8px 10px;">角竜類（ケラトプス科） / 植物食（草食）</td>
+        </tr>
+        <tr style="border-bottom: 1px solid rgba(0, 242, 255, 0.15);">
+          <th style="padding: 8px 10px; color: var(--primary-neon);">全長 / 体重</th>
+          <td style="padding: 8px 10px;">約8〜9m / 約6〜12トン（最大級の角竜）</td>
+        </tr>
+        <tr style="border-bottom: 1px solid rgba(0, 242, 255, 0.15);">
+          <th style="padding: 8px 10px; color: var(--primary-neon);">生息時代 / 地域</th>
+          <td style="padding: 8px 10px;">白亜紀最末期（約6,800万〜6,600万年前）/ 北アメリカ</td>
+        </tr>
+        <tr>
+          <th style="padding: 8px 10px; color: var(--primary-neon);">最大の特徴</th>
+          <td style="padding: 8px 10px;">長さ1m超の3本の角・2m超の巨大頭骨＆フリル・数百本のデンタルバッテリー</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
 
 <h2 class="article-section-title"><a href="/dictionary/tyrannosaurus/">ティラノサウルス</a>と並ぶ、白亜紀の2大スター</h2>
 <p class="article-paragraph">

@@ -7,7 +7,7 @@ summary: "背中に硬いトゲトゲのよろいをまとい、しっぽの先�
 image: "images/topics/ankylosaurus-guide/ankylosaurus_detail.webp"
 securityLevel: "LEVEL 2 (SCIENTIFIC REVISION)"
 relatedSpecimens: ["ankylosaurus", "borealopelta", "stegosaurus", "tyrannosaurus"]
-updatedDate: "2026.12.02"
+updatedDate: "2026.12.31"
 faqs:
   - question: "アンキロサウルスのしっぽのハンマーはどれくらい強かったのですか？"
     answer: "しっぽの先についた巨大な骨のかたまり（テールクラブ）を全力で振り回すと、大型肉食恐竜の足の骨をへし折るほどのすさまじい衝撃力がありました。まさに最強クラスの反撃兵器です。"
@@ -22,9 +22,38 @@ faqs:
 「背中にあるトゲトゲのよろいはどれくらい硬いの？」
 「しっぽの先についている大きなハンマーで、敵を倒せたの？」
 
-<p class="article-paragraph" style="margin-bottom: 40px;">
-  恐竜図鑑でもひときわユニークな姿で描かれる<strong style="color: var(--primary-neon);">アンキロサウルス</strong>。その圧倒的な防御力やしっぽ of 武器、そして『歩く戦車』と例えられる生態について、子供から大人までわかりやすく解説します！
+<p class="article-paragraph" style="margin-bottom: 24px;">
+  恐竜図鑑でもひときわユニークな姿で描かれる<strong style="color: var(--primary-neon);">アンキロサウルス</strong>。その圧倒的な防御力やしっぽの武器、そして『歩く戦車』と例えられる生態について、子供から大人までわかりやすく解説します！
 </p>
+
+<!-- ファーストビュー：基本スペック早見表 -->
+<section class="hud-panel" style="margin: 0 0 28px 0; padding: 18px 20px; border: 1px solid rgba(0, 242, 255, 0.35); background: rgba(3, 6, 8, 0.65); border-radius: 6px;">
+  <div style="font-size: 14.5px; font-weight: bold; color: #ffffff; margin-bottom: 10px;">
+    ⚡ 30秒でわかる！アンキロサウルス 基本スペック早見表
+  </div>
+  <div style="overflow-x: auto;">
+    <table style="width: 100%; border-collapse: collapse; font-size: 13px; text-align: left;">
+      <tbody>
+        <tr style="border-bottom: 1px solid rgba(0, 242, 255, 0.15);">
+          <th style="padding: 8px 10px; color: var(--primary-neon); width: 32%;">分類 / 食性</th>
+          <td style="padding: 8px 10px;">装盾類・曲竜類（よろい竜） / 植物食（草食）</td>
+        </tr>
+        <tr style="border-bottom: 1px solid rgba(0, 242, 255, 0.15);">
+          <th style="padding: 8px 10px; color: var(--primary-neon);">全長 / 体重</th>
+          <td style="padding: 8px 10px;">約6〜8m / 約4〜6トン（よろい竜史上最大級）</td>
+        </tr>
+        <tr style="border-bottom: 1px solid rgba(0, 242, 255, 0.15);">
+          <th style="padding: 8px 10px; color: var(--primary-neon);">生息時代 / 地域</th>
+          <td style="padding: 8px 10px;">白亜紀最末期（約6,800万〜6,600万年前）/ 北アメリカ</td>
+        </tr>
+        <tr>
+          <th style="padding: 8px 10px; color: var(--primary-neon);">最大の武器・特徴</th>
+          <td style="padding: 8px 10px;">防弾ガラス級の皮骨よろい＆骨を砕く尾のハンマー（テールクラブ）</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
 
 <div style="display: flex; gap: 20px; align-items: flex-start; flex-wrap: wrap; margin-bottom: 25px;">
 <div style="flex: 1; min-width: 280px;">
@@ -104,6 +133,14 @@ faqs:
   そのため、高い木の上にある葉ではなく、地面近くに生えているシダ植物などをむしり取って食べていました。動きは非常にゆっくりで、時速数キロメートル（大人の歩く速さくらい）でマイペースに歩き回っていたと考えられています。
 </p>
 
+<h3 style="color: #ffffff; margin-top: 25px; margin-bottom: 10px; font-size: 16px;">最新研究で判明！よろい竜は「鳥のように鳴いた」＆新種ラッシュ</h3>
+<p class="article-paragraph">
+  近年の古生物学では、アンキロサウルスの仲間（よろい竜）をめぐる驚きの発見が続いています。2023年には、近縁種の<a href="/dictionary/pinacosaurus/">ピナコサウルス</a>から世界初となる恐竜の「喉頭（のどぼとけ）」化石が報告され、<strong>よろい竜はワニのような唸り声だけでなく、現代の鳥のように多彩で複雑な鳴き声を出せた可能性</strong>が示されました（詳しくは<a href="/topics/dinosaur-sounds-science/">恐竜の鳴き声の科学</a>を参照）。
+</p>
+<p class="article-paragraph">
+  また、2025年にはモロッコで最古級のトゲよろい竜<a href="/dictionary/spicomellus/">スピコメルス</a>の全身像が発表され、さらに2026年8月には北海道の白亜紀地層から日本初の学名付きヨロイ竜<strong><a href="/dictionary/nipponopelta/">ニッポノペルタ</a></strong>が命名されるなど、よろい竜の進化史は今まさに大きく塗り替えられています。
+</p>
+
 <h2 class="article-section-title">アンキロサウルスに関するよくある疑問（Q&A）</h2>
 
 <p class="article-paragraph">
@@ -132,7 +169,7 @@ faqs:
   </p>
   <p class="article-paragraph" style="margin-bottom: 0;">
     <strong>A. はい、見つかっています！</strong><br>
-    例えば北海道や、恐竜王国として有名な福井県などで、よろい竜の歯や骨の化石がいくつか発見されています。白亜紀の日本にも、硬いよろいをまとった恐竜たちがのっしのっしと歩いていた光景を想像すると、ワクワクしてきますね！
+    北海道や福井県などでよろい竜の化石が発見されており、2026年8月には北海道の標本から日本初の学名付きヨロイ竜「<a href="/dictionary/nipponopelta/">ニッポノペルタ</a>」が命名されました。白亜紀の日本にも、硬いよろいをまとった恐竜たちが歩いていたことが科学的に証明されています！
   </p>
  </div>
 
