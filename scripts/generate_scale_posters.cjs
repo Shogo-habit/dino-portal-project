@@ -421,6 +421,74 @@ async function main() {
         },
       ],
     },
+    {
+      slug: 'dino-expo-2027-scale-poster',
+      badge: '無料ダウンロード教材 第4弾（恐竜博2027予習版）',
+      title: '恐竜博2027 注目標本 1:1 実寸予習ポスター',
+      subtitle: '日本初公開のポポサウルス・コステンスクス・ムニャマワムトゥカやマジュンガサウルス・T-REXを人間（1.7m）と比較',
+      accentColor: '#7c3aed',
+      rows: [
+        {
+          rowTitle: '上段：白亜紀の王者＆ゴンドワナ大陸の大型種（縮尺：1m = 72px）',
+          pxPerMeter: 72,
+          gridStepM: 2,
+          itemGapPx: 48,
+          items: [
+            { id: 'human', file: 'dino_papa_real.webp', label: 'DINOパパ', spec: '身長 1.7m', meters: 1.7, scaleBy: 'height', isReference: true, minSlotW: 84, flipX: true },
+            { id: 'tyrannosaurus', file: 'tyrannosaurus_battle.webp', label: 'ティラノサウルス', spec: '全長 12.0m（白亜紀末）', meters: 12.0, flipX: true },
+            { id: 'mnyamawamtuka', file: 'mnyamawamtuka_battle.webp', label: 'ムニャマワムトゥカ', spec: '全長 7.6m（初来日）', meters: 7.6, flipX: true },
+            { id: 'majungasaurus', file: 'majungasaurus_battle.webp', label: 'マジュンガサウルス', spec: '全長 7.0m（マダガスカル）', meters: 7.0, flipX: true },
+          ],
+        },
+        {
+          rowTitle: '下段：日本初公開の偽鰐類・陸棲ワニ形類＆三畳紀恐竜（縮尺：1m = 165px）',
+          pxPerMeter: 165,
+          gridStepM: 1,
+          itemGapPx: 60,
+          items: [
+            { id: 'human', file: 'dino_papa_real.webp', label: 'DINOパパ', spec: '身長 1.7m', meters: 1.7, scaleBy: 'height', isReference: true, minSlotW: 110, flipX: true },
+            { id: 'poposaurus', file: 'poposaurus_battle.webp', label: 'ポポサウルス', spec: '全長 4.5m（日本初公開）', meters: 4.5, flipX: true },
+            { id: 'kostensuchus', file: 'kostensuchus_battle.webp', label: 'コステンスクス', spec: '全長 3.5m（日本初公開）', meters: 3.5, flipX: true },
+            { id: 'coelophysis', file: 'coelophysis_battle.webp', label: 'コエロフィシス', spec: '全長 3.0m（三畳紀恐竜）', meters: 3.0, flipX: true },
+          ],
+        },
+      ],
+    },
+    {
+      slug: 'marine-and-pterosaurs-scale-poster',
+      badge: '無料ダウンロード教材 第5弾（海＆空の古生物版）',
+      title: '海の怪物＆空の翼竜 1:1 実寸サイズ比較ポスター',
+      subtitle: 'モササウルス・メガロドン・エラスモサウルス・ケツァルコアトルス・プテラノドンなど海と空の覇者8種を人間（1.7m）と比較',
+      accentColor: '#0284c7',
+      rows: [
+        {
+          rowTitle: '上段：古代の海を支配した超巨大モンスター（縮尺：1m = 42px）',
+          pxPerMeter: 42,
+          gridStepM: 5,
+          itemGapPx: 38,
+          items: [
+            { id: 'human', file: 'dino_papa_real.webp', label: 'DINOパパ', spec: '身長 1.7m', meters: 1.7, scaleBy: 'height', isReference: true, minSlotW: 74, flipX: true },
+            { id: 'mosasaurus', file: 'mosasaurus_battle.webp', label: 'モササウルス', spec: '全長 17.0m', meters: 17.0, flipX: true },
+            { id: 'megalodon', file: 'megalodon_battle.webp', label: 'メガロドン', spec: '全長 16.0m', meters: 16.0, flipX: true },
+            { id: 'elasmosaurus', file: 'elasmosaurus_battle.webp', label: 'エラスモサウルス', spec: '全長 14.0m', meters: 14.0, flipX: true },
+            { id: 'kronosaurus', file: 'kronosaurus_battle.webp', label: 'クロノサウルス', spec: '全長 10.0m', meters: 10.0, flipX: true },
+          ],
+        },
+        {
+          rowTitle: '下段：大空の翼竜＆古代ウミガメ・首長竜（縮尺：1m = 78px）',
+          pxPerMeter: 78,
+          gridStepM: 2,
+          itemGapPx: 46,
+          items: [
+            { id: 'human', file: 'dino_papa_real.webp', label: 'DINOパパ', spec: '身長 1.7m', meters: 1.7, scaleBy: 'height', isReference: true, minSlotW: 90, flipX: true },
+            { id: 'quetzalcoatlus', file: 'quetzalcoatlus_battle.webp', label: 'ケツァルコアトルス', spec: '翼開長 11.0m', meters: 11.0, flipX: true },
+            { id: 'pteranodon', file: 'pteranodon_battle.webp', label: 'プテラノドン', spec: '翼開長 7.0m', meters: 7.0, flipX: true },
+            { id: 'archelon', file: 'archelon_battle.webp', label: 'アーケロン', spec: '全長 4.5m', meters: 4.5, flipX: true },
+            { id: 'plesiosaurus', file: 'plesiosaurus_battle.webp', label: 'プレシオサウルス', spec: '全長 3.5m', meters: 3.5, flipX: true },
+          ],
+        },
+      ],
+    },
   ];
 
   for (const poster of posters) {

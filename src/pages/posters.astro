@@ -77,6 +77,48 @@ const POSTERS: PosterItem[] = [
       { id: 'fukuivenator', name: 'フクイベナトル', length: '2.5m' },
     ],
   },
+  {
+    id: 'dino-expo-2027',
+    badge: '第4弾・恐竜博2027 予習版（リアル復元版）',
+    title: '恐竜博2027 注目標本 1:1 実寸予習ポスター',
+    subtitle: '日本初公開のポポサウルス・コステンスクス・ムニャマワムトゥカやマジュンガサウルス・T-REXを人間（1.7m）と比較',
+    description:
+      '特別展「恐竜博2027」で注目される日本初公開標本（二足歩行の偽鰐類ポポサウルス、陸棲超肉食ワニ形類コステンスクス、ハート型尾椎の初期ティタノサウルス類ムニャマワムトゥカ）に加え、マジュンガサウルス・ティラノサウルス・コエロフィシスを1:1実寸で並べた予習用ポスターです。',
+    pdfUrl: '/downloads/posters/dino-expo-2027-scale-poster.pdf?v=20270101',
+    previewUrl: '/images/posters/dino-expo-2027-scale-poster.webp?v=20270101',
+    sizeLabel: 'PDF（約660KB / A4・A3横印刷対応）',
+    accent: '#c084fc',
+    species: [
+      { id: 'tyrannosaurus', name: 'ティラノサウルス', length: '12.0m' },
+      { id: 'mnyamawamtuka', name: 'ムニャマワムトゥカ', length: '7.6m' },
+      { id: 'majungasaurus', name: 'マジュンガサウルス', length: '7.0m' },
+      { id: 'poposaurus', name: 'ポポサウルス', length: '4.5m' },
+      { id: 'kostensuchus', name: 'コステンスクス', length: '3.5m' },
+      { id: 'coelophysis', name: 'コエロフィシス', length: '3.0m' },
+    ],
+  },
+  {
+    id: 'marine-and-pterosaurs',
+    badge: '第5弾・海＆空の古生物8種（リアル復元版）',
+    title: '海の怪物＆空の翼竜 1:1 実寸サイズ比較ポスター',
+    subtitle: 'モササウルス・メガロドン・エラスモサウルス・ケツァルコアトルス・プテラノドンなど海と空の覇者8種を人間（1.7m）と比較',
+    description:
+      '古代の海を支配した超巨大モンスター（モササウルス・メガロドン・エラスモサウルス・クロノサウルス）と、大空を舞った史上最大級の翼竜（ケツァルコアトルス・プテラノドン）＆古代ウミガメ（アーケロン）・首長竜（プレシオサウルス）を人間（1.7m）と1:1実寸で完全比較できます。',
+    pdfUrl: '/downloads/posters/marine-and-pterosaurs-scale-poster.pdf?v=20270101',
+    previewUrl: '/images/posters/marine-and-pterosaurs-scale-poster.webp?v=20270101',
+    sizeLabel: 'PDF（約653KB / A4・A3横印刷対応）',
+    accent: '#38bdf8',
+    species: [
+      { id: 'mosasaurus', name: 'モササウルス', length: '17.0m' },
+      { id: 'megalodon', name: 'メガロドン', length: '16.0m' },
+      { id: 'elasmosaurus', name: 'エラスモサウルス', length: '14.0m' },
+      { id: 'kronosaurus', name: 'クロノサウルス', length: '10.0m' },
+      { id: 'quetzalcoatlus', name: 'ケツァルコアトルス', length: '翼開長11.0m' },
+      { id: 'pteranodon', name: 'プテラノドン', length: '翼開長7.0m' },
+      { id: 'archelon', name: 'アーケロン', length: '4.5m' },
+      { id: 'plesiosaurus', name: 'プレシオサウルス', length: '3.5m' },
+    ],
+  },
 ];
 
 const FAQS = [
@@ -128,9 +170,9 @@ const schemaList = [
   {
     '@context': 'https://schema.org',
     '@type': 'LearningResource',
-    name: '恐竜・古生物 大きさ比較表＆1:1実寸サイズ比較ポスターPDF（全3種・無料印刷）',
+    name: '恐竜・古生物 大きさ比較表＆1:1実寸サイズ比較ポスターPDF（全5種・無料印刷）',
     description:
-      'ティラノサウルス・ブラキオサウルス・スーパーサウルス・アルゼンチノサウルス・シロナガスクジラ・日本の恐竜を人間（1.7m）と1:1実寸比較できるA4・A3印刷対応の無料PDFポスター教材3枚セット。自由研究・子ども部屋・知育に最適。',
+      'ティラノサウルス・ブラキオサウルス・スーパーサウルス・日本の恐竜・恐竜博2027注目種・海の怪物＆翼竜を人間（1.7m）と1:1実寸比較できるA4・A3印刷対応の無料PDFポスター教材5枚セット。自由研究・子ども部屋・知育に最適。',
     url: PAGE_URL,
     inLanguage: 'ja',
     isAccessibleForFree: true,
@@ -159,7 +201,7 @@ const schemaList = [
 
 <Layout
   title="【無料印刷】恐竜 大きさ比較表＆1:1実寸サイズ比較ポスターPDF（A4・A3）｜自由研究・子ども部屋・知育教材"
-  description="会員登録不要・完全無料！ティラノサウルス・ブラキオサウルス・アルゼンチノサウルス・日本の恐竜を人間（1.7m）と1:1実寸で比較できる印刷用ポスターPDF（全3枚セット）。A4・A3家庭用プリンタ＆コンビニ印刷対応で、夏休み・冬休みの自由研究や子ども部屋の壁貼り教材に最適です。"
+  description="会員登録不要・完全無料！ティラノサウルス・ブラキオサウルス・日本の恐竜・恐竜博2027注目種・海の怪物＆翼竜を人間（1.7m）と1:1実寸で比較できる印刷用ポスターPDF（全5枚セット）。A4・A3家庭用プリンタ＆コンビニ印刷対応で、夏休み・冬休みの自由研究や子ども部屋の壁貼り教材に最適です。"
   ogImage="/images/posters/popular-dinosaurs-scale-poster.webp"
 >
   {schemaList.map((schema) => (
@@ -185,7 +227,7 @@ const schemaList = [
       </div>
       <h1 class="hero-title">恐竜の大きさ比較表＆1:1実寸サイズ比較ポスター（無料印刷PDF）</h1>
       <p class="hero-lead">
-        当ポータルの最新古生物学データと迫力のリアル復元イラストをそのまま印刷用図版にした、<strong>登録不要・全3枚セットの無料ダウンロード教材</strong>です。
+        当ポータルの最新古生物学データと迫力のリアル復元イラストをそのまま印刷用図版にした、<strong>登録不要・全5枚セットの無料ダウンロード教材</strong>です。
         <strong>A4・A3の家庭用プリンタやコンビニ印刷</strong>に対応しており、<strong>子ども部屋の壁貼り、夏休み・冬休みの自由研究、学校の授業・図書館展示</strong>にすぐご活用いただけます。
       </p>
       <div class="hero-quick-links">
