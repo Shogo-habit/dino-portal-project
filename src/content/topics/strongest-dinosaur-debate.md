@@ -2,12 +2,12 @@
 id: "strongest-dinosaur-debate"
 date: "2026.05.22"
 category: "ranking"
-title: "【決定版】最強の恐竜ランキング＆大きさランキング！最新科学が明かす戦闘力と驚異のスペック徹底比較"
-summary: "「地球史上、一番強かった恐竜はどれだ？」誰もが夢見る恐竜の最強ランキングと大きさランキングを徹底解説！ティラノサウルスやトリケラトプス、アルゼンチノサウルスなどのサイズ・武器・最新学説に基づく戦闘力を徹底的に比較検証します。"
+title: "【科学考察】最強の恐竜は誰だ？ティラノサウルスvsスピノサウルス・超巨大竜脚類の戦闘力を徹底検証"
+summary: "「もし最強クラスの恐竜同士が戦ったらどうなる？」ティラノサウルスの咬合力、スピノサウルスの水陸適応、超巨大竜脚類の圧倒的質量、トリケラトプス＆アンキロサウルスの防衛兵器を古生物学の最新データで徹底比較検証します。"
 image: "images/topics/strongest-dinosaur-debate/strongest_dinosaur_debate.webp"
 securityLevel: "LEVEL 2 (SCIENTIFIC REVISION)"
 relatedSpecimens: ["tyrannosaurus","spinosaurus","triceratops","ankylosaurus"]
-updatedDate: "2026.12.02"
+updatedDate: "2027.01.02"
 faqs:
   - question: "科学的に見て、地球史上「最強の肉食恐竜」はどれですか？"
     answer: "体重（7〜9トン超）、約5〜6トンに達する史上最強クラスの咬合力、立体視できる鋭い視覚、そして高い知能の総合力から、ティラノサウルス・レックスが陸上肉食恐竜の最強王者と評価されるのが現在の主流です。"
@@ -23,7 +23,7 @@ faqs:
   「地球の歴史上で最も強かった恐竜はどれか？」「一番大きかった恐竜はどの種類か？」
   これらは恐竜好きの子供から大人まで、誰もが一度は胸を躍らせて議論したことのある永遠のロマンです。
   古生物学の研究は日々進歩しており、新しい化石が発見されるたびに、恐竜たちの強さや大きさの常識は目まぐるしく塗り替えられています。
-  本記事では、単純な体長や体重から導き出される<strong style="color: var(--primary-neon);">「大きさランキング」</strong>と、恐竜たちが備えていた武器や最新の科学的データに基づいて戦闘力を徹底検証する<strong style="color: var(--primary-neon);">「最強の恐竜ランキング」</strong>の2大テーマについて、最新の学説を交えながら余すところなく解説します！
+  本記事では、恐竜たちが備えていた武器や最新の科学的データに基づいて戦闘力の仕組みを深く考察していきます！（※TOP10の順位早見表をすぐ見たい方は、<a href="/topics/strongest-dinosaur-ranking-kids/" style="color: var(--primary-neon); text-decoration: underline;">【2027年最新】恐竜最強ランキングTOP10</a> および <a href="/topics/dinosaur-size-ranking/" style="color: var(--primary-neon); text-decoration: underline;">太古で一番大きい恐竜ランキングTOP10</a> もあわせてご覧ください）
 </p>
 
 <h2 class="article-section-title">【大きさランキング】地球史上最大の巨獣たち！全長と体重を徹底比較</h2>

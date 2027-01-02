@@ -1,8 +1,9 @@
 ---
 id: "strongest-dinosaur-ranking-kids"
 date: "2026.06.15"
+updatedDate: "2027.01.02"
 category: "ranking"
-title: "【結論】恐竜最強ランキングTOP10！一番強い恐竜は誰？強さ・噛む力を子供向けに徹底解説"
+title: "【2027年最新】恐竜最強ランキングTOP10！一番強い恐竜は誰？強さ・噛む力を子供向けに徹底解説"
 summary: "「恐竜の中で一番強いのは誰？」「太古の地球最強は？」その答えは、驚異の咬合力と巨体を誇る絶対王者『ティラノサウルス』！最新学説に基づく恐竜最強ランキングTOP10を発表。水陸両用スピノサウルスや鉄壁トリケラトプスなど強さ・武器を子供向けに徹底比較！"
 image: "images/topics/strongest-dinosaur-ranking-kids/strength_ranking.webp"
 securityLevel: "LEVEL 1 (KIDS FRIENDLY)"

@@ -2,12 +2,12 @@
 id: "ankylosaurus-guide"
 date: "2026.06.29"
 category: "introduction"
-title: "アンキロサウルスの強さとは？強さ・大きさ・生態を子供でもわかりやすく解説"
-summary: "背中に硬いトゲトゲのよろいをまとい、しっぽの先には巨大な骨のハンマーを持つアンキロサウルス！『歩く戦車』とも呼ばれるその鉄壁の強さ、大きさ、防衛のひみつを子供向けにわかりやすく解説します。最強のティラノサウルスと対決したらどうなった？といった面白い疑問にも答えます！"
+title: "【歩く戦車】アンキロサウルスの強さと弱点とは？しっぽハンマーの破壊力＆ティラノサウルス対決を徹底解説"
+summary: "背中の硬いよろいと骨のハンマーで『歩く戦車』と呼ばれたアンキロサウルス！しっぽのハンマーはT-REXの脚を折る威力があった？弱点のお腹の守り方や穏やかな草食の生態まで、子供向けにわかりやすく解説します。"
 image: "images/topics/ankylosaurus-guide/ankylosaurus_detail.webp"
 securityLevel: "LEVEL 2 (SCIENTIFIC REVISION)"
 relatedSpecimens: ["ankylosaurus", "borealopelta", "stegosaurus", "tyrannosaurus"]
-updatedDate: "2026.12.31"
+updatedDate: "2027.01.02"
 faqs:
   - question: "アンキロサウルスのしっぽのハンマーはどれくらい強かったのですか？"
     answer: "しっぽの先についた巨大な骨のかたまり（テールクラブ）を全力で振り回すと、大型肉食恐竜の足の骨をへし折るほどのすさまじい衝撃力がありました。まさに最強クラスの反撃兵器です。"

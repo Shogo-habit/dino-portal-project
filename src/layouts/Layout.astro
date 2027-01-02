@@ -25,7 +25,10 @@ const {
   preloadImage
 } = Astro.props;
 
-const canonicalURL = new URL(Astro.url.pathname, 'https://dino-portal.com/');
+const normalizedPathname = Astro.url.pathname.endsWith('/') || Astro.url.pathname.includes('.')
+  ? Astro.url.pathname
+  : `${Astro.url.pathname}/`;
+const canonicalURL = new URL(normalizedPathname, 'https://dino-portal.com/');
 const fullOgImageUrl = new URL(ogImage, 'https://dino-portal.com/');
 ---
 <!DOCTYPE html>
@@ -194,6 +197,7 @@ const fullOgImageUrl = new URL(ogImage, 'https://dino-portal.com/');
                         [ 生態・系統別 ]
                     </div>
                     <ul style="list-style: none; padding: 0; margin: 0; font-size: 13px; line-height: 2;">
+                        <li><a href="/phylogeny/" style="color: var(--primary-neon); font-weight: 700; text-decoration: none; transition: color 0.2s ease;">古生物・恐竜 5億年の大系統図</a></li>
                         <li><a href="/carnivores/" style="color: #cfe6eb; text-decoration: none; transition: color 0.2s ease;">最強の肉食恐竜図鑑</a></li>
                         <li><a href="/herbivores/" style="color: #cfe6eb; text-decoration: none; transition: color 0.2s ease;">巨大草食恐竜図鑑</a></li>
                         <li><a href="/marine-reptiles/" style="color: #cfe6eb; text-decoration: none; transition: color 0.2s ease;">中生代の海生爬虫類図鑑</a></li>
@@ -207,6 +211,7 @@ const fullOgImageUrl = new URL(ogImage, 'https://dino-portal.com/');
                         [ シミュレータ・マップ ]
                     </div>
                     <ul style="list-style: none; padding: 0; margin: 0; font-size: 13px; line-height: 2;">
+                        <li><a href="/phylogeny/" style="color: var(--primary-neon); font-weight: 700; text-decoration: none; transition: color 0.2s ease;">古生物 5億年の大系統図</a></li>
                         <li><a href="/timeline/" style="color: #cfe6eb; text-decoration: none; transition: color 0.2s ease;">中生代 進化タイムライン年表</a></li>
                         <li><a href="/size-comparison/" style="color: #cfe6eb; text-decoration: none; transition: color 0.2s ease;">実寸サイズ比較シミュレータ</a></li>
                         <li><a href="/vs/" style="color: #cfe6eb; text-decoration: none; transition: color 0.2s ease;">恐竜1:1実寸対決アーカイブ</a></li>
@@ -222,9 +227,11 @@ const fullOgImageUrl = new URL(ogImage, 'https://dino-portal.com/');
                         [ 注目の特集記事 ]
                     </div>
                     <ul style="list-style: none; padding: 0; margin: 0; font-size: 13px; line-height: 2;">
+                        <li><a href="/topics/strongest-dinosaur-ranking-kids/" style="color: var(--primary-neon); font-weight: 700; text-decoration: none; transition: color 0.2s ease;">恐竜最強ランキングTOP10</a></li>
+                        <li><a href="/topics/dinosaur-size-ranking/" style="color: #cfe6eb; text-decoration: none; transition: color 0.2s ease;">太古で一番大きい恐竜ランキングTOP10</a></li>
+                        <li><a href="/topics/popular-dinosaur-ranking-kids/" style="color: #cfe6eb; text-decoration: none; transition: color 0.2s ease;">恐竜人気ランキングTOP10</a></li>
+                        <li><a href="/topics/trex-feathers/" style="color: #cfe6eb; text-decoration: none; transition: color 0.2s ease;">ティラノサウルス2027年最新の姿</a></li>
                         <li><a href="/topics/jurassic-world-dinosaurs-vs-reality/" style="color: #cfe6eb; text-decoration: none; transition: color 0.2s ease;">映画と本物の恐竜の違い徹底検証</a></li>
-                        <li><a href="/topics/dinosaur-size-ranking/" style="color: #cfe6eb; text-decoration: none; transition: color 0.2s ease;">太古で一番大きい恐竜ランキング</a></li>
-                        <li><a href="/topics/strongest-dinosaur-debate/" style="color: #cfe6eb; text-decoration: none; transition: color 0.2s ease;">最強恐竜は誰だ？徹底論争</a></li>
                         <li><a href="/topics/not-dinosaurs-truth/" style="color: #cfe6eb; text-decoration: none; transition: color 0.2s ease;">翼竜・首長竜が恐竜じゃない理由</a></li>
                     </ul>
                 </div>

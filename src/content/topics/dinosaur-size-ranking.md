@@ -1,8 +1,9 @@
 ---
 id: "dinosaur-size-ranking"
 date: "2026.06.16"
+updatedDate: "2027.01.02"
 category: "ranking"
-title: "【結論】アルゼンチノサウルスより大きい恐竜はいる？太古で一番大きい恐竜ランキングTOP10｜実寸比較"
+title: "【2027年最新】アルゼンチノサウルスより大きい恐竜はいる？太古で一番大きい恐竜ランキングTOP10｜実寸比較"
 summary: "「アルゼンチノサウルスより大きい恐竜はいるのか？」「太古で最も大きかったのは？」その答えは、公式認定ではアルゼンチノサウルス（約35m/80t）！幻の巨竜ブルハトカヨサウルスやマラプニサウルスの真相、長さNo.1スーパーサウルス、世界最大の恐竜ランキングTOP10まで最新研究を完全解説。"
 image: "images/topics/dinosaur-size-ranking/dinosaur_size_ranking.webp"
 relatedSpecimens: ["argentinosaurus", "bruhathkayosaurus", "patagotitan", "dreadnoughtus", "sauroposeidon", "futalognkosaurus", "mamenchisaurus", "brachiosaurus", "supersaurus", "apatosaurus", "diplodocus"]

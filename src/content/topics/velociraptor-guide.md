@@ -2,12 +2,12 @@
 id: "velociraptor-guide"
 date: "2026.07.09"
 category: "introduction"
-title: "【本当の姿】ヴェロキラプトルの大きさ・羽毛・特徴を最新科学で徹底解説！映画との違いもわかる"
-summary: "本物のヴェロキラプトルは全長約2m・体高60cmの中型犬サイズで全身に羽毛が生えていた！映画『ジュラシック・パーク』との違い、後ろ足のカギ爪の本当の使い方、知能・生態まで最新学説でわかりやすく解説します。"
+title: "【2027年最新】本物のヴェロキラプトルの姿とは？映画ジュラシック・パークとの決定的な違い・羽毛・知能を徹底解説"
+summary: "映画『ジュラシック・パーク』の巨大な姿は実は別種！？本物のヴェロキラプトルは全長2m・中型犬サイズで全身に羽毛が生えていた！後ろ足のカギ爪の本当の使い方、知能・狩りの方法まで2027年最新学説で徹底解説します。"
 image: "images/topics/velociraptor-guide/velociraptor_detail.webp"
 securityLevel: "LEVEL 2 (SCIENTIFIC REVISION)"
 relatedSpecimens: ["velociraptor", "deinonychus", "utahraptor", "microraptor", "protoceratops"]
-updatedDate: "2026.12.08"
+updatedDate: "2027.01.02"
 faqs:
   - question: "本物のヴェロキラプトルの大きさはどれくらいですか？"
     answer: "映画『ジュラシック・パーク』では人間より大きく描かれましたが、実物のヴェロキラプトルは全長約1.8〜2m、背の高さ約50〜60cm、体重約15〜20kg（大型犬や七面鳥サイズ）の小型肉食恐竜でした。映画のモデルは近縁の「デイノニクス」です。"

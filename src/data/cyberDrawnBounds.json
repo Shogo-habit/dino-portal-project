@@ -2926,5 +2926,125 @@
     "drawnWidth": 980,
     "bottomGap": 296,
     "topGap": 296
+  },
+  "anomalocaris_battle": {
+    "drawnHeight": 331,
+    "drawnWidth": 980,
+    "bottomGap": 347,
+    "topGap": 346
+  },
+  "longisquama_battle": {
+    "drawnHeight": 670,
+    "drawnWidth": 980,
+    "bottomGap": 177,
+    "topGap": 177
+  },
+  "dunkleosteus_battle": {
+    "drawnHeight": 435,
+    "drawnWidth": 980,
+    "bottomGap": 295,
+    "topGap": 294
+  },
+  "sarcosuchus_battle": {
+    "drawnHeight": 201,
+    "drawnWidth": 980,
+    "bottomGap": 412,
+    "topGap": 411
+  },
+  "liopleurodon_battle": {
+    "drawnHeight": 316,
+    "drawnWidth": 980,
+    "bottomGap": 354,
+    "topGap": 354
+  },
+  "tanystropheus_battle": {
+    "drawnHeight": 136,
+    "drawnWidth": 980,
+    "bottomGap": 444,
+    "topGap": 444
+  },
+  "opabinia_battle": {
+    "drawnHeight": 257,
+    "drawnWidth": 980,
+    "bottomGap": 384,
+    "topGap": 383
+  },
+  "inostrancevia_battle": {
+    "drawnHeight": 371,
+    "drawnWidth": 979,
+    "bottomGap": 327,
+    "topGap": 326
+  },
+  "dracorex_battle": {
+    "drawnHeight": 484,
+    "drawnWidth": 980,
+    "bottomGap": 270,
+    "topGap": 270
+  },
+  "stygimoloch_battle": {
+    "drawnHeight": 473,
+    "drawnWidth": 980,
+    "bottomGap": 276,
+    "topGap": 275
+  },
+  "borealopelta_battle": {
+    "drawnHeight": 328,
+    "drawnWidth": 980,
+    "bottomGap": 348,
+    "topGap": 348
+  },
+  "zuul_battle": {
+    "drawnHeight": 301,
+    "drawnWidth": 980,
+    "bottomGap": 362,
+    "topGap": 361
+  },
+  "eotriceratops_battle": {
+    "drawnHeight": 479,
+    "drawnWidth": 980,
+    "bottomGap": 273,
+    "topGap": 272
+  },
+  "sinoceratops_battle": {
+    "drawnHeight": 590,
+    "drawnWidth": 980,
+    "bottomGap": 217,
+    "topGap": 217
+  },
+  "gigantspinosaurus_battle": {
+    "drawnHeight": 376,
+    "drawnWidth": 980,
+    "bottomGap": 324,
+    "topGap": 324
+  },
+  "miragaia_battle": {
+    "drawnHeight": 355,
+    "drawnWidth": 980,
+    "bottomGap": 335,
+    "topGap": 334
+  },
+  "postosuchus_battle": {
+    "drawnHeight": 342,
+    "drawnWidth": 980,
+    "bottomGap": 341,
+    "topGap": 341
+  },
+  "shonisaurus_battle": {
+    "drawnHeight": 336,
+    "drawnWidth": 980,
+    "bottomGap": 344,
+    "topGap": 344
+  },
+  "nasutoceratops_battle": {
+    "drawnHeight": 458,
+    "drawnWidth": 980,
+    "bottomGap": 283,
+    "topGap": 283
+  },
+  "stegouros_battle": {
+    "drawnHeight": 320,
+    "drawnWidth": 980,
+    "bottomGap": 352,
+    "topGap": 352
   }
 }

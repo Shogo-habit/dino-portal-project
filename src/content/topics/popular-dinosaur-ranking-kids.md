@@ -1,8 +1,9 @@
 ---
 id: "popular-dinosaur-ranking-kids"
 date: "2026.06.18"
+updatedDate: "2027.01.02"
 category: "ranking"
-title: "【結論】恐竜人気ランキングTOP10！一番人気の恐竜は誰？かっこいい恐竜の特徴と人気の理由を子供向けに徹底解説"
+title: "【2027年最新】恐竜人気ランキングTOP10！一番人気の恐竜は誰？かっこいい恐竜の特徴と人気の理由を子供向けに徹底解説"
 summary: "子供に一番人気の恐竜はどれ？全国のファン投票や図鑑アンケートをもとに、かっこいい「恐竜人気ランキングTOP10」を発表！1位ティラノサウルス、2位トリケラトプス、3位スピノサウルスなど定番のスター恐竜から知る人ぞ知る人気者まで、特徴や人気の理由を子供向けに優しく解説します。"
 image: "images/topics/popular-dinosaur-ranking-kids/popular_dinosaur_ranking.webp"
 securityLevel: "LEVEL 1 (KIDS FRIENDLY)"

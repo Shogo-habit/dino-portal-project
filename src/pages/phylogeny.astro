@@ -1,0 +1,1645 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { getCollection } from 'astro:content';
+import {
+  PHYLOGENY_NODES,
+  GEOLOGICAL_ERAS,
+  MASS_EXTINCTIONS,
+  assignDinosaurToClade,
+} from '../data/phylogeny';
+
+const dinosaurs = await getCollection('dinosaurs');
+
+// 全400種を系統ノードへマッピング
+const speciesByClade: Record<
+  string,
+  Array<{
+    id: string;
+    name: string;
+    scientificName: string;
+    era: string;
+    diet: string;
+    length: string;
+    region: string;
+    image: string;
+    cladeId: string;
+    isJapan: boolean;
+  }>
+> = {};
+
+const allSpeciesFlat: Array<{
+  id: string;
+  name: string;
+  scientificName: string;
+  era: string;
+  diet: string;
+  length: string;
+  region: string;
+  image: string;
+  cladeId: string;
+  isJapan: boolean;
+}> = [];
+
+for (const entry of dinosaurs) {
+  const d = entry.data;
+  const cladeId = assignDinosaurToClade({ id: d.id, group: d.group, name: d.name });
+  const isJapan = /日本|福井|兵庫|北海道|福島|岩手|熊本|長崎|和歌山|三重|群馬|石川/.test(d.region || '');
+  const item = {
+    id: d.id,
+    name: d.name,
+    scientificName: d.scientificName,
+    era: d.era,
+    diet: d.diet,
+    length: d.length,
+    region: d.region,
+    image: d.image,
+    cladeId,
+    isJapan,
+  };
+  if (!speciesByClade[cladeId]) speciesByClade[cladeId] = [];
+  speciesByClade[cladeId].push(item);
+  allSpeciesFlat.push(item);
+}
+
+// 五十音順にソート
+allSpeciesFlat.sort((a, b) => a.name.localeCompare(b.name, 'ja'));
+for (const key of Object.keys(speciesByClade)) {
+  speciesByClade[key].sort((a, b) => a.name.localeCompare(b.name, 'ja'));
+}
+
+const totalSpeciesCount = allSpeciesFlat.length;
+
+const faqList = [
+  {
+    q: '翼竜・首長竜・モササウルスは恐竜ではないのですか？',
+    a: 'はい、分類学上は恐竜ではありません。プテラノドンなどの翼竜は恐竜と最も近い親戚（同じ鳥頸類）ですが別系統です。また、首長竜（鰭竜類）や魚竜はさらに早く分岐した海生爬虫類、モササウルスは現生のオオトカゲやヘビに近い鱗竜形類に属します。本系統図ではそれらを正確な分岐位置に配置しています。',
+  },
+  {
+    q: 'ディメトロドンは恐竜よりも人間に近いというのは本当ですか？',
+    a: '本当です。ペルム紀のディメトロドンは「単弓類（哺乳類の系統）」に属しており、爬虫類や恐竜（双弓類）とは約3億1500万年前に分岐しました。そのため進化の系統上、ディメトロドンはティラノサウルスよりも私たち人間（哺乳類）に近い祖先グループの仲間です。',
+  },
+  {
+    q: '鳥類は本当に恐竜の子孫なのですか？',
+    a: 'はい。鳥類は獣脚類（コエルロサウルス類・マニラプトル類）の内部から進化した直系の子孫であり、現代の分岐分類学では「鳥類＝現生の恐竜」と位置づけられます。約6600万年前のK-Pg大量絶滅で非鳥類型恐竜は絶滅しましたが、恐竜の系統自体は鳥類として現在も約1万種が繁栄しています。',
+  },
+  {
+    q: '「伝統的分類」と「オルニトスケリダ仮説」は何が違うのですか？',
+    a: '1887年以来、恐竜は骨盤の形で「竜盤類（獣脚類＋竜脚形類）」と「鳥盤類」に分けるのが定説でした。しかし2017年にマシュー・バロンらが提唱した「オルニトスケリダ仮説」では、獣脚類と鳥盤類がより近縁（オルニトスケリダ類）で、竜脚形類が最初に分岐したとする新しい系統関係が提示され、現在も活発な議論が続いています。',
+  },
+];
+
+const phylogenySchema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: '古生物・恐竜 5億年の大系統図｜全400種の進化と分岐をたどるインタラクティブ系統樹',
+    description:
+      'カンブリア紀のアノマロカリスから単弓類・海生爬虫類・翼竜・全恐竜・現生鳥類まで、全400種の古生物を正確な分岐分類学と地質年代で可視化したインタラクティブ大系統図。',
+    url: 'https://dino-portal.com/phylogeny/',
+    inLanguage: 'ja',
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'ホーム', item: 'https://dino-portal.com/' },
+      { '@type': 'ListItem', position: 2, name: '古生物・恐竜 大系統図', item: 'https://dino-portal.com/phylogeny/' },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqList.map((item) => ({
+      '@type': 'Question',
+      name: item.q,
+      acceptedAnswer: { '@type': 'Answer', text: item.a },
+    })),
+  },
+];
+---
+
+<Layout
+  title="古生物・恐竜 5億年の大系統図｜全400種の進化と分岐をたどる系統樹 | DINO-PORTAL"
+  activeTab="phylogeny"
+  description="カンブリア紀の古生物から単弓類・海生爬虫類・翼竜・全恐竜・鳥類まで、全400種を分岐分類学と地質年代で可視化したインタラクティブ大系統図。最新学説（オルニトスケリダ仮説）切替やサイバー骨格表示にも対応。"
+  ogImage="/images/dinosaurs/tyrannosaurus/main.webp"
+  schema={phylogenySchema}
+>
+  <main class="phylo-page">
+    <!-- ヘッダーセクション -->
+    <section class="phylo-hero">
+      <div class="phylo-hero-inner">
+        <h1 class="phylo-title">古生物・恐竜 5億年の大系統図</h1>
+        <p class="phylo-lead">
+          カンブリア紀の無脊椎動物から単弓類（哺乳類の祖先）、海生爬虫類、翼竜、そして全恐竜と現生鳥類まで。当サイト収録の<strong>全{totalSpeciesCount}種</strong>を分岐分類学と時間軸で結んだ系統樹です。分岐点をクリックして進化の鍵（共有派生形質）や所属する古生物を探索できます。
+        </p>
+      </div>
+    </section>
+
+    <!-- コントロールHUDバー -->
+    <section class="phylo-toolbar-wrap">
+      <div class="phylo-toolbar">
+        <!-- 系統仮説トグル -->
+        <div class="toolbar-group">
+          <span class="toolbar-label">系統仮説</span>
+          <div class="segmented-control" role="group" aria-label="系統仮説の切替">
+            <button type="button" class="seg-btn active" data-hypothesis="traditional">伝統的分類</button>
+            <button type="button" class="seg-btn" data-hypothesis="ornithoscelida">オルニトスケリダ仮説</button>
+          </div>
+        </div>
+
+        <!-- ビジュアル切替 -->
+        <div class="toolbar-group">
+          <span class="toolbar-label">表示スタイル</span>
+          <div class="segmented-control" role="group" aria-label="表示スタイルの切替">
+            <button type="button" class="seg-btn active" data-visual="skeleton">サイバー骨格</button>
+            <button type="button" class="seg-btn" data-visual="vintage">復元イラスト</button>
+          </div>
+        </div>
+
+        <!-- 400種クイック検索 -->
+        <div class="toolbar-group toolbar-search">
+          <label for="phylo-search-input" class="sr-only">古生物を検索</label>
+          <input
+            type="search"
+            id="phylo-search-input"
+            class="phylo-search-input"
+            placeholder="400種から名前で検索..."
+            autocomplete="off"
+          />
+          <div id="phylo-search-results" class="phylo-search-results" hidden></div>
+        </div>
+
+        <!-- ズーム -->
+        <div class="toolbar-group toolbar-zoom">
+          <button type="button" id="btn-zoom-out" class="zoom-btn" title="縮小">−</button>
+          <span id="zoom-label" class="zoom-label">100%</span>
+          <button type="button" id="btn-zoom-in" class="zoom-btn" title="拡大">＋</button>
+          <button type="button" id="btn-zoom-reset" class="zoom-btn zoom-reset" title="リセット">全体</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- メイン：系統図キャンバス（全幅）＋ 選択時スライドオーバー詳細パネル -->
+    <section class="phylo-workspace">
+      <div class="phylo-canvas-viewport" id="phylo-viewport">
+        <div class="phylo-canvas-stage" id="phylo-stage">
+          <!-- JSでSVG系統樹とノードを動的レンダリング -->
+        </div>
+      </div>
+
+      <!-- 選択時のみ前面に表示する詳細ドロワー（背景はぼかさず系統図をそのままクリック可能） -->
+      <aside class="phylo-inspector" id="phylo-inspector" aria-live="polite" aria-hidden="true">
+        <button type="button" class="inspector-close-btn" id="btn-inspector-close" aria-label="詳細パネルを閉じる">✕ 閉じる</button>
+        <div class="inspector-placeholder" id="inspector-content"></div>
+      </aside>
+    </section>
+
+    <!-- 大量絶滅イベントの凡例 -->
+    <section class="extinction-legend-wrap">
+      <div class="extinction-legend">
+        {MASS_EXTINCTIONS.map((ext) => (
+          <div class="extinction-card">
+            <div class="extinction-card-head">
+              <span class="extinction-dot"></span>
+              <strong>{ext.name}</strong>
+              <span class="extinction-mya">約{ext.mya}00万年前</span>
+            </div>
+            <p>{ext.desc}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- FAQセクション -->
+    <section class="phylo-faq-section">
+      <h2 class="phylo-section-heading">古生物の系統・進化に関するよくある質問</h2>
+      <div class="phylo-faq-grid">
+        {faqList.map((faq) => (
+          <details class="phylo-faq-item" open>
+            <summary>{faq.q}</summary>
+            <p>{faq.a}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+
+    <!-- 関連コンテンツ導線 -->
+    <section class="phylo-related-links">
+      <a href="/timeline/" class="phylo-related-card">
+        <span class="rel-tag">時間軸でたどる</span>
+        <strong>恐竜時代1.8億年の進化タイムライン</strong>
+        <span>三畳紀〜白亜紀の9区分をパノラマ年表で体験</span>
+      </a>
+      <a href="/size-comparison/" class="phylo-related-card">
+        <span class="rel-tag">1:1実寸比較</span>
+        <strong>サイズ比較シミュレータ</strong>
+        <span>系統図で見つけた2種を実寸で並べて比較</span>
+      </a>
+      <a href="/dictionary/" class="phylo-related-card">
+        <span class="rel-tag">全400種収録</span>
+        <strong>恐竜・古生物アーカイブ図鑑</strong>
+        <span>五十音・時代・分類から全種を検索</span>
+      </a>
+    </section>
+  </main>
+
+  <!-- クライアントへデータを受け渡し -->
+  <script
+    id="phylo-data-payload"
+    type="application/json"
+    set:html={JSON.stringify({
+      nodes: PHYLOGENY_NODES,
+      eras: GEOLOGICAL_ERAS,
+      extinctions: MASS_EXTINCTIONS,
+      speciesByClade,
+      allSpecies: allSpeciesFlat,
+    })}
+  />
+
+  <script>
+    (() => {
+      const payloadEl = document.getElementById('phylo-data-payload');
+      if (!payloadEl) return;
+      const DATA = JSON.parse(payloadEl.textContent || '{}');
+
+      const { nodes: ALL_NODES, eras: ERAS, extinctions: EXTINCTIONS, speciesByClade, allSpecies } = DATA;
+      const speciesMap = new Map(allSpecies.map((s) => [s.id, s]));
+
+      // 状態管理
+      let currentHypothesis = 'traditional'; // 'traditional' | 'ornithoscelida'
+      let currentVisual = 'skeleton'; // 'skeleton' | 'vintage'
+      let selectedNodeId = '';
+      let currentZoom = 1.0;
+
+      const viewport = document.getElementById('phylo-viewport');
+      const stage = document.getElementById('phylo-stage');
+      const inspectorEl = document.getElementById('phylo-inspector');
+      const inspectorContent = document.getElementById('inspector-content');
+      const zoomLabel = document.getElementById('zoom-label');
+
+      function openInspector() {
+        inspectorEl?.classList.add('is-open');
+        inspectorEl?.setAttribute('aria-hidden', 'false');
+      }
+
+      function closeInspector() {
+        inspectorEl?.classList.remove('is-open');
+        inspectorEl?.setAttribute('aria-hidden', 'true');
+      }
+
+      document.getElementById('btn-inspector-close')?.addEventListener('click', closeInspector);
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeInspector();
+      });
+
+      // 非線形タイムスケール（540Ma -> 0Ma）: 中生代(252-66Ma)を広く見やすく配置
+      const CANVAS_LEFT = 48;
+      const CANVAS_WIDTH = 1580;
+      const HEADER_HEIGHT = 56;
+      const ROW_HEIGHT = 64;
+
+      function formatMya(mya) {
+        if (mya === 0) return '現在';
+        if (mya >= 100) {
+          const oku = Math.floor(mya / 100);
+          const man = Math.round((mya % 100) * 100);
+          return man > 0 ? `約${oku}億${man}万年前` : `約${oku}億年前`;
+        }
+        return `約${Math.round(mya * 100)}万年前`;
+      }
+
+      function myaToX(mya) {
+        const clamped = Math.max(0, Math.min(540, mya));
+        // 540..359 (カンブリア紀〜デボン紀): 0%..15%
+        // 359..252 (石炭紀・ペルム紀): 15%..33% (盤竜類カードが余裕で収まる幅)
+        // 252..66 (中生代): 33%..86%
+        // 66..0 (新生代): 86%..100%
+        let ratio = 0;
+        if (clamped >= 359) {
+          ratio = ((540 - clamped) / (540 - 359)) * 0.15;
+        } else if (clamped >= 252) {
+          ratio = 0.15 + ((359 - clamped) / (359 - 252)) * 0.18;
+        } else if (clamped >= 66) {
+          ratio = 0.33 + ((252 - clamped) / (252 - 66)) * 0.53;
+        } else {
+          ratio = 0.86 + ((66 - clamped) / 66) * 0.14;
+        }
+        return CANVAS_LEFT + ratio * (CANVAS_WIDTH - CANVAS_LEFT - 48);
+      }
+
+      // 現在の仮説に応じたアクティブノードと親子マップを構築
+      function getActiveTree() {
+        const activeNodes = ALL_NODES.filter((n) => {
+          if (currentHypothesis === 'traditional' && n.onlyInOrnithoscelida) return false;
+          if (currentHypothesis === 'ornithoscelida' && n.onlyInTraditional) return false;
+          return true;
+        });
+
+        const nodeMap = new Map(activeNodes.map((n) => [n.id, n]));
+        const childrenMap = new Map();
+        const parentMap = new Map();
+
+        for (const n of activeNodes) {
+          const pId =
+            currentHypothesis === 'ornithoscelida' && n.ornithoscelidaParentId !== undefined
+              ? n.ornithoscelidaParentId
+              : n.parentId;
+          parentMap.set(n.id, pId);
+          if (pId) {
+            if (!childrenMap.has(pId)) childrenMap.set(pId, []);
+            childrenMap.get(pId).push(n.id);
+          }
+        }
+
+        // サブツリーの総種数を計算
+        const subtreeCount = new Map();
+        function countSpecies(id) {
+          let total = (speciesByClade[id] || []).length;
+          for (const cid of childrenMap.get(id) || []) {
+            total += countSpecies(cid);
+          }
+          subtreeCount.set(id, total);
+          return total;
+        }
+        countSpecies('bilateria');
+
+        // Y座標を割り当て（葉ノードに連番、親ノードは子の中央）
+        const yMap = new Map();
+        let leafIndex = 0;
+        function assignY(id) {
+          const children = childrenMap.get(id) || [];
+          if (children.length === 0) {
+            const y = HEADER_HEIGHT + 36 + leafIndex * ROW_HEIGHT;
+            leafIndex++;
+            yMap.set(id, y);
+            return y;
+          }
+          const childYs = children.map((cid) => assignY(cid));
+          const midY = (childYs[0] + childYs[childYs.length - 1]) / 2;
+          yMap.set(id, midY);
+          return midY;
+        }
+        assignY('bilateria');
+
+        const totalHeight = HEADER_HEIGHT + 56 + leafIndex * ROW_HEIGHT;
+        return { activeNodes, nodeMap, childrenMap, parentMap, subtreeCount, yMap, totalHeight };
+      }
+
+      // ツリー描画
+      function renderTree() {
+        const { activeNodes, nodeMap, childrenMap, parentMap, subtreeCount, yMap, totalHeight } =
+          getActiveTree();
+
+        const svgParts = [];
+        svgParts.push(
+          `<svg class="phylo-svg" width="${CANVAS_WIDTH}" height="${totalHeight}" viewBox="0 0 ${CANVAS_WIDTH} ${totalHeight}" xmlns="http://www.w3.org/2000/svg">`
+        );
+
+        // 背景：地質年代バンド
+        for (const era of ERAS) {
+          const x1 = myaToX(era.startMya);
+          const x2 = myaToX(era.endMya);
+          const w = Math.max(0, x2 - x1);
+          svgParts.push(
+            `<rect x="${x1}" y="${HEADER_HEIGHT}" width="${w}" height="${totalHeight - HEADER_HEIGHT}" fill="${era.color}" />`
+          );
+          svgParts.push(
+            `<line x1="${x1}" y1="${HEADER_HEIGHT}" x2="${x1}" y2="${totalHeight}" stroke="rgba(148,163,184,0.16)" stroke-width="1" />`
+          );
+          svgParts.push(
+            `<text x="${x1 + w / 2}" y="24" text-anchor="middle" fill="#cbd5e1" font-size="11" font-weight="700">${era.name}</text>`
+          );
+          svgParts.push(
+            `<text x="${x1 + w / 2}" y="42" text-anchor="middle" fill="#64748b" font-size="10" font-family="monospace">${era.startMya}Ma - ${era.endMya}Ma</text>`
+          );
+        }
+
+        // 大量絶滅ライン
+        for (const ext of EXTINCTIONS) {
+          const x = myaToX(ext.mya);
+          svgParts.push(
+            `<line x1="${x}" y1="${HEADER_HEIGHT}" x2="${x}" y2="${totalHeight}" stroke="rgba(244, 63, 94, 0.55)" stroke-width="1.5" stroke-dasharray="5 5" />`
+          );
+          svgParts.push(
+            `<rect x="${x - 42}" y="${HEADER_HEIGHT + 4}" width="84" height="18" rx="4" fill="rgba(159, 18, 57, 0.85)" />`
+          );
+          svgParts.push(
+            `<text x="${x}" y="${HEADER_HEIGHT + 16}" text-anchor="middle" fill="#ffe4e6" font-size="9.5" font-weight="700">${ext.name}</text>`
+          );
+        }
+
+        // 枝（エッジ）を描画
+        for (const node of activeNodes) {
+          const pId = parentMap.get(node.id);
+          if (!pId || !nodeMap.has(pId)) continue;
+          const parent = nodeMap.get(pId);
+          const x1 = myaToX(parent.startMya);
+          const y1 = yMap.get(pId);
+          const x2 = myaToX(node.startMya);
+          const y2 = yMap.get(node.id);
+
+          const strokeColor = node.color;
+          const strokeWidth = 2;
+          const opacity = 0.92;
+
+          // 直角クラドグラム（L字）
+          const d = `M ${x1} ${y1} L ${x1} ${y2} L ${x2} ${y2}`;
+          svgParts.push(
+            `<path d="${d}" fill="none" stroke="${strokeColor}" stroke-width="${strokeWidth}" opacity="${opacity}" stroke-linecap="round" stroke-linejoin="round" />`
+          );
+
+          // 葉ノードの場合、生存期間バー（startMya -> endMya）を伸ばす
+          const children = childrenMap.get(node.id) || [];
+          if (children.length === 0) {
+            const xEnd = myaToX(node.endMya);
+            svgParts.push(
+              `<line x1="${x2}" y1="${y2}" x2="${xEnd}" y2="${y2}" stroke="${strokeColor}" stroke-width="2.5" opacity="${opacity}" />`
+            );
+            // 現生へ続く場合は、0Maの少し右まで矢印の先だけを伸ばして「現在も継続」を表現
+            if (node.endMya === 0) {
+              const xArrowTip = xEnd + 14;
+              svgParts.push(
+                `<line x1="${xEnd}" y1="${y2}" x2="${xArrowTip - 6}" y2="${y2}" stroke="${strokeColor}" stroke-width="2.5" opacity="${opacity}" />`
+              );
+              svgParts.push(
+                `<polygon points="${xArrowTip},${y2} ${xArrowTip - 8},${y2 - 4.5} ${xArrowTip - 8},${y2 + 4.5}" fill="${strokeColor}" opacity="${opacity}" />`
+              );
+            } else {
+              // 絶滅点に短い縦線
+              svgParts.push(
+                `<line x1="${xEnd}" y1="${y2 - 5}" x2="${xEnd}" y2="${y2 + 5}" stroke="${strokeColor}" stroke-width="2" opacity="${opacity}" />`
+              );
+            }
+          }
+        }
+
+        svgParts.push('</svg>');
+
+        // HTMLオーバーレイ（クリック可能なノードカード＋骨格シルエット）
+        const htmlNodes = activeNodes
+          .map((node) => {
+            const x = myaToX(node.startMya);
+            const y = yMap.get(node.id);
+            const children = childrenMap.get(node.id) || [];
+            const isLeaf = children.length === 0;
+            const count = subtreeCount.get(node.id) || 0;
+
+            const isSelected = selectedNodeId === node.id;
+
+            // 葉ノード：
+            // ・現生へ続く系統(endMya===0)は「存在が始まった起点(startMya)の近く」に左揃え配置（0Maの右側＝未来には置かない）
+            // ・絶滅した系統(endMya>0)は「絶滅年代(endMya)の左側（生息していた時代バンド内）」に右揃え配置
+            const isExtant = node.endMya === 0;
+            const cardLeft = isLeaf
+              ? isExtant
+                ? myaToX(node.startMya) + 10
+                : myaToX(node.endMya) - 8
+              : x;
+            const repId = node.representativeId;
+            const repImg = repId
+              ? currentVisual === 'skeleton'
+                ? `/images/cyber/${repId}.webp`
+                : `/images/dinosaurs/${repId}/main.webp`
+              : '';
+
+            const isBelowLabel = node.id === 'saurischia' || node.id === 'ornithoscelida' || node.id === 'synapsida';
+            const isRightLabel = node.id === 'bilateria';
+            const classes = [
+              'tree-node',
+              isLeaf ? 'tree-node-leaf' : 'tree-node-branch',
+              isLeaf && !isExtant ? 'is-extinct-leaf' : '',
+              !isLeaf && isBelowLabel ? 'is-label-below' : '',
+              !isLeaf && isRightLabel ? 'is-label-right' : '',
+              isSelected ? 'is-selected' : '',
+            ]
+              .filter(Boolean)
+              .join(' ');
+
+            if (isLeaf) {
+              return `
+                <button type="button" class="${classes}" data-node-id="${node.id}" style="left:${cardLeft}px; top:${y}px; --node-color:${node.color};">
+                  ${
+                    repImg
+                      ? `<span class="node-thumb ${currentVisual === 'skeleton' ? 'is-skeleton' : 'is-vintage'}"><img src="${repImg}" alt="" loading="lazy" /></span>`
+                      : ''
+                  }
+                  <span class="node-meta">
+                    <span class="node-name">${node.name}</span>
+                    <span class="node-sub">${isExtant ? '現生へ継続' : `〜${node.endMya}Ma`} ・ ${count}種</span>
+                  </span>
+                </button>
+              `;
+            }
+
+            return `
+              <button type="button" class="${classes}" data-node-id="${node.id}" style="left:${x}px; top:${y}px; --node-color:${node.color};">
+                <span class="branch-dot"></span>
+                <span class="branch-label">${node.name}</span>
+              </button>
+            `;
+          })
+          .join('');
+
+        stage.style.width = `${CANVAS_WIDTH}px`;
+        stage.style.height = `${totalHeight}px`;
+        stage.innerHTML = svgParts.join('') + `<div class="phylo-nodes-layer">${htmlNodes}</div>`;
+        applyZoom();
+
+        // ノードクリックイベント
+        stage.querySelectorAll('.tree-node').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            selectedNodeId = btn.dataset.nodeId;
+            renderTree();
+            renderInspector();
+            openInspector();
+          });
+        });
+      }
+
+      function applyZoom() {
+        stage.style.transform = `scale(${currentZoom})`;
+        stage.style.transformOrigin = '0 0';
+        if (zoomLabel) zoomLabel.textContent = `${Math.round(currentZoom * 100)}%`;
+      }
+
+      // インスペクター（詳細パネル）描画
+      function renderInspector() {
+        const { nodeMap, childrenMap } = getActiveTree();
+        let node = nodeMap.get(selectedNodeId);
+        if (!node) {
+          selectedNodeId = 'dinosauria';
+          node = nodeMap.get('dinosauria');
+        }
+        if (!node) return;
+
+        // このノード配下の全種を収集
+        const collected = [];
+        function gather(id) {
+          if (speciesByClade[id]) collected.push(...speciesByClade[id]);
+          for (const cid of childrenMap.get(id) || []) gather(cid);
+        }
+        gather(node.id);
+        collected.sort((a, b) => a.name.localeCompare(b.name, 'ja'));
+
+        const filtered = collected;
+
+        const eraText =
+          node.endMya === 0
+            ? `${formatMya(node.startMya)} 〜 現在（${node.extantNote || '現生系統へ継続'}）`
+            : `${formatMya(node.startMya)} 〜 ${formatMya(node.endMya)}`;
+
+        inspectorContent.innerHTML = `
+          <div class="insp-head" style="--node-color:${node.color}">
+            <div class="insp-badge">選択中の系統クレード</div>
+            <h2 class="insp-title">${node.name}</h2>
+            <div class="insp-sci">${node.scientificName}</div>
+            <div class="insp-era">${eraText}</div>
+          </div>
+
+          <div class="insp-box insp-synapomorphy">
+            <div class="insp-box-label">この分岐で獲得した進化的特徴（共有派生形質）</div>
+            <p>${node.synapomorphy}</p>
+          </div>
+
+          <p class="insp-summary">${node.summary}</p>
+
+          ${
+            node.pillarUrl
+              ? `<a href="${node.pillarUrl}" class="insp-pillar-link">この分類群の特設図鑑を見る →</a>`
+              : ''
+          }
+
+          <div class="insp-species-header">
+            <span>所属する古生物（${filtered.length}種）</span>
+          </div>
+
+          <div class="insp-species-list">
+            ${
+              filtered.length === 0
+                ? `<div class="insp-empty">現在のフィルター条件に一致する種はありません。</div>`
+                : filtered
+                    .map((s) => {
+                      const imgSrc =
+                        currentVisual === 'skeleton'
+                          ? `/images/cyber/${s.id}.webp`
+                          : s.image || `/images/dinosaurs/${s.id}/main.webp`;
+                      return `
+                        <a href="/dictionary/${s.id}/" class="insp-species-card">
+                          <div class="insp-sp-thumb ${currentVisual === 'skeleton' ? 'is-skeleton' : ''}">
+                            <img src="${imgSrc}" alt="${s.name}" loading="lazy" />
+                          </div>
+                          <div class="insp-sp-info">
+                            <div class="insp-sp-name">${s.name}${s.isJapan ? ' <span class="jp-pill">日本</span>' : ''}</div>
+                            <div class="insp-sp-meta">${s.era} ・ ${s.length}</div>
+                          </div>
+                        </a>
+                      `;
+                    })
+                    .join('')
+            }
+          </div>
+        `;
+      }
+
+      // イベント登録：系統仮説
+      document.querySelectorAll('[data-hypothesis]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          currentHypothesis = btn.dataset.hypothesis;
+          document.querySelectorAll('[data-hypothesis]').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          renderTree();
+          renderInspector();
+        });
+      });
+
+      // イベント登録：表示スタイル
+      document.querySelectorAll('[data-visual]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          currentVisual = btn.dataset.visual;
+          document.querySelectorAll('[data-visual]').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          renderTree();
+          renderInspector();
+        });
+      });
+
+      // イベント登録：ズーム
+      document.getElementById('btn-zoom-in')?.addEventListener('click', () => {
+        currentZoom = Math.min(1.5, +(currentZoom + 0.15).toFixed(2));
+        applyZoom();
+      });
+      document.getElementById('btn-zoom-out')?.addEventListener('click', () => {
+        currentZoom = Math.max(0.55, +(currentZoom - 0.15).toFixed(2));
+        applyZoom();
+      });
+      document.getElementById('btn-zoom-reset')?.addEventListener('click', () => {
+        if (viewport) {
+          const fit = Math.max(0.55, Math.min(1.0, (viewport.clientWidth - 24) / (CANVAS_WIDTH + 60)));
+          currentZoom = +fit.toFixed(2);
+        } else {
+          currentZoom = 1.0;
+        }
+        applyZoom();
+      });
+
+      // イベント登録：400種クイック検索
+      const searchInput = document.getElementById('phylo-search-input');
+      const searchResults = document.getElementById('phylo-search-results');
+      if (searchInput && searchResults) {
+        searchInput.addEventListener('input', () => {
+          const q = searchInput.value.trim().toLowerCase();
+          if (!q) {
+            searchResults.hidden = true;
+            return;
+          }
+          const hits = allSpecies
+            .filter((s) => s.name.toLowerCase().includes(q) || s.scientificName.toLowerCase().includes(q) || s.id.includes(q))
+            .slice(0, 8);
+          if (hits.length === 0) {
+            searchResults.innerHTML = `<div class="search-empty">該当する古生物が見つかりません</div>`;
+          } else {
+            searchResults.innerHTML = hits
+              .map(
+                (s) =>
+                  `<button type="button" class="search-hit" data-clade="${s.cladeId}" data-id="${s.id}"><strong>${s.name}</strong><span>${s.era}</span></button>`
+              )
+              .join('');
+          }
+          searchResults.hidden = false;
+
+          searchResults.querySelectorAll('.search-hit').forEach((hit) => {
+            hit.addEventListener('click', () => {
+              selectedNodeId = hit.dataset.clade;
+              searchResults.hidden = true;
+              searchInput.value = '';
+              renderTree();
+              renderInspector();
+              openInspector();
+              const targetNode = stage.querySelector(`[data-node-id="${selectedNodeId}"]`);
+              if (targetNode) {
+                targetNode.scrollIntoView({ behavior: 'smooth', block: 'center', inline: 'center' });
+              }
+            });
+          });
+        });
+
+        document.addEventListener('click', (e) => {
+          if (!searchResults.contains(e.target) && e.target !== searchInput) {
+            searchResults.hidden = true;
+          }
+        });
+      }
+
+      // ドラッグパン操作（PC）
+      let isDragging = false;
+      let startX = 0;
+      let startY = 0;
+      let scrollLeft = 0;
+      let scrollTop = 0;
+      viewport?.addEventListener('mousedown', (e) => {
+        if (e.target.closest('button')) return;
+        isDragging = true;
+        viewport.classList.add('is-dragging');
+        startX = e.pageX - viewport.offsetLeft;
+        startY = e.pageY - viewport.offsetTop;
+        scrollLeft = viewport.scrollLeft;
+        scrollTop = viewport.scrollTop;
+      });
+      window.addEventListener('mouseup', () => {
+        isDragging = false;
+        viewport?.classList.remove('is-dragging');
+      });
+      viewport?.addEventListener('mousemove', (e) => {
+        if (!isDragging) return;
+        e.preventDefault();
+        const x = e.pageX - viewport.offsetLeft;
+        const y = e.pageY - viewport.offsetTop;
+        viewport.scrollLeft = scrollLeft - (x - startX);
+        viewport.scrollTop = scrollTop - (y - startY);
+      });
+
+      // URLクエリパラメータ（?species=tyrannosaurus 等）対応
+      const params = new URLSearchParams(window.location.search);
+      const qSpecies = params.get('species');
+      if (qSpecies && speciesMap.has(qSpecies)) {
+        selectedNodeId = speciesMap.get(qSpecies).cladeId;
+        renderTree();
+        renderInspector();
+        openInspector();
+      } else {
+        // 初回描画（通常時は詳細パネルを閉じて系統図を全幅表示）
+        selectedNodeId = '';
+        renderTree();
+      }
+    })();
+  </script>
+
+  <style is:global>
+    .phylo-page {
+      max-width: 1480px;
+      margin: 0 auto;
+      padding: 1.5rem 1rem 4rem;
+      color: #e2e8f0;
+    }
+
+    .phylo-hero {
+      background: radial-gradient(circle at 20% 20%, rgba(0, 240, 255, 0.14), rgba(7, 11, 20, 0.94) 65%);
+      border: 1px solid rgba(0, 240, 255, 0.25);
+      border-radius: 16px;
+      padding: 2rem 1.75rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .phylo-badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #00f0ff;
+      background: rgba(0, 240, 255, 0.12);
+      border: 1px solid rgba(0, 240, 255, 0.35);
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      margin-bottom: 0.75rem;
+    }
+
+    .phylo-title {
+      font-size: clamp(1.6rem, 3.2vw, 2.4rem);
+      font-weight: 900;
+      margin: 0 0 0.75rem;
+      color: #f8fafc;
+      letter-spacing: 0.02em;
+    }
+
+    .phylo-lead {
+      font-size: 0.96rem;
+      line-height: 1.75;
+      color: #cbd5e1;
+      margin: 0;
+      max-width: 960px;
+    }
+
+    /* MRCAバー */
+    .mrca-bar-wrap {
+      margin-bottom: 1rem;
+    }
+
+    .mrca-bar {
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(250, 204, 21, 0.32);
+      border-radius: 14px;
+      padding: 1rem 1.25rem;
+    }
+
+    .mrca-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.65rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .mrca-tag {
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: #0f172a;
+      background: #facc15;
+      padding: 0.2rem 0.65rem;
+      border-radius: 6px;
+    }
+
+    .mrca-desc {
+      font-size: 0.84rem;
+      color: #cbd5e1;
+    }
+
+    .mrca-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .mrca-select-group {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .phylo-select {
+      background: #0b1220;
+      color: #f8fafc;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      border-radius: 8px;
+      padding: 0.45rem 0.75rem;
+      font-size: 0.9rem;
+      min-width: 190px;
+    }
+
+    .mrca-vs {
+      font-weight: 900;
+      color: #facc15;
+      font-size: 1rem;
+    }
+
+    .mrca-actions {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .phylo-btn {
+      border-radius: 8px;
+      padding: 0.48rem 1rem;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+
+    .phylo-btn:hover {
+      opacity: 0.9;
+      transform: translateY(-1px);
+    }
+
+    .phylo-btn-primary {
+      background: linear-gradient(135deg, #facc15, #f59e0b);
+      color: #0f172a;
+    }
+
+    .phylo-btn-ghost {
+      background: rgba(148, 163, 184, 0.16);
+      color: #e2e8f0;
+      border: 1px solid rgba(148, 163, 184, 0.3);
+    }
+
+    .phylo-btn-compare {
+      background: rgba(0, 240, 255, 0.16);
+      color: #00f0ff;
+      border: 1px solid rgba(0, 240, 255, 0.45);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .mrca-presets {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .mrca-preset-label {
+      font-size: 0.78rem;
+      color: #94a3b8;
+    }
+
+    .mrca-preset-pill {
+      background: rgba(30, 41, 59, 0.9);
+      color: #e2e8f0;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      border-radius: 999px;
+      padding: 0.22rem 0.65rem;
+      font-size: 0.76rem;
+      cursor: pointer;
+      transition: border-color 0.15s, color 0.15s;
+    }
+
+    .mrca-preset-pill:hover {
+      border-color: #facc15;
+      color: #facc15;
+    }
+
+    .mrca-result[hidden] {
+      display: none !important;
+    }
+
+    .mrca-result {
+      margin-top: 0.85rem;
+      padding: 0.85rem 1rem;
+      background: rgba(250, 204, 21, 0.1);
+      border: 1px solid rgba(250, 204, 21, 0.45);
+      border-radius: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .mrca-res-main {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.95rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .mrca-res-pill {
+      background: #facc15;
+      color: #0f172a;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 0.15rem 0.5rem;
+      border-radius: 4px;
+    }
+
+    .mrca-res-time {
+      color: #fde047;
+      font-weight: 700;
+      font-size: 0.86rem;
+    }
+
+    .mrca-res-note {
+      margin: 0;
+      font-size: 0.84rem;
+      color: #e2e8f0;
+    }
+
+    /* ツールバー */
+    .phylo-toolbar-wrap {
+      margin-bottom: 1rem;
+    }
+
+    .phylo-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.85rem;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-radius: 12px;
+      padding: 0.75rem 1rem;
+    }
+
+    .toolbar-group {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .toolbar-label {
+      font-size: 0.76rem;
+      color: #94a3b8;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .segmented-control {
+      display: inline-flex;
+      background: #070b14;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      border-radius: 8px;
+      padding: 2px;
+    }
+
+    .seg-btn {
+      background: transparent;
+      color: #94a3b8;
+      border: none;
+      padding: 0.32rem 0.65rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      border-radius: 6px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .seg-btn.active {
+      background: rgba(0, 240, 255, 0.18);
+      color: #00f0ff;
+    }
+
+    .toolbar-search {
+      position: relative;
+      flex: 1;
+      min-width: 190px;
+    }
+
+    .phylo-search-input {
+      width: 100%;
+      background: #070b14;
+      color: #f8fafc;
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      border-radius: 8px;
+      padding: 0.4rem 0.75rem;
+      font-size: 0.84rem;
+    }
+
+    .phylo-search-results {
+      position: absolute;
+      top: calc(100% + 4px);
+      left: 0;
+      right: 0;
+      background: #0f172a;
+      border: 1px solid rgba(0, 240, 255, 0.4);
+      border-radius: 10px;
+      z-index: 40;
+      overflow: hidden;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.65);
+    }
+
+    .search-hit {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+      color: #f8fafc;
+      padding: 0.55rem 0.8rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.84rem;
+      cursor: pointer;
+    }
+
+    .search-hit:hover {
+      background: rgba(0, 240, 255, 0.12);
+    }
+
+    .search-hit span {
+      font-size: 0.74rem;
+      color: #94a3b8;
+    }
+
+    .search-empty {
+      padding: 0.7rem;
+      font-size: 0.82rem;
+      color: #94a3b8;
+      text-align: center;
+    }
+
+    .toolbar-zoom {
+      margin-left: auto;
+    }
+
+    .zoom-btn {
+      background: #070b14;
+      color: #e2e8f0;
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      border-radius: 6px;
+      padding: 0.28rem 0.55rem;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .zoom-label {
+      font-size: 0.78rem;
+      font-family: monospace;
+      color: #cbd5e1;
+      min-width: 42px;
+      text-align: center;
+    }
+
+    /* ワークスペース（系統図を全幅表示） */
+    .phylo-workspace {
+      position: relative;
+      margin-bottom: 1.5rem;
+    }
+
+    .phylo-canvas-viewport {
+      background: #070b14;
+      border: 1px solid rgba(0, 240, 255, 0.24);
+      border-radius: 14px;
+      height: 80vh;
+      min-height: 640px;
+      max-height: 920px;
+      overflow: auto;
+      position: relative;
+      cursor: grab;
+    }
+
+    .phylo-canvas-viewport.is-dragging {
+      cursor: grabbing;
+    }
+
+    .phylo-canvas-stage {
+      position: relative;
+    }
+
+    .phylo-svg {
+      display: block;
+    }
+
+    .phylo-nodes-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .tree-node {
+      position: absolute;
+      transform: translateY(-50%);
+      pointer-events: auto;
+      cursor: pointer;
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      background: rgba(15, 23, 42, 0.92);
+      color: #f8fafc;
+      transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease, opacity 0.2s ease;
+    }
+
+    .tree-node.is-dimmed {
+      opacity: 0.22;
+    }
+
+    .tree-node-branch {
+      transform: translate(-100%, -115%);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.16rem 0.5rem 0.16rem 0.3rem;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      white-space: nowrap;
+      z-index: 6;
+    }
+
+    .tree-node-branch.is-label-below {
+      transform: translate(-100%, 28%);
+    }
+
+    .tree-node-branch.is-label-right {
+      transform: translate(-4px, -115%);
+    }
+
+    .branch-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--node-color, #00f0ff);
+      box-shadow: 0 0 8px var(--node-color, #00f0ff);
+      flex-shrink: 0;
+    }
+
+    .tree-node-leaf {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.24rem 0.6rem 0.24rem 0.32rem;
+      border-radius: 10px;
+      border-left: 3px solid var(--node-color, #00f0ff);
+      text-align: left;
+      white-space: nowrap;
+      z-index: 8;
+    }
+
+    .tree-node-leaf.is-extinct-leaf {
+      transform: translate(-100%, -50%);
+      border-left: 1px solid rgba(148, 163, 184, 0.3);
+      border-right: 3px solid var(--node-color, #00f0ff);
+    }
+
+    .tree-node:hover {
+      border-color: var(--node-color, #00f0ff);
+      box-shadow: 0 0 14px rgba(0, 240, 255, 0.28);
+      z-index: 15;
+    }
+
+    .tree-node.is-selected {
+      border-color: #00f0ff;
+      box-shadow: 0 0 0 2px rgba(0, 240, 255, 0.35), 0 0 18px rgba(0, 240, 255, 0.45);
+      z-index: 20;
+    }
+
+    .tree-node.is-mrca {
+      border-color: #facc15;
+      background: rgba(113, 63, 18, 0.95);
+      box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.5), 0 0 20px rgba(250, 204, 21, 0.65);
+      z-index: 25;
+    }
+
+    .node-thumb {
+      width: 42px;
+      height: 36px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 6px;
+      background: #070b14;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .node-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .node-thumb.is-vintage img {
+      object-fit: cover;
+    }
+
+    .node-meta {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.25;
+    }
+
+    .node-name {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: #f8fafc;
+    }
+
+    .node-sub {
+      font-size: 0.68rem;
+      color: #94a3b8;
+    }
+
+    /* インスペクター（選択時のみ前面にスライド表示・系統図はぼかさずクリック可能） */
+    .phylo-inspector {
+      position: fixed;
+      top: 80px;
+      right: 16px;
+      bottom: 16px;
+      width: min(420px, calc(100vw - 32px));
+      background: rgba(11, 18, 32, 0.97);
+      border: 1px solid rgba(0, 240, 255, 0.45);
+      border-radius: 14px;
+      padding: 1.15rem;
+      overflow-y: auto;
+      z-index: 2000;
+      box-shadow: -12px 0 40px rgba(0, 0, 0, 0.72);
+      transform: translateX(calc(100% + 28px));
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+    }
+
+    .phylo-inspector.is-open {
+      transform: translateX(0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .inspector-close-btn {
+      position: sticky;
+      top: 0;
+      float: right;
+      z-index: 10;
+      background: rgba(30, 41, 59, 0.95);
+      color: #e2e8f0;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      border-radius: 8px;
+      padding: 0.3rem 0.65rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .inspector-close-btn:hover {
+      border-color: #00f0ff;
+      color: #00f0ff;
+    }
+
+    @media (max-width: 1080px) {
+      .phylo-canvas-viewport {
+        height: 70vh;
+        min-height: 520px;
+      }
+    }
+
+    .insp-head {
+      border-left: 4px solid var(--node-color, #00f0ff);
+      padding-left: 0.85rem;
+      margin-bottom: 1rem;
+    }
+
+    .insp-badge {
+      font-size: 0.72rem;
+      color: #94a3b8;
+      font-weight: 700;
+    }
+
+    .insp-title {
+      font-size: 1.3rem;
+      font-weight: 900;
+      margin: 0.2rem 0;
+      color: #f8fafc;
+    }
+
+    .insp-sci {
+      font-size: 0.82rem;
+      font-style: italic;
+      color: #94a3b8;
+      font-family: monospace;
+    }
+
+    .insp-era {
+      font-size: 0.78rem;
+      color: #38bdf8;
+      margin-top: 0.3rem;
+      font-weight: 700;
+    }
+
+    .insp-box {
+      background: rgba(0, 240, 255, 0.07);
+      border: 1px solid rgba(0, 240, 255, 0.28);
+      border-radius: 10px;
+      padding: 0.75rem 0.85rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .insp-box-label {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: #00f0ff;
+      margin-bottom: 0.3rem;
+    }
+
+    .insp-box p {
+      margin: 0;
+      font-size: 0.85rem;
+      line-height: 1.55;
+      color: #f1f5f9;
+    }
+
+    .insp-summary {
+      font-size: 0.86rem;
+      line-height: 1.7;
+      color: #cbd5e1;
+      margin: 0 0 0.9rem;
+    }
+
+    .insp-pillar-link {
+      display: block;
+      text-align: center;
+      padding: 0.5rem 0.8rem;
+      border-radius: 8px;
+      background: rgba(0, 240, 255, 0.14);
+      border: 1px solid rgba(0, 240, 255, 0.4);
+      color: #00f0ff;
+      font-size: 0.84rem;
+      font-weight: 700;
+      text-decoration: none;
+      margin-bottom: 1rem;
+    }
+
+    .insp-species-header {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: #94a3b8;
+      padding-bottom: 0.45rem;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+      margin-bottom: 0.65rem;
+    }
+
+    .insp-species-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .insp-species-card {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      padding: 0.45rem 0.55rem;
+      border-radius: 9px;
+      background: rgba(7, 11, 20, 0.75);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      text-decoration: none;
+      color: #f8fafc;
+      transition: border-color 0.15s;
+    }
+
+    .insp-species-card:hover {
+      border-color: #00f0ff;
+    }
+
+    .insp-sp-thumb {
+      width: 52px;
+      height: 40px;
+      border-radius: 6px;
+      background: #050811;
+      overflow: hidden;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .insp-sp-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .insp-sp-thumb.is-skeleton img {
+      object-fit: contain;
+    }
+
+    .insp-sp-name {
+      font-size: 0.86rem;
+      font-weight: 700;
+    }
+
+    .insp-sp-meta {
+      font-size: 0.73rem;
+      color: #94a3b8;
+    }
+
+    .jp-pill {
+      display: inline-block;
+      font-size: 0.66rem;
+      background: rgba(244, 63, 94, 0.2);
+      color: #fda4af;
+      border: 1px solid rgba(244, 63, 94, 0.45);
+      padding: 0.05rem 0.35rem;
+      border-radius: 4px;
+      margin-left: 0.25rem;
+    }
+
+    .insp-empty {
+      font-size: 0.84rem;
+      color: #94a3b8;
+      padding: 1rem 0;
+      text-align: center;
+    }
+
+    /* 大量絶滅凡例 */
+    .extinction-legend-wrap {
+      margin-bottom: 2rem;
+    }
+
+    .extinction-legend {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 0.85rem;
+    }
+
+    .extinction-card {
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(244, 63, 94, 0.3);
+      border-radius: 12px;
+      padding: 0.9rem 1rem;
+    }
+
+    .extinction-card-head {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.4rem;
+      font-size: 0.9rem;
+    }
+
+    .extinction-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #f43f5e;
+    }
+
+    .extinction-mya {
+      margin-left: auto;
+      font-size: 0.76rem;
+      color: #fda4af;
+      font-family: monospace;
+    }
+
+    .extinction-card p {
+      margin: 0;
+      font-size: 0.82rem;
+      line-height: 1.6;
+      color: #cbd5e1;
+    }
+
+    /* FAQ */
+    .phylo-faq-section {
+      margin-bottom: 2rem;
+    }
+
+    .phylo-section-heading {
+      font-size: 1.25rem;
+      font-weight: 800;
+      margin: 0 0 1rem;
+      color: #f8fafc;
+    }
+
+    .phylo-faq-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 0.85rem;
+    }
+
+    .phylo-faq-item {
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-radius: 12px;
+      padding: 0.9rem 1rem;
+    }
+
+    .phylo-faq-item summary {
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: #f8fafc;
+      cursor: pointer;
+    }
+
+    .phylo-faq-item p {
+      margin: 0.55rem 0 0;
+      font-size: 0.84rem;
+      line-height: 1.7;
+      color: #cbd5e1;
+    }
+
+    /* 関連リンク */
+    .phylo-related-links {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 0.85rem;
+    }
+
+    .phylo-related-card {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+      padding: 1rem 1.15rem;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(0, 240, 255, 0.24);
+      border-radius: 12px;
+      text-decoration: none;
+      color: #f8fafc;
+      transition: transform 0.15s, border-color 0.15s;
+    }
+
+    .phylo-related-card:hover {
+      transform: translateY(-2px);
+      border-color: #00f0ff;
+    }
+
+    .rel-tag {
+      font-size: 0.72rem;
+      color: #00f0ff;
+      font-weight: 700;
+    }
+
+    .phylo-related-card strong {
+      font-size: 0.98rem;
+    }
+
+    .phylo-related-card span:last-child {
+      font-size: 0.8rem;
+      color: #94a3b8;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+  </style>
+</Layout>
