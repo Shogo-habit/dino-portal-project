@@ -30,6 +30,20 @@ faqs:
     <li><strong>幼体は「羽毛あり」が有力</strong>：孵化直後〜幼体期は体温維持のため産毛のような羽毛に覆われ、巨大化にともなって抜け落ちた（または背中の一部にわずかに残った）と考えられています。</li>
     <li><strong>牙は常時むき出しではない</strong>：2023年の最新研究により、口を閉じた際はトカゲのような「唇」で歯が隠れていた姿が現在の標準復元像です。</li>
   </ul>
+  <div style="margin-top: 16px; padding-top: 14px; border-top: 1px dashed rgba(0, 242, 255, 0.28); display: flex; flex-direction: column; gap: 10px;">
+    <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+      <a href="/vs/tyrannosaurus-vs-spinosaurus/" style="display: inline-block; padding: 7px 12px; border-radius: 4px; border: 1px solid rgba(0, 242, 255, 0.45); background: rgba(0, 242, 255, 0.12); color: #fff; font-size: 12px; font-weight: bold; text-decoration: none;">⚔️ T-REX vs スピノサウルス 1:1実寸対決 ➔</a>
+      <a href="/size-comparison/?dino=tyrannosaurus&compare=human" style="display: inline-block; padding: 7px 12px; border-radius: 4px; border: 1px solid rgba(0, 255, 170, 0.4); background: rgba(0, 255, 170, 0.08); color: #e2fff5; font-size: 12px; font-weight: bold; text-decoration: none;">📐 自分の身長とT-REXを1:1比較する ➔</a>
+    </div>
+    <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; padding: 10px 12px; border-radius: 4px; background: rgba(255, 209, 102, 0.07); border: 1px solid rgba(255, 209, 102, 0.35);">
+      <span style="font-size: 12px; color: #f4f7f9;"><strong style="color: #ffd166;">🦴 骨格から最新学説を体感：</strong>『プラノサウルス ティラノサウルス』</span>
+      <span style="display: inline-flex; flex-wrap: wrap; gap: 6px;">
+        <a href="https://af.moshimo.com/af/c/click?a_id=5603972&p_id=170&pc_id=185&pl_id=4062&url=https%3A%2F%2Fwww.amazon.co.jp%2Fs%3Fk%3D%25E3%2583%2597%25E3%2583%25A9%25E3%2583%258E%25E3%2582%25B5%25E3%2582%25A6%25E3%2583%25AB%25E3%2582%25B9%2B%25E3%2583%2586%25E3%2582%25A3%25E3%2583%25A9%25E3%2583%258E%25E3%2582%25B5%25E3%2582%25A6%25E3%2583%25AB%25E3%2582%25B9" target="_blank" rel="nofollow sponsored noopener noreferrer" attributionsrc style="padding: 4px 10px; border-radius: 3px; background: #ff9900; color: #111; font-size: 11.5px; font-weight: bold; text-decoration: none;">Amazon</a>
+        <a href="https://af.moshimo.com/af/c/click?a_id=5603988&p_id=54&pc_id=54&pl_id=616&url=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E3%2583%2597%25E3%2583%25A9%25E3%2583%258E%25E3%2582%25B5%25E3%2582%25A6%25E3%2583%25AB%25E3%2582%25B9%2B%25E3%2583%2586%25E3%2582%25A3%25E3%2583%25A9%25E3%2583%258E%25E3%2582%25B5%25E3%2582%25A6%25E3%2583%25AB%25E3%2582%25B9%2F" target="_blank" rel="nofollow sponsored noopener noreferrer" attributionsrc style="padding: 4px 10px; border-radius: 3px; background: #00c875; color: #010a10; font-size: 11.5px; font-weight: bold; text-decoration: none;">楽天市場</a>
+        <a href="https://af.moshimo.com/af/c/click?a_id=5939193&p_id=1225&pc_id=1925&pl_id=18502&url=https%3A%2F%2Fshopping.yahoo.co.jp%2Fsearch%3Fp%3D%25E3%2583%2597%25E3%2583%25A9%25E3%2583%258E%25E3%2582%25B5%25E3%2582%25A6%25E3%2583%25AB%25E3%2582%25B9%2B%25E3%2583%2586%25E3%2582%25A3%25E3%2583%25A9%25E3%2583%258E%25E3%2582%25B5%25E3%2582%25A6%25E3%2583%25AB%25E3%2582%25B9" target="_blank" rel="nofollow sponsored noopener noreferrer" attributionsrc style="padding: 4px 10px; border-radius: 3px; background: #ff3355; color: #fff; font-size: 11.5px; font-weight: bold; text-decoration: none;">Yahoo!</a>
+      </span>
+    </div>
+  </div>
 </div>
 
 <h2 id="sec-1" class="article-section-title">ティラノサウルス類「羽毛 vs ウロコ」徹底比較早見表</h2>

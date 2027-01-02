@@ -59,10 +59,21 @@ faqs:
     </div>
   </div>
   <div style="border-top: 1px solid var(--panel-border); padding-top: 10px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;">
-    <span style="font-size: 12px; color: var(--text-dim);">人気恐竜たちの実際の大きさを人間と比べてみよう！</span>
+    <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+      <a href="/vs/tyrannosaurus-vs-triceratops/" style="display: inline-block; padding: 6px 12px; border-radius: 4px; border: 1px solid rgba(0, 242, 255, 0.45); background: rgba(0, 242, 255, 0.12); color: #fff; font-size: 12px; font-weight: bold; text-decoration: none;">⚔️ 人気1位T-REX vs 2位トリケラトプス 1:1対決 ➔</a>
+      <a href="/topics/four-major-dinosaur-encyclopedias-comparison/" style="display: inline-block; padding: 6px 12px; border-radius: 4px; border: 1px solid rgba(0, 255, 170, 0.4); background: rgba(0, 255, 170, 0.08); color: #e2fff5; font-size: 12px; font-weight: bold; text-decoration: none;">📚 4大恐竜図鑑 徹底比較ガイド ➔</a>
+    </div>
     <a href="/size-comparison/" class="nav-link" style="display: inline-flex; align-items: center; gap: 6px; background: var(--primary-neon); color: #010408; font-weight: bold; padding: 6px 14px; border-radius: 4px; text-decoration: none; font-size: 12px; font-family: var(--font-mono);">
       <span>📐 実寸サイズ比較を起動</span> &raquo;
     </a>
+  </div>
+  <div style="margin-top: 10px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; padding: 10px 12px; border-radius: 4px; background: rgba(255, 209, 102, 0.07); border: 1px solid rgba(255, 209, 102, 0.35);">
+    <span style="font-size: 12px; color: #f4f7f9;"><strong style="color: #ffd166;">📖 人気恐竜を親子で深掘り：</strong>『小学館の図鑑NEO 新版 恐竜』</span>
+    <span style="display: inline-flex; flex-wrap: wrap; gap: 6px;">
+      <a href="https://af.moshimo.com/af/c/click?a_id=5603972&p_id=170&pc_id=185&pl_id=4062&url=https%3A%2F%2Fwww.amazon.co.jp%2Fs%3Fk%3D%25E5%25B0%258F%25E5%25AD%25A6%25E9%25A4%25A8%25E3%2581%25AE%25E5%259B%25B3%25E9%2591%2591NEO%2B%25E6%2596%25B0%25E7%2589%2588%2B%25E6%2581%2590%25E7%25AB%259C" target="_blank" rel="nofollow sponsored noopener noreferrer" attributionsrc style="padding: 4px 10px; border-radius: 3px; background: #ff9900; color: #111; font-size: 11.5px; font-weight: bold; text-decoration: none;">Amazon</a>
+      <a href="https://af.moshimo.com/af/c/click?a_id=5603988&p_id=54&pc_id=54&pl_id=616&url=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E5%25B0%258F%25E5%25AD%25A6%25E9%25A4%25A8%25E3%2581%25AE%25E5%259B%25B3%25E9%2591%2591NEO%2B%25E6%2596%25B0%25E7%2589%2588%2B%25E6%2581%2590%25E7%25AB%259C%2F" target="_blank" rel="nofollow sponsored noopener noreferrer" attributionsrc style="padding: 4px 10px; border-radius: 3px; background: #00c875; color: #010a10; font-size: 11.5px; font-weight: bold; text-decoration: none;">楽天市場</a>
+      <a href="https://af.moshimo.com/af/c/click?a_id=5939193&p_id=1225&pc_id=1925&pl_id=18502&url=https%3A%2F%2Fshopping.yahoo.co.jp%2Fsearch%3Fp%3D%25E5%25B0%258F%25E5%25AD%25A6%25E9%25A4%25A8%25E3%2581%25AE%25E5%259B%25B3%25E9%2591%2591NEO%2B%25E6%2596%25B0%25E7%2589%2588%2B%25E6%2581%2590%25E7%25AB%259C" target="_blank" rel="nofollow sponsored noopener noreferrer" attributionsrc style="padding: 4px 10px; border-radius: 3px; background: #ff3355; color: #fff; font-size: 11.5px; font-weight: bold; text-decoration: none;">Yahoo!</a>
+    </span>
   </div>
 </div>
 

@@ -5,9 +5,35 @@ const sharp = require('sharp');
 const ROOT = process.cwd();
 const OUT_TOPICS = path.join(ROOT, 'public/images/pinterest/topics');
 const OUT_DINOS = path.join(ROOT, 'public/images/pinterest/dinosaurs');
+const OUT_FEATURES = path.join(ROOT, 'public/images/pinterest/features');
 
 fs.mkdirSync(OUT_TOPICS, { recursive: true });
 fs.mkdirSync(OUT_DINOS, { recursive: true });
+fs.mkdirSync(OUT_FEATURES, { recursive: true });
+
+const FEATURED_PAGES = [
+  {
+    id: 'phylogeny',
+    category: 'theory',
+    title: '古生物・恐竜 5億年の大系統図｜カンブリア紀から鳥類までの進化ツリー',
+    summary: 'アノマロカリスやディメトロドンから恐竜・翼竜・海生爬虫類・現代の鳥類まで、5億年の進化の枝分かれをインタラクティブに辿れる完全系統図アーカイブ。',
+    image: 'images/topics/dinosaurs-evolved-into-birds.webp',
+  },
+  {
+    id: 'posters',
+    category: 'museum_goods',
+    title: '【無料印刷】恐竜1:1サイズ比較ポスターPDF 全5枚セット｜A4・A3対応',
+    summary: '人気恐竜・超巨大種・日本の恐竜・恐竜博2027注目種・海と空の怪物を人間(1.7m)と同一縮尺で比較できる無料印刷ポスターPDF！子ども部屋や自由研究に最適。',
+    image: 'images/posters/popular-dinosaurs-scale-poster.webp',
+  },
+  {
+    id: 'size-comparison',
+    category: 'ranking',
+    title: '【400種×1:1実寸】恐竜サイズ比較シミュレータ｜自分の身長と並べて比較！',
+    summary: '全400種の骨格＆リアル対決画像で恐竜の大きさを1:1実寸比較！お子さまの身長入力や比較カード画像保存にも対応した国内最大級の体験型シミュレータ。',
+    image: 'images/topics/dinosaur-size-ranking/dinosaur_size_ranking.webp',
+  },
+];
 
 const FEATURED_DINOS = [
   'tyrannosaurus', 'triceratops', 'spinosaurus', 'velociraptor', 'brachiosaurus',
@@ -133,7 +159,7 @@ async function generateDinoPin(id, fm) {
   return true;
 }
 
-async function generateTopicPin(id, fm) {
+async function generateTopicPin(id, fm, outDir = OUT_TOPICS) {
   const srcImg = path.join(ROOT, 'public', (fm.image || '').replace(/^\/+/, ''));
   if (!fs.existsSync(srcImg)) return false;
 
@@ -182,11 +208,17 @@ async function generateTopicPin(id, fm) {
   await sharp(svg)
     .composite([{ input: imgBuf, top: 425, left: 50 }])
     .jpeg({ quality: 82, mozjpeg: true })
-    .toFile(path.join(OUT_TOPICS, `${id}.jpg`));
+    .toFile(path.join(outDir, `${id}.jpg`));
   return true;
 }
 
 async function main() {
+  // 0. Featured interactive pages
+  let featureCount = 0;
+  for (const fp of FEATURED_PAGES) {
+    if (await generateTopicPin(fp.id, fp, OUT_FEATURES)) featureCount++;
+  }
+
   // 1. All topics
   const topicFiles = fs.readdirSync(path.join(ROOT, 'src/content/topics'))
     .filter(f => f.endsWith('.md') && !f.startsWith('_'));
@@ -217,7 +249,7 @@ async function main() {
     if (await generateDinoPin(item.id, item.fm)) dinoCount++;
   }
 
-  console.log(`Generated Pinterest vertical pins: ${topicCount} topics + ${dinoCount} dinosaurs`);
+  console.log(`Generated Pinterest vertical pins: ${featureCount} features + ${topicCount} topics + ${dinoCount} dinosaurs`);
 }
 
 main().catch(err => {

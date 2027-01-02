@@ -11,6 +11,7 @@
   - **ブラキオサウルス刷新＆カニバリ解消**: 手つかずだった `brachiosaurus-guide.md`（3,128表示・CTR 0.26%）のタイトル・メタ・30秒結論早見パネル刷新＆H2手動連番クリーン化を実施。さらに `strongest-dinosaur-debate.md`・`velociraptor-guide.md`・`ankylosaurus-guide.md` の役割分担を明確化し、本命記事への相互内部リンクを整備。
   - **高表示図鑑12種の専用SEOメタ拡充**: `src/pages/dictionary/[id].astro` の `CUSTOM_SEO_META` を8種 ➔ **20種** へ拡充（`velociraptor`, `maip`, `ankylosaurus`, `therizinosaurus`, `troodon`, `dracorex`, `dimetrodon`, `pliosaurus`, `archelon`, `halszkaraptor`, `suchomimus`, `tyrannotitan`）。
   - **`/vs/`全40カード＆技術SEO強化**: `src/pages/vs/[slug].astro` のタイトルへ「どっちが強い？」フックと `dateModified: "2027-01-02"` を実装、`Layout.astro` の `canonicalURL` 末尾スラッシュを確実正規化。
+  - **流入上位5記事の結論直下・回遊＆CVR導線強化**: `trex-feathers`・`strongest-dinosaur-ranking-kids`・`trex-small-arms`・`popular-dinosaur-ranking-kids`・`dinosaur-size-ranking` の結論早見パネル直下へ、関連 `/vs/` 1:1対決・シミュレータ・無料ポスター・文脈直結おすすめモデル/図鑑（Amazon/楽天/Yahoo! 3大EC検索URL）をコンパクト配置。
 
 - [x] **【12月総括＆新年先回りSEO点検】GSC/GA4/もしも成果総括・2027年号更新・ギフト通年化・旧URL 301リダイレクト**（2026/12/27 完了）
   - **GSC（12月後半 12/15〜25）**: 平均 **42.7クリック/日・4,478表示/日・平均順位6.65位**（12/18に初の5,053表示、12/25に過去最高56クリックを記録）。12/8時点からさらに約2倍へ急成長。新設 `/vs/`・`/posters/`・`/topics/dino-expo-2027-guide/` も順調に検索露出＆クリック獲得開始。
